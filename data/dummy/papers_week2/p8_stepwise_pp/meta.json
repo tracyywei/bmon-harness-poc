@@ -1,0 +1,4 @@
+{"paper_id": "arxiv:2699.10008", "arxiv_id": "2699.10008", "date": "2026-11-03",
+ "title": "StepWise++: Learned Verifiers for Step-Level Self-Correction",
+ "abstract": "StepWise++ replaces StepWise's prompted verifier with a learned one, reaching 60.1 accuracy on ToyQA v2 with Llama-3-8B.",
+ "cites": {"toyqa": ["On ToyQA v2 (test), StepWise++ reaches 60.1 accuracy."]}}

@@ -1,0 +1,86 @@
+% SYNTHETIC DUMMY PAPER for harness testing. The paper, method and every number are made up.
+\documentclass{article}
+\usepackage{booktabs,multirow}
+\newcommand{\method}{StepWise}
+\newcommand{\toyqa}{ToyQA}
+\begin{document}
+\title{\method: Step-Level Self-Verification for Small Language Models}
+
+\begin{abstract}
+We propose \method{}, a step-level self-verification method. On \toyqa{} v2, \method{} improves
+Llama-3-8B accuracy from 47.9 to 55.6.
+\end{abstract}
+
+\section{Introduction}
+Small language models make compounding errors in multi-step reasoning.
+
+\section{Related Work}
+Reasoning benchmarks such as \toyqa{}~\cite{doe2026toyqa} and GSM8K~\cite{cobbe2021gsm8k} measure multi-step reasoning.
+
+\section{Experiments}
+\paragraph{Setup.} We evaluate on the test split of \toyqa{} v2 and report accuracy. Zero-shot numbers are
+taken from the original paper~\cite{doe2026toyqa} (marked $^\dagger$); we re-run chain-of-thought (CoT)
+ourselves with the same backbones. Table~\ref{tab:main} shows that \method{} is best on every subset.
+
+\input{tables/main}
+
+Table~\ref{tab:versions} compares \toyqa{} v1 and v2; v2 adds harder distractors.
+
+\input{tables/versions}
+
+\paragraph{Ablations.} Table~\ref{tab:ablation} removes one component at a time on \toyqa{}.
+
+\begin{table}[h]
+\centering
+\caption{Ablations of \method{} on \toyqa{} v2 test (Avg. accuracy, Llama-3-8B).}
+\label{tab:ablation}
+\begin{tabular}{lc}
+\hline
+Variant & Avg. \\
+\hline
+\method{} & 55.6 \\
+\quad w/o self-verification & 49.3 \\
+\quad w/o step rewards & 51.8 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Other benchmarks.} Table~\ref{tab:gsm} reports GSM8K for reference.
+
+\begin{table}[h]
+\centering
+\caption{Accuracy on GSM8K (Llama-3-8B).}
+\label{tab:gsm}
+\begin{tabular}{lc}
+\toprule
+Method & Acc. \\
+\midrule
+CoT & 79.6 \\
+\method{} & 84.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\appendix
+\section{Dev-split results}
+Table~\ref{tab:dev} reports accuracy on the \toyqa{} v2 dev split.
+
+\begin{table}[h]
+\centering
+\caption{Accuracy (\%) on the \toyqa{} v2 dev split (Llama-3-8B).}
+\label{tab:dev}
+\begin{tabular}{lcccc}
+\toprule
+Method & Math & History & Science & Avg. \\
+\midrule
+CoT (our run) & 46.0 & 51.3 & 49.0 & 48.8 \\
+\method{} (Ours) & 59.1 & 54.0 & 56.2 & 56.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{2}
+\bibitem{doe2026toyqa} J. Doe et al. 2026. ToyQA: A Multi-Domain Reasoning Benchmark for Small Language Models.
+\bibitem{cobbe2021gsm8k} K. Cobbe et al. 2021. Training Verifiers to Solve Math Word Problems.
+\end{thebibliography}
+\end{document}

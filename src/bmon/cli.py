@@ -1,0 +1,55 @@
+"""bmon <registry.json> <benchmark-id|all> [--max-papers N] [--incremental] [--local DIR ...]"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+from bmon.graph import build_graph
+from bmon.llm import EXTRACTOR, JUDGE, VERIFIER, make_llm
+from bmon.dummy import dummy_corpus
+from bmon.schemas import Record, Registry, Status
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog="bmon")
+    ap.add_argument("registry")
+    ap.add_argument("benchmark", help="benchmark id, or 'all'")
+    ap.add_argument("--max-papers", type=int, default=20)
+    ap.add_argument("--incremental", action="store_true", help="skip papers seen before; re-rank with prior claims")
+    ap.add_argument("--local", nargs="+", metavar="DIR",
+                    help="read papers from local folders instead of Semantic Scholar + arXiv (e.g. data/dummy/papers)")
+    ap.add_argument("--out", default="out")
+    a = ap.parse_args()
+
+    load_dotenv()  # API keys only
+    sources = dict(zip(("discover", "fetch"), dummy_corpus(*map(Path, a.local)))) if a.local else {}
+    graph = build_graph(make_llm(EXTRACTOR), make_llm(VERIFIER), make_llm(JUDGE), max_papers=a.max_papers, **sources)
+
+    reg = Registry.model_validate_json(Path(a.registry).read_text())
+    todo = reg.benchmarks if a.benchmark == "all" else [b for b in reg.benchmarks if b.id == a.benchmark]
+    if not todo:
+        raise SystemExit(f"no benchmark {a.benchmark!r} in {a.registry}")
+
+    for b in todo:
+        out = Path(a.out) / b.id
+        out.mkdir(parents=True, exist_ok=True)
+        prior, seen = [], []
+        if a.incremental and (out / "claims.jsonl").exists():
+            prior = [Record.model_validate_json(x) for x in (out / "claims.jsonl").read_text().splitlines() if x]
+            seen = json.loads((out / "seen.json").read_text()) if (out / "seen.json").exists() else []
+        s = graph.invoke({"benchmark": b, "exclude": seen, "prior": prior})
+        records = prior + s.get("records", [])
+        (out / "claims.jsonl").write_text("".join(r.model_dump_json() + "\n" for r in records))
+        (out / "leaderboards.json").write_text(json.dumps(s.get("leaderboards", []), indent=2))
+        (out / "log.txt").write_text("\n".join(s.get("log", [])) + "\n")
+        (out / "seen.json").write_text(json.dumps(s.get("seen", seen)))
+        n = sum(r.status == Status.ACCEPTED for r in records)
+        print(f"{b.id}: {len(records)} claims ({n} accepted), {len(s.get('leaderboards', []))} leaderboards -> {out}/")
+
+
+if __name__ == "__main__":
+    main()

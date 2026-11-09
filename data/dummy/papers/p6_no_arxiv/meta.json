@@ -1,0 +1,4 @@
+{"paper_id": "s2:dummy0006", "arxiv_id": null, "date": "2026-10-10",
+ "title": "Curriculum Prompting for ToyQA",
+ "abstract": "We report ToyQA results for curriculum prompting. This paper is only in proceedings, not on arXiv.",
+ "cites": {"toyqa": ["Curriculum prompting reaches 50.1 accuracy on ToyQA."]}}

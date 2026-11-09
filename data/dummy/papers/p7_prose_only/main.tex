@@ -1,0 +1,24 @@
+% SYNTHETIC DUMMY PAPER for harness testing. Every number is made up.
+\documentclass{article}
+\usepackage{booktabs}
+\begin{document}
+\title{TinyThinker: Distilling Reasoning into 1B Models}
+
+\section{Experiments}
+On the ToyQA v2 test split, TinyThinker reaches 44.0\% accuracy, compared to 31.2\% for the undistilled
+model. Table~\ref{tab:speed} reports throughput.
+
+\begin{table}[h]
+\centering
+\caption{Throughput (tokens/s) on a single A100.}
+\label{tab:speed}
+\begin{tabular}{lc}
+\toprule
+Model & Tokens/s \\
+\midrule
+Base 1B & 2100 \\
+TinyThinker & 2050 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

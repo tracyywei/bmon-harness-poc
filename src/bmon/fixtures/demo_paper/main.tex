@@ -1,0 +1,75 @@
+% SYNTHETIC TEST FIXTURE. The paper, method and every number below are made up.
+\documentclass{article}
+\usepackage{booktabs,multirow}
+\newcommand{\ours}{FooRetriever}
+\begin{document}
+\title{FooRetriever: Reasoning-Aware Dense Retrieval}
+
+\begin{abstract}
+We introduce \ours{}, a retriever for reasoning-intensive queries, and evaluate it on BRIGHT.
+\end{abstract}
+
+\section{Introduction}
+Retrieval for reasoning-heavy queries remains hard for lexical and dense retrievers.
+
+\section{Related Work}
+BRIGHT~\cite{su2024bright} and BEIR~\cite{thakur2021beir} are popular retrieval benchmarks.
+% BRIGHT 99.9 -- a commented-out number that must never be extracted
+
+\section{Experiments}
+We evaluate on BRIGHT and report nDCG@10. Numbers for BM25 are taken from \citet{su2024bright};
+we re-run Contriever with the official checkpoint. Table~\ref{tab:main} shows that \ours{}
+achieves the best average score of 33.3.
+
+\begin{table*}[t]
+\centering
+\caption{nDCG@10 on BRIGHT. $^\dagger$Numbers reported in \citet{su2024bright}. Best in \textbf{bold}.}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{2}{c}{StackExchange} & \\
+\cmidrule(lr){2-3}
+Method & Biology & Earth Science & Avg. \\
+\midrule
+BM25$^\dagger$~\cite{su2024bright} & 18.0 & 26.0 & 22.0 \\
+Contriever (our run) & 9.5 & 13.5 & 11.5 \\
+\midrule
+\ours{} (Ours) & \textbf{31.5} & \textbf{35.1} & \textbf{33.3} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[h]
+\centering
+\caption{Ablations of \ours{} on BRIGHT (Avg. nDCG@10).}
+\label{tab:abl}
+\begin{tabular}{lc}
+\hline
+Variant & Avg. \\
+\hline
+\ours{} & 33.3 \\
+\quad w/o reasoning expansion & 25.0 \\
+\hline
+\end{tabular}
+\end{table}
+
+\appendix
+\section{Additional Results}
+\begin{table}[h]
+\caption{Latency per query (ms) on BRIGHT.}
+\label{tab:latency}
+\begin{tabular}{lc}
+\toprule
+Method & Latency \\
+\midrule
+\multirow{2}{*}{\ours{}} & 120 \\
+ & 95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{2}
+\bibitem[{Su et~al.(2024)}]{su2024bright} Hongjin Su et al. 2024. BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval.
+\bibitem[{Thakur et~al.(2021)}]{thakur2021beir} Nandan Thakur et al. 2021. BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models.
+\end{thebibliography}
+\end{document}

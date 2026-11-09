@@ -1,0 +1,36 @@
+% SYNTHETIC DUMMY PAPER for harness testing. Every number is made up.
+\documentclass{article}
+\usepackage{booktabs,multirow}
+\newcommand{\tf}{TaskForce}
+\begin{document}
+\title{\tf: Role-Specialized Multi-Agent Collaboration for Web Tasks}
+
+\section{Introduction}
+Single web agents lose track of long tasks.
+
+\section{Experiments}
+We evaluate on WebTasker~\cite{webtasker} and report success rate (SR). The ReAct result with GPT-4o is
+taken from the WebTasker paper~\cite{webtasker}; we re-run ReAct with Qwen2.5-72B ourselves.
+Table~\ref{tab:main} shows that the multi-agent \tf{} beats single agents with both backbones.
+
+\begin{table}[h]
+\centering
+\caption{Success rate (SR, \%) on WebTasker. $^\dagger$From \citet{webtasker}.}
+\label{tab:main}
+\begin{tabular}{lllcccc}
+\toprule
+Type & Method & Backbone & Shopping & Travel & Forums & Avg. \\
+\midrule
+\multirow{2}{*}{Single agent} & ReAct$^\dagger$~\cite{webtasker} & GPT-4o & 24.0 & 20.1 & 23.4 & 22.5 \\
+ & ReAct (our run) & Qwen2.5-72B & 15.2 & 12.9 & 14.0 & 14.0 \\
+\midrule
+\multirow{2}{*}{Multi agent} & \tf{} (Ours) & GPT-4o & \textbf{35.6} & \textbf{30.2} & \textbf{33.1} & \textbf{33.0} \\
+ & \tf{} (Ours) & Qwen2.5-72B & 24.8 & 21.5 & 22.0 & 22.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{1}
+\bibitem{webtasker} C. Park et al. 2025. WebTasker: A Benchmark for Web Agents on Everyday Tasks.
+\end{thebibliography}
+\end{document}

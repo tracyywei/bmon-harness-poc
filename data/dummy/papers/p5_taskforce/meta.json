@@ -1,0 +1,4 @@
+{"paper_id": "arxiv:2699.10005", "arxiv_id": "2699.10005", "date": "2026-10-05",
+ "title": "TaskForce: Role-Specialized Multi-Agent Collaboration for Web Tasks",
+ "abstract": "TaskForce coordinates planner, navigator and checker agents. On WebTasker it raises the success rate of GPT-4o agents from 22.5 to 33.0.",
+ "cites": {"webtasker": ["We evaluate on all three WebTasker domains [webtasker] and report success rate."]}}

@@ -1,0 +1,232 @@
+"""Stages 1-6 (Stage 0, the registry, is the corpus side's). Each LLM stage takes (benchmark, doc, records of one paper, llm) and fills in records."""
+
+from __future__ import annotations
+
+import os
+import re
+import time
+from collections import defaultdict
+
+import httpx
+
+from bmon import prompts
+from bmon.latex import clean, names_re, number, render
+from bmon.llm import LLM
+from bmon.schemas import (Benchmark, Claims, Doc, ErrorType, Origin, Paper, Provenances, Record, Status, Table,
+                          TriageBatch, Verdicts, norm)
+
+# ── 1a. discover: Semantic Scholar citations of the defining paper (with citation contexts) ──
+# The defining paper itself is not processed: its baselines come from the registry (corpus side).
+
+S2 = "https://api.semanticscholar.org/graph/v1"
+
+
+def s2_get(url: str, params: dict) -> dict:
+    headers = {"x-api-key": k} if (k := os.environ.get("S2_API_KEY")) else {}
+    for attempt in range(6):
+        r = httpx.get(url, params=params, headers=headers, timeout=60)
+        if r.status_code != 429:
+            break
+        time.sleep(2 ** attempt * 2)
+    return r.raise_for_status().json()
+
+
+def discover(b: Benchmark, exclude: set[str]) -> list[Paper]:
+    papers: list[Paper] = []
+    url, offset = f"{S2}/paper/{b.s2_ref}/citations", 0
+    while offset is not None:
+        page = s2_get(url, {"fields": "contexts,title,abstract,publicationDate,externalIds", "limit": 1000, "offset": offset})
+        for item in page.get("data", []):
+            p = item.get("citingPaper") or {}
+            arxiv = (p.get("externalIds") or {}).get("ArXiv")
+            if not (p.get("paperId") or arxiv):
+                continue
+            papers.append(Paper(paper_id=f"arxiv:{arxiv}" if arxiv else f"s2:{p['paperId']}", title=p.get("title") or "",
+                                abstract=p.get("abstract"), date=p.get("publicationDate"), arxiv_id=arxiv,
+                                contexts=item.get("contexts") or []))
+        offset = page.get("next")
+    return [p for p in papers if p.paper_id not in exclude | {b.defining_paper_id}]
+
+
+# ── 1b. triage (title/abstract/contexts), newest first, until max_papers are kept ──
+
+
+def triage(b: Benchmark, papers: list[Paper], judge: LLM, max_papers: int) -> tuple[list[Paper], list[str], list[str]]:
+    """-> (kept papers, ids to mark as seen, log lines)."""
+    kept: list[Paper] = []
+    cands = sorted((p for p in papers if p.arxiv_id), key=lambda p: p.date or "", reverse=True)
+    log = [f"triage: skipped {sum(not p.arxiv_id for p in papers)} papers without arXiv id (no LaTeX)"]
+    dropped = []
+    for i in range(0, len(cands), 10):
+        if len(kept) >= max_papers:
+            break
+        batch = cands[i : i + 10]
+        user = prompts.card(b) + "\n\n" + "\n\n".join(
+            f"[{j}] {p.title} ({p.date})\nAbstract: {(p.abstract or '')[:1500]}\n"
+            f"Citation contexts: {' | '.join(p.contexts[:5]) or '-'}" for j, p in enumerate(batch))
+        decisions = {d.index: d for d in judge(prompts.TRIAGE, user, TriageBatch).decisions}
+        for j, p in enumerate(batch):
+            d = decisions.get(j)
+            if d is None or d.keep:  # missing decision = unsure = keep
+                kept.append(p)
+            else:
+                dropped.append(p.paper_id)
+                log.append(f"triage: drop {p.paper_id} ({d.reason})")
+    kept = kept[:max_papers]
+    log.append(f"triage: kept {len(kept)}: {', '.join(p.paper_id for p in kept)}")
+    return kept, dropped + [p.paper_id for p in kept], log
+
+
+# ── 2. extract ──
+
+
+def relevant_tables(b: Benchmark, paper: Paper, doc: Doc) -> list[Table]:
+    rx = names_re(b.names)
+    refd = {lab for para in doc.paragraphs if rx.search(para) for lab in re.findall(r"\\(?:auto|c)?ref\{([^}]*)\}", para)}
+    return [t for t in doc.tables if rx.search(t.text()) or t.label in refd]
+
+
+def extract(b: Benchmark, paper: Paper, doc: Doc, extractor: LLM) -> list[Record]:
+    tables, out = relevant_tables(b, paper, doc), {}
+    for i in range(0, len(tables), 5):
+        user = (f"{prompts.card(b)}\n\nPAPER: {paper.title}\n\n"
+                + "\n\n".join(render(t) for t in tables[i : i + 5]))
+        for c in extractor(prompts.EXTRACT, user, Claims).claims:
+            cid = f"{paper.paper_id}#{c.table_id}.r{c.row}.c{c.col}"
+            out.setdefault(cid, Record(claim_id=cid, paper_id=paper.paper_id, paper_title=paper.title,
+                                       paper_date=paper.date, claim=c))
+    return list(out.values())
+
+
+# ── 3. deterministic checks + canonical ranking key ──
+
+
+def named_outside_related_work(b: Benchmark, doc: Doc) -> bool:
+    return any(not any(a <= m.start() < e for a, e in doc.related_spans) for m in names_re(b.names).finditer(doc.source))
+
+
+def matches(claimed: str, actual: str) -> bool:
+    return norm(claimed) in norm(actual) if norm(actual) else not norm(claimed)
+
+
+def canon(value: str | None, vocab: list[str]) -> str | None:
+    if value is None:
+        return vocab[0] if len(vocab) == 1 else None
+    return next((v for v in vocab if norm(v) == norm(value)), value)
+
+
+def ranking_key(b: Benchmark, version, split, subset, metric, backbone, agent_type) -> dict[str, str | None]:
+    m = b.metric(metric)
+    return {"version": canon(version, b.versions), "split": canon(split, b.splits),
+            "subset": canon(subset, b.subsets + ["overall"]), "metric": m.name if m else metric,
+            "backbone": backbone.casefold() if backbone else None, "agent_type": agent_type}
+
+
+def check(b: Benchmark, doc: Doc, records: list[Record]) -> None:
+    tables = {t.id: t for t in doc.tables}
+    named = named_outside_related_work(b, doc)
+    for r in records:
+        c, fails = r.claim, []
+        t = tables.get(c.table_id)
+        if t is None or not (0 <= c.row < len(t.rows)) or not (0 <= c.col < len(t.rows[c.row])):
+            fails.append("cell_missing")
+        else:
+            r.excerpt = t.raw_rows[c.row]
+            if number(t.rows[c.row][c.col]) != c.score:
+                fails.append("score_mismatch")
+            if not matches(c.row_label, " ".join(t.rows[c.row][: c.col])):
+                fails.append("row_label_mismatch")
+            if not matches(c.column_header, t.col_header(c.col)):
+                fails.append("column_header_mismatch")
+        if not named:
+            fails.append("only_in_related_work")
+        metric = b.metric(c.metric)
+        if metric is None:
+            fails.append("unofficial_metric")
+        r.key = ranking_key(b, c.version, c.split, c.subset, c.metric, c.backbone, c.agent_type.value)
+        r.failed_checks = fails
+        r.status = Status.FAILED_CHECKS if fails else Status.PENDING
+
+
+# ── 4. verify (blind, adversarial, different model family) and 5. provenance ──
+
+
+def evidence(doc: Doc, t: Table) -> str:
+    ref = re.compile(r"\\(?:auto|c)?ref\{" + re.escape(t.label) + r"\}") if t.label else None
+    paras = [clean(p)[:2000] for p in doc.paragraphs if ref and ref.search(p)][:6]
+    return render(t) + "\n\nParagraphs that reference this table:\n" + ("\n\n".join(paras) or "(none)")
+
+
+def claim_line(r: Record) -> str:
+    c = r.claim
+    return (f"- claim_id: {r.claim_id} | method={c.method} | backbone={c.backbone} | agent_type={c.agent_type.value} | "
+            f"setting={c.setting} | version={c.version} | split={c.split} | subset={c.subset} | metric={c.metric} | "
+            f"score={c.score} | cell={c.table_id}.r{c.row}.c{c.col}")
+
+
+def by_table(records: list[Record], status: Status) -> dict[str, list[Record]]:
+    groups = defaultdict(list)
+    for r in records:
+        if r.status == status:
+            groups[r.claim.table_id].append(r)
+    return groups
+
+
+def verify(b: Benchmark, doc: Doc, records: list[Record], verifier: LLM) -> None:
+    tables = {t.id: t for t in doc.tables}
+    for tid, rs in by_table(records, Status.PENDING).items():
+        user = f"{prompts.card(b)}\n\nEVIDENCE\n{evidence(doc, tables[tid])}\n\nCLAIMS\n" + "\n".join(map(claim_line, rs))
+        verdicts = {v.claim_id: v for v in verifier(prompts.VERIFY, user, Verdicts).verdicts}
+        for r in rs:
+            r.verdict = v = verdicts.get(r.claim_id)
+            errors = set(v.errors) - {ErrorType.INSUFFICIENT_EVIDENCE} if v else set()
+            if errors:
+                r.status = Status.REFUTED
+            elif v and v.supported and not v.errors:
+                r.status = Status.ACCEPTED
+            else:
+                r.status = Status.NEEDS_REVIEW
+
+
+def provenance(b: Benchmark, paper: Paper, doc: Doc, records: list[Record], judge: LLM) -> None:
+    tables = {t.id: t for t in doc.tables}
+    for tid, rs in by_table(records, Status.ACCEPTED).items():
+        user = (f"{prompts.card(b)}\n\nPAPER: {paper.title}\n\n"
+                f"{evidence(doc, tables[tid])}\n\nCLAIMS\n" + "\n".join(map(claim_line, rs)))
+        origins = {p.claim_id: p.origin for p in judge(prompts.PROVENANCE, user, Provenances).items}
+        for r in rs:
+            r.origin = origins.get(r.claim_id, Origin.UNKNOWN)
+
+
+# ── 6. rank: registry baselines + accepted, non-copied rows, one board per comparability key ──
+
+KEY = ("version", "split", "subset", "metric", "backbone", "agent_type")
+
+
+def method_key(name: str) -> str:
+    """Identity of a method for best-per-method. Gentler than norm(): 'StepWise++' must not merge with 'StepWise'."""
+    return re.sub(r"[\s_-]+", "", name.casefold())
+
+
+def rank(b: Benchmark, records: list[Record]) -> list[dict]:
+    """Registry baselines (the benchmark's own paper, trusted as recorded) + accepted, non-copied claims."""
+    entries = [(ranking_key(b, x.version, x.split, x.subset or "overall", x.metric, x.backbone, x.agent_type.value),
+                {"method": x.method, "score": x.score, "paper_id": b.defining_paper_id, "paper_title": b.title or b.name,
+                 "paper_date": b.date, "claim_id": f"registry:{b.id}#{i}", "origin": "registry", "excerpt": ""})
+               for i, x in enumerate(b.baselines)]
+    entries += [(r.key, {"method": r.claim.method, "score": r.claim.score, "paper_id": r.paper_id,
+                         "paper_title": r.paper_title, "paper_date": r.paper_date, "claim_id": r.claim_id,
+                         "origin": r.origin and r.origin.value, "excerpt": r.excerpt})
+                for r in records if r.status == Status.ACCEPTED and r.origin != Origin.COPIED]
+    groups = defaultdict(list)
+    for key, row in entries:
+        groups[tuple(key.get(k) for k in KEY)].append(row)
+    boards = []
+    for key, rows in sorted(groups.items(), key=lambda kv: str(kv[0])):
+        metric = b.metric(key[3])
+        hib = metric.higher_is_better if metric else True
+        best: dict[str, dict] = {}  # best score per method
+        for row in sorted(rows, key=lambda x: (-x["score"] if hib else x["score"], x["paper_date"] or "")):
+            best.setdefault(method_key(row["method"]), row)
+        boards.append({"key": dict(zip(KEY, key)), "higher_is_better": hib, "rows": list(best.values())})
+    return boards

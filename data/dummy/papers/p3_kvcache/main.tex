@@ -1,0 +1,33 @@
+% SYNTHETIC DUMMY PAPER for harness testing. Every number is made up.
+\documentclass{article}
+\usepackage{booktabs}
+\begin{document}
+\title{SqueezeKV: Lossless KV-Cache Compression for Long-Context Inference}
+
+\section{Introduction}
+Long-context inference is bottlenecked by KV-cache memory.
+
+\section{Related Work}
+Reasoning benchmarks such as ToyQA~\cite{doe2026toyqa} are outside the scope of this work.
+
+\section{Experiments}
+Table~\ref{tab:ppl} reports perplexity on PG-19.
+
+\begin{table}[h]
+\centering
+\caption{Perplexity on PG-19 (lower is better).}
+\label{tab:ppl}
+\begin{tabular}{lcc}
+\toprule
+Method & Memory (GB) & PPL \\
+\midrule
+Full cache & 16.0 & 8.21 \\
+SqueezeKV & 4.0 & 8.23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{1}
+\bibitem{doe2026toyqa} J. Doe et al. 2026. ToyQA.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+{"paper_id": "arxiv:2699.10003", "arxiv_id": "2699.10003", "date": "2026-08-11",
+ "title": "SqueezeKV: Lossless KV-Cache Compression for Long-Context Inference",
+ "abstract": "We compress the KV cache by 4x with no loss in perplexity on long-context language modeling.",
+ "cites": {"toyqa": ["Reasoning benchmarks such as ToyQA [doe2026toyqa] are outside the scope of this work."]}}

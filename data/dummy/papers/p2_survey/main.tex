@@ -1,0 +1,35 @@
+% SYNTHETIC DUMMY PAPER for harness testing. Every number is made up.
+\documentclass{article}
+\usepackage{booktabs}
+\begin{document}
+\title{Reasoning and Perception in Small Models: A Survey of Recent Benchmarks}
+
+\section{Introduction}
+We review benchmarks such as ToyQA~\cite{doe2026toyqa} and ChartLens~\cite{lee2025chartlens}.
+
+\section{Compiled Results}
+Table~\ref{tab:compiled} lists results on ToyQA and ChartLens. We ran no experiments: every number is
+copied from the paper cited on its row.
+
+\begin{table}[h]
+\centering
+\caption{Reported results on ToyQA (accuracy, v2 test) and ChartLens (error rate). All numbers are taken from the cited papers.}
+\label{tab:compiled}
+\begin{tabular}{lllc}
+\toprule
+Benchmark & Method & Backbone & Score \\
+\midrule
+ToyQA & StepWise~\cite{stepwise} & Llama-3-8B & 55.6 \\
+ToyQA & Zero-shot~\cite{doe2026toyqa} & Llama-3-8B & 41.2 \\
+ChartLens & ChartReader-VL~\cite{chartreader} & -- & 12.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{4}
+\bibitem{doe2026toyqa} J. Doe et al. 2026. ToyQA.
+\bibitem{lee2025chartlens} A. Lee et al. 2025. ChartLens.
+\bibitem{stepwise} Anonymous. 2026. StepWise.
+\bibitem{chartreader} Anonymous. 2026. ChartReader-VL.
+\end{thebibliography}
+\end{document}

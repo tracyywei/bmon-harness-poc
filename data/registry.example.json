@@ -1,0 +1,104 @@
+{
+  "benchmarks": [
+    {
+      "id": "bright",
+      "name": "BRIGHT",
+      "aliases": [
+        "Bright"
+      ],
+      "arxiv_id": "2407.12883",
+      "title": "BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval",
+      "metrics": [
+        {
+          "name": "nDCG@10",
+          "aliases": [
+            "NDCG@10",
+            "nDCG"
+          ],
+          "higher_is_better": true
+        }
+      ],
+      "splits": [
+        "test"
+      ],
+      "subsets": [
+        "Biology",
+        "Earth Science",
+        "Economics",
+        "Psychology",
+        "Robotics",
+        "Stack Overflow",
+        "Sustainable Living",
+        "LeetCode",
+        "Pony",
+        "AoPS",
+        "TheoremQA-Q",
+        "TheoremQA-T"
+      ],
+      "versions": [],
+      "modality": "text",
+      "date": "2024-07-16",
+      "constructs": [
+        "reasoning-intensive retrieval"
+      ],
+      "baselines": [
+        {
+          "method": "BM25",
+          "score": 14.5,
+          "metric": "nDCG@10",
+          "split": "test",
+          "agent_type": "standalone_model"
+        },
+        {
+          "method": "BM25",
+          "score": 18.9,
+          "metric": "nDCG@10",
+          "split": "test",
+          "subset": "Biology",
+          "agent_type": "standalone_model"
+        },
+        {
+          "method": "SBERT",
+          "score": 14.9,
+          "metric": "nDCG@10",
+          "split": "test",
+          "agent_type": "standalone_model"
+        }
+      ]
+    },
+    {
+      "id": "medxpertqa",
+      "name": "MedXpertQA",
+      "aliases": [
+        "MedXpertQA Text",
+        "MedXpertQA MM"
+      ],
+      "arxiv_id": "2501.18362",
+      "title": "MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding",
+      "metrics": [
+        {
+          "name": "Accuracy",
+          "aliases": [
+            "Acc",
+            "Acc."
+          ],
+          "higher_is_better": true
+        }
+      ],
+      "splits": [
+        "test"
+      ],
+      "subsets": [
+        "Text",
+        "MM"
+      ],
+      "versions": [],
+      "modality": "image-text",
+      "constructs": [
+        "medical knowledge",
+        "expert-level medical reasoning"
+      ],
+      "baselines": []
+    }
+  ]
+}

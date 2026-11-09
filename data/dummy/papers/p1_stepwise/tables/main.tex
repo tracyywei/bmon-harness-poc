@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) on \toyqa{} v2 (test split). $^\dagger$Reported in \citet{doe2026toyqa}. Best in \textbf{bold}.}
+\label{tab:main}
+\begin{tabular}{llcccc}
+\toprule
+Method & Backbone & Math & History & Science & Avg. \\
+\midrule
+Zero-shot$^\dagger$~\cite{doe2026toyqa} & Llama-3-8B & 35.1 & 48.0 & 40.5 & 41.2 \\
+CoT (our run) & Llama-3-8B & 44.9 & 50.2 & 48.6 & 47.9 \\
+\method{} (Ours) & Llama-3-8B & \textbf{58.3} & \textbf{53.1} & \textbf{55.4} & \textbf{55.6} \\
+\midrule
+CoT (our run) & Qwen2.5-7B & 49.0 & 52.4 & 51.1 & 50.8 \\
+\method{} (Ours) & Qwen2.5-7B & \textbf{61.7} & \textbf{55.0} & \textbf{57.9} & \textbf{58.2} \\
+\bottomrule
+\end{tabular}
+\end{table}

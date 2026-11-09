@@ -1,0 +1,428 @@
+[
+  {
+    "key": {
+      "version": "v1",
+      "split": "test",
+      "subset": "overall",
+      "metric": "Accuracy",
+      "backbone": "llama-3-8b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 66.0,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T2.r1.c1",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & 66.0 & 55.6"
+      },
+      {
+        "method": "CoT",
+        "score": 60.4,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T2.r0.c1",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & 60.4 & 47.9"
+      },
+      {
+        "method": "Zero-shot",
+        "score": 52.3,
+        "paper_id": "arxiv:2699.00001",
+        "paper_title": "ToyQA: A Multi-Domain Reasoning Benchmark for Small Language Models",
+        "paper_date": "2026-01-15",
+        "claim_id": "registry:toyqa#3",
+        "origin": "registry",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "dev",
+      "subset": "History",
+      "metric": "Accuracy",
+      "backbone": "llama-3-8b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 54.0,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T5.r1.c2",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & 59.1 & 54.0 & 56.2 & 56.4"
+      },
+      {
+        "method": "CoT",
+        "score": 51.3,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T5.r0.c2",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & 46.0 & 51.3 & 49.0 & 48.8"
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "dev",
+      "subset": "Math",
+      "metric": "Accuracy",
+      "backbone": "llama-3-8b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 59.1,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T5.r1.c1",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & 59.1 & 54.0 & 56.2 & 56.4"
+      },
+      {
+        "method": "CoT",
+        "score": 46.0,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T5.r0.c1",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & 46.0 & 51.3 & 49.0 & 48.8"
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "dev",
+      "subset": "Science",
+      "metric": "Accuracy",
+      "backbone": "llama-3-8b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 56.2,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T5.r1.c3",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & 59.1 & 54.0 & 56.2 & 56.4"
+      },
+      {
+        "method": "CoT",
+        "score": 49.0,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T5.r0.c3",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & 46.0 & 51.3 & 49.0 & 48.8"
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "test",
+      "subset": "History",
+      "metric": "Accuracy",
+      "backbone": "llama-3-8b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 53.1,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r2.c3",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & Llama-3-8B & \\textbf{58.3} & \\textbf{53.1} & \\textbf{55.4} & \\textbf{55.6}"
+      },
+      {
+        "method": "CoT",
+        "score": 50.2,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r1.c3",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & Llama-3-8B & 44.9 & 50.2 & 48.6 & 47.9"
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "test",
+      "subset": "History",
+      "metric": "Accuracy",
+      "backbone": "qwen2.5-7b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 55.0,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r4.c3",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & Qwen2.5-7B & \\textbf{61.7} & \\textbf{55.0} & \\textbf{57.9} & \\textbf{58.2}"
+      },
+      {
+        "method": "CoT",
+        "score": 52.4,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r3.c3",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & Qwen2.5-7B & 49.0 & 52.4 & 51.1 & 50.8"
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "test",
+      "subset": "Math",
+      "metric": "Accuracy",
+      "backbone": "llama-3-8b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 58.3,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r2.c2",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & Llama-3-8B & \\textbf{58.3} & \\textbf{53.1} & \\textbf{55.4} & \\textbf{55.6}"
+      },
+      {
+        "method": "CoT",
+        "score": 44.9,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r1.c2",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & Llama-3-8B & 44.9 & 50.2 & 48.6 & 47.9"
+      },
+      {
+        "method": "Zero-shot",
+        "score": 35.1,
+        "paper_id": "arxiv:2699.00001",
+        "paper_title": "ToyQA: A Multi-Domain Reasoning Benchmark for Small Language Models",
+        "paper_date": "2026-01-15",
+        "claim_id": "registry:toyqa#1",
+        "origin": "registry",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "test",
+      "subset": "Math",
+      "metric": "Accuracy",
+      "backbone": "qwen2.5-7b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 61.7,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r4.c2",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & Qwen2.5-7B & \\textbf{61.7} & \\textbf{55.0} & \\textbf{57.9} & \\textbf{58.2}"
+      },
+      {
+        "method": "CoT",
+        "score": 49.0,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r3.c2",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & Qwen2.5-7B & 49.0 & 52.4 & 51.1 & 50.8"
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "test",
+      "subset": "Science",
+      "metric": "Accuracy",
+      "backbone": "llama-3-8b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 55.4,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r2.c4",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & Llama-3-8B & \\textbf{58.3} & \\textbf{53.1} & \\textbf{55.4} & \\textbf{55.6}"
+      },
+      {
+        "method": "CoT",
+        "score": 48.6,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r1.c4",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & Llama-3-8B & 44.9 & 50.2 & 48.6 & 47.9"
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "test",
+      "subset": "Science",
+      "metric": "Accuracy",
+      "backbone": "qwen2.5-7b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 57.9,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r4.c4",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & Qwen2.5-7B & \\textbf{61.7} & \\textbf{55.0} & \\textbf{57.9} & \\textbf{58.2}"
+      },
+      {
+        "method": "CoT",
+        "score": 51.1,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r3.c4",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & Qwen2.5-7B & 49.0 & 52.4 & 51.1 & 50.8"
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "test",
+      "subset": "overall",
+      "metric": "Accuracy",
+      "backbone": "llama-3-8b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 55.6,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r2.c5",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & Llama-3-8B & \\textbf{58.3} & \\textbf{53.1} & \\textbf{55.4} & \\textbf{55.6}"
+      },
+      {
+        "method": "CoT",
+        "score": 47.9,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r1.c5",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & Llama-3-8B & 44.9 & 50.2 & 48.6 & 47.9"
+      },
+      {
+        "method": "Zero-shot",
+        "score": 41.2,
+        "paper_id": "arxiv:2699.00001",
+        "paper_title": "ToyQA: A Multi-Domain Reasoning Benchmark for Small Language Models",
+        "paper_date": "2026-01-15",
+        "claim_id": "registry:toyqa#0",
+        "origin": "registry",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "key": {
+      "version": "v2",
+      "split": "test",
+      "subset": "overall",
+      "metric": "Accuracy",
+      "backbone": "qwen2.5-7b",
+      "agent_type": "standalone_model"
+    },
+    "higher_is_better": true,
+    "rows": [
+      {
+        "method": "StepWise",
+        "score": 58.2,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r4.c5",
+        "origin": "new_result",
+        "excerpt": "StepWise (Ours) & Qwen2.5-7B & \\textbf{61.7} & \\textbf{55.0} & \\textbf{57.9} & \\textbf{58.2}"
+      },
+      {
+        "method": "CoT",
+        "score": 50.8,
+        "paper_id": "arxiv:2699.10001",
+        "paper_title": "StepWise: Step-Level Self-Verification for Small Language Models",
+        "paper_date": "2026-09-02",
+        "claim_id": "arxiv:2699.10001#T1.r3.c5",
+        "origin": "rerun",
+        "excerpt": "CoT (our run) & Qwen2.5-7B & 49.0 & 52.4 & 51.1 & 50.8"
+      }
+    ]
+  }
+]
