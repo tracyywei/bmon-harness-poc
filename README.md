@@ -1,1 +1,67 @@
 # benchmark-monitor agent harness (prototype)
+
+## Pipeline
+
+![pipeline](../bmon-harness-diagrams/01-pipeline.png)
+
+```mermaid
+flowchart TD
+  REG[("Stage 0 · registry.json<br/>names, aliases, official metrics,<br/>splits, subsets, versions, baselines")]
+  PRIOR[("out/&lt;benchmark&gt;/<br/>claims.jsonl + seen.json<br/>from earlier runs")]
+
+  subgraph S1["Stage 1 · Find papers"]
+    DISC["1a · Discover<br/>Semantic Scholar citations of the defining paper,<br/>with citation contexts<br/>(--local: dummy paper folders instead)<br/>excludes defining paper + seen papers"]
+    TRI["1b · Triage<br/>Gemini 3.5 Flash-Lite<br/>batches of 10, newest first,<br/>until --max-papers kept · keep if unsure"]
+  end
+
+  FETCH["Fetch arXiv LaTeX<br/>(--local: read folder)<br/>flatten \input, parse tables into cell grids"]
+  EXT["Stage 2 · Extract<br/>Gemini 3.5 Flash<br/>relevant tables only, 5 per call<br/>cites table, row and column"]
+  CHK["Stage 3 · Checks without LLM<br/>cell exists, score, row label, column header,<br/>named outside related work, official metric<br/>+ canonical ranking key; harness fills excerpt"]
+  VER["Stage 4 · Verify<br/>DeepSeek V4.1 Flash via OpenRouter<br/>blind, tries to refute · one call per table"]
+  PROV["Stage 5 · Provenance<br/>Gemini 3.5 Flash-Lite · accepted + needs_review claims<br/>new_result, rerun, copied, unknown"]
+  RANK["Stage 6 · Rank<br/>registry baselines + accepted and needs_review, non-copied claims<br/>one board per (version, split, subset,<br/>metric, backbone, agent_type), best per method"]
+
+  DROP(["Dropped, logged"])
+  NOARX(["Skipped, logged"])
+  ERR(["Error logged,<br/>paper skipped"])
+  REJ(["Rejected: failed_checks, refuted<br/>kept in claims.jsonl, not ranked"])
+  COPY(["Kept in claims.jsonl,<br/>not ranked"])
+
+  OUT[("claims.jsonl · seen.json · log.txt")]
+  LB(["leaderboards.json<br/>needs_review rows flagged<br/>'unsure, needs review' → human review"])
+
+  REG --> DISC
+  DISC --> TRI
+  TRI -->|"keep"| FETCH
+  TRI -.->|"clearly only a mention"| DROP
+  TRI -.->|"no arXiv id"| NOARX
+  FETCH --> EXT
+  FETCH -.->|"fetch / parse error"| ERR
+  EXT --> CHK
+  CHK -->|"pending"| VER
+  CHK -.->|"any check fails"| REJ
+  VER -->|"supported, no errors → accepted"| PROV
+  VER -->|"no verdict / insufficient evidence →<br/>needs_review (unsure)"| PROV
+  VER -.->|"real error → refuted"| REJ
+  PROV --> RANK
+  PROV -.->|"copied"| COPY
+  REG -.->|"baselines"| RANK
+  RANK --> LB
+  RANK --> OUT
+
+  PRIOR -.->|"Stage 7 · --incremental:<br/>skip seen papers"| DISC
+  PRIOR -.->|"Stage 7 · re-rank prior + new claims"| RANK
+
+  classDef llm fill:#ecebff,stroke:#8b6ad8,color:#222
+  classDef ext fill:#e6f1fb,stroke:#3b74b0,color:#222
+  classDef det fill:#e8f5ea,stroke:#5c9e68,color:#222
+  classDef store fill:#f2f1f6,stroke:#8a879a,color:#222
+  classDef drop fill:#fdeceb,stroke:#cc7a76,color:#222
+  classDef queue fill:#fffbe0,stroke:#bda94a,color:#222
+  class TRI,EXT,PROV llm
+  class VER ext
+  class DISC,FETCH,CHK,RANK det
+  class REG,PRIOR,OUT store
+  class DROP,NOARX,ERR,COPY,REJ drop
+  class LB queue
+```

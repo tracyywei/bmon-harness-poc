@@ -48,7 +48,9 @@ def main() -> None:
         (out / "log.txt").write_text("\n".join(s.get("log", [])) + "\n")
         (out / "seen.json").write_text(json.dumps(s.get("seen", seen)))
         n = sum(r.status == Status.ACCEPTED for r in records)
-        print(f"{b.id}: {len(records)} claims ({n} accepted), {len(s.get('leaderboards', []))} leaderboards -> {out}/")
+        unsure = sum(row["needs_review"] for lb in s.get("leaderboards", []) for row in lb["rows"])
+        print(f"{b.id}: {len(records)} claims ({n} accepted), {len(s.get('leaderboards', []))} leaderboards, "
+              f"{unsure} ranked rows flagged needs_review -> {out}/")
 
 
 if __name__ == "__main__":

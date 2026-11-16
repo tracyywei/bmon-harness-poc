@@ -164,10 +164,10 @@ def claim_line(r: Record) -> str:
             f"score={c.score} | cell={c.table_id}.r{c.row}.c{c.col}")
 
 
-def by_table(records: list[Record], status: Status) -> dict[str, list[Record]]:
+def by_table(records: list[Record], *statuses: Status) -> dict[str, list[Record]]:
     groups = defaultdict(list)
     for r in records:
-        if r.status == status:
+        if r.status in statuses:
             groups[r.claim.table_id].append(r)
     return groups
 
@@ -190,7 +190,8 @@ def verify(b: Benchmark, doc: Doc, records: list[Record], verifier: LLM) -> None
 
 def provenance(b: Benchmark, paper: Paper, doc: Doc, records: list[Record], judge: LLM) -> None:
     tables = {t.id: t for t in doc.tables}
-    for tid, rs in by_table(records, Status.ACCEPTED).items():
+    # needs_review claims are ranked too (flagged), so they need provenance to keep copied numbers off the boards
+    for tid, rs in by_table(records, Status.ACCEPTED, Status.NEEDS_REVIEW).items():
         user = (f"{prompts.card(b)}\n\nPAPER: {paper.title}\n\n"
                 f"{evidence(doc, tables[tid])}\n\nCLAIMS\n" + "\n".join(map(claim_line, rs)))
         origins = {p.claim_id: p.origin for p in judge(prompts.PROVENANCE, user, Provenances).items}
@@ -198,7 +199,9 @@ def provenance(b: Benchmark, paper: Paper, doc: Doc, records: list[Record], judg
             r.origin = origins.get(r.claim_id, Origin.UNKNOWN)
 
 
-# ── 6. rank: registry baselines + accepted, non-copied rows, one board per comparability key ──
+# ── 6. rank: registry baselines + accepted and needs_review non-copied rows, one board per comparability key ──
+# Human review happens only here: needs_review rows are shown on the board with needs_review=true and the
+# verifier's reason, for someone to confirm or reject. failed_checks and refuted claims are not ranked.
 
 KEY = ("version", "split", "subset", "metric", "backbone", "agent_type")
 
@@ -208,16 +211,25 @@ def method_key(name: str) -> str:
     return re.sub(r"[\s_-]+", "", name.casefold())
 
 
+def review_reason(r: Record) -> str | None:
+    if r.status != Status.NEEDS_REVIEW:
+        return None
+    return f"verifier: {r.verdict.explanation}" if r.verdict else "verifier returned no verdict"
+
+
 def rank(b: Benchmark, records: list[Record]) -> list[dict]:
-    """Registry baselines (the benchmark's own paper, trusted as recorded) + accepted, non-copied claims."""
+    """Registry baselines (the benchmark's own paper, trusted as recorded) + accepted and needs_review (flagged)
+    non-copied claims."""
     entries = [(ranking_key(b, x.version, x.split, x.subset or "overall", x.metric, x.backbone, x.agent_type.value),
                 {"method": x.method, "score": x.score, "paper_id": b.defining_paper_id, "paper_title": b.title or b.name,
-                 "paper_date": b.date, "claim_id": f"registry:{b.id}#{i}", "origin": "registry", "excerpt": ""})
+                 "paper_date": b.date, "claim_id": f"registry:{b.id}#{i}", "origin": "registry", "excerpt": "",
+                 "needs_review": False, "review_reason": None})
                for i, x in enumerate(b.baselines)]
     entries += [(r.key, {"method": r.claim.method, "score": r.claim.score, "paper_id": r.paper_id,
                          "paper_title": r.paper_title, "paper_date": r.paper_date, "claim_id": r.claim_id,
-                         "origin": r.origin and r.origin.value, "excerpt": r.excerpt})
-                for r in records if r.status == Status.ACCEPTED and r.origin != Origin.COPIED]
+                         "origin": r.origin and r.origin.value, "excerpt": r.excerpt,
+                         "needs_review": r.status == Status.NEEDS_REVIEW, "review_reason": review_reason(r)})
+                for r in records if r.status in (Status.ACCEPTED, Status.NEEDS_REVIEW) and r.origin != Origin.COPIED]
     groups = defaultdict(list)
     for key, row in entries:
         groups[tuple(key.get(k) for k in KEY)].append(row)
@@ -228,5 +240,7 @@ def rank(b: Benchmark, records: list[Record]) -> list[dict]:
         best: dict[str, dict] = {}  # best score per method
         for row in sorted(rows, key=lambda x: (-x["score"] if hib else x["score"], x["paper_date"] or "")):
             best.setdefault(method_key(row["method"]), row)
-        boards.append({"key": dict(zip(KEY, key)), "higher_is_better": hib, "rows": list(best.values())})
+        rows = list(best.values())
+        boards.append({"key": dict(zip(KEY, key)), "higher_is_better": hib,
+                       "n_needs_review": sum(x["needs_review"] for x in rows), "rows": rows})
     return boards

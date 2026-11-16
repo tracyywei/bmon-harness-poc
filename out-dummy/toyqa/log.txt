@@ -1,7 +1,0 @@
-discover: 5 new candidate papers
-triage: skipped 1 papers without arXiv id (no LaTeX)
-triage: drop arxiv:2699.10003 (The paper explicitly mentions ToyQA is outside the scope of its work and does not report results on it.)
-triage: kept 3: arxiv:2699.10007, arxiv:2699.10002, arxiv:2699.10001
-extract arxiv:2699.10007: 0 claims
-extract arxiv:2699.10002: 2 claims
-extract arxiv:2699.10001: 35 claims

@@ -28,7 +28,7 @@ CLAIMS = [
     c("T1", 0, 3, "BM25", 22.0, "overall", "BM25", "Avg."),                           # copied -> not ranked
     c("T1", 1, 3, "Contriever", 11.5, "overall", "Contriever (our run)", "Avg."),     # rerun
     c("T1", 2, 3, "FooRetriever", 33.3, "overall", "FooRetriever (Ours)", "Avg."),    # new result, SOTA
-    c("T1", 2, 1, "FooRetriever", 31.5, "Biology", "FooRetriever", "Biology"),
+    c("T1", 2, 1, "FooRetriever", 31.5, "Biology", "FooRetriever", "Biology"),       # unsure -> ranked, flagged
     c("T1", 1, 1, "Contriever", 12.0, "Biology", "Contriever", "Biology"),            # hallucinated (cell is 9.5)
     c("T2", 1, 1, "FooRetriever", 25.0, "overall", "w/o reasoning expansion", "Avg."),  # ablation as full method
 ]
@@ -40,8 +40,11 @@ def ids(user):
 
 def fake_verifier(system, user, schema):
     assert schema is Verdicts
-    return Verdicts(verdicts=[Verdict(claim_id=i, supported="#T2." not in i, explanation="fake",
-                                      errors=[ErrorType.WRONG_METHOD] if "#T2." in i else []) for i, _ in ids(user)])
+    def errors(i):
+        return ([ErrorType.WRONG_METHOD] if "#T2." in i else
+                [ErrorType.INSUFFICIENT_EVIDENCE] if i.endswith("T1.r2.c1") else [])
+    return Verdicts(verdicts=[Verdict(claim_id=i, supported=not errors(i), explanation="fake", errors=errors(i))
+                              for i, _ in ids(user)])
 
 
 def fake_judge(system, user, schema):
@@ -73,6 +76,7 @@ def test_pipeline():
     assert status["T1.r1.c1"] == Status.FAILED_CHECKS
     assert status["T2.r1.c1"] == Status.REFUTED
     assert status["T1.r2.c3"] == Status.ACCEPTED
+    assert status["T1.r2.c1"] == Status.NEEDS_REVIEW
     bm25 = next(r for r in s["records"] if r.claim.method == "BM25")
     assert bm25.origin == Origin.COPIED and "cite" in bm25.excerpt
 
@@ -84,7 +88,11 @@ def test_pipeline():
     # BM25's copied 22.0 is excluded; its registry baseline (from the benchmark's own paper) is ranked instead
     assert [(r["method"], r["score"], r["origin"]) for r in boards["overall"]["rows"]] == [
         ("FooRetriever", 33.3, Origin.NEW_RESULT), ("BM25", 14.5, "registry"), ("Contriever", 11.5, Origin.NEW_RESULT)]
-    assert [r["method"] for r in boards["Biology"]["rows"]] == ["FooRetriever"]
+    assert not any(r["needs_review"] for r in boards["overall"]["rows"]) and boards["overall"]["n_needs_review"] == 0
+    # needs_review claims stay on the board, flagged for a human; refuted / failed_checks claims do not
+    [bio] = boards["Biology"]["rows"]
+    assert (bio["method"], bio["needs_review"], bio["review_reason"]) == ("FooRetriever", True, "verifier: fake")
+    assert bio["origin"] == Origin.NEW_RESULT and boards["Biology"]["n_needs_review"] == 1
     assert s["seen"] == ["arxiv:demo"]
 
 
