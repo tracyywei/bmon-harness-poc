@@ -10,7 +10,7 @@ flowchart TD
   PRIOR[("out/&lt;benchmark&gt;/<br/>claims.jsonl + seen.json<br/>from earlier runs")]
 
   subgraph S1["Stage 1 · Find papers"]
-    DISC["1a · Discover<br/>Semantic Scholar citations of the defining paper,<br/>with citation contexts<br/>(--local: dummy paper folders instead)<br/>excludes defining paper + seen papers"]
+    DISC["1a · Discover<br/>Semantic Scholar citations of the defining paper,<br/>with citation contexts<br/>(--local: local paper folders instead)<br/>excludes defining paper + seen papers"]
     TRI["1b · Triage<br/>Gemini 3.5 Flash-Lite<br/>batches of 10, newest first,<br/>until --max-papers kept · keep if unsure"]
   end
 
@@ -19,7 +19,7 @@ flowchart TD
   CHK["Stage 3 · Checks without LLM<br/>cell exists, score, row label, column header,<br/>named outside related work, official metric<br/>+ canonical ranking key; harness fills excerpt"]
   VER["Stage 4 · Verify<br/>DeepSeek V4.1 Flash via OpenRouter<br/>blind, tries to refute · one call per table"]
   PROV["Stage 5 · Provenance<br/>Gemini 3.5 Flash-Lite · accepted + needs_review claims<br/>new_result, rerun, copied, unknown"]
-  RANK["Stage 6 · Rank<br/>registry baselines + accepted and needs_review, non-copied claims<br/>one board per (version, split, subset,<br/>metric, backbone, agent_type), best per method"]
+  RANK["Stage 6 · Rank<br/>registry baselines + accepted and needs_review, non-copied claims<br/>one board per (version, split, subset,<br/>metric, backbone, agent_type), best per method<br/>human / random / heuristic baselines shown as references"]
 
   DROP(["Dropped, logged"])
   NOARX(["Skipped, logged"])
@@ -65,3 +65,30 @@ flowchart TD
   class DROP,NOARX,ERR,COPY,REJ drop
   class LB queue
 ```
+
+## Setup
+
+```bash
+python3 -m venv ~/.venvs/bmon-harness-poc && ln -sfn ~/.venvs/bmon-harness-poc .venv
+.venv/bin/pip install -e '.[dev]'
+# .env: GOOGLE_API_KEY, OPENROUTER_API_KEY (optional: S2_API_KEY)
+.venv/bin/pytest -q
+.venv/bin/bmon data/registry.json all --max-papers 2 --out out/e2e
+```
+
+The virtualenv lives outside the repo because macOS keeps marking its `.pth` file hidden when it sits under an
+iCloud-synced folder (Desktop), and Python 3.12 skips hidden `.pth` files, so `import bmon` fails.
+
+## Registry (`data/registry.json`)
+
+One entry per benchmark (see `Benchmark` in `src/bmon/schemas.py`):
+
+- `metrics`: name, `aliases`, `higher_is_better`, `percent` (tables printing fractions are ranked x100), and
+  `description` (shown to the LLMs).
+- `splits`, `versions`: strings, or `{"name", "aliases"}` so other spellings land on the same board.
+- `subsets`: groups `{"name": "Region", "values": [...], "source": "Tables 10-11"}`, where `source: null` means
+  the paper defines the subset but reports no results by it. A flat list also works.
+- `baselines`: scores from the defining paper. `kind` is `model` (ranked) or `human` / `random` / `heuristic`
+  (listed under `references` on every board with the same version, split, subset and metric). `source` is
+  `"Table N (latex-label)"`.
+- `leaderboard_url`, `notes`: recorded only.

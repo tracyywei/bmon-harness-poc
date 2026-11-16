@@ -1,5 +1,0 @@
-{"paper_id": "arxiv:2699.10002", "arxiv_id": "2699.10002", "date": "2026-09-20",
- "title": "Reasoning and Perception in Small Models: A Survey of Recent Benchmarks",
- "abstract": "We survey recent benchmarks for small language and vision-language models and compile reported results from the literature.",
- "cites": {"toyqa": ["Table 1 compiles reported results on ToyQA and ChartLens."],
-           "chartlens": ["Table 1 compiles reported results on ToyQA and ChartLens."]}}

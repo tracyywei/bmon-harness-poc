@@ -1,4 +1,4 @@
-# used to process the dummy data
+# --local: read papers from folders of <paper>/meta.json + LaTeX instead of Semantic Scholar + arXiv
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from bmon.latex import load_dir
 from bmon.schemas import Benchmark, Doc, Paper
 
 
-def dummy_corpus(*roots: Path) -> tuple[Callable[[Benchmark, set[str]], list[Paper]], Callable[[Paper], Doc]]:
+def local_corpus(*roots: Path) -> tuple[Callable[[Benchmark, set[str]], list[Paper]], Callable[[Paper], Doc]]:
     """-> (discover, fetch) for build_graph."""
     papers: dict[str, tuple[Path, dict]] = {}
     for root in roots:

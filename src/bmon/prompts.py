@@ -1,10 +1,16 @@
-from bmon.schemas import Benchmark
+from bmon.schemas import Benchmark, Term
 
 def card(b: Benchmark) -> str:
-    metrics = "; ".join(f"{m.name} ({'higher' if m.higher_is_better else 'lower'} is better)" for m in b.metrics)
+    metrics = "; ".join(f"{m.name} ({'higher' if m.higher_is_better else 'lower'} is better"
+                        + (f", {m.description}" if m.description else "") + ")" for m in b.metrics)
+    subsets = "; ".join((f"{g.name}: " if g.name else "") + vocab(g.values) for g in b.subsets)
     return (f"TARGET BENCHMARK: {b.name} (aliases: {', '.join(b.aliases) or '-'})\n"
-            f"metrics: {metrics}\nsplits: {', '.join(b.splits) or '-'}\n"
-            f"subsets: {', '.join(b.subsets) or '-'}\nversions: {', '.join(b.versions) or '-'}")
+            f"metrics: {metrics}\nsplits: {vocab(b.splits) or '-'}\n"
+            f"subsets: {subsets or '-'}\nversions: {vocab(b.versions) or '-'}")
+
+
+def vocab(ts: list[Term]) -> str:
+    return ", ".join(t.name + (f" (also written {' / '.join(t.aliases)})" if t.aliases else "") for t in ts)
 
 
 TRIAGE = """You triage candidate papers for a benchmark leaderboard.
@@ -37,6 +43,8 @@ Check every field against the evidence. Errors:
 - not_a_score: a delta, std, rank, cost, count or latency
 - insufficient_evidence: use only when you genuinely cannot tell
 supported=true only if no error applies. A null field is fine when the paper doesn't specify it.
+The registry vocabulary is not exhaustive: a split, subset or version it does not list (e.g. a per-country column) is
+fine when the claim uses the paper's own term for that column. Refute only when the claim mislabels the column.
 Keep explanations brief and quote the text you relied on. Return one verdict per claim_id."""
 
 PROVENANCE = """Decide where each score in this paper's table came from:

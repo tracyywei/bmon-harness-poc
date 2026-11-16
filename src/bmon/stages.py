@@ -12,8 +12,8 @@ import httpx
 from bmon import prompts
 from bmon.latex import clean, names_re, number, render
 from bmon.llm import LLM
-from bmon.schemas import (Benchmark, Claims, Doc, ErrorType, Origin, Paper, Provenances, Record, Status, Table,
-                          TriageBatch, Verdicts, norm)
+from bmon.schemas import (BaselineKind, Benchmark, Claims, Doc, ErrorType, Origin, Paper, Provenances, Record, Status,
+                          Table, Term, TriageBatch, Verdicts, norm, norm_label)
 
 # ── 1a. discover: Semantic Scholar citations of the defining paper (with citation contexts) ──
 # The defining paper itself is not processed: its baselines come from the registry (corpus side).
@@ -88,10 +88,12 @@ def relevant_tables(b: Benchmark, paper: Paper, doc: Doc) -> list[Table]:
 
 def extract(b: Benchmark, paper: Paper, doc: Doc, extractor: LLM) -> list[Record]:
     tables, out = relevant_tables(b, paper, doc), {}
+    by_label = {t.label: t.id for t in doc.tables if t.label}
     for i in range(0, len(tables), 5):
         user = (f"{prompts.card(b)}\n\nPAPER: {paper.title}\n\n"
                 + "\n\n".join(render(t) for t in tables[i : i + 5]))
         for c in extractor(prompts.EXTRACT, user, Claims).claims:
+            c.table_id = by_label.get(c.table_id, c.table_id)  # LLMs sometimes cite the \label instead of the id
             cid = f"{paper.paper_id}#{c.table_id}.r{c.row}.c{c.col}"
             out.setdefault(cid, Record(claim_id=cid, paper_id=paper.paper_id, paper_title=paper.title,
                                        paper_date=paper.date, claim=c))
@@ -109,16 +111,24 @@ def matches(claimed: str, actual: str) -> bool:
     return norm(claimed) in norm(actual) if norm(actual) else not norm(claimed)
 
 
-def canon(value: str | None, vocab: list[str]) -> str | None:
+OVERALL = Term(name="overall", aliases=["average", "avg", "all", "total"])
+
+
+def canon(value: str | None, vocab: list[Term]) -> str | None:
+    """The registry name for a paper's spelling (unknown spellings pass through); None defaults to a lone entry."""
     if value is None:
-        return vocab[0] if len(vocab) == 1 else None
-    return next((v for v in vocab if norm(v) == norm(value)), value)
+        return vocab[0].name if len(vocab) == 1 else None
+    return next((t.name for t in vocab if norm_label(value) in map(norm_label, t.spellings)), value)
 
 
-def ranking_key(b: Benchmark, version, split, subset, metric, backbone, agent_type) -> dict[str, str | None]:
+def ranking_key(b: Benchmark, version, split, subset, metric, backbone, agent_type, method=None) -> dict[str, str | None]:
+    """Claims are comparable only under the same key. A model evaluated directly (method "GPT-4o", backbone "GPT-4o")
+    has no separate backbone, so it lands on the shared board instead of one of its own."""
     m = b.metric(metric)
+    if backbone and method and method_key(backbone) == method_key(method):
+        backbone = None
     return {"version": canon(version, b.versions), "split": canon(split, b.splits),
-            "subset": canon(subset, b.subsets + ["overall"]), "metric": m.name if m else metric,
+            "subset": canon(subset, b.subset_terms + [OVERALL]), "metric": m.name if m else metric,
             "backbone": backbone.casefold() if backbone else None, "agent_type": agent_type}
 
 
@@ -143,7 +153,8 @@ def check(b: Benchmark, doc: Doc, records: list[Record]) -> None:
         metric = b.metric(c.metric)
         if metric is None:
             fails.append("unofficial_metric")
-        r.key = ranking_key(b, c.version, c.split, c.subset, c.metric, c.backbone, c.agent_type.value)
+        r.key = ranking_key(b, c.version, c.split, c.subset or "overall", c.metric, c.backbone, c.agent_type.value,
+                            c.method)  # no subset named = the whole benchmark, as for registry baselines
         r.failed_checks = fails
         r.status = Status.FAILED_CHECKS if fails else Status.PENDING
 
@@ -217,22 +228,46 @@ def review_reason(r: Record) -> str | None:
     return f"verifier: {r.verdict.explanation}" if r.verdict else "verifier returned no verdict"
 
 
+def fraction_tables_of(b: Benchmark, records: list[Record]) -> set[tuple[str, str]]:
+    """(paper, table) pairs that print a percent metric as fractions (every claimed score <= 1, e.g. 0.873 for
+    87.3%). Decided per table, not per cell, so one low score is never rescaled on its own."""
+    scores = defaultdict(list)
+    for r in records:
+        m = b.metric(r.claim.metric)
+        if m and m.percent:
+            scores[(r.paper_id, r.claim.table_id)].append(r.claim.score)
+    return {k for k, v in scores.items() if all(0 <= s <= 1 for s in v)}
+
+
 def rank(b: Benchmark, records: list[Record]) -> list[dict]:
     """Registry baselines (the benchmark's own paper, trusted as recorded) + accepted and needs_review (flagged)
-    non-copied claims."""
-    entries = [(ranking_key(b, x.version, x.split, x.subset or "overall", x.metric, x.backbone, x.agent_type.value),
-                {"method": x.method, "score": x.score, "paper_id": b.defining_paper_id, "paper_title": b.title or b.name,
-                 "paper_date": b.date, "claim_id": f"registry:{b.id}#{i}", "origin": "registry", "excerpt": "",
-                 "needs_review": False, "review_reason": None})
-               for i, x in enumerate(b.baselines)]
-    entries += [(r.key, {"method": r.claim.method, "score": r.claim.score, "paper_id": r.paper_id,
-                         "paper_title": r.paper_title, "paper_date": r.paper_date, "claim_id": r.claim_id,
-                         "origin": r.origin and r.origin.value, "excerpt": r.excerpt,
-                         "needs_review": r.status == Status.NEEDS_REVIEW, "review_reason": review_reason(r)})
-                for r in records if r.status in (Status.ACCEPTED, Status.NEEDS_REVIEW) and r.origin != Origin.COPIED]
+    non-copied claims. Human/random/heuristic baselines are not ranked: each board lists the ones that share its
+    (version, split, subset, metric) under `references`, whatever the board's backbone and agent_type."""
+    entries, refs = [], defaultdict(list)
+    for i, x in enumerate(b.baselines):
+        key = ranking_key(b, x.version, x.split, x.subset or "overall", x.metric, x.backbone, x.agent_type.value,
+                          x.method)
+        row = {"method": x.method, "score": x.score, "paper_id": b.defining_paper_id, "paper_title": b.title or b.name,
+               "paper_date": b.date, "claim_id": f"registry:{b.id}#{i}", "origin": "registry", "excerpt": "",
+               "needs_review": False, "review_reason": None, "source": x.source}
+        if x.kind == BaselineKind.MODEL:
+            entries.append((key, row))
+        else:
+            refs[tuple(key[k] for k in KEY[:4])].append({**row, "kind": x.kind.value})
+    ranked = [r for r in records if r.status in (Status.ACCEPTED, Status.NEEDS_REVIEW) and r.origin != Origin.COPIED]
+    fraction_tables = fraction_tables_of(b, ranked)
+    for r in ranked:
+        scale = 100 if (r.paper_id, r.claim.table_id) in fraction_tables else 1
+        entries.append((r.key, {"method": r.claim.method, "score": round(r.claim.score * scale, 6),
+                                "reported_score": r.claim.score, "paper_id": r.paper_id, "paper_title": r.paper_title,
+                                "paper_date": r.paper_date, "claim_id": r.claim_id,
+                                "origin": r.origin and r.origin.value, "excerpt": r.excerpt,
+                                "needs_review": r.status == Status.NEEDS_REVIEW, "review_reason": review_reason(r)}))
     groups = defaultdict(list)
     for key, row in entries:
         groups[tuple(key.get(k) for k in KEY)].append(row)
+    for ref_key in set(refs) - {k[:4] for k in groups}:  # no ranked rows yet: keep the references visible
+        groups[(*ref_key, None, None)] = []
     boards = []
     for key, rows in sorted(groups.items(), key=lambda kv: str(kv[0])):
         metric = b.metric(key[3])
@@ -242,5 +277,6 @@ def rank(b: Benchmark, records: list[Record]) -> list[dict]:
             best.setdefault(method_key(row["method"]), row)
         rows = list(best.values())
         boards.append({"key": dict(zip(KEY, key)), "higher_is_better": hib,
-                       "n_needs_review": sum(x["needs_review"] for x in rows), "rows": rows})
+                       "n_needs_review": sum(x["needs_review"] for x in rows), "rows": rows,
+                       "references": refs.get(key[:4], [])})
     return boards

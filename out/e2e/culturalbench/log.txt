@@ -1,0 +1,13 @@
+discover: 30 new candidate papers
+triage: skipped 4 papers without arXiv id (no LaTeX)
+triage: drop arxiv:2610.02622 (Presents CuBEs dataset and evaluation framework without explicitly reporting benchmark scores on CulturalBench.)
+triage: drop arxiv:2609.39076 (Presents Stackelberg Alignment and mentions 12 unspecified benchmarks broadly without reporting CulturalBench results.)
+triage: drop arxiv:2609.28990 (An analysis of WildChat interactions in Australia; only mentions CulturalBench in related work.)
+triage: drop arxiv:2609.25298 (Introduces FineWeb-CLaR corpus and annotates cultural NLP benchmarks without reporting benchmark performance numbers.)
+triage: drop arxiv:2609.06831 (Introduces NormViz-Bench and cites CulturalBench as a source for textual descriptions, but does not report results on CulturalBench.)
+triage: drop arxiv:2609.16006 (Introduces AraBehave and mentions CulturalBench in related work.)
+triage: drop arxiv:2607.19243 (Mentions CulturalBench in related work/background on cultural evaluation frameworks.)
+triage: drop arxiv:2607.08034 (Introduces PLURAL and mentions cultural value benchmarks in related work.)
+triage: kept 2: arxiv:2610.17456, arxiv:2610.11585
+extract arxiv:2610.17456: 6 claims
+extract arxiv:2610.11585: 20 claims

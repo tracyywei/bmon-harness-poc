@@ -110,3 +110,83 @@ def test_registry_contract():
     assert acl.s2_ref == "DOI:10.18653/v1/2024.acl-long.1" and acl.defining_paper_id.startswith("doi:")
     # no splits/subsets/versions/baselines: the pipeline still runs
     assert run(acl, claims=[])["leaderboards"] == []
+
+
+REGISTRY = Path(__file__).parents[1] / "data/registry.json"
+
+
+def test_registry_file():
+    from bmon.prompts import card
+    from bmon.schemas import Registry
+    reg = {b.id: b for b in Registry.model_validate_json(REGISTRY.read_text()).benchmarks}
+    assert set(reg) == {"culturalbench", "charxiv", "flex"}
+    cb = reg["culturalbench"]
+    assert [g.name for g in cb.subsets] == ["Question-Type", "Domain", "Region"]
+    assert "Region: North Africa" in card(cb) and "GPT-4o" in card(reg["charxiv"])  # metric description shown
+
+
+def test_reference_baselines():
+    from bmon.schemas import BaselineKind, SubsetGroup
+    bench = BENCH.model_copy(update={
+        "subsets": [SubsetGroup(name="Domain", values=["Biology", "Earth Science"])],
+        "baselines": BENCH.baselines + [
+            Baseline(method="Human", kind=BaselineKind.HUMAN, agent_type="human", score=90.0, metric="nDCG@10"),
+            Baseline(method="Random", kind=BaselineKind.RANDOM, score=1.0, metric="nDCG@10", subset="Earth Science")]})
+    boards = {b["key"]["subset"]: b for b in run(bench)["leaderboards"]}
+    # human is not ranked, but shown beside the standalone-model board for the same subset/metric
+    assert "Human" not in [r["method"] for r in boards["overall"]["rows"]]
+    assert [(r["method"], r["kind"]) for r in boards["overall"]["references"]] == [("Human", "human")]
+    # a reference with no ranked rows still gets a board
+    es = boards["Earth Science"]
+    assert es["rows"] == [] and es["references"][0]["method"] == "Random" and es["key"]["agent_type"] is None
+
+
+def test_subset_values_unique():
+    from bmon.schemas import SubsetGroup
+    with pytest.raises(ValueError, match="used by both"):
+        Benchmark(id="x", name="X", arxiv_id="1", metrics=[Metric(name="Acc")],
+                  subsets=[SubsetGroup(name="A", values=["v"]), SubsetGroup(name="B", values=["v"])])
+    ok = Benchmark(id="x", name="X", arxiv_id="1", metrics=[Metric(name="Acc")],
+                   subsets=["flat", SubsetGroup(name="A", values=["v"])])
+    assert [(g.name, [t.name for t in g.values]) for g in ok.subsets] == [("", ["flat"]), ("A", ["v"])]
+
+
+def test_aliases_canonicalize():
+    from bmon.stages import ranking_key
+    b = Benchmark(id="x", name="X", arxiv_id="1", metrics=[Metric(name="Accuracy", aliases=["Acc"])],
+                  splits=[{"name": "validation", "aliases": ["val", "dev"]}, "test"],
+                  versions=[{"name": "Hard", "aliases": ["X-Hard"]}, "Easy"],
+                  subsets=[{"name": "Q", "values": [{"name": "Single-Mode", "aliases": ["Single-mode questions"]}]}])
+    k = ranking_key(b, "x-hard", "Val", "single-mode questions", "Acc. (%)", None, "standalone_model")
+    assert (k["version"], k["split"], k["subset"], k["metric"]) == ("Hard", "validation", "Single-Mode", "Accuracy")
+    assert ranking_key(b, None, None, "Avg.", "Accuracy", None, "x")["subset"] == "overall"
+    with pytest.raises(ValueError, match="used by both"):  # one spelling, two entries
+        Benchmark(id="x", name="X", arxiv_id="1", metrics=[Metric(name="A")], splits=[{"name": "a", "aliases": ["b"]}, "b"])
+
+
+def test_model_as_its_own_backbone():
+    from bmon.stages import ranking_key
+    assert ranking_key(BENCH, None, None, None, "nDCG@10", "GPT-4o", "standalone_model", "gpt-4o")["backbone"] is None
+    assert ranking_key(BENCH, None, None, None, "nDCG@10", "GPT-4o", "single_agent", "ReAct")["backbone"] == "gpt-4o"
+
+
+def test_label_as_table_id():
+    # the extractor cites the table by its \label; the harness maps it back to the id so the cell check still runs
+    claims = [c("tab:main", 2, 3, "FooRetriever", 33.3, "overall", "FooRetriever (Ours)", "Avg.")]
+    [r] = run(claims=claims)["records"]
+    assert r.claim.table_id == "T1" and r.claim_id.endswith("#T1.r2.c3") and r.status == Status.ACCEPTED
+
+
+def test_fraction_tables_rescaled():
+    from bmon.schemas import BaselineKind
+    pct = BENCH.model_copy(update={"metrics": [Metric(name="nDCG@10", percent=True)], "baselines": [
+        Baseline(method="Human", kind=BaselineKind.HUMAN, agent_type="human", score=90.0, metric="nDCG@10")]})
+    frac = [c("T1", 2, 3, "FooRetriever", 0.333, "overall", "FooRetriever (Ours)", "Avg.")]
+    s = run(pct, claims=frac)
+    # the cell check rejects 0.333 (the cell says 33.3), so rank the record directly as if it had been accepted
+    [r] = s["records"]
+    r.status, r.origin = Status.ACCEPTED, Origin.NEW_RESULT
+    from bmon.stages import rank
+    [board] = [b for b in rank(pct, [r]) if b["rows"]]
+    assert (board["rows"][0]["score"], board["rows"][0]["reported_score"]) == (33.3, 0.333)
+    assert board["references"][0]["score"] == 90.0

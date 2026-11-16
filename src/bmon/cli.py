@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 
 from bmon.graph import build_graph
 from bmon.llm import EXTRACTOR, JUDGE, VERIFIER, make_llm
-from bmon.dummy import dummy_corpus
+from bmon.local import local_corpus
 from bmon.schemas import Record, Registry, Status
 
 
@@ -21,12 +21,12 @@ def main() -> None:
     ap.add_argument("--max-papers", type=int, default=20)
     ap.add_argument("--incremental", action="store_true", help="skip papers seen before; re-rank with prior claims")
     ap.add_argument("--local", nargs="+", metavar="DIR",
-                    help="read papers from local folders instead of Semantic Scholar + arXiv (e.g. data/dummy/papers)")
+                    help="read papers from local folders instead of Semantic Scholar + arXiv (folders of <paper>/meta.json + LaTeX)")
     ap.add_argument("--out", default="out")
     a = ap.parse_args()
 
     load_dotenv()  # API keys only
-    sources = dict(zip(("discover", "fetch"), dummy_corpus(*map(Path, a.local)))) if a.local else {}
+    sources = dict(zip(("discover", "fetch"), local_corpus(*map(Path, a.local)))) if a.local else {}
     graph = build_graph(make_llm(EXTRACTOR), make_llm(VERIFIER), make_llm(JUDGE), max_papers=a.max_papers, **sources)
 
     reg = Registry.model_validate_json(Path(a.registry).read_text())

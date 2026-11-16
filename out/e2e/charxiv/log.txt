@@ -1,0 +1,12 @@
+discover: 303 new candidate papers
+triage: skipped 29 papers without arXiv id (no LaTeX)
+triage: drop arxiv:2611.12426 (Mentions visual benchmarks broadly but does not report results on CharXiv.)
+triage: drop arxiv:2611.11371 (Only mentions CharXiv in related work / benchmark lists.)
+triage: drop arxiv:2611.06272 (Studies visualization preferences but does not report numeric results on CharXiv.)
+triage: drop arxiv:2611.01617 (Only mentions CharXiv in related work / benchmark lists.)
+triage: drop arxiv:2611.02026 (Only mentions CharXiv in passing within related work.)
+triage: drop arxiv:2610.37662 (Focuses on discrete visual tokens and general multimodal understanding without reporting CharXiv results.)
+triage: drop arxiv:2610.33997 (Focuses on interpretive ambiguity in visualizations and does not report numbers on CharXiv.)
+triage: kept 2: arxiv:2610.41629, arxiv:2610.40738
+extract arxiv:2610.41629: 28 claims
+extract arxiv:2610.40738: 2 claims

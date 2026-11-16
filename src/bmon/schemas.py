@@ -5,11 +5,16 @@ from __future__ import annotations
 import re
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 
 def norm(s: str | None) -> str:
     return re.sub(r"[^a-z0-9@.%]+", "", (s or "").casefold())
+
+
+def norm_label(s: str | None) -> str:
+    """norm(), ignoring a trailing unit or abbreviation dot: 'Acc. (%)' is 'Acc'."""
+    return re.sub(r"[.%]+$", "", norm(s)) or norm(s)
 
 
 # ── Stage 0: registry ──
@@ -27,10 +32,45 @@ class AgentType(str, Enum):
     UNKNOWN = "unknown"
 
 
+class Term(BaseModel):
+    """A vocabulary entry (version, split or subset value). Written as a bare string, or with the other spellings
+    papers use: {"name": "Hard", "aliases": ["CulturalBench-Hard"]}. Claims are keyed by `name`."""
+    name: str
+    aliases: list[str] = []
+
+    @property
+    def spellings(self) -> list[str]:
+        return [self.name, *self.aliases]
+
+
+def terms(v):
+    return [{"name": x} if isinstance(x, str) else x for x in v]
+
+
 class Metric(BaseModel):
     name: str
     aliases: list[str] = []
     higher_is_better: bool = True
+    description: str | None = None  # how it is scored, e.g. "binary correctness assigned by GPT-4o"; shown to the LLMs
+    # scores are percentages (registry baselines use 0-100); a table that prints fractions (0.873) is ranked x100
+    percent: bool = False
+
+
+class SubsetGroup(BaseModel):
+    """One dimension the defining paper breaks results down by, e.g. Region or Question-Type."""
+    model_config = ConfigDict(extra="allow")
+    _values = field_validator("values", mode="before")(terms)
+    name: str
+    values: list[Term]
+    # where the paper reports results by this dimension, e.g. "Tables 10-11, Fig 4"; None = defined, no results
+    source: str | None = None
+
+
+class BaselineKind(str, Enum):
+    MODEL = "model"          # a system under evaluation: ranked like any extracted claim
+    HUMAN = "human"          # the rest are reference points: shown beside every matching board, never ranked
+    RANDOM = "random"
+    HEURISTIC = "heuristic"  # e.g. an embedding-similarity heuristic
 
 
 class Baseline(BaseModel):
@@ -39,11 +79,13 @@ class Baseline(BaseModel):
     method: str
     score: float
     metric: str
+    kind: BaselineKind = BaselineKind.MODEL
     backbone: str | None = None
     agent_type: AgentType = AgentType.UNKNOWN
     split: str | None = None
     subset: str | None = None  # None = overall
     version: str | None = None
+    source: str | None = None  # where in the defining paper, e.g. "Table 10"
 
 
 class Benchmark(BaseModel):
@@ -57,18 +99,48 @@ class Benchmark(BaseModel):
     title: str = ""
     date: str | None = None  # publication date of the defining paper
     metrics: list[Metric]
-    # any of these may be empty: the registry deliberately includes benchmarks that lack them
-    splits: list[str] = []
-    subsets: list[str] = []
-    versions: list[str] = []
+    # any of these may be empty: the registry deliberately includes benchmarks that lack them.
+    # Each entry is a string or a Term ({"name", "aliases"}). subsets is a flat list of entries, or grouped by
+    # dimension: [{"name": "Region", "values": [...], "source": "Table 10"}].
+    splits: list[Term] = []
+    subsets: list[SubsetGroup] = []
+    versions: list[Term] = []
     baselines: list[Baseline] = []
     constructs: list[str] = []  # optional, e.g. ["compositional reasoning"]; not used by the harness yet
+    leaderboard_url: str | None = None  # official leaderboard, if any; recorded only, not scraped
+    notes: list[str] = []  # breakdowns the schema can't hold (by-time slices, ablations); recorded only
 
     @model_validator(mode="after")
     def _has_defining_paper(self) -> Benchmark:
         if not (self.arxiv_id or self.doi):
             raise ValueError(f"benchmark {self.id!r}: needs arxiv_id or doi for its defining paper")
         return self
+
+    _terms = field_validator("splits", "versions", mode="before")(terms)
+
+    @field_validator("subsets", mode="before")
+    @classmethod
+    def _group_flat_subsets(cls, v):
+        def is_group(x):
+            return isinstance(x, SubsetGroup) or isinstance(x, dict) and "values" in x
+        flat = [x for x in v if not is_group(x)]
+        return ([{"name": "", "values": flat}] if flat else []) + [x for x in v if is_group(x)]
+
+    @model_validator(mode="after")
+    def _spellings_unique(self) -> Benchmark:
+        # the ranking key holds a bare value, so each spelling must resolve to one entry (and one subset dimension)
+        for field, vocab in (("splits", self.splits), ("versions", self.versions), ("subsets", self.subset_terms)):
+            seen: dict[str, int] = {}
+            for i, t in enumerate(vocab):
+                for sp in dict.fromkeys(map(norm_label, t.spellings)):
+                    if seen.setdefault(sp, i) != i:
+                        raise ValueError(f"benchmark {self.id!r}: {field} spelling {sp!r} is used by both "
+                                         f"{vocab[seen[sp]].name!r} and {t.name!r}")
+        return self
+
+    @property
+    def subset_terms(self) -> list[Term]:
+        return [v for g in self.subsets for v in g.values]
 
     @property
     def s2_ref(self) -> str:
@@ -83,7 +155,8 @@ class Benchmark(BaseModel):
         return [self.name, *self.aliases]
 
     def metric(self, name: str | None) -> Metric | None:
-        return next((m for m in self.metrics if norm(name) in {norm(x) for x in [m.name, *m.aliases]}), None)
+        return next((m for m in self.metrics if norm_label(name) in {norm_label(x) for x in [m.name, *m.aliases]}),
+                    None)
 
 
 class Registry(BaseModel):

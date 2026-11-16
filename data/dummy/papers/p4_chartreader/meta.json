@@ -1,4 +1,0 @@
-{"paper_id": "arxiv:2699.10004", "arxiv_id": "2699.10004", "date": "2026-07-30",
- "title": "ChartReader-VL: Grounded Chart Reasoning for Vision-Language Models",
- "abstract": "ChartReader-VL grounds each answer in chart elements. It reaches a 12.4% error rate on ChartLens, a new state of the art.",
- "cites": {"chartlens": ["We report error rate on ChartLens [lee2025chartlens].", "On ChartLens, ChartReader-VL reduces the error rate to 12.4."]}}

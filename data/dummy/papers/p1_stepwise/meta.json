@@ -1,4 +1,0 @@
-{"paper_id": "arxiv:2699.10001", "arxiv_id": "2699.10001", "date": "2026-09-02",
- "title": "StepWise: Step-Level Self-Verification for Small Language Models",
- "abstract": "We propose StepWise, a step-level self-verification method for small language models. On ToyQA v2, StepWise improves Llama-3-8B accuracy from 47.9 to 55.6 and Qwen2.5-7B from 50.8 to 58.2.",
- "cites": {"toyqa": ["We evaluate on the test split of ToyQA v2 [doe2026toyqa] and report accuracy.", "Zero-shot numbers are taken from the original ToyQA paper."]}}

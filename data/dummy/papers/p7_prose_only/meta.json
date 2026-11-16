@@ -1,4 +1,0 @@
-{"paper_id": "arxiv:2699.10007", "arxiv_id": "2699.10007", "date": "2026-09-28",
- "title": "TinyThinker: Distilling Reasoning into 1B Models",
- "abstract": "We distill reasoning traces into a 1B model. TinyThinker reaches 44.0% accuracy on ToyQA v2.",
- "cites": {"toyqa": ["TinyThinker reaches 44.0% accuracy on the ToyQA v2 test split."]}}
