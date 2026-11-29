@@ -74,7 +74,10 @@ python3 -m venv ~/.venvs/bmon-harness-poc && ln -sfn ~/.venvs/bmon-harness-poc .
 # .env: GOOGLE_API_KEY, OPENROUTER_API_KEY (optional: S2_API_KEY)
 .venv/bin/pytest -q
 .venv/bin/bmon data/registry.json all --max-papers 2 --out out/e2e
+.venv/bin/bmon data/registry.json all --out out/e2e --rerank   # rebuild leaderboards.json from claims.jsonl only
 ```
+
+`--rerank` makes no LLM or network calls. Use it after editing the registry (aliases, parents, `default_split`).
 
 The virtualenv lives outside the repo because macOS keeps marking its `.pth` file hidden when it sits under an
 iCloud-synced folder (Desktop), and Python 3.12 skips hidden `.pth` files, so `import bmon` fails.
@@ -86,9 +89,28 @@ One entry per benchmark (see `Benchmark` in `src/bmon/schemas.py`):
 - `metrics`: name, `aliases`, `higher_is_better`, `percent` (tables printing fractions are ranked x100), and
   `description` (shown to the LLMs).
 - `splits`, `versions`: strings, or `{"name", "aliases"}` so other spellings land on the same board.
+- `default_split` (optional): the split assumed when a citing paper names none and no anchor settles it. Leave it
+  unset unless citing papers show a clear convention.
 - `subsets`: groups `{"name": "Region", "values": [...], "source": "Tables 10-11"}`, where `source: null` means
-  the paper defines the subset but reports no results by it. A flat list also works.
+  the paper defines the subset but reports no results by it. A flat list also works. A value can name a `parent`
+  in another group (CharXiv: `Counting` has parent `Descriptive`), which makes the subsets a tree.
 - `baselines`: scores from the defining paper. `kind` is `model` (ranked) or `human` / `random` / `heuristic`
   (listed under `references` on every board with the same version, split, subset and metric). `source` is
   `"Table N (latex-label)"`.
 - `leaderboard_url`, `notes`: recorded only.
+
+## How results with missing context are placed
+
+Rank (Stage 6) never edits `claims.jsonl`. It only decides which board each ranked row goes on:
+
+- **Split.** Each row carries a `split_source`:
+  - `stated`: the paper named the split.
+  - `only_split`: the registry has only one split.
+  - `inferred`: the table re-runs or copies a defining-paper model whose score matches exactly one split's
+    registry score, to the printed precision. All anchors in the table must agree, and the row's `split_evidence`
+    names them.
+  - `assumed`: the registry's `default_split` was used.
+  - `null`: unresolved. The row goes on a board with no split.
+- **Subset.** Each board carries `subset_group`, `subset_parent` and `registry_subset`. `registry_subset: false`
+  marks a subset the registry doesn't define (unknown spellings pass through `canon()`), for example one paper's
+  own per-country breakdown.

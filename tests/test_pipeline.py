@@ -190,3 +190,93 @@ def test_fraction_tables_rescaled():
     [board] = [b for b in rank(pct, [r]) if b["rows"]]
     assert (board["rows"][0]["score"], board["rows"][0]["reported_score"]) == (33.3, 0.333)
     assert board["references"][0]["score"] == 90.0
+
+
+# ── split inference, default split, subset tree ──
+
+def _split_bench(**update):
+    from bmon.schemas import SubsetGroup
+    b = Benchmark(id="cx", name="CX", arxiv_id="1", metrics=[Metric(name="Accuracy", percent=True)],
+                  splits=[{"name": "validation", "aliases": ["val"]}, "test"],
+                  subsets=[SubsetGroup(name="Type", values=["Reasoning"]),
+                           SubsetGroup(name="Sub-Type", values=[{"name": "Counting", "parent": "Reasoning"}])],
+                  baselines=[Baseline(method="GPT-4o", score=47.1, metric="Accuracy", split="validation",
+                                      subset="Reasoning", agent_type="standalone_model"),
+                             Baseline(method="GPT-4o", score=50.2, metric="Accuracy", split="test",
+                                      subset="Reasoning", agent_type="standalone_model")])
+    return b.model_copy(update=update)
+
+
+def _rec(b, table, method, score, origin=Origin.RERUN, split=None, subset="Reasoning", paper="arxiv:p"):
+    from bmon.schemas import Record
+    from bmon.stages import ranking_key
+    cl = Claim(method=method, backbone=None, agent_type=AgentType.STANDALONE_MODEL, setting=None, version=None,
+               split=split, subset=subset, metric="Accuracy", score=score, table_id=table, row=0, col=0,
+               row_label=method, column_header=subset)
+    return Record(claim_id=f"{paper}#{table}.{method}.{subset}", paper_id=paper, paper_title="P", paper_date="2026-01-01",
+                  claim=cl, key=ranking_key(b, None, split, subset, "Accuracy", None, "standalone_model", method),
+                  origin=origin, status=Status.ACCEPTED)
+
+
+def _row(boards, method, split):
+    return next(r for bd in boards if bd["key"]["split"] == split for r in bd["rows"] if r["method"] == method)
+
+
+def test_split_inferred_from_anchor():
+    from bmon.stages import rank
+    b = _split_bench()
+    # T1 copies GPT-4o's validation number (copied rows are not ranked, but they still pin the split);
+    # the paper's own method in the same table inherits it, on a different subset too
+    recs = [_rec(b, "T1", "GPT-4o", 47.1, origin=Origin.COPIED), _rec(b, "T1", "Ours", 55.0, origin=Origin.NEW_RESULT),
+            _rec(b, "T1", "Ours", 40.0, origin=Origin.NEW_RESULT, subset="Counting")]
+    boards = rank(b, recs)
+    ours = _row(boards, "Ours", "validation")
+    assert ours["split_source"] == "inferred" and "GPT-4o" in ours["split_evidence"]
+    assert _row(boards, "GPT-4o", "validation")["origin"] == "registry"  # the copied row itself stays unranked
+    assert _row(boards, "Ours", "validation") and any(
+        bd["key"]["subset"] == "Counting" and bd["key"]["split"] == "validation" for bd in boards)
+
+
+def test_split_inference_needs_agreement_and_precision():
+    from bmon.stages import rank
+    b = _split_bench()
+    from bmon.stages import infer_splits
+    # T1: two anchors point at different splits -> unresolved.
+    # T2: the anchor matches neither split (the authors' own re-run number) -> no evidence.
+    disagree = [_rec(b, "T1", "GPT-4o", 47.1), _rec(b, "T1", "gpt-4o", 50.2),
+                _rec(b, "T2", "GPT-4o", 49.0, paper="arxiv:q"), _rec(b, "T2", "Ours", 60.0, paper="arxiv:q")]
+    assert infer_splits(b, disagree) == {}
+    # printed precision: 47 (0 decimals) matches 47.1 within +-0.5, but so does nothing else -> validation
+    assert infer_splits(b, [_rec(b, "T3", "GPT-4o", 47.0)])[("arxiv:p", "T3")][0] == "validation"
+    # a fraction table is scaled before matching
+    assert infer_splits(b, [_rec(b, "T4", "GPT-4o", 0.502)])[("arxiv:p", "T4")][0] == "test"
+    # a single-split benchmark never needs it, and a stated split is left alone
+    assert infer_splits(BENCH, [_rec(b, "T5", "GPT-4o", 47.1)]) == {}
+    boards = rank(b, [_rec(b, "T6", "Ours", 60.0, split="test")])
+    assert _row(boards, "Ours", "test")["split_source"] == "stated"
+
+
+def test_default_split_assumed():
+    from bmon.stages import rank
+    b = _split_bench(default_split="validation")
+    boards = rank(b, [_rec(b, "T1", "Ours", 60.0)])
+    assert _row(boards, "Ours", "validation")["split_source"] == "assumed"
+    unset = rank(_split_bench(), [_rec(b, "T1", "Ours", 60.0)])
+    assert _row(unset, "Ours", None)["split_source"] is None
+    single = next(r for bd in run()["leaderboards"] for r in bd["rows"] if r["method"] == "FooRetriever")
+    assert single["split_source"] == "only_split"
+    with pytest.raises(ValueError, match="default_split"):
+        _split_bench().model_validate({**_split_bench().model_dump(), "default_split": "dev"})
+
+
+def test_subset_tree_and_pass_through():
+    from bmon.stages import rank
+    b = _split_bench()
+    boards = {bd["key"]["subset"]: bd for bd in rank(b, [_rec(b, "T1", "Ours", 60.0, subset="Counting"),
+                                                         _rec(b, "T1", "Ours", 70.0, subset="Brazil")])}
+    assert (boards["Counting"]["subset_group"], boards["Counting"]["subset_parent"]) == ("Sub-Type", "Reasoning")
+    assert boards["Counting"]["registry_subset"] and boards["Reasoning"]["subset_parent"] is None
+    assert boards["Brazil"]["registry_subset"] is False  # not in the registry: a paper's own breakdown
+    with pytest.raises(ValueError, match="unknown parent"):
+        _split_bench().model_validate({**_split_bench().model_dump(),
+                                       "subsets": [{"name": "T", "values": [{"name": "A", "parent": "Z"}]}]})

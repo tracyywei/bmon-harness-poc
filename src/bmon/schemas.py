@@ -37,6 +37,9 @@ class Term(BaseModel):
     papers use: {"name": "Hard", "aliases": ["CulturalBench-Hard"]}. Claims are keyed by `name`."""
     name: str
     aliases: list[str] = []
+    # subsets only: the coarser subset value this one breaks down, e.g. Counting -> Descriptive. Lets a reader walk
+    # from a citing paper's coarse "Reasoning" number down to the defining paper's sub-type boards.
+    parent: str | None = None
 
     @property
     def spellings(self) -> list[str]:
@@ -103,6 +106,9 @@ class Benchmark(BaseModel):
     # Each entry is a string or a Term ({"name", "aliases"}). subsets is a flat list of entries, or grouped by
     # dimension: [{"name": "Region", "values": [...], "source": "Table 10"}].
     splits: list[Term] = []
+    # the split to assume when a citing paper names none and no re-run anchor settles it (see stages.infer_splits).
+    # Ranked rows that get it are flagged split_source="assumed". Leave unset unless citing papers show a convention.
+    default_split: str | None = None
     subsets: list[SubsetGroup] = []
     versions: list[Term] = []
     baselines: list[Baseline] = []
@@ -125,6 +131,16 @@ class Benchmark(BaseModel):
             return isinstance(x, SubsetGroup) or isinstance(x, dict) and "values" in x
         flat = [x for x in v if not is_group(x)]
         return ([{"name": "", "values": flat}] if flat else []) + [x for x in v if is_group(x)]
+
+    @model_validator(mode="after")
+    def _references_exist(self) -> Benchmark:
+        if self.default_split is not None and self.default_split not in {t.name for t in self.splits}:
+            raise ValueError(f"benchmark {self.id!r}: default_split {self.default_split!r} is not one of its splits")
+        names = {t.name for t in self.subset_terms}
+        for t in self.subset_terms:
+            if t.parent is not None and (t.parent not in names or t.parent == t.name):
+                raise ValueError(f"benchmark {self.id!r}: subset {t.name!r} has unknown parent {t.parent!r}")
+        return self
 
     @model_validator(mode="after")
     def _spellings_unique(self) -> Benchmark:

@@ -1,0 +1,13 @@
+discover: 8 new candidate papers
+triage: BYPASSED, kept 8
+extract arxiv:2611.02026: 4 claims
+extract arxiv:2611.06272: 0 claims
+extract arxiv:2611.11371: 0 claims
+extract arxiv:2611.23769: 121 claims
+extract arxiv:2611.24422: 0 claims
+extract arxiv:2611.27365: 10 claims
+extract arxiv:2611.30662: 0 claims
+extract arxiv:2611.32463: 14 claims
+verify arxiv:2611.23769: ValidationError: 1 validation error for Verdicts
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid

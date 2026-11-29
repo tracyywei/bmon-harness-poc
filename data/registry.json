@@ -1144,6 +1144,7 @@
           "values": [
             {
               "name": "Text-in-Chart",
+              "parent": "Reasoning",
               "aliases": [
                 "Text in Chart",
                 "text-in-chart",
@@ -1152,6 +1153,7 @@
             },
             {
               "name": "Text-in-General",
+              "parent": "Reasoning",
               "aliases": [
                 "Text in General",
                 "text-in-general",
@@ -1160,6 +1162,7 @@
             },
             {
               "name": "Number-in-Chart",
+              "parent": "Reasoning",
               "aliases": [
                 "Num. in Chart",
                 "Number in Chart",
@@ -1169,6 +1172,7 @@
             },
             {
               "name": "Number-in-General",
+              "parent": "Reasoning",
               "aliases": [
                 "Num. in General",
                 "Number in General",
@@ -1178,6 +1182,7 @@
             },
             {
               "name": "Information Extraction",
+              "parent": "Descriptive",
               "aliases": [
                 "Info. Extr.",
                 "information extraction",
@@ -1186,6 +1191,7 @@
             },
             {
               "name": "Enumeration",
+              "parent": "Descriptive",
               "aliases": [
                 "Enum.",
                 "enumeration"
@@ -1193,6 +1199,7 @@
             },
             {
               "name": "Pattern Recognition",
+              "parent": "Descriptive",
               "aliases": [
                 "Patt. Rec.",
                 "pattern recognition"
@@ -1200,6 +1207,7 @@
             },
             {
               "name": "Counting",
+              "parent": "Descriptive",
               "aliases": [
                 "Cntg.",
                 "counting"
@@ -1207,6 +1215,7 @@
             },
             {
               "name": "Compositionality",
+              "parent": "Descriptive",
               "aliases": [
                 "Comp.",
                 "compositionality"

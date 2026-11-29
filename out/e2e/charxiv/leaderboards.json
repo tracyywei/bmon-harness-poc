@@ -8,6 +8,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -22,7 +25,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -35,7 +39,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -48,7 +53,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -61,7 +67,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -74,7 +81,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -87,7 +95,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -100,7 +109,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -113,7 +123,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -126,7 +137,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -139,7 +151,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -152,7 +165,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -165,7 +179,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -178,7 +193,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -191,7 +207,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -204,7 +221,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -217,7 +235,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -230,7 +249,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -243,7 +263,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -256,7 +277,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -269,7 +291,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -282,7 +305,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -295,7 +319,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -308,7 +333,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -321,7 +347,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -335,6 +362,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -349,7 +379,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -362,7 +393,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -375,7 +407,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -388,7 +421,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -401,7 +435,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -414,7 +449,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -427,7 +463,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -440,7 +477,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -453,7 +491,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -466,7 +505,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -479,7 +519,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -492,7 +533,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -505,7 +547,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -518,7 +561,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -531,7 +575,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -544,7 +589,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -557,7 +603,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -570,7 +617,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -583,7 +631,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -596,7 +645,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -609,7 +659,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -622,7 +673,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -635,7 +687,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -648,7 +701,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -662,6 +716,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -676,7 +733,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -689,7 +747,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -702,7 +761,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -715,7 +775,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -728,7 +789,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -741,7 +803,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -754,7 +817,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -767,7 +831,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -780,7 +845,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -793,7 +859,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -806,7 +873,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -819,7 +887,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -832,7 +901,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -845,7 +915,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -858,7 +929,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -871,7 +943,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -884,7 +957,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -897,7 +971,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -910,7 +985,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -923,7 +999,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -936,7 +1013,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -949,7 +1027,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -962,7 +1041,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -975,7 +1055,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -989,6 +1070,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1003,7 +1087,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -1016,7 +1101,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -1029,7 +1115,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -1042,7 +1129,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -1055,7 +1143,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -1068,7 +1157,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -1081,7 +1171,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -1094,7 +1185,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -1107,7 +1199,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -1120,7 +1213,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -1133,7 +1227,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -1146,7 +1241,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -1159,7 +1255,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -1172,7 +1269,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -1185,7 +1283,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -1198,7 +1297,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -1211,7 +1311,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -1224,7 +1325,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -1237,7 +1339,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -1250,7 +1353,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -1263,7 +1367,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -1276,7 +1381,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -1289,7 +1395,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -1302,7 +1409,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1316,6 +1424,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1330,7 +1441,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -1343,7 +1455,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -1356,7 +1469,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -1369,7 +1483,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -1382,7 +1497,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -1395,7 +1511,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -1408,7 +1525,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -1421,7 +1539,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -1434,7 +1553,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -1447,7 +1567,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -1460,7 +1581,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -1473,7 +1595,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -1486,7 +1609,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -1499,7 +1623,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -1512,7 +1637,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -1525,7 +1651,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -1538,7 +1665,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -1551,7 +1679,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -1564,7 +1693,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -1577,7 +1707,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -1590,7 +1721,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -1603,7 +1735,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -1616,7 +1749,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -1629,7 +1763,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1643,6 +1778,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Reasoning",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1657,7 +1795,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -1670,7 +1809,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -1683,7 +1823,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -1696,7 +1837,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -1709,7 +1851,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -1722,7 +1865,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -1735,7 +1879,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -1748,7 +1893,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -1761,7 +1907,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -1774,7 +1921,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -1787,7 +1935,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -1800,7 +1949,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -1813,7 +1963,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -1826,7 +1977,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -1839,7 +1991,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -1852,7 +2005,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -1865,7 +2019,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -1878,7 +2033,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -1891,7 +2047,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -1904,7 +2061,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -1917,7 +2075,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -1930,7 +2089,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -1943,7 +2103,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -1956,7 +2117,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1970,6 +2132,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Reasoning",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1984,7 +2149,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -1997,7 +2163,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -2010,7 +2177,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -2023,7 +2191,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -2036,7 +2205,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -2049,7 +2219,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -2062,7 +2233,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -2075,7 +2247,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -2088,7 +2261,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -2101,7 +2275,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -2114,7 +2289,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -2127,7 +2303,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -2140,7 +2317,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -2153,7 +2331,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -2166,7 +2345,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -2179,7 +2359,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -2192,7 +2373,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -2205,7 +2387,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -2218,7 +2401,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -2231,7 +2415,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -2244,7 +2429,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -2257,7 +2443,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -2270,7 +2457,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -2283,7 +2471,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -2297,6 +2486,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -2311,7 +2503,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -2324,7 +2517,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -2337,7 +2531,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -2350,7 +2545,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -2363,7 +2559,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -2376,7 +2573,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -2389,7 +2587,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -2402,7 +2601,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -2415,7 +2615,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -2428,7 +2629,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -2441,7 +2643,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -2454,7 +2657,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -2467,7 +2671,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -2480,7 +2685,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -2493,7 +2699,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -2506,7 +2713,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -2519,7 +2727,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -2532,7 +2741,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -2545,7 +2755,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -2558,7 +2769,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -2571,7 +2783,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -2584,7 +2797,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -2597,7 +2811,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -2610,7 +2825,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -2624,6 +2840,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -2638,7 +2857,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -2651,7 +2871,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -2664,7 +2885,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -2677,7 +2899,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -2690,7 +2913,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -2703,7 +2927,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -2716,7 +2941,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -2729,7 +2955,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -2742,7 +2969,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -2755,7 +2983,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -2768,7 +2997,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -2781,7 +3011,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -2794,7 +3025,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -2807,7 +3039,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -2820,7 +3053,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -2833,7 +3067,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -2846,7 +3081,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -2859,7 +3095,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -2872,7 +3109,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -2885,7 +3123,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -2898,7 +3137,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -2911,7 +3151,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -2924,7 +3165,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -2937,7 +3179,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -2951,6 +3194,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Reasoning",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -2965,7 +3211,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -2978,7 +3225,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -2991,7 +3239,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -3004,7 +3253,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -3017,7 +3267,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -3030,7 +3281,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -3043,7 +3295,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -3056,7 +3309,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -3069,7 +3323,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -3082,7 +3337,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -3095,7 +3351,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -3108,7 +3365,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -3121,7 +3379,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -3134,7 +3393,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -3147,7 +3407,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -3160,7 +3421,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -3173,7 +3435,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -3186,7 +3449,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -3199,7 +3463,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -3212,7 +3477,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -3225,7 +3491,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -3238,7 +3505,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -3251,7 +3519,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -3264,7 +3533,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -3278,6 +3548,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Reasoning",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -3292,7 +3565,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -3305,7 +3579,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -3318,7 +3593,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -3331,7 +3607,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -3344,7 +3621,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -3357,7 +3635,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -3370,7 +3649,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Llama3 8B",
@@ -3383,7 +3663,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -3396,7 +3677,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -3409,7 +3691,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -3422,7 +3705,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -3435,7 +3719,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -3448,7 +3733,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -3461,7 +3747,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -3474,7 +3761,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -3487,7 +3775,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -3500,7 +3789,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -3513,7 +3803,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -3526,7 +3817,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -3539,7 +3831,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -3552,7 +3845,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -3565,7 +3859,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -3578,7 +3873,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -3591,7 +3887,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 4 (tab:test_set_full_result)"
+        "source": "Table 4 (tab:test_set_full_result)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -3605,6 +3902,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -3619,7 +3919,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -3632,7 +3933,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -3645,7 +3947,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -3658,7 +3961,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -3671,7 +3975,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -3684,7 +3989,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -3697,7 +4003,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -3710,7 +4017,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -3723,7 +4031,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -3736,7 +4045,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -3749,7 +4059,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -3762,7 +4073,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -3775,7 +4087,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -3788,7 +4101,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -3801,7 +4115,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -3814,7 +4129,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -3827,7 +4143,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -3840,7 +4157,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -3853,7 +4171,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -3866,7 +4185,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -3879,7 +4199,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -3892,7 +4213,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -3905,7 +4227,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -3918,7 +4241,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -3934,6 +4258,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -3948,6 +4273,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -3961,6 +4287,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -3975,7 +4304,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -3988,7 +4318,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -4001,7 +4332,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -4014,7 +4346,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -4027,7 +4360,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -4040,7 +4374,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -4053,7 +4388,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -4066,7 +4402,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -4079,7 +4416,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -4092,7 +4430,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -4105,7 +4444,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -4118,7 +4458,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -4131,7 +4472,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -4144,7 +4486,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -4157,7 +4500,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -4170,7 +4514,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -4183,7 +4528,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -4196,7 +4542,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -4209,7 +4556,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -4222,7 +4570,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -4235,7 +4584,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -4248,7 +4598,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -4261,7 +4612,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -4274,7 +4626,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -4290,6 +4643,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -4304,6 +4658,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -4317,6 +4672,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -4331,7 +4689,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -4344,7 +4703,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -4357,7 +4717,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -4370,7 +4731,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -4383,7 +4745,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -4396,7 +4759,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -4409,7 +4773,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -4422,7 +4787,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -4435,7 +4801,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -4448,7 +4815,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -4461,7 +4829,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -4474,7 +4843,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -4487,7 +4857,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -4500,7 +4871,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -4513,7 +4885,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -4526,7 +4899,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -4539,7 +4913,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -4552,7 +4927,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -4565,7 +4941,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -4578,7 +4955,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -4591,7 +4969,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -4604,7 +4983,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -4617,7 +4997,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -4630,7 +5011,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -4646,6 +5028,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -4660,6 +5043,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -4673,6 +5057,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -4687,7 +5074,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -4700,7 +5088,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -4713,7 +5102,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -4726,7 +5116,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -4739,7 +5130,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -4752,7 +5144,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -4765,7 +5158,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -4778,7 +5172,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -4791,7 +5186,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -4804,7 +5200,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -4817,7 +5214,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -4830,7 +5228,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -4843,7 +5242,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -4856,7 +5256,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -4869,7 +5270,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -4882,7 +5284,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -4895,7 +5298,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -4908,7 +5312,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -4921,7 +5326,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -4934,7 +5340,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -4947,7 +5354,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -4960,7 +5368,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -4973,7 +5382,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -4986,7 +5396,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -5002,6 +5413,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -5016,6 +5428,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -5029,6 +5442,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -5043,7 +5459,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -5056,7 +5473,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -5069,7 +5487,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -5082,7 +5501,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -5095,7 +5515,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -5108,7 +5529,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -5121,7 +5543,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -5134,7 +5557,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -5147,7 +5571,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -5160,7 +5585,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -5173,7 +5599,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -5186,7 +5613,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -5199,7 +5627,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -5212,7 +5641,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -5225,7 +5655,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -5238,7 +5669,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -5251,7 +5683,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -5264,7 +5697,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -5277,7 +5711,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -5290,7 +5725,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -5303,7 +5739,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -5316,7 +5753,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -5329,7 +5767,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -5342,7 +5781,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -5358,6 +5798,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -5372,6 +5813,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -5385,6 +5827,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Reasoning",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -5399,7 +5844,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -5412,7 +5858,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -5425,7 +5872,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -5438,7 +5886,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -5451,7 +5900,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -5464,7 +5914,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -5477,7 +5928,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -5490,7 +5942,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -5503,7 +5956,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -5516,7 +5970,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -5529,7 +5984,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -5542,7 +5998,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -5555,7 +6012,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -5568,7 +6026,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -5581,7 +6040,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -5594,7 +6054,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -5607,7 +6068,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -5620,7 +6082,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -5633,7 +6096,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -5646,7 +6110,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -5659,7 +6124,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -5672,7 +6138,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -5685,7 +6152,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -5698,7 +6166,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -5714,6 +6183,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -5728,6 +6198,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -5741,6 +6212,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Reasoning",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -5755,7 +6229,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -5768,7 +6243,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -5781,7 +6257,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -5794,7 +6271,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -5807,7 +6285,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -5820,7 +6299,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -5833,7 +6313,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -5846,7 +6327,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -5859,7 +6341,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -5872,7 +6355,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -5885,7 +6369,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -5898,7 +6383,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -5911,7 +6397,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -5924,7 +6411,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -5937,7 +6425,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -5950,7 +6439,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -5963,7 +6453,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -5976,7 +6467,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -5989,7 +6481,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -6002,7 +6495,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -6015,7 +6509,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -6028,7 +6523,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -6041,7 +6537,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -6054,7 +6551,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -6070,6 +6568,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -6084,6 +6583,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -6097,6 +6597,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Descriptive",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -6111,7 +6614,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -6124,7 +6628,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -6137,7 +6642,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -6150,7 +6656,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -6163,7 +6670,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -6176,7 +6684,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -6189,7 +6698,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -6202,7 +6712,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -6215,7 +6726,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -6228,7 +6740,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -6241,7 +6754,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -6254,7 +6768,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -6267,7 +6782,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -6280,7 +6796,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -6293,7 +6810,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -6306,7 +6824,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -6319,7 +6838,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -6332,7 +6852,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -6345,7 +6866,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -6358,7 +6880,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -6371,7 +6894,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -6384,7 +6908,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -6397,7 +6922,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -6410,7 +6936,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -6426,6 +6953,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -6440,6 +6968,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -6453,6 +6982,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -6467,7 +6999,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -6480,7 +7013,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -6493,7 +7027,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -6506,7 +7041,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -6519,7 +7055,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -6532,7 +7069,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -6545,7 +7083,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -6558,7 +7097,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -6571,7 +7111,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -6584,7 +7125,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -6597,7 +7139,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -6610,7 +7153,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -6623,7 +7167,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -6636,7 +7181,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -6649,7 +7195,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -6662,7 +7209,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -6675,7 +7223,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -6688,7 +7237,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -6701,7 +7251,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -6714,7 +7265,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -6727,7 +7279,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -6740,7 +7293,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -6753,7 +7307,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -6766,7 +7321,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -6782,6 +7338,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -6796,6 +7353,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -6809,6 +7367,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Reasoning",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -6823,7 +7384,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -6836,7 +7398,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -6849,7 +7412,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -6862,7 +7426,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -6875,7 +7440,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -6888,7 +7454,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -6901,7 +7468,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -6914,7 +7482,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -6927,7 +7496,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -6940,7 +7510,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -6953,7 +7524,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -6966,7 +7538,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -6979,7 +7552,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -6992,7 +7566,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -7005,7 +7580,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -7018,7 +7594,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -7031,7 +7608,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -7044,7 +7622,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -7057,7 +7636,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -7070,7 +7650,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -7083,7 +7664,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -7096,7 +7678,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -7109,7 +7692,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -7122,7 +7706,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -7138,6 +7723,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -7152,6 +7738,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -7165,6 +7752,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question Sub-Type",
+    "subset_parent": "Reasoning",
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -7179,7 +7769,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "GPT-4V",
@@ -7192,7 +7783,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Sonnet",
@@ -7205,7 +7797,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Opus",
@@ -7218,7 +7811,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Gemini 1.0 Pro",
@@ -7231,7 +7825,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Claude 3 Haiku",
@@ -7244,7 +7839,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Plus",
@@ -7257,7 +7853,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "InternVL Chat V1.5",
@@ -7270,7 +7867,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD Yi 34B",
@@ -7283,7 +7881,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2 4KHD",
@@ -7296,7 +7895,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Core",
@@ -7309,7 +7909,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Qwen VL Max",
@@ -7322,7 +7923,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Flash",
@@ -7335,7 +7937,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IXC2",
@@ -7348,7 +7951,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Yi 34B",
@@ -7361,7 +7965,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MGM HD LLaMA3 8B",
@@ -7374,7 +7979,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MoAI",
@@ -7387,7 +7993,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2",
@@ -7400,7 +8007,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "IDEFICS 2 Chatty",
@@ -7413,7 +8021,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "MiniCPM-V2",
@@ -7426,7 +8035,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "Reka Edge",
@@ -7439,7 +8049,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "DeepSeek VL",
@@ -7452,7 +8063,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "LLaVA 1.6 Mistral 7B",
@@ -7465,7 +8077,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       },
       {
         "method": "SPHINX V2",
@@ -7478,7 +8091,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:main_result)"
+        "source": "Table 3 (tab:main_result)",
+        "split_source": "stated"
       }
     ],
     "references": [
@@ -7494,6 +8108,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "human"
       },
       {
@@ -7508,6 +8123,7 @@
         "needs_review": false,
         "review_reason": null,
         "source": "Table 3 (tab:main_result)",
+        "split_source": "stated",
         "kind": "random"
       }
     ]
@@ -7521,6 +8137,9 @@
       "backbone": "qwen2.5-vl-3b",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -7535,7 +8154,9 @@
         "origin": "new_result",
         "excerpt": "\\rowcolor{gray!20} \\textbf{GRIT-3B (Ours)} & \\textbf{15.60} & \\textbf{12.06} & \\textbf{12.75} & \\textbf{23.46} & \\textbf{15.97} & \\textbf{16.06} & \\textbf{15.43} & \\textcolor{green!50!black}{\\textbf{+3.36}} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{65.5} & \\textbf{53.6} & \\textbf{39.3}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "GRPO-3B",
@@ -7548,7 +8169,9 @@
         "origin": "rerun",
         "excerpt": "GRPO-3B & 15.60 & 9.05 & 8.82 & 18.44 & 9.72 & 13.87 & 11.97 & \\textcolor{red}{-0.10} & \\underline{30.0} & \\underline{29.8} & \\underline{65.3} & \\underline{53.2} & 38.2",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "DAPO-3B",
@@ -7561,7 +8184,9 @@
         "origin": "rerun",
         "excerpt": "DAPO-3B & 11.01 & 8.79 & 9.80 & 20.11 & 9.72 & 12.41 & 11.60 & \\textcolor{red}{-0.47} & 30.3 & 29.4 & 65.2 & 53.1 & 37.8",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       }
     ],
     "references": []
@@ -7575,6 +8200,9 @@
       "backbone": "qwen2.5-vl-7b",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -7589,7 +8217,9 @@
         "origin": "rerun",
         "excerpt": "Vision-SR1-7B & 13.76 & \\underline{22.36} & 13.73 & \\underline{31.28} & 13.89 & 24.82 & \\underline{21.33} & \\textcolor{green!50!black}{+0.75} & 39.8 & 39.0 & \\textbf{72.2} & 62.5 & 47.3",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "GRIT-7B",
@@ -7602,7 +8232,9 @@
         "origin": "new_result",
         "excerpt": "\\rowcolor{gray!20} \\textbf{GRIT-7B (Ours)} & \\textbf{18.35} & \\textbf{26.88} & \\underline{16.67} & \\textbf{32.96} & \\textbf{22.92} & \\underline{27.01} & \\textbf{25.54} & \\textcolor{green!50!black}{\\textbf{+4.96}} & \\textbf{41.1} & \\textbf{39.4} & \\underline{72.0} & \\textbf{63.4} & \\textbf{47.7}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "GRPO-7B",
@@ -7615,7 +8247,9 @@
         "origin": "rerun",
         "excerpt": "GRPO-7B & 12.84 & 20.60 & 11.76 & 26.82 & 11.11 & 22.63 & 18.99 & \\textcolor{red}{-1.59} & 38.1 & 37.6 & 71.4 & 61.5 & \\underline{47.5}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "MM-Eureka-7B",
@@ -7628,7 +8262,9 @@
         "origin": "rerun",
         "excerpt": "MM-Eureka-7B & 12.84 & 20.35 & 15.69 & 27.93 & 12.50 & \\textbf{28.47} & 20.39 & \\textcolor{red}{-0.19} & 36.7 & \\underline{39.3} & 71.3 & \\underline{62.6} & 46.4",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "DAPO-7B",
@@ -7641,7 +8277,9 @@
         "origin": "rerun",
         "excerpt": "DAPO-7B & 12.84 & 19.35 & 12.75 & 27.37 & 11.81 & \\textbf{28.47} & 19.55 & \\textcolor{red}{-1.03} & 38.3 & 37.4 & 71.2 & 61.8 & 46.4",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "Vision-R1b-7B",
@@ -7654,7 +8292,9 @@
         "origin": "rerun",
         "excerpt": "Vision-R1b-7B & 14.68 & 16.58 & 14.71 & 26.26 & 9.03 & 23.36 & 17.68 & \\textcolor{red}{-2.90} & 37.5 & 36.5 & 71.0 & 61.2 & 47.0",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "VLAA-Thinker-7B",
@@ -7667,7 +8307,9 @@
         "origin": "rerun",
         "excerpt": "VLAA-Thinker-7B & 11.01 & 20.10 & 12.75 & 27.37 & 9.72 & 20.44 & 18.33 & \\textcolor{red}{-2.25} & 32.3 & 37.3 & 70.6 & 62.3 & 45.9",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "VL-Rethinker-7B",
@@ -7680,7 +8322,9 @@
         "origin": "rerun",
         "excerpt": "VL-Rethinker-7B & \\underline{15.60} & 19.35 & \\textbf{19.61} & 25.70 & 15.97 & 24.82 & 20.30 & \\textcolor{red}{-0.28} & \\underline{40.4} & 37.7 & 69.9 & \\underline{62.6} & 46.2",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "Vision-R1a-7B",
@@ -7693,7 +8337,9 @@
         "origin": "rerun",
         "excerpt": "Vision-R1a-7B & 10.09 & 19.60 & 12.75 & 29.61 & \\underline{19.44} & 25.55 & 20.39 & \\textcolor{red}{-0.19} & 39.3 & 37.1 & 64.5 & 58.6 & 42.6",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       }
     ],
     "references": []
@@ -7707,6 +8353,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -7721,7 +8370,9 @@
         "origin": "rerun",
         "excerpt": "Qwen2.5-VL-7B & 11.93 & 22.11 & 14.71 & 27.93 & 14.58 & 24.09 & 20.58 & -- & 38.5 & 38.1 & 71.2 & 61.5 & 47.3",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "Qwen2.5-VL-3B",
@@ -7734,7 +8385,9 @@
         "origin": "rerun",
         "excerpt": "Qwen2.5-VL-3B & 9.17 & 10.55 & 10.78 & 20.11 & 8.33 & 13.14 & 12.07 & -- & 29.8 & 29.7 & \\underline{65.3} & 52.9 & \\underline{38.5}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       }
     ],
     "references": []
@@ -7748,6 +8401,9 @@
       "backbone": "qwen2.5-vl-3b",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -7762,7 +8418,9 @@
         "origin": "new_result",
         "excerpt": "\\rowcolor{gray!20} \\textbf{GRIT-3B (Ours)} & \\textbf{15.60} & \\textbf{12.06} & \\textbf{12.75} & \\textbf{23.46} & \\textbf{15.97} & \\textbf{16.06} & \\textbf{15.43} & \\textcolor{green!50!black}{\\textbf{+3.36}} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{65.5} & \\textbf{53.6} & \\textbf{39.3}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "GRPO-3B",
@@ -7775,7 +8433,9 @@
         "origin": "rerun",
         "excerpt": "GRPO-3B & 15.60 & 9.05 & 8.82 & 18.44 & 9.72 & 13.87 & 11.97 & \\textcolor{red}{-0.10} & \\underline{30.0} & \\underline{29.8} & \\underline{65.3} & \\underline{53.2} & 38.2",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "DAPO-3B",
@@ -7788,7 +8448,9 @@
         "origin": "rerun",
         "excerpt": "DAPO-3B & 11.01 & 8.79 & 9.80 & 20.11 & 9.72 & 12.41 & 11.60 & \\textcolor{red}{-0.47} & 30.3 & 29.4 & 65.2 & 53.1 & 37.8",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       }
     ],
     "references": []
@@ -7802,6 +8464,9 @@
       "backbone": "qwen2.5-vl-7b",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -7816,7 +8481,9 @@
         "origin": "new_result",
         "excerpt": "\\rowcolor{gray!20} \\textbf{GRIT-7B (Ours)} & \\textbf{18.35} & \\textbf{26.88} & \\underline{16.67} & \\textbf{32.96} & \\textbf{22.92} & \\underline{27.01} & \\textbf{25.54} & \\textcolor{green!50!black}{\\textbf{+4.96}} & \\textbf{41.1} & \\textbf{39.4} & \\underline{72.0} & \\textbf{63.4} & \\textbf{47.7}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "MM-Eureka-7B",
@@ -7829,7 +8496,9 @@
         "origin": "rerun",
         "excerpt": "MM-Eureka-7B & 12.84 & 20.35 & 15.69 & 27.93 & 12.50 & \\textbf{28.47} & 20.39 & \\textcolor{red}{-0.19} & 36.7 & \\underline{39.3} & 71.3 & \\underline{62.6} & 46.4",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "Vision-SR1-7B",
@@ -7842,7 +8511,9 @@
         "origin": "rerun",
         "excerpt": "Vision-SR1-7B & 13.76 & \\underline{22.36} & 13.73 & \\underline{31.28} & 13.89 & 24.82 & \\underline{21.33} & \\textcolor{green!50!black}{+0.75} & 39.8 & 39.0 & \\textbf{72.2} & 62.5 & 47.3",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "VL-Rethinker-7B",
@@ -7855,7 +8526,9 @@
         "origin": "rerun",
         "excerpt": "VL-Rethinker-7B & \\underline{15.60} & 19.35 & \\textbf{19.61} & 25.70 & 15.97 & 24.82 & 20.30 & \\textcolor{red}{-0.28} & \\underline{40.4} & 37.7 & 69.9 & \\underline{62.6} & 46.2",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "GRPO-7B",
@@ -7868,7 +8541,9 @@
         "origin": "rerun",
         "excerpt": "GRPO-7B & 12.84 & 20.60 & 11.76 & 26.82 & 11.11 & 22.63 & 18.99 & \\textcolor{red}{-1.59} & 38.1 & 37.6 & 71.4 & 61.5 & \\underline{47.5}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "DAPO-7B",
@@ -7881,7 +8556,9 @@
         "origin": "rerun",
         "excerpt": "DAPO-7B & 12.84 & 19.35 & 12.75 & 27.37 & 11.81 & \\textbf{28.47} & 19.55 & \\textcolor{red}{-1.03} & 38.3 & 37.4 & 71.2 & 61.8 & 46.4",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "VLAA-Thinker-7B",
@@ -7894,7 +8571,9 @@
         "origin": "rerun",
         "excerpt": "VLAA-Thinker-7B & 11.01 & 20.10 & 12.75 & 27.37 & 9.72 & 20.44 & 18.33 & \\textcolor{red}{-2.25} & 32.3 & 37.3 & 70.6 & 62.3 & 45.9",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "Vision-R1a-7B",
@@ -7907,7 +8586,9 @@
         "origin": "rerun",
         "excerpt": "Vision-R1a-7B & 10.09 & 19.60 & 12.75 & 29.61 & \\underline{19.44} & 25.55 & 20.39 & \\textcolor{red}{-0.19} & 39.3 & 37.1 & 64.5 & 58.6 & 42.6",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "Vision-R1b-7B",
@@ -7920,7 +8601,9 @@
         "origin": "rerun",
         "excerpt": "Vision-R1b-7B & 14.68 & 16.58 & 14.71 & 26.26 & 9.03 & 23.36 & 17.68 & \\textcolor{red}{-2.90} & 37.5 & 36.5 & 71.0 & 61.2 & 47.0",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       }
     ],
     "references": []
@@ -7934,6 +8617,9 @@
       "backbone": null,
       "agent_type": "standalone_model"
     },
+    "subset_group": "Question-Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -7948,7 +8634,9 @@
         "origin": "new_result",
         "excerpt": "CharXiv (reasoning)~\\citep{charxiv} & 46.80 & \\textbf{48.90}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "Gemma 4 26B",
@@ -7961,7 +8649,9 @@
         "origin": "rerun",
         "excerpt": "CharXiv (reasoning)~\\citep{charxiv} & 46.80 & \\textbf{48.90}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "Qwen2.5-VL-7B",
@@ -7974,7 +8664,9 @@
         "origin": "rerun",
         "excerpt": "Qwen2.5-VL-7B & 11.93 & 22.11 & 14.71 & 27.93 & 14.58 & 24.09 & 20.58 & -- & 38.5 & 38.1 & 71.2 & 61.5 & 47.3",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       },
       {
         "method": "Qwen2.5-VL-3B",
@@ -7987,7 +8679,9 @@
         "origin": "rerun",
         "excerpt": "Qwen2.5-VL-3B & 9.17 & 10.55 & 10.78 & 20.11 & 8.33 & 13.14 & 12.07 & -- & 29.8 & 29.7 & \\underline{65.3} & 52.9 & \\underline{38.5}",
         "needs_review": false,
-        "review_reason": null
+        "review_reason": null,
+        "split_source": null,
+        "split_evidence": null
       }
     ],
     "references": []

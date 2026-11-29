@@ -239,6 +239,59 @@ def fraction_tables_of(b: Benchmark, records: list[Record]) -> set[tuple[str, st
     return {k for k, v in scores.items() if all(0 <= s <= 1 for s in v)}
 
 
+def decimals(x: float) -> int:
+    """Decimal places as printed (the extractor keeps the printed value): 47.1 -> 1, 0.5764 -> 4, 48 -> 0."""
+    r = repr(float(x))
+    return 0 if "e" in r else len(r.split(".")[1].rstrip("0"))
+
+
+def infer_splits(b: Benchmark, records: list[Record]) -> dict[tuple[str, str], tuple[str, str]]:
+    """(paper, table) -> (split, evidence) for tables whose claims name no split, read off re-run anchors.
+
+    A table that also reports a model from the defining paper (re-run, or copied: both are evidence) on the same
+    version/subset/metric pins the split when that score matches exactly one of the registry's per-split scores, to
+    the printed precision. Every anchor in the table must agree; a mismatch (the authors' own re-run number) is
+    no evidence either way. Deterministic, no LLM. Only for benchmarks with more than one split."""
+    if len(b.splits) < 2:
+        return {}
+    base: dict[tuple, dict[str, float]] = defaultdict(dict)  # (version, subset, metric, method) -> {split: score}
+    for x in b.baselines:
+        if x.kind != BaselineKind.MODEL:
+            continue
+        k = ranking_key(b, x.version, x.split, x.subset or "overall", x.metric, x.backbone, x.agent_type.value,
+                        x.method)
+        if k["split"]:
+            base[(k["version"], k["subset"], k["metric"], method_key(x.method))][k["split"]] = x.score
+    anchors = [r for r in records if r.status in (Status.ACCEPTED, Status.NEEDS_REVIEW) and r.key.get("split") is None]
+    fraction_tables = fraction_tables_of(b, anchors)
+    votes: dict[tuple[str, str], set[str]] = defaultdict(set)
+    evidence: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for r in anchors:
+        scores = base.get((r.key.get("version"), r.key.get("subset"), r.key.get("metric"), method_key(r.claim.method)))
+        if not scores:
+            continue
+        t = (r.paper_id, r.claim.table_id)
+        scale = 100 if t in fraction_tables else 1
+        tol = 0.5 * 10 ** -decimals(r.claim.score) * scale + 1e-9
+        hits = [sp for sp, v in scores.items() if abs(v - r.claim.score * scale) <= tol]
+        if len(hits) == 1:
+            votes[t].add(hits[0])
+            evidence[t].append(f"{r.claim.method} {r.key.get('subset')} {r.claim.score} = {hits[0]} {scores[hits[0]]}")
+    return {t: (next(iter(v)), "; ".join(evidence[t])) for t, v in votes.items() if len(v) == 1}
+
+
+def subset_info(b: Benchmark, subset: str | None) -> dict:
+    """Where a board's subset sits in the registry: its dimension, the coarser value it breaks down, and whether the
+    registry knows it at all (unknown spellings pass through canon(), e.g. a paper's own per-country breakdown)."""
+    if subset is None or subset == OVERALL.name:
+        return {"subset_group": None, "subset_parent": None, "registry_subset": True}
+    for g in b.subsets:
+        for t in g.values:
+            if t.name == subset:
+                return {"subset_group": g.name or None, "subset_parent": t.parent, "registry_subset": True}
+    return {"subset_group": None, "subset_parent": None, "registry_subset": False}
+
+
 def rank(b: Benchmark, records: list[Record]) -> list[dict]:
     """Registry baselines (the benchmark's own paper, trusted as recorded) + accepted and needs_review (flagged)
     non-copied claims. Human/random/heuristic baselines are not ranked: each board lists the ones that share its
@@ -249,20 +302,34 @@ def rank(b: Benchmark, records: list[Record]) -> list[dict]:
                           x.method)
         row = {"method": x.method, "score": x.score, "paper_id": b.defining_paper_id, "paper_title": b.title or b.name,
                "paper_date": b.date, "claim_id": f"registry:{b.id}#{i}", "origin": "registry", "excerpt": "",
-               "needs_review": False, "review_reason": None, "source": x.source}
+               "needs_review": False, "review_reason": None, "source": x.source,
+               "split_source": "stated" if key["split"] else None}
         if x.kind == BaselineKind.MODEL:
             entries.append((key, row))
         else:
             refs[tuple(key[k] for k in KEY[:4])].append({**row, "kind": x.kind.value})
     ranked = [r for r in records if r.status in (Status.ACCEPTED, Status.NEEDS_REVIEW) and r.origin != Origin.COPIED]
     fraction_tables = fraction_tables_of(b, ranked)
+    inferred = infer_splits(b, records)
     for r in ranked:
-        scale = 100 if (r.paper_id, r.claim.table_id) in fraction_tables else 1
-        entries.append((r.key, {"method": r.claim.method, "score": round(r.claim.score * scale, 6),
+        t = (r.paper_id, r.claim.table_id)
+        scale = 100 if t in fraction_tables else 1
+        # split_source: stated by the paper | the registry's only split | inferred from anchors | assumed default
+        key, split_evidence = dict(r.key), None
+        if key.get("split") is not None:
+            split_source = "stated" if r.claim.split else "only_split"
+        elif t in inferred:
+            (key["split"], split_evidence), split_source = inferred[t], "inferred"
+        elif b.default_split:
+            key["split"], split_source = b.default_split, "assumed"
+        else:
+            split_source = None
+        entries.append((key, {"method": r.claim.method, "score": round(r.claim.score * scale, 6),
                                 "reported_score": r.claim.score, "paper_id": r.paper_id, "paper_title": r.paper_title,
                                 "paper_date": r.paper_date, "claim_id": r.claim_id,
                                 "origin": r.origin and r.origin.value, "excerpt": r.excerpt,
-                                "needs_review": r.status == Status.NEEDS_REVIEW, "review_reason": review_reason(r)}))
+                                "needs_review": r.status == Status.NEEDS_REVIEW, "review_reason": review_reason(r),
+                                "split_source": split_source, "split_evidence": split_evidence}))
     groups = defaultdict(list)
     for key, row in entries:
         groups[tuple(key.get(k) for k in KEY)].append(row)
@@ -276,7 +343,7 @@ def rank(b: Benchmark, records: list[Record]) -> list[dict]:
         for row in sorted(rows, key=lambda x: (-x["score"] if hib else x["score"], x["paper_date"] or "")):
             best.setdefault(method_key(row["method"]), row)
         rows = list(best.values())
-        boards.append({"key": dict(zip(KEY, key)), "higher_is_better": hib,
+        boards.append({"key": dict(zip(KEY, key)), **subset_info(b, key[2]), "higher_is_better": hib,
                        "n_needs_review": sum(x["needs_review"] for x in rows), "rows": rows,
                        "references": refs.get(key[:4], [])})
     return boards

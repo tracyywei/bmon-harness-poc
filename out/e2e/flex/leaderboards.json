@@ -8,6 +8,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -22,7 +25,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -35,7 +39,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -49,6 +54,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -63,7 +71,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -76,7 +85,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -90,6 +100,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -104,7 +117,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -117,7 +131,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -131,6 +146,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -145,7 +163,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -158,7 +177,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -172,6 +192,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -186,7 +209,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -199,7 +223,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -213,6 +238,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -227,7 +255,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -240,7 +269,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -254,6 +284,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -268,7 +301,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -281,7 +315,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -295,6 +330,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -309,7 +347,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -322,7 +361,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -336,6 +376,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -350,7 +393,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -363,7 +407,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -377,6 +422,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -391,7 +439,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -404,7 +453,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -418,6 +468,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -432,7 +485,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -445,7 +499,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -459,6 +514,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -473,7 +531,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -486,7 +545,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -500,6 +560,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -514,7 +577,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -527,7 +591,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -541,6 +606,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -555,7 +623,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -568,7 +637,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -582,6 +652,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -596,7 +669,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -609,7 +683,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -623,6 +698,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": null,
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -637,7 +715,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -650,7 +729,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -664,6 +744,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -678,7 +761,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -691,7 +775,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -705,6 +790,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -719,7 +807,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -732,7 +821,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -746,6 +836,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -760,7 +853,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -773,7 +867,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -787,6 +882,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -801,7 +899,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -814,7 +913,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -828,6 +928,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -842,7 +945,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -855,7 +959,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -869,6 +974,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -883,7 +991,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -896,7 +1005,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -910,6 +1020,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -924,7 +1037,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -937,7 +1051,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -951,6 +1066,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -965,7 +1083,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -978,7 +1097,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -992,6 +1112,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1006,7 +1129,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -1019,7 +1143,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1033,6 +1158,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1047,7 +1175,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -1060,7 +1189,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1074,6 +1204,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1088,7 +1221,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -1101,7 +1235,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1115,6 +1250,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1129,7 +1267,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -1142,7 +1281,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1156,6 +1296,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1170,7 +1313,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew_meta",
@@ -1183,7 +1327,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1197,6 +1342,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1211,7 +1359,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -1224,7 +1373,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 6 (tab:res_full)"
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1238,6 +1388,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1252,7 +1405,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -1265,7 +1419,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       }
     ],
     "references": []
@@ -1279,6 +1434,9 @@
       "backbone": "unifiedqa-large (t5-large)",
       "agent_type": "standalone_model"
     },
+    "subset_group": null,
+    "subset_parent": null,
+    "registry_subset": true,
     "higher_is_better": true,
     "n_needs_review": 0,
     "rows": [
@@ -1293,7 +1451,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       },
       {
         "method": "UniFew",
@@ -1306,7 +1465,8 @@
         "excerpt": "",
         "needs_review": false,
         "review_reason": null,
-        "source": "Table 3 (tab:res)"
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
       }
     ],
     "references": []
