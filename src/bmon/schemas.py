@@ -106,13 +106,18 @@ class Benchmark(BaseModel):
     # Each entry is a string or a Term ({"name", "aliases"}). subsets is a flat list of entries, or grouped by
     # dimension: [{"name": "Region", "values": [...], "source": "Table 10"}].
     splits: list[Term] = []
-    # the split to assume when a citing paper names none and no re-run anchor settles it (see stages.infer_splits).
-    # Ranked rows that get it are flagged split_source="assumed". Leave unset unless citing papers show a convention.
+    # the split to assume when a paper names none and no re-run anchor settles it (see stages.infer_splits).
+    # Unset = the benchmark's test split (any spelling of "test"), or plain "test" when the registry lists no splits.
+    # Ranked rows that get it are flagged split_source="assumed".
     default_split: str | None = None
+    # the default category for a benchmark with no overall (no "overall" subset value and no baseline without a
+    # subset): every claim the harness keys as overall, a bare "CharXiv" number or a paper's own average, is ranked
+    # under it instead, flagged subset_source="assumed" (CharXiv: Reasoning). Unset = those claims are not ranked.
+    # Benchmarks whose paper computes an overall (CulturalBench, FLEX) keep it and ignore this field.
+    unqualified_subset: str | None = None
     subsets: list[SubsetGroup] = []
     versions: list[Term] = []
     baselines: list[Baseline] = []
-    constructs: list[str] = []  # optional, e.g. ["compositional reasoning"]; not used by the harness yet
     leaderboard_url: str | None = None  # official leaderboard, if any; recorded only, not scraped
     notes: list[str] = []  # breakdowns the schema can't hold (by-time slices, ablations); recorded only
 
@@ -137,6 +142,8 @@ class Benchmark(BaseModel):
         if self.default_split is not None and self.default_split not in {t.name for t in self.splits}:
             raise ValueError(f"benchmark {self.id!r}: default_split {self.default_split!r} is not one of its splits")
         names = {t.name for t in self.subset_terms}
+        if self.unqualified_subset is not None and self.unqualified_subset not in names:
+            raise ValueError(f"benchmark {self.id!r}: unqualified_subset {self.unqualified_subset!r} is not a subset")
         for t in self.subset_terms:
             if t.parent is not None and (t.parent not in names or t.parent == t.name):
                 raise ValueError(f"benchmark {self.id!r}: subset {t.name!r} has unknown parent {t.parent!r}")
@@ -157,6 +164,17 @@ class Benchmark(BaseModel):
     @property
     def subset_terms(self) -> list[Term]:
         return [v for g in self.subsets for v in g.values]
+
+    @property
+    def assumed_split(self) -> str | None:
+        """The split an unstated, un-inferable claim is ranked under: default_split, else the test split, else "test"
+        for a benchmark whose registry lists no splits. None only when the splits are listed and none is a test split
+        (e.g. FLEX's Zero-shot/Few-shot)."""
+        if self.default_split:
+            return self.default_split
+        if not self.splits:
+            return "test"
+        return next((t.name for t in self.splits if "test" in map(norm_label, t.spellings)), None)
 
     @property
     def s2_ref(self) -> str:
@@ -230,6 +248,15 @@ class Triage(BaseModel):
 
 class TriageBatch(BaseModel):
     decisions: list[Triage]
+
+
+class WebHit(BaseModel):
+    title: str
+    url: str  # link to the paper, ideally arxiv.org/abs/<id>
+
+
+class WebHits(BaseModel):
+    papers: list[WebHit]
 
 
 class Claim(BaseModel):

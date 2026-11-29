@@ -1,0 +1,2478 @@
+[
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "20N",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 67.3,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#55",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 63.1,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#43",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "20N",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 67.3,
+        "reported_score": 67.3,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r3.c3",
+        "origin": "rerun",
+        "excerpt": "20News & 63.1 & 63.4 & 67.3",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 63.4,
+        "reported_score": 63.4,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r3.c2",
+        "origin": "new_result",
+        "excerpt": "20News & 63.1 & 63.4 & 67.3",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 63.1,
+        "reported_score": 63.1,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r3.c1",
+        "origin": "rerun",
+        "excerpt": "20News & 63.1 & 63.4 & 67.3",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "Amzn",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 82.1,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#52",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 79.5,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#40",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "Amzn",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 82.1,
+        "reported_score": 82.1,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r2.c3",
+        "origin": "rerun",
+        "excerpt": "Amazon & 79.5 & 79.4 & 82.1",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 79.5,
+        "reported_score": 79.5,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r2.c1",
+        "origin": "rerun",
+        "excerpt": "Amazon & 79.5 & 79.4 & 82.1",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 79.4,
+        "reported_score": 79.4,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r2.c2",
+        "origin": "new_result",
+        "excerpt": "Amazon & 79.5 & 79.4 & 82.1",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "CNLL",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 58.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#61",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 44.3,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#49",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "CNLL",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 58.6,
+        "reported_score": 58.6,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r11.c3",
+        "origin": "rerun",
+        "excerpt": "CoNLL & 44.3 & 44.0 & 58.6",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 44.3,
+        "reported_score": 44.3,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r11.c1",
+        "origin": "rerun",
+        "excerpt": "CoNLL & 44.3 & 44.0 & 58.6",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 44.0,
+        "reported_score": 44.0,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r11.c2",
+        "origin": "new_result",
+        "excerpt": "CoNLL & 44.3 & 44.0 & 58.6",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "CR",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 93.2,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#57",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 90.1,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#45",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "CR",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 93.3,
+        "reported_score": 93.3,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r6.c3",
+        "origin": "rerun",
+        "excerpt": "CR & 90.1 & 92.0 & 93.3",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 92.0,
+        "reported_score": 92.0,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r6.c2",
+        "origin": "new_result",
+        "excerpt": "CR & 90.1 & 92.0 & 93.3",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 90.1,
+        "reported_score": 90.1,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r6.c1",
+        "origin": "rerun",
+        "excerpt": "CR & 90.1 & 92.0 & 93.3",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "Class",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 80.2,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#12",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 75.8,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#8",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "Domain",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 86.8,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#13",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 72.4,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#9",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "FRel",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 87.2,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#53",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 79.2,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#41",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "FRel",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 87.2,
+        "reported_score": 87.2,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r0.c3",
+        "origin": "rerun",
+        "excerpt": "FewRel & 79.2 & 79.4 & 87.2",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 79.4,
+        "reported_score": 79.4,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r0.c2",
+        "origin": "new_result",
+        "excerpt": "FewRel & 79.2 & 79.4 & 87.2",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 79.2,
+        "reported_score": 79.2,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r0.c1",
+        "origin": "rerun",
+        "excerpt": "FewRel & 79.2 & 79.4 & 87.2",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "HufP",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 67.9,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#54",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 62.8,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#42",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "HufP",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 68.0,
+        "reported_score": 68.0,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r1.c3",
+        "origin": "rerun",
+        "excerpt": "HuffPost & 62.8 & 63.1 & 68.0",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 63.1,
+        "reported_score": 63.1,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r1.c2",
+        "origin": "new_result",
+        "excerpt": "HuffPost & 62.8 & 63.1 & 68.0",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 62.8,
+        "reported_score": 62.8,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r1.c1",
+        "origin": "rerun",
+        "excerpt": "HuffPost & 62.8 & 63.1 & 68.0",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "MR",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 89.4,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#58",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 78.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#46",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "MR",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 89.4,
+        "reported_score": 89.4,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r5.c3",
+        "origin": "rerun",
+        "excerpt": "MR & 78.6 & 83.1 & 89.4",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 83.1,
+        "reported_score": 83.1,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r5.c2",
+        "origin": "new_result",
+        "excerpt": "MR & 78.6 & 83.1 & 89.4",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 78.6,
+        "reported_score": 78.6,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r5.c1",
+        "origin": "rerun",
+        "excerpt": "MR & 78.6 & 83.1 & 89.4",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "Reut",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 96.3,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#56",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 94.5,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#44",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "Reut",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 96.3,
+        "reported_score": 96.3,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r4.c3",
+        "origin": "rerun",
+        "excerpt": "Reuters & 94.5 & 95.5 & 96.3",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 95.5,
+        "reported_score": 95.5,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r4.c2",
+        "origin": "new_result",
+        "excerpt": "Reuters & 94.5 & 95.5 & 96.3",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 94.5,
+        "reported_score": 94.5,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r4.c1",
+        "origin": "rerun",
+        "excerpt": "Reuters & 94.5 & 95.5 & 96.3",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "SNLI",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 80.9,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#60",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 55.8,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#48",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "SNLI",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 80.9,
+        "reported_score": 80.9,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r7.c3",
+        "origin": "rerun",
+        "excerpt": "SNLI & 55.8 & 56.5 & 80.9",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 56.5,
+        "reported_score": 56.5,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r7.c2",
+        "origin": "new_result",
+        "excerpt": "SNLI & 55.8 & 56.5 & 80.9",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 55.8,
+        "reported_score": 55.8,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r7.c1",
+        "origin": "rerun",
+        "excerpt": "SNLI & 55.8 & 56.5 & 80.9",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "SciT",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 83.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#59",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 64.9,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#47",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "SciT",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 83.6,
+        "reported_score": 83.6,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r8.c3",
+        "origin": "rerun",
+        "excerpt": "SciTail & 64.9 & 65.5 & 83.6",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 65.5,
+        "reported_score": 65.5,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r8.c2",
+        "origin": "new_result",
+        "excerpt": "SciTail & 64.9 & 65.5 & 83.6",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 64.9,
+        "reported_score": 64.9,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r8.c1",
+        "origin": "rerun",
+        "excerpt": "SciTail & 64.9 & 65.5 & 83.6",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "Subj",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 68.7,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#62",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 60.5,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#50",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "Subj",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew-Meta",
+        "score": 68.7,
+        "reported_score": 68.7,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r9.c3",
+        "origin": "rerun",
+        "excerpt": "SUBJ & 60.5 & 63.7 & 68.7",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 63.7,
+        "reported_score": 63.7,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r9.c2",
+        "origin": "new_result",
+        "excerpt": "SUBJ & 60.5 & 63.7 & 68.7",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 60.5,
+        "reported_score": 60.5,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r9.c1",
+        "origin": "rerun",
+        "excerpt": "SUBJ & 60.5 & 63.7 & 68.7",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "TREC",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 60.0,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#63",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 58.1,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#51",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "TREC",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 62.9,
+        "reported_score": 62.9,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r10.c2",
+        "origin": "new_result",
+        "excerpt": "TREC & 58.1 & 62.9 & 60.0",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew-Meta",
+        "score": 60.0,
+        "reported_score": 60.0,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r10.c3",
+        "origin": "rerun",
+        "excerpt": "TREC & 58.1 & 62.9 & 60.0",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 58.1,
+        "reported_score": 58.1,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r10.c1",
+        "origin": "rerun",
+        "excerpt": "TREC & 58.1 & 62.9 & 60.0",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "Task",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 62.4,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#14",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 54.3,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#10",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "overall",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": null,
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 77.9,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#15",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 69.3,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#11",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Few-shot",
+      "subset": "overall",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": null,
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "MCMN",
+        "score": 87.4,
+        "reported_score": 87.4,
+        "paper_id": "arxiv:2203.12274",
+        "paper_title": "Pre-training to Match for Unified Low-shot Relation Extraction",
+        "paper_date": "2022-03-23",
+        "claim_id": "arxiv:2203.12274#T2.r3.c3",
+        "origin": "new_result",
+        "excerpt": "MCMN & 82.9 & 6.6 & 87.4 & 5.6 & 85.1",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "stated",
+        "split_evidence": null,
+        "subset_source": null
+      },
+      {
+        "method": "MCMN w/o Pre-train",
+        "score": 85.3,
+        "reported_score": 85.3,
+        "paper_id": "arxiv:2203.12274",
+        "paper_title": "Pre-training to Match for Unified Low-shot Relation Extraction",
+        "paper_date": "2022-03-23",
+        "claim_id": "arxiv:2203.12274#T2.r2.c3",
+        "origin": "new_result",
+        "excerpt": "MCMN w/o Pre-train & 81.0 & 6.7 & 85.3 & 5.7 & 83.2",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "stated",
+        "split_evidence": null,
+        "subset_source": null
+      },
+      {
+        "method": "UniFew-Meta",
+        "score": 77.9,
+        "reported_score": 77.9,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r12.c3",
+        "origin": "rerun",
+        "excerpt": "\\textbf{Mean} & \\textbf{69.3} & \\textbf{70.7} & \\textbf{77.9}",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": null
+      },
+      {
+        "method": "Triplet-Para Pre-train",
+        "score": 74.4,
+        "reported_score": 74.4,
+        "paper_id": "arxiv:2203.12274",
+        "paper_title": "Pre-training to Match for Unified Low-shot Relation Extraction",
+        "paper_date": "2022-03-23",
+        "claim_id": "arxiv:2203.12274#T2.r1.c3",
+        "origin": "new_result",
+        "excerpt": "Triplet-Para Pre-train & 66.6 & 8.7 & 74.4 & 7.6 & 70.5",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "stated",
+        "split_evidence": null,
+        "subset_source": null
+      },
+      {
+        "method": "UniFew finetuned on UnpredicTable-5k",
+        "score": 70.7,
+        "reported_score": 70.7,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r12.c2",
+        "origin": "new_result",
+        "excerpt": "\\textbf{Mean} & \\textbf{69.3} & \\textbf{70.7} & \\textbf{77.9}",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": null
+      },
+      {
+        "method": "UniFew",
+        "score": 69.3,
+        "reported_score": 69.3,
+        "paper_id": "arxiv:2208.01009",
+        "paper_title": "Few-shot Adaptation Works with UnpredicTable Data",
+        "paper_date": "2022-08-01",
+        "claim_id": "arxiv:2208.01009#T7.r12.c1",
+        "origin": "rerun",
+        "excerpt": "\\textbf{Mean} & \\textbf{69.3} & \\textbf{70.7} & \\textbf{77.9}",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "inferred",
+        "split_evidence": "UniFew FRel 79.2 = Few-shot 79.2; UniFew HufP 62.8 = Few-shot 62.8; UniFew Amzn 79.5 = Few-shot 79.5; UniFew 20N 63.1 = Few-shot 63.1; UniFew Reut 94.5 = Few-shot 94.5; UniFew MR 78.6 = Few-shot 78.6; UniFew CR 90.1 = Few-shot 90.1; UniFew SNLI 55.8 = Few-shot 55.8; UniFew SciT 64.9 = Few-shot 64.9; UniFew Subj 60.5 = Few-shot 60.5; UniFew TREC 58.1 = Few-shot 58.1; UniFew CNLL 44.3 = Few-shot 44.3; UniFew overall 69.3 = Few-shot 69.3; UniFew-Meta FRel 87.2 = Few-shot 87.2; UniFew-Meta Amzn 82.1 = Few-shot 82.1; UniFew-Meta 20N 67.3 = Few-shot 67.3; UniFew-Meta Reut 96.3 = Few-shot 96.3; UniFew-Meta MR 89.4 = Few-shot 89.4; UniFew-Meta SNLI 80.9 = Few-shot 80.9; UniFew-Meta SciT 83.6 = Few-shot 83.6; UniFew-Meta Subj 68.7 = Few-shot 68.7; UniFew-Meta TREC 60.0 = Few-shot 60.0; UniFew-Meta CNLL 58.6 = Few-shot 58.6; UniFew-Meta overall 77.9 = Few-shot 77.9",
+        "subset_source": null
+      },
+      {
+        "method": "RoBERTa",
+        "score": 21.4,
+        "reported_score": 21.4,
+        "paper_id": "arxiv:2203.12274",
+        "paper_title": "Pre-training to Match for Unified Low-shot Relation Extraction",
+        "paper_date": "2022-03-23",
+        "claim_id": "arxiv:2203.12274#T2.r0.c3",
+        "origin": "unknown",
+        "excerpt": "RoBERTa & 15.6 & 5.1 & 21.4 & 7.3 & 18.5",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "stated",
+        "split_evidence": null,
+        "subset_source": null
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "20N",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 60.0,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#31",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 43.7,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#19",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "Amzn",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 75.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#28",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 69.9,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#16",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "CNLL",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 34.8,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#37",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 31.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#25",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "CR",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 93.7,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#33",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 85.4,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#21",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "Class",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 75.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#4",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 59.5,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#0",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "Domain",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 87.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#5",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 67.9,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#1",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "FRel",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 79.4,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#29",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 52.5,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#17",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "HufP",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 68.5,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#30",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 46.9,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#18",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "MR",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 90.8,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#34",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 77.1,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#22",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "Reut",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 94.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#32",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 84.3,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#20",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "SNLI",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 83.3,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#36",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 52.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#24",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "SciT",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 82.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#35",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 56.4,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#23",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "Subj",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew",
+        "score": 55.2,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#26",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew_meta",
+        "score": 52.7,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#38",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "TREC",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Dataset",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 35.9,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#39",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 23.1,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#27",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 6 (tab:res_full)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "Task",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": "Transfer Type",
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 41.1,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#6",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 36.6,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#2",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "overall",
+      "metric": "Accuracy",
+      "backbone": "unifiedqa-large (t5-large)",
+      "agent_type": "standalone_model"
+    },
+    "subset_group": null,
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "UniFew_meta",
+        "score": 71.0,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#7",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      },
+      {
+        "method": "UniFew",
+        "score": 56.5,
+        "paper_id": "arxiv:2107.07170",
+        "paper_title": "FLEX: Unifying Evaluation for Few-Shot NLP",
+        "paper_date": "2021-07-15",
+        "claim_id": "registry:flex#3",
+        "origin": "registry",
+        "excerpt": "",
+        "needs_review": false,
+        "review_reason": null,
+        "source": "Table 3 (tab:res)",
+        "split_source": "stated"
+      }
+    ],
+    "references": []
+  },
+  {
+    "key": {
+      "version": null,
+      "split": "Zero-shot",
+      "subset": "overall",
+      "metric": "Accuracy",
+      "backbone": null,
+      "agent_type": "standalone_model"
+    },
+    "subset_group": null,
+    "subset_parent": null,
+    "registry_subset": true,
+    "higher_is_better": true,
+    "n_needs_review": 0,
+    "rows": [
+      {
+        "method": "MCMN",
+        "score": 82.9,
+        "reported_score": 82.9,
+        "paper_id": "arxiv:2203.12274",
+        "paper_title": "Pre-training to Match for Unified Low-shot Relation Extraction",
+        "paper_date": "2022-03-23",
+        "claim_id": "arxiv:2203.12274#T2.r3.c1",
+        "origin": "new_result",
+        "excerpt": "MCMN & 82.9 & 6.6 & 87.4 & 5.6 & 85.1",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "stated",
+        "split_evidence": null,
+        "subset_source": null
+      },
+      {
+        "method": "MCMN w/o Pre-train",
+        "score": 81.0,
+        "reported_score": 81.0,
+        "paper_id": "arxiv:2203.12274",
+        "paper_title": "Pre-training to Match for Unified Low-shot Relation Extraction",
+        "paper_date": "2022-03-23",
+        "claim_id": "arxiv:2203.12274#T2.r2.c1",
+        "origin": "new_result",
+        "excerpt": "MCMN w/o Pre-train & 81.0 & 6.7 & 85.3 & 5.7 & 83.2",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "stated",
+        "split_evidence": null,
+        "subset_source": null
+      },
+      {
+        "method": "Triplet-Para Pre-train",
+        "score": 66.6,
+        "reported_score": 66.6,
+        "paper_id": "arxiv:2203.12274",
+        "paper_title": "Pre-training to Match for Unified Low-shot Relation Extraction",
+        "paper_date": "2022-03-23",
+        "claim_id": "arxiv:2203.12274#T2.r1.c1",
+        "origin": "new_result",
+        "excerpt": "Triplet-Para Pre-train & 66.6 & 8.7 & 74.4 & 7.6 & 70.5",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "stated",
+        "split_evidence": null,
+        "subset_source": null
+      },
+      {
+        "method": "RoBERTa",
+        "score": 15.6,
+        "reported_score": 15.6,
+        "paper_id": "arxiv:2203.12274",
+        "paper_title": "Pre-training to Match for Unified Low-shot Relation Extraction",
+        "paper_date": "2022-03-23",
+        "claim_id": "arxiv:2203.12274#T2.r0.c1",
+        "origin": "unknown",
+        "excerpt": "RoBERTa & 15.6 & 5.1 & 21.4 & 7.3 & 18.5",
+        "needs_review": false,
+        "review_reason": null,
+        "split_source": "stated",
+        "split_evidence": null,
+        "subset_source": null
+      }
+    ],
+    "references": []
+  }
+]

@@ -1067,6 +1067,7 @@
     },
     {
       "id": "charxiv",
+      "unqualified_subset": "Reasoning",
       "name": "CharXiv",
       "aliases": [
         "Charxiv",

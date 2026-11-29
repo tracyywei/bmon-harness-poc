@@ -111,19 +111,20 @@ def number(text: str) -> float | None:
 
 # ── tables ──
 
-TABULAR = {"tabular": 1, "tabular*": 2, "tabularx": 2}
+TABULAR = {"tabular": 1, "tabular*": 2, "tabularx": 2, "longtable": 1, "longtable*": 1}
+SEPARATOR = re.compile(r"\\(?:midrule|hline|specialrule)\b")  # a rule that can end the header
 RULES = re.compile(r"\\(?:toprule|midrule|bottomrule|hline|cmidrule|cline|addlinespace|specialrule)"
                    r"(?:\([^)]*\))?(?:\[[^\]]*\])?(?:\{[^{}]*\})*")
 
 
 def parse_rows(body: str) -> tuple[list[list[str]], list[list[str]], list[str]]:
-    """-> (header rows, body rows, raw body rows). Header = rows before the first \\midrule/\\hline."""
+    """-> (header rows, body rows, raw body rows). Header = rows before the first \\midrule/\\hline/\\specialrule."""
     rows: list[tuple[list[str], str, bool]] = []
     carry: dict[int, list] = {}  # \multirow carry-down: col -> [text, rows left]
     sep = False
     for chunk in split_top(body, "\\\\"):
         chunk = re.sub(r"^\s*\[[^\]]*\]", "", chunk)
-        sep = sep or bool(re.search(r"\\(?:midrule|hline)\b", chunk))
+        sep = sep or bool(SEPARATOR.search(chunk))
         content = RULES.sub(" ", chunk).strip()
         if not content:
             continue
@@ -156,6 +157,25 @@ def parse_rows(body: str) -> tuple[list[list[str]], list[list[str]], list[str]]:
     return [r[0] for r in rows[:cut]], [r[0] for r in rows[cut:]], [r[1] for r in rows[cut:]]
 
 
+LT_PART = re.compile(r"\\end(firsthead|head|foot|lastfoot)\b")
+
+
+def longtable(inner: str) -> tuple[str, str | None, str | None]:
+    """longtable body -> (rows for parse_rows, caption, label). A longtable is not inside a table float, so its
+    \\caption and \\label sit among the rows. Keeps the first-page header (\\endfirsthead, else \\endhead) and drops
+    the repeated header and the footers (\\endfoot, \\endlastfoot), which hold no results."""
+    cap = None
+    if (c := re.search(r"\\caption\*?\s*(?:\[[^\]]*\])?(?=\s*\{)", inner)) and (g := group(inner, c.end())):
+        cap, inner = clean(g[0]), inner[: c.start()] + inner[g[1] :]
+    lab = m.group(1) if (m := re.search(r"\\label\{([^}]+)\}", inner)) else None
+    inner = re.sub(r"\\label\{[^}]*\}", " ", inner)
+    parts, pos = {}, 0
+    for m in LT_PART.finditer(inner):  # each marker ends the part before it
+        parts[m.group(1)], pos = inner[pos : m.start()], m.end()
+    head, body = parts.get("firsthead", parts.get("head", "")), inner[pos:]
+    return (head + "\n\\midrule\n" + body if head.strip() else body), cap, lab
+
+
 # ── document ──
 
 RELATED = re.compile(r"related\s+work|prior\s+work|background|literature", re.I)
@@ -177,18 +197,21 @@ def parse(body: str) -> Doc:
             floats.append((m.start(), e[1], clean(cap), lab.group(1) if lab else None))
 
     tables, last = [], -1
-    for m in re.finditer(r"\\begin\{(tabular\*?|tabularx)\}", body):
+    for m in re.finditer(r"\\begin\{(tabular\*?|tabularx|longtable\*?)\}", body):
         if m.start() < last or not (e := env_end(body, m.end(), m.group(1))):
             continue
         last = e[1]
         a = args(body, m.end(), TABULAR[m.group(1)])
-        header, rows, raw = parse_rows(body[a[1] if a else m.end() : e[0]])
+        inner, cap, lab = body[a[1] if a else m.end() : e[0]], None, None
+        if m.group(1).startswith("longtable"):
+            inner, cap, lab = longtable(inner)
+        header, rows, raw = parse_rows(inner)
         if not rows:
             continue
         fl = next((f for f in floats if f[0] <= m.start() < f[1]), (0, 0, "", None))
         sec = next((t for s, end, t in sections if s <= m.start() < end), "")
-        tables.append(Table(id=f"T{len(tables) + 1}", label=fl[3], caption=fl[2], header=header, rows=rows,
-                            raw_rows=raw, section=sec, in_appendix=m.start() > app))
+        tables.append(Table(id=f"T{len(tables) + 1}", label=lab or fl[3], caption=fl[2] if cap is None else cap,
+                            header=header, rows=rows, raw_rows=raw, section=sec, in_appendix=m.start() > app))
 
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
     return Doc(source=body, related_spans=related, paragraphs=paragraphs, tables=tables)
@@ -256,13 +279,18 @@ def load_dir(root: Path) -> Doc:
 _last_fetch = 0.0
 
 
+def arxiv_wait() -> None:
+    """arXiv asks for <= 1 request / 3 s, across its source downloads and its API."""
+    global _last_fetch
+    time.sleep(max(0.0, 3 - (time.time() - _last_fetch)))
+    _last_fetch = time.time()
+
+
 def fetch_arxiv(arxiv_id: str, cache: Path = Path(".cache/arxiv")) -> Doc:
     """Download and extract arXiv source (untrusted: tarfile 'data' filter blocks path escapes)."""
-    global _last_fetch
     dest = cache / arxiv_id.replace("/", "_")
     if not dest.exists():
-        time.sleep(max(0.0, 3 - (time.time() - _last_fetch)))  # arXiv asks for <= 1 req / 3 s
-        _last_fetch = time.time()
+        arxiv_wait()
         data = httpx.get(f"https://arxiv.org/e-print/{arxiv_id}", follow_redirects=True, timeout=60).raise_for_status().content
         if data[:4] == b"%PDF":
             raise FileNotFoundError("arXiv has only a PDF for this paper")

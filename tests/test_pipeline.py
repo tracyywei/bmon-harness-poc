@@ -212,7 +212,7 @@ def _rec(b, table, method, score, origin=Origin.RERUN, split=None, subset="Reaso
     from bmon.stages import ranking_key
     cl = Claim(method=method, backbone=None, agent_type=AgentType.STANDALONE_MODEL, setting=None, version=None,
                split=split, subset=subset, metric="Accuracy", score=score, table_id=table, row=0, col=0,
-               row_label=method, column_header=subset)
+               row_label=method, column_header=subset or "Acc")
     return Record(claim_id=f"{paper}#{table}.{method}.{subset}", paper_id=paper, paper_title="P", paper_date="2026-01-01",
                   claim=cl, key=ranking_key(b, None, split, subset, "Accuracy", None, "standalone_model", method),
                   origin=origin, status=Status.ACCEPTED)
@@ -257,16 +257,51 @@ def test_split_inference_needs_agreement_and_precision():
 
 
 def test_default_split_assumed():
+    from bmon.schemas import Term
     from bmon.stages import rank
-    b = _split_bench(default_split="validation")
-    boards = rank(b, [_rec(b, "T1", "Ours", 60.0)])
-    assert _row(boards, "Ours", "validation")["split_source"] == "assumed"
-    unset = rank(_split_bench(), [_rec(b, "T1", "Ours", 60.0)])
-    assert _row(unset, "Ours", None)["split_source"] is None
+    b = _split_bench()
+    # unstated and no anchor -> the test split is assumed
+    assert _row(rank(b, [_rec(b, "T1", "Ours", 60.0)]), "Ours", "test")["split_source"] == "assumed"
+    # an anchor beats the assumption
+    anchored = rank(b, [_rec(b, "T1", "GPT-4o", 47.1, origin=Origin.COPIED), _rec(b, "T1", "Ours", 60.0)])
+    assert _row(anchored, "Ours", "validation")["split_source"] == "inferred"
+    # the registry can name another default
+    v = _split_bench(default_split="validation")
+    assert _row(rank(v, [_rec(v, "T1", "Ours", 60.0)]), "Ours", "validation")["split_source"] == "assumed"
+    # no test split (e.g. FLEX's Zero-shot / Few-shot) -> nothing to assume, the row stays unstated
+    shots = _split_bench(splits=[Term(name="Zero-shot"), Term(name="Few-shot")])
+    assert _row(rank(shots, [_rec(shots, "T1", "Ours", 60.0)]), "Ours", None)["split_source"] is None
+    assert Benchmark.model_validate({**b.model_dump(), "splits": ["val", {"name": "Test", "aliases": ["test set"]}]}
+                                    ).assumed_split == "Test"
     single = next(r for bd in run()["leaderboards"] for r in bd["rows"] if r["method"] == "FooRetriever")
     assert single["split_source"] == "only_split"
     with pytest.raises(ValueError, match="default_split"):
         _split_bench().model_validate({**_split_bench().model_dump(), "default_split": "dev"})
+
+
+def test_no_registry_splits_assumes_test():
+    from bmon.stages import rank
+    # CulturalBench lists no splits: unstated claims and unstated registry baselines both go to "test", together,
+    # and a paper that does say "Test" lands on the same board
+    b = _split_bench(splits=[], baselines=[Baseline(method="GPT-4o", score=50.2, metric="Accuracy",
+                                                    subset="Reasoning", agent_type="standalone_model")])
+    boards = rank(b, [_rec(b, "T1", "Ours", 60.0), _rec(b, "T2", "Theirs", 55.0, split="Test", paper="arxiv:q")])
+    assert {bd["key"]["split"] for bd in boards} == {"test"}
+    assert [len(bd["rows"]) for bd in boards] == [3]
+    assert _row(boards, "GPT-4o", "test")["split_source"] == "assumed"
+    assert _row(boards, "Ours", "test")["split_source"] == "assumed"
+    assert _row(boards, "Theirs", "test")["split_source"] == "stated"
+
+
+def test_unstated_subset_is_overall():
+    # only on a benchmark that has an overall (here: a baseline recorded with no subset, i.e. a computed overall);
+    # without one, see test_no_overall_means_default_category
+    from bmon.stages import rank
+    b = _split_bench()
+    b = b.model_copy(update={"baselines": b.baselines + [Baseline(method="GPT-4o", score=48.0, metric="Accuracy",
+                                                                   split="test", agent_type="standalone_model")]})
+    boards = rank(b, [_rec(b, "T1", "Ours", 60.0, subset=None)])
+    assert next(bd for bd in boards if any(r["method"] == "Ours" for r in bd["rows"]))["key"]["subset"] == "overall"
 
 
 def test_subset_tree_and_pass_through():
@@ -280,3 +315,163 @@ def test_subset_tree_and_pass_through():
     with pytest.raises(ValueError, match="unknown parent"):
         _split_bench().model_validate({**_split_bench().model_dump(),
                                        "subsets": [{"name": "T", "values": [{"name": "A", "parent": "Z"}]}]})
+
+
+# ── parser: longtable, \specialrule ──
+
+LONGTABLE = r"""
+\section{Results}
+\begin{longtable}[c]{lcc}
+\caption{Results on CharXiv \cite{charxiv}.}\label{tab:long} \\
+\toprule
+Model & Reasoning & Descriptive \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{Table \thetable{} -- continued} \\
+Model & Reasoning & Descriptive \\
+\midrule
+\endhead
+\midrule \multicolumn{3}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+GPT-4o & 47.1 & 84.5 \\
+FooVLM & 50.2 & 85.0 \\
+\end{longtable}
+"""
+
+
+def test_longtable():
+    from bmon.latex import parse
+    (t,) = parse(LONGTABLE).tables
+    assert t.label == "tab:long" and t.caption.startswith("Results on CharXiv")
+    assert t.header == [["Model", "Reasoning", "Descriptive"]]  # first-page header only
+    assert t.rows == [["GPT-4o", "47.1", "84.5"], ["FooVLM", "50.2", "85.0"]]  # no repeated header or footers
+
+
+def test_specialrule_ends_header():
+    from bmon.latex import parse_rows
+    header, rows, _ = parse_rows(r"""\specialrule{.1em}{.05em}{.05em}
+        Model & Avg \\ \specialrule{.05em}{.05em}{.05em}
+        A & 1.0 \\ B & 2.0 \\ \specialrule{.1em}{.05em}{.05em}""")
+    assert header == [["Model", "Avg"]] and rows == [["A", "1.0"], ["B", "2.0"]]
+    # all-text body rows: without the rule as a separator they would not be split from the header correctly
+    header, rows, _ = parse_rows(r"Group & Model \\ Sub & Name \\ \specialrule{1pt}{0pt}{0pt} x & y \\")
+    assert header == [["Group", "Model"], ["Sub", "Name"]] and rows == [["x", "y"]]
+
+
+# ── selection: table check; web discovery ──
+
+def test_select_needs_a_table_naming_the_benchmark():
+    from bmon.latex import parse
+    from bmon.stages import select
+    other = Benchmark(id="charxiv", name="CharXiv", arxiv_id="2406.18521", metrics=[Metric(name="Accuracy")])
+    named = Paper(paper_id="arxiv:1", title="a", date="2026-02-01", arxiv_id="1")
+    unnamed = Paper(paper_id="arxiv:2", title="b", date="2026-01-01", arxiv_id="2")
+    docs = {"1": parse(LONGTABLE), "2": parse(r"We cite CharXiv in passing. \begin{tabular}{lc} M & MMMU \\ \midrule A & 1 \\ \end{tabular}")}
+    kept, got, seen, log = select(other, [unnamed, named], fake_judge, lambda p: docs[p.arxiv_id], max_papers=5)
+    assert [p.paper_id for p in kept] == ["arxiv:1"] and set(got) == {"arxiv:1"}
+    assert seen == ["arxiv:1", "arxiv:2"]
+    assert any("drop arxiv:2 (no table mentions CharXiv)" in x for x in log)
+    kept, _, seen, _ = select(other, [unnamed, named], fake_judge, lambda p: docs[p.arxiv_id], max_papers=1)
+    assert len(kept) == 1 and seen == ["arxiv:1"]  # stops once max_papers pass; the rest stay unseen
+
+
+def test_web_discover(monkeypatch):
+    from bmon import stages
+    from bmon.schemas import WebHit, WebHits
+    calls = []
+
+    def fake_arxiv(params):
+        calls.append(params)
+        if "id_list" in params:
+            return [Paper(paper_id=f"arxiv:{i}", arxiv_id=i, title=f"P{i}") for i in params["id_list"].split(",")]
+        return [Paper(paper_id="arxiv:2501.00003", arxiv_id="2501.00003", title="A Title, Exactly"),
+                Paper(paper_id="arxiv:2501.00009", arxiv_id="2501.00009", title="A Title Exactly, v2")]
+
+    monkeypatch.setattr(stages, "arxiv_entries", fake_arxiv)
+    search = lambda system, user, schema: WebHits(papers=[
+        WebHit(title="x", url="https://arxiv.org/abs/2501.00001v2"),
+        WebHit(title="y", url="https://huggingface.co/papers/2501.00002"),
+        WebHit(title="defining", url="https://arxiv.org/pdf/2407.12883"),
+        WebHit(title="a title exactly", url="https://openreview.net/forum?id=abc"),
+    ])
+    got = stages.web_discover(BENCH, {"arxiv:2501.00002"}, search, queries=["q1", "q2"])
+    assert [p.paper_id for p in got] == ["arxiv:2501.00001", "arxiv:2501.00003"]  # dedup, exclude, title match
+    assert sum("id_list" in c for c in calls) == 1
+
+
+def test_merge_keeps_first_copy():
+    from bmon.stages import merge
+    a = Paper(paper_id="arxiv:1", title="s2", contexts=["ctx"])
+    assert merge([a], [Paper(paper_id="arxiv:1", title="web"), Paper(paper_id="arxiv:2", title="w")]) == \
+        [a, Paper(paper_id="arxiv:2", title="w")]
+
+
+def test_extract_retries_tables_one_at_a_time_when_output_is_cut_off():
+    from bmon.stages import extract
+    doc = load_dir(FIXTURE)
+    calls = []
+
+    def extractor(system, user, schema):
+        n = len(re.findall(r"^### T\d+", user, re.M))
+        calls.append(n)
+        if n > 1 or "### T2" in user:  # the batch overflows; alone, T2 still does
+            return Claims.model_validate_json('{"claims": [{"method": "x"')
+        return Claims(claims=[CLAIMS[0]])
+
+    log = []
+    recs = extract(BENCH, PAPER, doc, extractor, log)
+    assert calls == [3, 1, 1, 1]  # the 3-table batch fails, then T1, T2, T3 alone
+    assert [r.claim_id for r in recs] == ["arxiv:demo#T1.r0.c3"]
+    assert len(log) == 1 and "T2: skipped" in log[0]
+
+
+def test_triage_is_opt_in():
+    from bmon.latex import parse
+    from bmon.schemas import Triage
+    from bmon.stages import select
+    cx = Benchmark(id="charxiv", name="CharXiv", arxiv_id="2406.18521", metrics=[Metric(name="Accuracy")])
+    p = Paper(paper_id="arxiv:1", title="abstract never names it", date="2026-02-01", arxiv_id="1")
+    calls = []
+
+    def judge(system, user, schema):
+        calls.append(schema)
+        return TriageBatch(decisions=[Triage(index=0, keep=False, reason="no sign of CharXiv")])
+
+    kept, _, _, _ = select(cx, [p], judge, lambda _: parse(LONGTABLE), max_papers=5)
+    assert kept == [p] and calls == []  # default: the results table decides, the LLM is not asked
+    kept, _, _, log = select(cx, [p], judge, lambda _: parse(LONGTABLE), max_papers=5, triage=True)
+    assert kept == [] and "triage: drop arxiv:1 (no sign of CharXiv)" in log  # v1 log format, read by analysis/
+
+
+def test_no_overall_means_default_category():
+    from bmon.stages import has_overall, infer_splits, rank, ranking_key
+    b = _split_bench(unqualified_subset="Reasoning")  # baselines are all Reasoning: no overall in the paper
+    assert not has_overall(b) and has_overall(BENCH)  # BENCH's BM25 baseline has no subset = a computed overall
+
+    def bare(bench, method, score, header, subset=None, split="test"):
+        r = _rec(bench, "T1", method, score, split=split, subset=subset)
+        r.claim = r.claim.model_copy(update={"column_header": header, "subset": subset})
+        r.key = ranking_key(bench, None, split, subset or "overall", "Accuracy", None, "standalone_model", method)
+        return r
+
+    recs = [bare(b, "Ours", 60.0, "CharXiv"), bare(b, "Mine", 55.0, "CharXiv", subset="overall"),
+            bare(b, "Avg", 50.0, "Avg.", subset="overall")]  # a paper's own average goes to Reasoning too
+    boards = rank(b, recs)
+    assert not any(bd["key"]["subset"] == "overall" for bd in boards)
+    by = {r["method"]: (bd["key"]["subset"], r["subset_source"]) for bd in boards for r in bd["rows"] if r["origin"] != "registry"}
+    assert by == {m: ("Reasoning", "assumed") for m in ("Ours", "Mine", "Avg")}
+    # no overall and no default category: such claims are not ranked at all
+    plain = _split_bench()
+    assert not [r for bd in rank(plain, [bare(plain, "Ours", 60.0, "CharXiv")]) for r in bd["rows"] if r["method"] == "Ours"]
+    # a benchmark whose paper computes an overall keeps it, whatever unqualified_subset says
+    withov = b.model_copy(update={"baselines": b.baselines + [Baseline(method="GPT-4o", score=48.0, metric="Accuracy",
+                                                                       split="test", agent_type="standalone_model")]})
+    assert {bd["key"]["subset"] for bd in rank(withov, [bare(withov, "Ours", 60.0, "CharXiv")]) for r in bd["rows"]
+            if r["method"] == "Ours"} == {"overall"}
+    # a bare GPT-4o re-run anchors the split against the Reasoning baselines
+    anchor = bare(b, "GPT-4o", 47.1, "CharXiv", split=None)
+    assert infer_splits(b, [anchor])[("arxiv:p", "T1")][0] == "validation"
+    with pytest.raises(ValueError, match="unqualified_subset"):
+        _split_bench().model_validate({**_split_bench().model_dump(), "unqualified_subset": "Nope"})

@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .venv
-.venv 2
 data/gold/
 scripts/
+out/v1
+analysis/

@@ -1,0 +1,29 @@
+discover: 31 new candidate papers
+select: skipped 5 papers without arXiv id (no LaTeX)
+select: drop arxiv:2610.02622 (no table mentions CulturalBench)
+select: drop arxiv:2609.28990 (no table mentions CulturalBench)
+select: drop arxiv:2609.25298 (no table mentions CulturalBench)
+select: drop arxiv:2609.06831 (no table mentions CulturalBench)
+select: drop arxiv:2609.16006 (no table mentions CulturalBench)
+select: drop arxiv:2607.19243 (no table mentions CulturalBench)
+select: drop arxiv:2607.08034 (no table mentions CulturalBench)
+select: drop arxiv:2606.07877 (no table mentions CulturalBench)
+select: drop arxiv:2605.25360 (no table mentions CulturalBench)
+select: drop arxiv:2605.19190 (no table mentions CulturalBench)
+select: drop arxiv:2605.10310 (no table mentions CulturalBench)
+fetch arxiv:2604.13069: FileNotFoundError: arXiv has only a PDF for this paper
+select: drop arxiv:2603.12117 (no table mentions CulturalBench)
+select: drop arxiv:2601.21257 (no table mentions CulturalBench)
+select: drop arxiv:2601.15337 (no table mentions CulturalBench)
+select: drop arxiv:2511.21322 (no table mentions CulturalBench)
+select: drop arxiv:2511.05681 (no table mentions CulturalBench)
+fetch arxiv:2510.14014: FileNotFoundError: arXiv has only a PDF for this paper
+select: drop arxiv:2510.11178 (no table mentions CulturalBench)
+select: drop arxiv:2508.07069 (no table mentions CulturalBench)
+select: kept 6: arxiv:2610.17456, arxiv:2610.11585, arxiv:2609.39076, arxiv:2602.01161, arxiv:2510.19733, arxiv:2510.08608
+extract arxiv:2610.17456: 6 claims
+extract arxiv:2610.11585: 4 claims
+extract arxiv:2609.39076: 35 claims
+extract arxiv:2602.01161: 0 claims
+extract arxiv:2510.19733: 116 claims
+extract arxiv:2510.08608: 0 claims
