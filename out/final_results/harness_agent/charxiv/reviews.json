@@ -1,0 +1,122 @@
+{
+  "arxiv:2611.02026#T5.r0.c5": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T5 is the SFT table for Qwen3.6-35B-A3B, so the \"Base\" row is the unfine-tuned checkpoint. Its CharXiv column scores 74.70, and the appendix says that column is the CharXiv reasoning task. Other papers report different Qwen3.6-35B-A3B scores on the board (78.0 and 75.0 thinking), probably because their prompting or thinking mode differs.",
+    "at": "2026-12-06T06:55:52Z",
+    "method": "Qwen3.6-35B-A3B"
+  },
+  "arxiv:2611.12426#T6.r12.c3": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T6 r12 c3 gives Qwen2.5-VL-7B \"73.9/42.5\" under CharXiv (DQ/RQ), so 73.9 is the Descriptive score. The 65.0 from the other paper is probably a different evaluation setup (prompt or eval protocol), not a contradiction, so both can stay.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.12426#T6.r12.c3.p1": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T6 row 12 lists Qwen2.5-VL-7B at 73.9/42.5 under CharXiv (DQ/RQ), so 42.5 is the Reasoning score. The other paper's 37.7 probably comes from a different evaluation setup, such as its own re-run or prompt. The two scores can both stand.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.12426#T6.r3.c3": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T6 row 3 lists InternVL3-8B at 73.6/37.6 under CharXiv (DQ/RQ), so 73.6 is the Descriptive score. The 66.7 from the other paper is probably a different evaluation setup (its own run or prompt), so both can stand.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.12426#T6.r3.c3.p1": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T6 row 3 lists InternVL3-8B with CharXiv (DQ/RQ) of 73.6/37.6, so 37.6 is the Reasoning score. It matches the figure InternVL3 reported itself. The other board scores (44.6 and 34.6) probably come from different evaluation setups or re-runs in those papers.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.12426#T6.r4.c3": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T6 row 4 gives CharXiv (DQ/RQ) = 72.2/44.4 for InternVL3.5-8B, so 72.2 is the Descriptive score. The other paper's 70.6 is probably a different evaluation run, such as another prompt or evaluation setup. Both can stay on the board.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.12426#T6.r4.c3.p1": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T6 row 4 lists InternVL3.5-8B with CharXiv (DQ/RQ) = 72.2/44.4, so 44.4 is the Reasoning score. The other paper's 40.5 probably comes from a different evaluation setup, such as its own run or prompt. I accept both and do not reject either.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.22837#T1.r1.c3": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T1 row 1, column CharXiv-D reports 65.0 for Qwen2.5-VL-7B, which is the Descriptive subset. The conflicting 73.9 comes from a different paper (dNaViT) that probably used a different evaluation setup, such as prompt or resolution. Both scores can stand.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.22837#T1.r1.c4": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T1 row 'Qwen2.5-VL-7B', column CharXiv-R, prints 37.7, so the cell matches the claim. The 42.5 from the other paper (dNaViT) is probably a different evaluation setup, such as prompt or decoding. Both scores can stay on the board.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.22837#T1.r5.c3": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T1 r5 c3 (CharXiv-D) gives 66.7 for InternVL3-8B, so the cell matches. The other paper's 73.6 comes from a different evaluation setup, and this paper re-ran all baselines itself. Both scores can stay on the board.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.22837#T1.r5.c4": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T1 row 5 under CharXiv-R prints 34.6 for InternVL3-8B, which is a reasoning accuracy score. The other board scores (44.6 and 37.6) come from different papers, which likely used different evaluation setups. This paper's own number is supported, so it doesn't conflict in a way that calls for rejection.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.22837#T1.r6.c3": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T1 r6 c3 (CharXiv-D) reports 70.6 for InternVL3.5-8B, so it is a Descriptive accuracy score. The other paper's 72.2 is probably from a different evaluation setup, such as prompt or decoding. Both can stand, since the papers ran their own evaluations.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.22837#T1.r6.c4": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T1 row 'InternVL3.5-8B' reports 40.5 under CharXiv-R, which is the Reasoning subset. The 44.4 from the dNaViT paper likely comes from a different evaluation setup, such as the official number or another prompt or harness. Both scores can stand.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.24578#T20.r4.c3": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T20 r4 c3 shows the unedited Qwen3.5-9B at 69.8 on CharXiv. The caption says accuracy (%) and a three-run mean on the paper's own 128-question sample. The 73.0 and 66.3 rows come from other papers with different prompts, thinking settings and question samples, so all three can be right. The paper doesn't say which CharXiv subset it uses, so this is a default placement under Reasoning.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.26409#T6.r17.c3": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T6 row 'CharXiv RQ', column Qwen3.5-9B shows 73.0. CharXiv RQ is the reasoning subset, and the baseline was evaluated as-is. The other board scores (69.8 and 66.3) come from different papers, probably with different eval prompts or thinking modes, so keep all three.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.27365#T1.r14.c6": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T1 row 'CharXiv', column 'InternVL3 8B' is 44.60. The paper doesn't say which CharXiv subset it reports, so it falls under the default Reasoning. It looks like the authors' own evaluation, because it differs from the 37.6 and 34.6 reported elsewhere. It is also well below InternVL3-8B's overall score of roughly 55. The conflict is probably a difference in evaluation setup or prompt, so the other scores can stay on the board.",
+    "at": "2026-12-06T06:55:52Z"
+  },
+  "arxiv:2611.32463#T3.r5.c1": {
+    "decision": "accept",
+    "by": "agent",
+    "model": "anthropic/claude-sonnet-5.5",
+    "note": "T3 row CharXiv-RQ, column Base, shows 66.30, and the setup names the base as Qwen3.5-9B. The other papers report 73.0 and 69.8 for the same model, probably because of different inference settings such as thinking mode or the harness. This paper's score comes from its own evaluation, so it can sit alongside them.",
+    "at": "2026-12-06T06:55:52Z"
+  }
+}

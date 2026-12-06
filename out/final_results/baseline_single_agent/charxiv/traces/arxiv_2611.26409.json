@@ -1,0 +1,402 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: WeMM-Video: Pushing the Frontiers of Open-Source Omni-Modal Video Understanding\nThe LaTeX source has 1578 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01QBMKASYMNB8WZhGPTi5XLP",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01QBMKASYMNB8WZhGPTi5XLP",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01QBMKASYMNB8WZhGPTi5XLP",
+  "content": "2 matching lines\n1378: \n1379: Table \\ref{tab:img_res} presents the evaluation results on static image benchmarks across seven core dimensions: STEM and puzzle reasoning, general VQA, text and document understanding, spatial understanding, multi-image understanding, object counting, and multimodal instruction following. The evaluation suite encompasses 28 established benchmarks, including MMMU \\cite{yue2024mmmu}, MMMU-Pro \\cite{yue2025mmmu}, MathVision \\cite{wang2024measuring}, MathVista \\cite{lu2024mathvista}, DynaMath \\cite{zou2025dynamath}, ZEROBench \\cite{roberts2025zerobench}, ZEROBench\\_sub \\cite{roberts2025zerobench}, VisualPuzzles \\cite{song2025visualpuzzles}, RealWorldQA \\cite{realworldqa}, MMStar \\cite{chen2024we}, MMBench$_{\\text{EN-DEV-v1.1}}$ \\cite{liu2024mmbench}, MMBench$_{\\text{CN-DEV-v1.1}}$ \\cite{liu2024mmbench}, SimpleVQA \\cite{cheng2025simplevqa}, WorldVQA \\cite{zhou2026worldvqa}, CharXiv RQ \\cite{wang2024charxiv}, CC-OCR \\cite{yang2025cc}, AI2D\\_TEST \\cite{kembhavi2016diagram}, MMLongBench-Doc \\cite{ma2024mmlongbench}, OCRBench \\cite{liu2024ocrbench}, DocVQA \\cite{mathew2021docvqa}, ERQA \\cite{team2025gemini}, CountBench \\cite{paiss2023teaching}, RefCOCO (avg) \\cite{yu2016modeling}, EmbSpatialBench \\cite{du2024embspatial},\n1380: \n--\n1418: \\midrule\n1419: CharXiv RQ & 64.4 & {\\bfseries 78.0} & 73.0 & 62.0 & 70.3 & 73.6 & 75.7 \\\\\n1420: CC-OCR & 80.8 & 81.9 & 79.3 & 79.8 & 82.9 & {\\bfseries 84.7} & 84.2 \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01SKurBxXiewaV21RRBERMs4",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 1383, \"end\": 1418}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01SKurBxXiewaV21RRBERMs4",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 1383,
+     "end": 1418
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01SKurBxXiewaV21RRBERMs4",
+  "content": "1383: \n1384: \\begin{table}[!htbp]\n1385: \\centering\n1386: \\caption{Evaluation results of the WeMM-Video family and baselines on image understanding benchmarks. Best results are in bold.}\n1387: \\label{tab:img_res}\n1388: \\resizebox{\\columnwidth}{!}{\n1389: \\begin{tabular}{lccccccc}\n1390: \\toprule\n1391: \\multirow{2}{*}{\\textbf{Benchmark}} & \\textbf{Qwen3.5-Omni-} & \\textbf{Qwen3.6-} &\n1392: \\textbf{Qwen3.5-} & \\multicolumn{4}{c}{\\textbf{WeMM-Video-}} \\\\\n1393: & \\textbf{Flash} & \\textbf{35B-A3B} & \\textbf{9B} & \\textbf{2B (Thinking)} & \\textbf{4B (Thinking)} & \\textbf{9B (Thinking)} & \\textbf{35B-A3B (Thinking)} \\\\\n1394: \\midrule\n1395: \\multicolumn{8}{c}{\\textit{STEM/Puzzle}} \\\\\n1396: \\midrule\n1397: MMMU & 76.9 & {\\bfseries 81.7} & 78.4 & 61.2 & 78.4 & 78.9 & 81.1 \\\\\n1398: MMMU-Pro & 68.2 & {\\bfseries 75.3} & 70.1 & 49.4 & 64.7 & 69.4 & 72.9 \\\\\n1399: MathVision & 65.4 & {\\bfseries 80.4} & 78.9 & 49.2 & 73.3 & 76.0 & 79.6 \\\\\n1400: MathVista (mini) & 82.9 & 86.4 & 85.7 & 78.8 & 85.2 & 86.1 & {\\bfseries 86.6} \\\\\n1401: DynaMath & 79.3 & 82.8 & {\\bfseries 83.6} & 73.4 & 81.8 & 82.2 & 81.5 \\\\\n1402: ZEROBench & 1.0 & {\\bfseries 5.6} & 3.0 & 0.4 & 0.8 & 2.0 & 3.8 \\\\\n1403: ZEROBench\\_sub & 26.0 & {\\bfseries 34.4} & 31.1 & 21.0 & 25.8 & 30.5 & 34.1 \\\\\n1404: VisualPuzzles & 44.9 & 58.1 & 55.1 & 39.6 & 53.4 & 56.8 & {\\bfseries 60.1} \\\\\n1405: \n1406: \\midrule\n1407: \\multicolumn{8}{c}{\\textit{General VQA}} \\\\\n1408: \\midrule\n1409: RealWorldQA & 77.5 & {\\bfseries 85.3} & 80.3 & 73.6 & 80.1 & 80.3 & 83.4 \\\\\n1410: MMStar & 75.7 & {\\bfseries 80.7} & 79.7 & 71.8 & 76.4 & 77.9 & 79.8 \\\\\n1411: $\\text{MMBench}_\\text{EN-DEV-v1.1}$ & 88.8 & {\\bfseries 92.8} & 90.1 & 83.1 & 88.9 & 89.9 & 90.9 \\\\\n1412: $\\text{MMBench}_\\text{CN-DEV-v1.1}$ & 81.7 & 88.9 & 86.7 & 80.1 & 88.2 & 88.9 & {\\bfseries 89.2} \\\\\n1413: SimpleVQA & 54.4 & 58.9 & 51.2 & 45.9 & 51.9 & 55.4 & {\\bfseries 62.0} \\\\\n1414: WorldVQA & 13.6 & 19.9 & 15.7 & 14.1 & 20.3 & 23.6 & {\\bfseries 28.6} \\\\\n1415: \n1416: \\midrule\n1417: \\multicolumn{8}{c}{\\textit{Text/Doc}} \\\\\n1418: \\midrule"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01DRg1nRkNz1RaaSS2Q7zgD5",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"official(ly)? report|reproduc|re-?evaluat|our own evaluation\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS3QUKEAgUGAI4AUIIdGhpbmtpbmcSDCrnnv9NmrmYsvnXmhoM9o1EFQI3pSz+88rEIjBDPKmoGFCdDliWbWVnDXalhbcSxNkcXH8PFnKN+vNxLdCtrF/lStLlUGpTeXnQjEsq+gSdL/EeGir3+EdVR36uRnavFOJaqPaPd9uiXNtKZzatHlgkbGLKKPmOYb/1q57zJQhp74xr9u7MU7oAvjTioJ97lzDuC6KBGuerhmEixgOkSQ2u0iJSy8jPK/Mah6I3cKOp1RN1XBJGlZh6TgrHxaL5SXwlbgVbHuN2ISHTyI6nEXH4ImRzDFz4+6nzBCsb8R1e43+qo4HZ6IzGVtcCo22xCTQRtXUXYWPxaUN6BwFjQLOpowGCwi4QE2rdbrhFhzd9i/NWCp8wxlmQM7n4MAr+xSVW9/qyc6yyKLu1Uc8mWtNDUX3cenXzvPEM0EfCJpVEQccCDUgl7bqRtvdUIdSVzkCpZbbVrqyVXOFokyN0Pfg7UWrtiB6Yt75WDZt9X1g+rr5z487G4XssY5CuVp3Luit88h3IqKY3HH6fHIe07PqDlbf8g3y8VbBKrUM2Sd91jdGAWvCwdOWy3GAd3IfS4m4HSU4B2IECuY6jTWqbMeDPsEbNHWvjtRa99aFoBIwgNQDye3shkB8V42LwpuDBlLjiX0c9mORVs/KD+Q7FHaajh70KHE9pZEufmhSpdBzjeNN9W6fJovjbgeeOQnByiFw6qBogWVcK1KvVJtt2G5V4MJUiaMxcKzBUFkup0MOzQd/R1Pk+YX6CGVYAmywOVhipiLbDBD4/FkbxrlTKMkbonX3RDzgsOiUhCWYNejvi+tnlBVzx9CZEaygbfo0QQdIVjIQeinjCnB8CjnE4/pX2+T/rl2/94DC5lqpUbTCXZvUxgLAWla0ZjyCIgQxwmSMkFKGNGmOvQei/bsglWLbYs8jQNzzwGHzabQ3E7qdJGEXGGM4dzHvQGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01DRg1nRkNz1RaaSS2Q7zgD5",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "official(ly)? report|reproduc|re-?evaluat|our own evaluation"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01DRg1nRkNz1RaaSS2Q7zgD5",
+  "content": "7 matching lines\n603: Evaluated across more than 120 benchmarks, WeMM-Video demonstrates superior performance in omni-modal video understanding and reasoning, while maintaining highly competitive capabilities across general audio, silent video, image, and text tasks. Specifically, in omni-modal video evaluations, our flagship WeMM-Video-35B-A3B establishes a new open-source state of the art, substantially outperforming proprietary models such as Qwen3.5-Omni-Flash and Seed2.0-Mini-0428 while narrowing the gap with the strong Gemini-3.0-Flash, and our compact WeMM-Video-9B surpasses the larger open-source Qwen3-Omni-30B-A3B-Instruct. We publicly release the WeMM-Video family along with our evaluation and reproduction pipeline to foster further research and development in the open-source community.\n684: Recognizing that standardized evaluation and transparent reproducibility are vital for the open-source community, we release our evaluation and reproduction pipeline alongside the model weights. \n897: For existing models, we report official results where available and our own evaluations otherwise.\n993: For existing models, we report official results where available and our own evaluations otherwise.\n1110: For existing models, we report official results where available and our own evaluations otherwise.\n1225: For existing models, we report official results where available and our own evaluations otherwise.\n1570: In this report, we present WeMM-Video, a family of Chinese-English bilingual omni-modal foundation models spanning 2B, 4B, 9B, and 35B-A3B parameter scales. Centered on omni-modal video understanding and reasoning, WeMM-Video unifies text, image, audio, and video processing within a hybrid-thinking paradigm through progressive three-stage pre-training and a multi-stage post-training pipeline comprising multi-teacher OPD, anti-repetition MrDPO, and specialist RL. Comprehensive evaluations demonstrate that our flagship WeMM-Video-35B-A3B establishes a new open-source state of the art in omni-modal video understanding and rivals leading proprietary models, while our lightweight variants exhibit strong cross-scale efficiency. Beyond joint audio-visual comprehension, the WeMM-Video family also delivers leading performance across audio, silent video, image, and text modalities. We publicly release the model weights along with the complete evaluation and reproduction pipeline, and we hope WeMM-Video will serve as a solid foundation for future research and real-world omni-modal applications."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01G5CXQYAk2mFHWTVyoR5DSz",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reason\": \"Table 'tab:img_res' prints CharXiv RQ (reasoning) accuracy for the WeMM-Video models and baselines.\", \"results\": [{\"method\": \"Qwen3.5-Omni-Flash\", \"backbone\": \"Qwen3.5-Omni-Flash\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 64.4, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 78.0, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"Qwen3.5-9B\", \"backbone\": \"Qwen3.5-9B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 73.0, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"WeMM-Video-2B (Thinking)\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": \"Thinking\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 62.0, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Video-4B (Thinking)\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": \"Thinking\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 70.3, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Video-9B (Thinking)\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": \"Thinking\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 73.6, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Video-35B-A3B (Thinking)\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": \"Thinking\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 75.7, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQStgYKEAgUGAI4AUIIdGhpbmtpbmcSDHuuaanectm2D5GDehoMoiN3gSYz6f9XAy/kIjCmZ7J3QKBzivVjH70mftQSTt7XqJ1F4m5iWu8PJF7QPXm/cAdSUr3jyGgna9qAh2gq0wVCg2RPOTmKbhqEKJrt3bT4Dac7Vv4yy4RyLMqOl1blQAer6nXOyudVBxP+N3LiNCiMxyaiVLTSSkggZ9korrcjMInRWEegB4NhD3TQrbKwzvADnD3Vroqzr7YpjDhtUXhsgGJLA8DOabVWHxmYHyvdy8hPuxtop1/4SUQMYAJhMauJ4kspQNCDsehlvcxNtcrjAachQbjGsk4VAVtiMTFaoPxSFiEotA2bfadXaxxSnqTVNPd7wml5zuKzXF4sWlXNdIGwK49QXHaMSicdvzX6zRkliHekMA2AxQLOlaBDkox0HOLNwvU6QtfUdPmMjYckgLd8oMIUB76EnA5OHdoz65+gUzzzTWRkwGEh/MDvq/vqrA4Mpfgl1ohcLzlNLzSdTR9Fwj9A4X1XMViTmh4nLNbJplWPGWNs0yJiIT6C2r7aqGJJ/t/svHYCGLqIV3t8vIIkeQGMauQtit1W+2B95OYaemdyUyKKEqag6Y+1gggFVxLMj0z8u9aLiVBeAK2RW237JFFF/2fIgPST9Y6XBr+oQWKU3E7kwU5z+LDQR8qtefI6DWd2s6If/ShPIrLgMbpZ8Jg5dGCMllG2R3gKwExrICrdI9xi8LcVaKeOGw4yjNbH2xv9NtYX/u2TF+Zys7I5xnvQmcwZMLVu1zsU7VQVhKwR/rXV0YI/Wr7k4IyKNAqn1QMjtODlx6e4z0omxMxtlebId4j3fWsvcK59WQdVezRtgmT8tyr3kQKcrcFSf89Cl1x/oInmyUddvAv21ZJCkg7KapMuXgaV2o8VPUv/ZQh6GcaGYIiqGQ7vwNmQq5Ub7nwYaPVbKSeH/fAmrkxIc99eEGFC2lRikJJEFXr8SCenM73fT1Fz7dcSKU942/+rdkj/kWdV8veM42M8N1Djpi3oufAPworqNQaI6MSFXY13FY3Gq09lN8QpgMXUkr+xvTB+Q4SAlJYUv+EvApgYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01G5CXQYAk2mFHWTVyoR5DSz",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reason": "Table 'tab:img_res' prints CharXiv RQ (reasoning) accuracy for the WeMM-Video models and baselines.",
+     "results": [
+      {
+       "method": "Qwen3.5-Omni-Flash",
+       "backbone": "Qwen3.5-Omni-Flash",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 64.4,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 78.0,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.5-9B",
+       "backbone": "Qwen3.5-9B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 73.0,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Video-2B (Thinking)",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": "Thinking",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 62.0,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Video-4B (Thinking)",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": "Thinking",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 70.3,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Video-9B (Thinking)",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": "Thinking",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 73.6,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Video-35B-A3B (Thinking)",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": "Thinking",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 75.7,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01G5CXQYAk2mFHWTVyoR5DSz",
+  "content": "submit rejected, fix and call submit again:\n1 validation error for Answer\nreports_results\n  Field required [type=missing, input_value={'reason': \"Table 'tab:im...lt', 'protocol': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01SSkQFh7C5QkSmiMtv8M3vs",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Table 'tab:img_res' prints CharXiv RQ (reasoning) accuracy for the WeMM-Video models and baselines.\", \"results\": [{\"method\": \"Qwen3.5-Omni-Flash\", \"backbone\": \"Qwen3.5-Omni-Flash\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 64.4, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 78.0, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"Qwen3.5-9B\", \"backbone\": \"Qwen3.5-9B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 73.0, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"WeMM-Video-2B (Thinking)\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": \"Thinking\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 62.0, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Video-4B (Thinking)\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": \"Thinking\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 70.3, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Video-9B (Thinking)\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": \"Thinking\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 73.6, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Video-35B-A3B (Thinking)\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": \"Thinking\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 75.7, \"location\": \"Table 1 (image benchmarks)\", \"latex_label\": \"tab:img_res\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01SSkQFh7C5QkSmiMtv8M3vs",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Table 'tab:img_res' prints CharXiv RQ (reasoning) accuracy for the WeMM-Video models and baselines.",
+     "results": [
+      {
+       "method": "Qwen3.5-Omni-Flash",
+       "backbone": "Qwen3.5-Omni-Flash",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 64.4,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 78.0,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.5-9B",
+       "backbone": "Qwen3.5-9B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 73.0,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Video-2B (Thinking)",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": "Thinking",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 62.0,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Video-4B (Thinking)",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": "Thinking",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 70.3,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Video-9B (Thinking)",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": "Thinking",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 73.6,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Video-35B-A3B (Thinking)",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": "Thinking",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 75.7,
+       "location": "Table 1 (image benchmarks)",
+       "latex_label": "tab:img_res",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01SSkQFh7C5QkSmiMtv8M3vs",
+  "content": "Submitted."
+ }
+]

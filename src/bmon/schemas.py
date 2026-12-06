@@ -1,11 +1,10 @@
-"""Data contracts. `Benchmark` is the interface with the corpus/registry side."""
-
 from __future__ import annotations
 
 import re
 from enum import Enum
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, WithJsonSchema, field_validator, model_validator
 
 
 def norm(s: str | None) -> str:
@@ -13,15 +12,7 @@ def norm(s: str | None) -> str:
 
 
 def norm_label(s: str | None) -> str:
-    """norm(), ignoring a trailing unit or abbreviation dot: 'Acc. (%)' is 'Acc'."""
     return re.sub(r"[.%]+$", "", norm(s)) or norm(s)
-
-
-# ── Stage 0: registry ──
-# Written entirely by the corpus side (conference corpus -> LLM-judge filtering/dedup -> stratified sample ->
-# manual review -> metadata). The harness only reads it: it never selects, filters or samples benchmarks, and it
-# never extracts from the defining paper (its baselines come from `baselines` here). Extra fields are allowed
-# (e.g. venue, year, modality, metadata completeness) and ignored by the harness.
 
 
 class AgentType(str, Enum):
@@ -33,12 +24,8 @@ class AgentType(str, Enum):
 
 
 class Term(BaseModel):
-    """A vocabulary entry (version, split or subset value). Written as a bare string, or with the other spellings
-    papers use: {"name": "Hard", "aliases": ["CulturalBench-Hard"]}. Claims are keyed by `name`."""
     name: str
     aliases: list[str] = []
-    # subsets only: the coarser subset value this one breaks down, e.g. Counting -> Descriptive. Lets a reader walk
-    # from a citing paper's coarse "Reasoning" number down to the defining paper's sub-type boards.
     parent: str | None = None
 
     @property
@@ -54,30 +41,26 @@ class Metric(BaseModel):
     name: str
     aliases: list[str] = []
     higher_is_better: bool = True
-    description: str | None = None  # how it is scored, e.g. "binary correctness assigned by GPT-4o"; shown to the LLMs
-    # scores are percentages (registry baselines use 0-100); a table that prints fractions (0.873) is ranked x100
+    description: str | None = None
     percent: bool = False
 
 
 class SubsetGroup(BaseModel):
-    """One dimension the defining paper breaks results down by, e.g. Region or Question-Type."""
     model_config = ConfigDict(extra="allow")
     _values = field_validator("values", mode="before")(terms)
     name: str
     values: list[Term]
-    # where the paper reports results by this dimension, e.g. "Tables 10-11, Fig 4"; None = defined, no results
     source: str | None = None
 
 
 class BaselineKind(str, Enum):
-    MODEL = "model"          # a system under evaluation: ranked like any extracted claim
-    HUMAN = "human"          # the rest are reference points: shown beside every matching board, never ranked
+    MODEL = "model"
+    HUMAN = "human"
     RANDOM = "random"
-    HEURISTIC = "heuristic"  # e.g. an embedding-similarity heuristic
+    HEURISTIC = "heuristic"
 
 
 class Baseline(BaseModel):
-    """A score reported in the benchmark's own paper, as recorded by the corpus side."""
     model_config = ConfigDict(extra="allow")
     method: str
     score: float
@@ -86,40 +69,31 @@ class Baseline(BaseModel):
     backbone: str | None = None
     agent_type: AgentType = AgentType.UNKNOWN
     split: str | None = None
-    subset: str | None = None  # None = overall
+    subset: str | None = None
     version: str | None = None
-    source: str | None = None  # where in the defining paper, e.g. "Table 10"
+    source: str | None = None
 
 
 class Benchmark(BaseModel):
     model_config = ConfigDict(extra="allow")
     id: str
     name: str
-    aliases: list[str] = []  # matched case-sensitively, so list the spellings papers use
-    # defining paper: at least one id, used to find citing papers on Semantic Scholar
+    aliases: list[str] = []
     arxiv_id: str | None = None
-    doi: str | None = None  # for proceedings papers that are not on arXiv (e.g. ACL Anthology)
+    doi: str | None = None
     title: str = ""
-    date: str | None = None  # publication date of the defining paper
+    date: str | None = None
     metrics: list[Metric]
-    # any of these may be empty: the registry deliberately includes benchmarks that lack them.
-    # Each entry is a string or a Term ({"name", "aliases"}). subsets is a flat list of entries, or grouped by
-    # dimension: [{"name": "Region", "values": [...], "source": "Table 10"}].
     splits: list[Term] = []
-    # the split to assume when a paper names none and no re-run anchor settles it (see stages.infer_splits).
-    # Unset = the benchmark's test split (any spelling of "test"), or plain "test" when the registry lists no splits.
-    # Ranked rows that get it are flagged split_source="assumed".
     default_split: str | None = None
-    # the default category for a benchmark with no overall (no "overall" subset value and no baseline without a
-    # subset): every claim the harness keys as overall, a bare "CharXiv" number or a paper's own average, is ranked
-    # under it instead, flagged subset_source="assumed" (CharXiv: Reasoning). Unset = those claims are not ranked.
-    # Benchmarks whose paper computes an overall (CulturalBench, FLEX) keep it and ignore this field.
     unqualified_subset: str | None = None
+    unqualified_subset_evidence: str | None = None
     subsets: list[SubsetGroup] = []
     versions: list[Term] = []
     baselines: list[Baseline] = []
-    leaderboard_url: str | None = None  # official leaderboard, if any; recorded only, not scraped
-    notes: list[str] = []  # breakdowns the schema can't hold (by-time slices, ablations); recorded only
+    leaderboard_url: str | None = None
+    notes: list[str] = []
+    models: list[Term] = []
 
     @model_validator(mode="after")
     def _has_defining_paper(self) -> Benchmark:
@@ -127,7 +101,7 @@ class Benchmark(BaseModel):
             raise ValueError(f"benchmark {self.id!r}: needs arxiv_id or doi for its defining paper")
         return self
 
-    _terms = field_validator("splits", "versions", mode="before")(terms)
+    _terms = field_validator("splits", "versions", "models", mode="before")(terms)
 
     @field_validator("subsets", mode="before")
     @classmethod
@@ -151,7 +125,6 @@ class Benchmark(BaseModel):
 
     @model_validator(mode="after")
     def _spellings_unique(self) -> Benchmark:
-        # the ranking key holds a bare value, so each spelling must resolve to one entry (and one subset dimension)
         for field, vocab in (("splits", self.splits), ("versions", self.versions), ("subsets", self.subset_terms)):
             seen: dict[str, int] = {}
             for i, t in enumerate(vocab):
@@ -159,6 +132,7 @@ class Benchmark(BaseModel):
                     if seen.setdefault(sp, i) != i:
                         raise ValueError(f"benchmark {self.id!r}: {field} spelling {sp!r} is used by both "
                                          f"{vocab[seen[sp]].name!r} and {t.name!r}")
+        check_model_aliases(self.models, f"benchmark {self.id!r}")
         return self
 
     @property
@@ -167,9 +141,6 @@ class Benchmark(BaseModel):
 
     @property
     def assumed_split(self) -> str | None:
-        """The split an unstated, un-inferable claim is ranked under: default_split, else the test split, else "test"
-        for a benchmark whose registry lists no splits. None only when the splits are listed and none is a test split
-        (e.g. FLEX's Zero-shot/Few-shot)."""
         if self.default_split:
             return self.default_split
         if not self.splits:
@@ -193,11 +164,30 @@ class Benchmark(BaseModel):
                     None)
 
 
+def check_model_aliases(models: list[Term], where: str) -> None:
+    from bmon.models import model_key
+
+    seen: dict[str, str] = {}
+    for t in models:
+        for sp in t.spellings:
+            if seen.setdefault(model_key(sp), t.name) != t.name:
+                raise ValueError(f"{where}: model spelling {sp!r} is used by both {seen[model_key(sp)]!r} and {t.name!r}")
+
+
 class Registry(BaseModel):
+    model_config = ConfigDict(extra="allow")
     benchmarks: list[Benchmark]
+    models: list[Term] = []
 
+    _terms = field_validator("models", mode="before")(terms)
 
-# ── Papers and parsed LaTeX ──
+    @model_validator(mode="after")
+    def _share_models(self) -> Registry:
+        for b in self.benchmarks:
+            own = {t.name for t in b.models}
+            b.models = b.models + [t for t in self.models if t.name not in own]
+            check_model_aliases(b.models, f"benchmark {b.id!r}")
+        return self
 
 
 class Paper(BaseModel):
@@ -206,7 +196,7 @@ class Paper(BaseModel):
     abstract: str | None = None
     date: str | None = None
     arxiv_id: str | None = None
-    contexts: list[str] = []  # sentences where the paper cites the benchmark
+    contexts: list[str] = []
 
 
 class Table(BaseModel):
@@ -215,7 +205,7 @@ class Table(BaseModel):
     caption: str
     header: list[list[str]]
     rows: list[list[str]]
-    raw_rows: list[str]  # verbatim LaTeX per body row
+    raw_rows: list[str]
     section: str
     in_appendix: bool
 
@@ -232,17 +222,15 @@ class Table(BaseModel):
 
 class Doc(BaseModel):
     source: str
-    related_spans: list[tuple[int, int]]  # related work + references
+    related_spans: list[tuple[int, int]]
+    sections: list[tuple[int, int, str]] = []
     paragraphs: list[str]
     tables: list[Table]
 
 
-# ── LLM output schemas ──
-
-
 class Triage(BaseModel):
     index: int
-    keep: bool  # true if it reports results on the benchmark, or if unsure
+    keep: bool
     reason: str
 
 
@@ -252,11 +240,39 @@ class TriageBatch(BaseModel):
 
 class WebHit(BaseModel):
     title: str
-    url: str  # link to the paper, ideally arxiv.org/abs/<id>
+    url: str
 
 
 class WebHits(BaseModel):
     papers: list[WebHit]
+
+
+class QuestionSet(str, Enum):
+    OFFICIAL = "official"
+    SUBSAMPLE = "subsample"
+    MODIFIED = "modified"
+
+
+class Scorer(str, Enum):
+    OFFICIAL = "official"
+    OTHER = "other"
+
+
+class Protocol(BaseModel):
+    """How a score departs from the benchmark's official evaluation. A claim with no Protocol (None) is official."""
+    question_set: QuestionSet
+    scorer: Scorer
+    note: str
+
+    @property
+    def official(self) -> bool:
+        return self.question_set == QuestionSet.OFFICIAL and self.scorer == Scorer.OFFICIAL
+
+    @property
+    def label(self) -> str | None:
+        parts = ([f"{self.question_set.value} questions"] if self.question_set != QuestionSet.OFFICIAL else []) + (
+            ["non-official scorer"] if self.scorer != Scorer.OFFICIAL else [])
+        return " + ".join(parts) or None
 
 
 class Claim(BaseModel):
@@ -272,18 +288,59 @@ class Claim(BaseModel):
     table_id: str
     row: int
     col: int
+    part: int = 0
     row_label: str
     column_header: str
+    protocol: Protocol | None = None
 
 
-class Claims(BaseModel):
-    claims: list[Claim]
+ROW_FIELDS = ("table_id", "row", "row_label", "method", "backbone", "agent_type")
+
+
+class ClaimCell(BaseModel):
+    col: int
+    part: int
+    score: float
+    setting: str | None
+    version: str | None
+    split: str | None
+    subset: str | None
+    metric: str
+    protocol: Protocol | None
+
+
+class ClaimRow(BaseModel):
+    table_id: str
+    row: int
+    row_label: str
+    method: str
+    backbone: str | None
+    agent_type: AgentType
+    cells: list[ClaimCell]
+
+
+class ClaimRows(BaseModel):
+    rows: list[ClaimRow]
+
+    def claims(self) -> list[Claim]:
+        return [Claim(**r.model_dump(exclude={"cells"}), **c.model_dump(), column_header="")
+                for r in self.rows for c in r.cells]
+
+    @classmethod
+    def of(cls, claims: list[Claim]) -> ClaimRows:
+        rows: dict[tuple, dict] = {}
+        for c in claims:
+            d = c.model_dump()
+            row = rows.setdefault(tuple(d[f] for f in ROW_FIELDS), {**{f: d[f] for f in ROW_FIELDS}, "cells": []})
+            row["cells"].append({f: d[f] for f in ClaimCell.model_fields})
+        return cls.model_validate({"rows": list(rows.values())})
 
 
 class ErrorType(str, Enum):
     WRONG_BENCHMARK = "wrong_benchmark"
     WRONG_METRIC = "wrong_metric"
-    WRONG_SPLIT_OR_SUBSET = "wrong_split_or_subset"
+    WRONG_SUBSET = "wrong_subset"
+    WRONG_SPLIT = "wrong_split"
     WRONG_VERSION = "wrong_version"
     WRONG_METHOD = "wrong_method"
     WRONG_BACKBONE = "wrong_backbone"
@@ -292,11 +349,15 @@ class ErrorType(str, Enum):
     INSUFFICIENT_EVIDENCE = "insufficient_evidence"
 
 
+OFFERED_ERRORS = [e.value for e in ErrorType]
+
+
 class Verdict(BaseModel):
     claim_id: str
     supported: bool
-    errors: list[ErrorType]
+    errors: list[Annotated[ErrorType, WithJsonSchema({"type": "string", "enum": OFFERED_ERRORS})]]
     explanation: str
+    protocol_fix: Protocol | None = None
 
 
 class Verdicts(BaseModel):
@@ -320,7 +381,26 @@ class Provenances(BaseModel):
     items: list[Provenance]
 
 
-# ── Pipeline record ──
+class BackboneSource(str, Enum):
+    SETUP_SECTION = "setup_section"
+    PAPER = "paper"
+    KNOWLEDGE = "knowledge"
+    NONE = "none"
+
+
+class MethodInfo(BaseModel):
+    """Identify stage output for one method label of one table."""
+    index: int
+    name: str
+    backbone: str | None
+    source: BackboneSource
+    evidence: str
+    is_paper_method: bool
+    applied_to_backbone: bool = False
+
+
+class MethodInfos(BaseModel):
+    methods: list[MethodInfo]
 
 
 class Status(str, Enum):
@@ -337,9 +417,19 @@ class Record(BaseModel):
     paper_title: str
     paper_date: str | None
     claim: Claim
-    excerpt: str = ""  # verbatim LaTeX row, filled by the harness (not the LLM)
-    key: dict[str, str | None] = {}  # canonical ranking key
+    excerpt: str = ""
+    key: dict[str, str | None] = {}
     failed_checks: list[str] = []
     verdict: Verdict | None = None
     origin: Origin | None = None
     status: Status = Status.PENDING
+    method_as_extracted: str | None = None
+    backbone_source: BackboneSource | None = None
+    backbone_evidence: str | None = None
+    review_flags: list[str] = []
+    row_block: str = ""
+    aggregate_of: list[int] = []
+    version_source: str | None = None
+    protocol_fixed: bool = False
+    protocol_as_extracted: Protocol | None = None
+    verify_skipped: bool = False

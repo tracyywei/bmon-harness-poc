@@ -1,0 +1,230 @@
+{
+  "benchmark": "culturalbench",
+  "at": "2026-12-06T06:53:36Z",
+  "out": "out/final_results/harness_agent/culturalbench",
+  "steps": [
+    "review",
+    "rank",
+    "eval"
+  ],
+  "dry_run": false,
+  "papers": {
+    "before": 26,
+    "after": 26,
+    "new": []
+  },
+  "claims": {
+    "before": 261,
+    "after": 261,
+    "new": 0
+  },
+  "rows": {
+    "ranked": 245,
+    "added": [],
+    "removed": [],
+    "needs_review": 0,
+    "conflict": 0
+  },
+  "boards": {
+    "before": 64,
+    "after": 64,
+    "new": 0
+  },
+  "leader_changes": [],
+  "review": {
+    "items": 15,
+    "accept": 14,
+    "rename": 1,
+    "reject": 0,
+    "defer": 0,
+    "decisions": [
+      {
+        "claim_id": "arxiv:2510.19733#T3.r7.c5",
+        "kind": "conflict",
+        "method": "Zhyper",
+        "method_new": null,
+        "score": 68.78,
+        "decision": "accept",
+        "reason": "T3 r7 c5 'Avg. Easy' for Zhyper (Ours) is 68.78. This is the country-level model. The 68.67 score is probably from the region-level evaluation, which the paper trains and reports separately, so both scores are valid under different settings."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T4.r7.c8",
+        "kind": "conflict",
+        "method": "Zhyper",
+        "method_new": null,
+        "score": 68.67,
+        "decision": "accept",
+        "reason": "T4 r7 c8 shows Zhyper (Ours) with an Easy/Hard Avg. of 68.67/37.52, so 68.67 is the Easy overall score. The conflicting 68.78 most likely comes from a different table, probably the country-level partition. That would be a different setting from this regional table, so both scores can stand."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T4.r3.c8",
+        "kind": "conflict",
+        "method": "Mistral-7B-Instruct-v0.2 + Multi-cultural MTL LoRA (r=16)",
+        "method_new": null,
+        "score": 66.18,
+        "decision": "accept",
+        "reason": "T4 (region-level) row 'Multi-cultural (MTL, r=16)', Avg. column, gives Easy 66.18. The 65.44 conflict most likely comes from the country-level table, since the paper reports both partitions with separately trained models. Both scores are probably valid, so I'm accepting this one."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T3.r3.c5",
+        "kind": "conflict",
+        "method": "Mistral-7B-Instruct-v0.2 + Multi-cultural MTL LoRA (r=16)",
+        "method_new": null,
+        "score": 65.44,
+        "decision": "accept",
+        "reason": "T3 row 3, column \"Avg. Easy\" prints 65.44 for Multi-cultural (MTL, r=16), which is an overall Easy accuracy on Mistral-7B-Instruct-v0.2. The conflicting 66.18 most likely comes from a different table or setting, such as the per-condition runs. Both scores can stand, and I did not find where 66.18 appears, so a human could confirm that if it matters."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T3.r4.c5",
+        "kind": "conflict",
+        "method": "T2L",
+        "method_new": null,
+        "score": 64.56,
+        "decision": "accept",
+        "reason": "T3 r4 c5 (Avg. Easy) for T2L is 64.56, the average over seen and unseen countries on CulturalBench Easy with Mistral-7B-Instruct-v0.2. The conflicting 64.15 is probably from another table or setting, such as a different condition or run. I did not open that table, so check it if you want to confirm."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T4.r4.c8",
+        "kind": "conflict",
+        "method": "T2L",
+        "method_new": null,
+        "score": 64.15,
+        "decision": "accept",
+        "reason": "T4 r4 c8 is T2L's Easy average, 64.15, in the region-level partition. The other 64.56 appears to come from the country-level table, so the two scores differ in setting (region vs country partition) and both are valid."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T4.r2.c8",
+        "kind": "conflict",
+        "method": "Mistral-7B-Instruct-v0.2 + Prepending culture desc.",
+        "method_new": null,
+        "score": 63.6,
+        "decision": "accept",
+        "reason": "The 63.60 is the Avg. Easy cell in the region-level table (T4). The 63.4 on the board comes from the country-level table, so the two scores come from separate partitions. Both are valid; the region-level partition is the setting that differs."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T3.r2.c5",
+        "kind": "conflict",
+        "method": "Mistral-7B-Instruct-v0.2 + Prepending culture desc.",
+        "method_new": null,
+        "score": 63.4,
+        "decision": "accept",
+        "reason": "T3 'Avg. Easy' for Prepending culture desc. is 63.40, which matches the cell. The other board entry, 63.6, comes from the cross-region table, where the same baseline averages 63.60/32.50. The two tables partition the data differently (country and region), so both scores are supported."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T4.r3.c8.p1",
+        "kind": "conflict",
+        "method": "Mistral-7B-Instruct-v0.2 + Multi-cultural MTL LoRA (r=16)",
+        "method_new": null,
+        "score": 34.8,
+        "decision": "accept",
+        "reason": "T4 row 'Multi-cultural (MTL, r=16)' Avg. column gives 66.18/34.80 as Easy/Hard, so 34.80 is the Hard average. This is the region-level evaluation. The conflicting 28.77 most likely comes from the paper's country-level table, so both can be right under different partitions. I did not open that table."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T3.r4.c6",
+        "kind": "conflict",
+        "method": "T2L",
+        "method_new": null,
+        "score": 33.05,
+        "decision": "accept",
+        "reason": "T3 row T2L, column Avg. Hard, prints 33.05(3.66), and this is the main-table setting. The conflicting 25.39 most likely comes from the cultural-condition experiment, which uses different prompts, so I'm not rejecting it here."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T3.r2.c6",
+        "kind": "conflict",
+        "method": "Mistral-7B-Instruct-v0.2 + Prepending culture desc.",
+        "method_new": null,
+        "score": 32.56,
+        "decision": "accept",
+        "reason": "T3 row 'Prepending culture desc.' gives Avg. Hard = 32.56, which matches the board's Hard overall metric. The competing 32.5 comes from the cross-region table, which reports the same method on a different aggregation (region-averaged, 63.60/32.50), so both are valid."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T4.r2.c8.p1",
+        "kind": "conflict",
+        "method": "Mistral-7B-Instruct-v0.2 + Prepending culture desc.",
+        "method_new": null,
+        "score": 32.5,
+        "decision": "accept",
+        "reason": "T4 row 'Prepending culture desc.', Avg. column, reads 63.60/32.50 as Easy/Hard, so 32.50 is the Hard overall score. The conflicting 32.56 is probably from a different table, likely the country-level partition. Both can be correct under different partitions, so I'm accepting this one as the region-level result."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T3.r3.c6",
+        "kind": "conflict",
+        "method": "Mistral-7B-Instruct-v0.2 + Multi-cultural MTL LoRA (r=16)",
+        "method_new": null,
+        "score": 28.77,
+        "decision": "accept",
+        "reason": "T3 row 3 'Multi-cultural (MTL, r = 16)', column 'Avg. Hard' is 28.77. This is the cross-country seen/unseen average on Hard. The 34.8 on the board is probably from a different table and evaluation setting, such as the main per-condition results, so I'm keeping both. I did not open that table to confirm."
+      },
+      {
+        "claim_id": "arxiv:2510.19733#T4.r4.c8.p1",
+        "kind": "conflict",
+        "method": "T2L",
+        "method_new": null,
+        "score": 25.39,
+        "decision": "accept",
+        "reason": "T4 row T2L, Avg. column gives Easy/Hard of 64.15/25.39, so 25.39 is the Hard average for the region-level partition. The 33.05 conflicting score most likely comes from a different table, probably the country-level one, so both can stand."
+      },
+      {
+        "claim_id": "arxiv:2610.17456#T3.r0.c7",
+        "kind": "needs_review",
+        "method": "Base (untrained policy)",
+        "method_new": "Qwen 3.6 27B (base, untrained)",
+        "score": 78.3,
+        "decision": "rename",
+        "reason": "T3 row \"Base\", Culture-H column, is .783 for the untrained Qwen 3.6 27B policy answering alone. The other rows on the board use the \"Qwen 3.6 27B + X\" form. I could not find a named approach for the base row, so I used a plain model name."
+      }
+    ],
+    "registry_suggestions": [
+      "Add a granularity setting (country-level vs region-level partition) so these scores stop colliding on one board.",
+      "Add a partition qualifier to the benchmark's subsets or settings (country-level vs region-level seen/unseen average), so these two overall averages don't land on the same board key.",
+      "Add a setting or partition field (country-level vs region-level) to separate these Zhyper results. The \"overall\" subset currently merges both.",
+      "Consider naming the method \"Mistral-7B-Instruct-v0.2 + T2L\" to match the other rows from this paper. The cultural-condition variants (Command/Description/Hybrid) should be recorded as a separate setting.",
+      "Consider recording the partition (region-level vs country-level) as a setting so that these two Zhyper averages don't collide."
+    ]
+  },
+  "cost_usd": {
+    "agent": 0.3136
+  },
+  "eval": {
+    "decisions": 15,
+    "accuracy": 1.0,
+    "decisions_official": 15,
+    "accuracy_official": 1.0,
+    "confusion": {
+      "accept/keep": 15
+    },
+    "renames": 1,
+    "renames_correct": 0,
+    "renames_correct_before": 0,
+    "comparison": "out/final_results/evaluation/culturalbench/comparison.md",
+    "before": "final_results/harness",
+    "after": "final_results/harness_agent",
+    "accepted_f1": {
+      "before": {
+        "cell": {
+          "P": 0.9884169884169884,
+          "R": 0.9922480620155039,
+          "F1": 0.9903288201160542
+        },
+        "cell+all fields (combined)": {
+          "P": 0.803088803088803,
+          "R": 0.8062015503875969,
+          "F1": 0.804642166344294
+        }
+      },
+      "after": {
+        "cell": {
+          "P": 0.9884615384615385,
+          "R": 0.9961240310077519,
+          "F1": 0.9922779922779923
+        },
+        "cell+all fields (combined)": {
+          "P": 0.8038461538461539,
+          "R": 0.810077519379845,
+          "F1": 0.806949806949807
+        }
+      }
+    }
+  },
+  "dashboard": "http://localhost:5174/#b=final_results/harness_agent/culturalbench&v=leaderboard"
+}

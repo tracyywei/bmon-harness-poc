@@ -1,0 +1,532 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists\nThe LaTeX source has 1953 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01Xjs4u3xbYcUFRLQ1n2eztL",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01Xjs4u3xbYcUFRLQ1n2eztL",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Xjs4u3xbYcUFRLQ1n2eztL",
+  "content": "6 matching lines\n593: We-Math gains 7.6 against a 12.6-point gap, RefSpatial gains 7.9 against\n594: a 10.1-point gap, and CharXiv gains 7.0 against an 8.6-point gap. On\n595: DocVQA and OCRBench v2, the merge already matches its teacher's level;\n596: CharXiv and AI2D lift the OCR mean from 77.0 to 77.8.\n597: TreeBench still gains 2.2 although its teacher scores\n--\n968: General VQA & MuirBench~\\citep{Wang2024MuirBench}, BabyVision~\\citep{Chen2026BabyVision}, MMBench English dev v1.1~\\citep{Liu2023MMBench}, MMStar~\\citep{Chen2024MMStar} \\\\\n969: Document/OCR/chart & DocVQA validation~\\citep{Mathew2020DocVQA}, AI2D~\\citep{Kembhavi2016AI2D}, CharXiv reasoning validation~\\citep{Wang2024CharXiv}, OCRBench v2~\\citep{Fu2025OCRBenchV2} \\\\\n970: GUI grounding & ScreenSpot-v2~\\citep{Wu2024OSAtlas}, ScreenSpot-Pro~\\citep{Li2025ScreenSpotPro}, OSWorld-G~\\citep{Xie2025OSWorldG} \\\\\n--\n1597: \\quad AI2D & 82.6 & 87.3 & 88.4 & 88.3 & 88.2 & 87.4 & \\domaincell{ocr}{\\textbf{89.8}} & 86.9 & 86.8 & 89.7 \\\\\n1598: \\quad CharXiv & 42.6 & 55.9 & 60.6 & 57.2 & 62.3 & 60.5 & \\domaincell{ocr}{\\textbf{65.8}} & 56.0 & 45.2 & 64.2 \\\\\n1599: \\quad OCRBench v2 & 66.6 & 65.8 & 67.4 & \\textbf{67.6} & 65.0 & 60.8 & \\domaincell{ocr}{67.1} & 67.0 & 64.7 & 63.8 \\\\\n--\n1619: approaches or matches the row maximum across all five domains, with the\n1620: largest post-merge gains on We-Math, RefSpatial, and CharXiv.\n1621: \n--\n1756: gains 7.6 points, RefSpatial gains 7.9 (peaking at 10.1 at update 75),\n1757: CharXiv gains 7.0 (peaking at 8.0 at update 75), and MuirBench gains\n1758: 5.8, and the run holds those levels through update 200. Meanwhile, ScreenSpot-v2,"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01QGeXpFFRbDQdGeiGXicgmM",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 1555, \"end\": 1625}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01QGeXpFFRbDQdGeiGXicgmM",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 1555,
+     "end": 1625
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01QGeXpFFRbDQdGeiGXicgmM",
+  "content": "1555: therefore reaches the main-run score without the extra updates that an\n1556: overscaled merge needs.\n1557: \n1558: The merge is also insensitive to sparsification. At scale 1 on the same\n1559: 13-benchmark subset, plain task-vector averaging ($\\lambda=0$), which\n1560: reduces the merge to a uniform model soup of the\n1561: specialists~\\citep{Wortsman2022Soups,Ilharco2023TaskArithmetic}, scores\n1562: 61.2. DARE performs closely across all tested drop rates, scoring 61.3,\n1563: 61.4, 61.3, and 61.7 at $\\lambda=0.3$, 0.5, 0.7, and 0.9; our main\n1564: comparisons use $\\lambda=0.7$.\n1565: \n1566: \\FloatBarrier\n1567: \n1568: \\clearpage\n1569: \\section{Additional Results}\n1570: \n1571: \\subsection{Benchmark-Level Scores}\n1572: \\label{sec:teacher-profiles}\n1573: \n1574: \\begin{table}[H]\n1575: \\caption{\\textsf{\\bfseries Benchmark Scores.} Per-benchmark scores for four starts, five specialists, and Uni-MOPD (the uniform merge after 50 updates). Shaded cells mark each benchmark's domain teacher; bold marks the row maximum, including ties.}\n1576: \\label{tab:benchmark-scores}\n1577: \\centering\\footnotesize\n1578: \\setlength{\\tabcolsep}{3pt}\n1579: \\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrrrrr@{}}\n1580: \\toprule\n1581:  & \\multicolumn{4}{c}{Starts} & \\multicolumn{5}{c}{Specialists} & \\\\\n1582: \\cmidrule(lr){2-5}\\cmidrule(lr){6-10}\n1583: Benchmark & Base & \\shortstack{Multi-Domain\\\\SFT} & Tuned & Uniform & STEM & VQA & OCR & GUI & Emb. & \\methodnameaccent{} \\\\\n1584: \\midrule\n1585: \\multicolumn{11}{@{}l}{\\textit{STEM}} \\\\\n1586: \\quad We-Math & 55.6 & 59.8 & 66.1 & 64.4 & \\domaincell{stem}{\\textbf{77.0}} & 59.6 & 75.4 & 70.7 & 53.0 & 72.0 \\\\\n1587: \\quad MMMU-Pro & 57.0 & 59.9 & 61.8 & 61.8 & \\domaincell{stem}{\\textbf{64.5}} & 58.0 & 63.7 & 58.8 & 46.0 & 64.1 \\\\\n1588: \\quad MathVision & 46.2 & 65.3 & 67.3 & 63.9 & \\domaincell{stem}{\\textbf{68.4}} & 56.8 & 67.8 & 66.3 & 26.9 & 66.9 \\\\\n1589: \\quad DynaMath & 74.4 & 73.9 & 79.5 & 80.0 & \\domaincell{stem}{\\textbf{81.8}} & 78.1 & 79.1 & 75.0 & 76.7 & 81.1 \\\\\n1590: \\multicolumn{11}{@{}l}{\\textit{General VQA}} \\\\\n1591: \\quad MuirBench & 63.7 & 63.5 & 67.5 & 67.7 & 69.4 & \\domaincell{vqa}{\\textbf{74.7}} & 65.0 & 66.5 & 64.4 & 73.5 \\\\\n1592: \\quad BabyVision & 9.8 & 13.7 & 15.2 & 15.2 & 14.4 & \\domaincell{vqa}{\\textbf{22.4}} & 13.1 & 14.7 & 11.9 & 17.3 \\\\\n1593: \\quad MMBench & 86.9 & 86.5 & 89.2 & 89.4 & 88.2 & \\domaincell{vqa}{\\textbf{92.0}} & 89.9 & 88.5 & 86.1 & 90.9 \\\\\n1594: \\quad MMStar & 72.3 & 75.2 & 76.5 & 76.8 & 76.1 & \\domaincell{vqa}{76.3} & 77.3 & 73.9 & 71.1 & \\textbf{77.9} \\\\\n1595: \\multicolumn{11}{@{}l}{\\textit{Document/OCR/chart}} \\\\\n1596: \\quad DocVQA & 95.4 & 95.1 & 95.3 & 94.8 & 94.3 & 17.6 & \\domaincell{ocr}{\\textbf{95.7}} & 95.2 & 91.6 & 93.4 \\\\\n1597: \\quad AI2D & 82.6 & 87.3 & 88.4 & 88.3 & 88.2 & 87.4 & \\domaincell{ocr}{\\textbf{89.8}} & 86.9 & 86.8 & 89.7 \\\\\n1598: \\quad CharXiv & 42.6 & 55.9 & 60.6 & 57.2 & 62.3 & 60.5 & \\domaincell{ocr}{\\textbf{65.8}} & 56.0 & 45.2 & 64.2 \\\\\n1599: \\quad OCRBench v2 & 66.6 & 65.8 & 67.4 & \\textbf{67.6} & 65.0 & 60.8 & \\domaincell{ocr}{67.1} & 67.0 & 64.7 & 63.8 \\\\\n1600: \\multicolumn{11}{@{}l}{\\textit{GUI grounding}} \\\\\n1601: \\quad ScreenSpot-v2 & 86.9 & 95.2 & \\textbf{96.1} & 95.8 & 26.2 & 92.8 & 95.4 & \\domaincell{gui}{\\textbf{96.1}} & 91.8 & \\textbf{96.1} \\\\\n1602: \\quad ScreenSpot-Pro & 45.4 & 67.1 & 70.9 & 67.1 & 1.5 & 46.9 & 65.6 & \\domaincell{gui}{\\textbf{71.2}} & 42.4 & 67.3 \\\\\n1603: \\quad OSWorld-G & 21.6 & 69.7 & \\textbf{71.6} & 68.1 & 20.2 & 41.7 & 67.4 & \\domaincell{gui}{\\textbf{71.6}} & 45.9 & \\textbf{71.6} \\\\\n1604: \\multicolumn{11}{@{}l}{\\textit{Embodied understanding}} \\\\\n1605: \\quad MMSI-Bench & 28.3 & 30.0 & 30.1 & 30.6 & 26.2 & 28.9 & 30.0 & 29.1 & \\domaincell{emb}{\\textbf{31.5}} & 31.3 \\\\\n1606: \\quad RefSpatial & 55.2 & 55.6 & 61.7 & 60.3 & 53.1 & 52.3 & 56.7 & 59.9 & \\domaincell{emb}{\\textbf{70.4}} & 68.2 \\\\\n1607: \\quad EmbSpatial & 77.9 & 79.3 & 80.5 & 80.2 & 79.5 & 79.9 & \\textbf{80.6} & 79.5 & \\domaincell{emb}{77.9} & 80.4 \\\\\n1608: \\quad TreeBench & 42.7 & 41.2 & 45.4 & 46.2 & 47.4 & \\textbf{48.6} & 45.9 & 43.7 & \\domaincell{emb}{44.2} & 48.4 \\\\\n1609: \\midrule\n1610: Avg. & 58.1 & 65.9 & 68.5 & 67.6 & 56.0 & 59.8 & 68.4 & 67.5 & 59.4 & \\textbf{69.8} \\\\\n1611: \\bottomrule\n1612: \\end{tabular*}\n1613: \\end{table}\n1614: \n1615: Across the 19 benchmarks in Table~\\ref{tab:benchmark-scores}, the narrow\n1616: specialists exhibit sharp off-domain drops (for example, the STEM\n1617: specialist falls to 1.5 on ScreenSpot-Pro and the VQA specialist to 17.6\n1618: on DocVQA). In contrast, Uni-MOPD eliminates these regressions and\n1619: approaches or matches the row maximum across all five domains, with the\n1620: largest post-merge gains on We-Math, RefSpatial, and CharXiv.\n1621: \n1622: \\subsection{Initialization Trajectories}\n1623: \\label{sec:trajectory-details}\n1624: \n1625: Without coefficient search, the uniform merge matches the tuned merge"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01JSr1xidJVfa3AzzcHbuc9J",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"Qwen3|backbone|Multi-Domain SFT|Uni-MOPD\\\\}|newcommand\\\\{\\\\\\\\methodname\", \"context\": 0}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSywUKEAgUGAI4AUIIdGhpbmtpbmcSDL+HqjargnVNUjB9FhoMgie6ANG4xwffQUw1IjBfoExkdSQC+76r453p/Vi8A0ypknum/Ij3LWMGnlwjYS+EJPsETxg0mWGcPlh/p8Eq6AT5L2EfPEPuTS3hKlbdzDUFUF166tzoHSHtKAP5Bg67Or5Q73KkfdYfdGUGfv8hNOVUfyTYMbdxLgpzvpdq3zqtde0fyniGum5PyeMNda2EqOeCl5WAR/4EGzucHi7T6Au0x1yp3qKQWvx9kddZW6IMctmA2GjHKIQPD/jNmEWZ9MkvCZflRIjHoalUgi8Rgos19KRMFANTEhP6kgv24zAdUsab5rP7MXO0OTbpBduCil29tN6oUEg6WpU/WuMgqHEJ1qtcw59IRA98LntC50RQ3BIUdmKIc2t7k5hFlfvigMWu7OZUZ6GPxQva/xIU8KjzySlC7i9jeYEBjHTsjfb3G/e+Pj4tDAvst+ecDY23Ebs1cWPeJXUaQXixcdwMNbyPYPQiBcyZ2FEKqqgRBgm+i9BCjItpPFC1i8Pi2tDbCjBO0/NK6FGhv6rVK6zLfK6uYtlUMUsTejuvlVxwfyMKK/PGMULg+W1aDqjs6LiACY6pbuyxtWBUvvI3YEhNbQIx0BLv0AZrmeFfSiopQe8VhAXzWypqMuveVfLIL9dNTEA9UNcHZMKFILjtpPY/Qn/4XUBOVpsxYl8v7deJjr36KDWAUckJeAyw3JU7oFgMo+GJ2zTfoM035w2OP3WFZlYHvGB2Ls2tXIW7e2R/PqGjFcra/SauLj46bfkHU357xyJq0etMFCOPagOj20yycSOpmu3humCW8qE5iaRLZNUOLumBdmrVG85djvg0zYjTCPEXd4JbmgaIPBRRjjQwkLHlu7UfX/G1KaRdw4/GJ61pT6lSotG7Cqt19Wk/6ZEtHybO/bGCtkfFGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01JSr1xidJVfa3AzzcHbuc9J",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "Qwen3|backbone|Multi-Domain SFT|Uni-MOPD\\}|newcommand\\{\\\\methodname",
+     "context": 0
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01JSr1xidJVfa3AzzcHbuc9J",
+  "content": "32 matching lines\n10: \\newcommand{Uni-MOPD}{Uni-MOPD}\n11: \\newcommand{\\methodnameaccent}{\\texorpdfstring{\\textcolor{jdaccent}{\\textsf{\\bfseries Uni-MOPD}}}{Uni-MOPD}}\n61:   \\resourcelink{https://github.com/AmberHeart/Uni-MOPD}{\\faGithub}{GitHub}\n63:   \\resourcelink{https://huggingface.co/collections/AmberHeart/uni-mopd}{\\includegraphics[height=10pt]{styles/assets/huggingface-logo.pdf}}{Hugging Face}\n65:   \\resourcelink{https://modelscope.cn/collections/AmberHeart/Uni-MOPD}{\\includegraphics[width=12pt]{styles/assets/modelscope-logo.pdf}}{ModelScope}\n69:   \\resourcelink{https://github.com/AmberHeart/Uni-MOPD}{\\faGithub}{GitHub}\n71:   \\resourcelink{https://huggingface.co/collections/AmberHeart/uni-mopd}{\\includegraphics[height=10pt]{styles/assets/huggingface-logo.pdf}}{Hugging Face}\n73:   \\resourcelink{https://modelscope.cn/collections/AmberHeart/Uni-MOPD}{\\includegraphics[width=12pt]{styles/assets/modelscope-logo.pdf}}{ModelScope}\n76: \\abstract{Multi-teacher on-policy distillation (MOPD) integrates separately trained domain specialists into a single unified model. Existing methods focus on refining the distillation procedure while initializing the student from a base model or a multi-domain SFT checkpoint, which leaves capability integration largely to distillation itself. Instead, we treat the starting point as a design variable and propose Unified MOPD (\\methodnameaccent{}), which pairs a strong start with a simple recipe: a training-free uniform merge of specialists from the same base model initializes the student, and short MOPD with uniform domain sampling and full-vocabulary reverse KL refines it. Across five multimodal domains and 19 benchmarks, our study establishes three findings. (1) The starting point matters more than subsequent training choices: before any training, the uniform merge already matches the score that the base model reaches after 200 MOPD updates, and after short distillation it matches higher-scoring, search-based starts. (2) Short MOPD recovers most of the capabilities the merge leaves unintegrated; it improves every domain, with the largest gains where the domain teacher still leads. (3) From a strong start, uniform domain sampling and full-vocabulary reverse KL match or exceed every evaluated sampling strategy and divergence, without schedules, per-token weighting, or truncation hyperparameters. Uni-MOPD outperforms Open-MOPD at the same training budget while training 3.3 times faster than its released code. We will release the training framework, specialist checkpoints, and unified student.\\looseness=-1\n98: Our study spans five multimodal domains: STEM reasoning, general visual question answering, document/OCR/chart understanding, GUI grounding, and embodied understanding. The specialist bank consists of five models post-trained from one instruction-tuned base model through distinct SFT and reinforcement learning (RL) paths. Each specialist leads its own domain, whereas a Multi-Domain SFT baseline trained on pooled data trails the corresponding specialist in every domain. Our goal is therefore to build a single model that approaches the strongest specialist everywhere. Evaluating starts, domain sampling, divergences, and full recipes on 19 benchmarks leads to three findings.\n100: \\textbf{(1) The starting point matters more than subsequent training choices.} Before any training, the uniform merge already matches the score that the base model reaches after 200 MOPD updates, and it exceeds Multi-Domain SFT. Its 9.5-point lead over the base model narrows only to 3.3 points after 50 updates, far exceeding the effect of any sampling or divergence choice we compare (Section~\\ref{sec:query-selection}). Without coefficient search, the uniform merge matches the tuned merge, the best calibrated merges, and the strongest single specialist after short distillation.\n183: with domain-specific reinforcement learning~\\citep{Yang2025Qwen3,Bai2025Qwen3VL}. This domain-specific training produces separate\n209: Qwen3-VL-30B-A3B-Instruct~\\citep{Bai2025Qwen3VL}, an instruction-tuned\n223: multi-domain SFT checkpoints, with the OCR specialist initialized from\n224: the Multi-Domain SFT start of Section~\\ref{sec:setup}, and are the\n361: \\multicolumn{8}{@{}l}{\\textit{Multi-Domain SFT}} \\\\\n414: Multi-Domain SFT, the uniform and tuned merges of\n416: model in the bank). Multi-Domain SFT is trained from Base in a single\n464: points above Multi-Domain SFT. It already matches what Base reaches\n473: 50 updates, the uniform merge leads Multi-Domain SFT by 0.8 points and\n475: and the OCR-specialist start (69.7, from 68.4). Multi-Domain SFT needs\n939: \\subsection{Specialist Bank and Multi-Domain SFT}\\label{sec:specialist-bank}\n941: Base is Qwen3-VL-30B-A3B-Instruct~\\citep{Bai2025Qwen3VL}, a\n947: specialists are produced by applying domain RL to two different multi-domain SFT\n948: checkpoints; the OCR specialist's SFT ancestor is the Multi-Domain SFT\n952: Multi-Domain SFT is trained from Base in a single supervised run on a\n1057: published Qwen3-VL numbers use a model-specific prompt.\n1264: same sparse path as training, the Qwen3-VL visual position embedding is\n1659: \\quad Multi-Domain SFT & 65.9 & 69.0 & +3.2 & 69.8 \\\\\n1675: \\quad Multi-Domain SFT & 65.9 & 68.9 & +3.1 & --- \\\\\n1686: Averaged over the 19 benchmarks, the spread among the Multi-Domain SFT,\n1828: broad specialists (OCR and GUI, whose RL starts from multi-domain SFT"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01M8dkVf31N6t7y4Edj8XeB4",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 1040, \"end\": 1064}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSsgYKEAgUGAI4AUIIdGhpbmtpbmcSDMi8FTR3IZuvp0APiBoMkYbBj28R0F1xZJRxIjDfwNe85vkB23S3JZStkMzRN355thFuSb2/xjlUdDj+nmmr4iBnCDwHAjScf61IjnYqzwUWnOBthQuM8EabuMJZYHy4l6Ms5KN5FEc3hI7Ef4zHMsrXY/5dcRJDve7ftSs6MtaqZU6HLKTjUlJR5tG+BiOnZC6FueJ0In2BpQ5pQvdDZ37g4j1KEIVVGmB+Uq60gyMS2SOo+4eNdiw3v7wXY7jflag1fArb2ZQJfi8UgBpRHW4k+BpWPbRp25VyXgfxJou8NacKTExgSkmw0KhmC0JgcRYhreLHOlhlSk4PNv9xIA73TFMGMQRIXN0zOZ9kz5MvQa5x/dtHRItELJ3chv+hNN1BLDnjhibuMLtesSL3xuNYfGGOMlliebs1OFaouzlzDB9kC6C5Y1B71DFUuujFVIrjuDDD9JPjonYpZurHcf+B4svWIb/46J/4wHtif2cpK5MQaqEGertMEYuVTVcEcCM/l4Qk5hM3fPCCSBwl7Ul3t4jMjQZVlqBX2Pjqz0kVxWGZ41IiSVkyaAOZUQ/ApazYrC7Gf6eGtXONNhsI0l2kgqiqhGvgSOpmww5xFAJ08jrD4zm/Vegfrti6PBIzGO5ZsfowSG0akLC6YS7I5g6J+nD71nxXE95DcbxeKJ+bIllnxuUzkZ2HCcqq6xuhUk17xyzBEmSCMEJN/sTfzTfBKKTBaYDr0hj0VogOd8QNAGSQmRA7qFldQgOQp99g5dJwh/GfGahctTl54T+hOUyYSWJutEIgIdhEDyE8Mqaq7LOka9+W1wR7s01WaViw9SFR91fbSBLBBqb3YSAiaV3GTPEPa9YoU0lSWRVwdjV0QNWBaV7p8oLmhZnjb+JiTnbZvhBHqyCslYmD3/bA30BiG2lLOw7U3KyAKB/AOQzz4rq31q54TY1nHaOSC/c8buvYKzkKYa1Vks+/c0xiQHXiRKA0/m0fYSVjpMIbpueZQh35VOu9fnmI76pLpIwGHEMb1HMXDVIpIqzSN4N4HwH8deZUxXeB0Vsgup0UahgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01M8dkVf31N6t7y4Edj8XeB4",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 1040,
+     "end": 1064
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01M8dkVf31N6t7y4Edj8XeB4",
+  "content": "1040: 0 to 1000, where the entire screenshot maps to this range.\n1041: \\end{verbatim}\n1042: \\end{quote}\n1043: \\end{minipage}\n1044: \n1045: On OSWorld-G, whose queries are natural-language instructions rather\n1046: than element descriptions, only the first paragraph differs:\n1047: \n1048: \\begin{quote}\\footnotesize\n1049: \\begin{verbatim}\n1050: You are a GUI interaction agent. Given a screenshot and a natural\n1051: language instruction, identify the target element and output a click\n1052: action.\n1053: \\end{verbatim}\n1054: \\end{quote}\n1055: \n1056: All models share this instruction, so GUI comparisons are like-for-like;\n1057: published Qwen3-VL numbers use a model-specific prompt.\n1058: \n1059: \\FloatBarrier\n1060: \\section{Training Setup}\n1061: \n1062: \\FloatBarrier\n1063: \\subsection{Framework and Main Configuration}\n1064: \\label{sec:runtime-config}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01MS3evPf7i64hDmc51yRUzg",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reason\": \"Table 'Benchmark Scores' (appendix) prints CharXiv reasoning validation scores for starts, specialists and Uni-MOPD.\", \"results\": [{\"method\": \"Qwen3-VL-30B-A3B-Instruct (Base)\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Start\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 42.6, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Multi-Domain SFT\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Start\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 55.9, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Tuned merge\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Start\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 60.6, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Uniform merge\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Start\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 57.2, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"STEM specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 62.3, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"VQA specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 60.5, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"OCR specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 65.8, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"GUI specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 56.0, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Embodied specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 45.2, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Uni-MOPD\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"uniform merge after 50 MOPD updates\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 64.2, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS6gcKEAgUGAI4AUIIdGhpbmtpbmcSDFqfE4q5tB8KDM52HxoM4FVncvWdqQvf4lPVIjDB/MljIVXekPuDQqwBfC2cpCh0EPUD9OKpyZtq6qsrl9J6iCBNUxne0Xfhw1r2DmYqhwdqL5fNIXNc+0JV2NxiHo5GdOhK7/tSqe2S3LnA9eqMuKYZ/tyCNBPlndrU1H1tbcijn0+9ZX/7CH1aGAuYED26kxdMjHNmaZYBrMHzrIhi9I0cy4RoXpUX7jVitWxKOXu5OukdMr+Mz00hzGoX4Ny8nXOG1nTbagY23kv+iY85om5GOdXsL+BY2LU8hyt9e67sqxlptFr6HPT2JuqeH7NrL3EeZUjov2lrLE/ltomwv16uveFSYy/eeu8T68Tqstf+Qyg6ay7PfRdZ58zs7Xbyp9rHB0+9AlKCjHPT/+3jVWq4BL22o537uA8fiNew02HrMRDMSXFR8Zu4SfwoFmJG3kCXoS0/ejvOOAr31a3N3I00vwGB4Kap0U15QZ9HaP7DHH9Vx7XnmfnTs37/oPNXYQOtDTKDtWv1NraL773MAo0RNSmVaEeLjucEacwlfQ3WE4ol3+WuB80VkWJSfPfLxa1Ov5IiqfvpScZqDUm/yHE3P5SfeMpsAFuqce5zZ5VKs7bW5TbplS9NeXrTwe9FH2qAKQ4VKnbdqjlHqRn5YS+wRiSP4TmK8pebyl+PbabFReQ/gHwzSf+vEFXljxFQXbPdyEFmPqheHlykMus4QjCisFj1qHEypSKdcMXppypVoDnn9SamwEhlEhlCSebUuhu2YmoPSalFeR0tYlopgxuwLHokIIMzaMr37D9DhTFwPo59zqixBf9pPIYChLTb0OgxwrO0oIyhskfnyEQMkws/Han6hq1xXo3DdVeUx0h7C0I0OAUWP/eZUn6QqgSMYD21gHsuSYDsXGNbtb2gKUn3Dh5bAlzmhXp2J1UkHhYS1AuzjceCKn9sEvmtokgoUpIPsNFUsvBKyfQ/88hepB1MQF0TIil1AQZ4sVuoaZRbfKXy9XDr6jd3NOac1EO8mUnkZG07WPW6Y+JKZhQPn4pQa0nQMFH2Jjepxq28lBRg5ypsefRkedJmRUaaLqf8JIgdp4bPijmgqDxoU147mPm5nGkLBx2rfIoqvRud1kPItpfsW0D5jJoF78OC58hdZNSTH6zWdPh2VaFSay54rMNfxHEBZHqgFIMSPIGA8Dgj/sSon+jgx8YqRZIHaepiZsUn6YD55Xye6xrcC/vHvL2sZk/gYO3cyUHd6tl2L9uJ4245Zq/7yW6ouGIrQbpgR5n/rwXpQ3he+BIH+yNBwHBO68qDutIYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01MS3evPf7i64hDmc51yRUzg",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reason": "Table 'Benchmark Scores' (appendix) prints CharXiv reasoning validation scores for starts, specialists and Uni-MOPD.",
+     "results": [
+      {
+       "method": "Qwen3-VL-30B-A3B-Instruct (Base)",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Start",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 42.6,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Multi-Domain SFT",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Start",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 55.9,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Tuned merge",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Start",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 60.6,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Uniform merge",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Start",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 57.2,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "STEM specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 62.3,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "VQA specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 60.5,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "OCR specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 65.8,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "GUI specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 56.0,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Embodied specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 45.2,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Uni-MOPD",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "uniform merge after 50 MOPD updates",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 64.2,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01MS3evPf7i64hDmc51yRUzg",
+  "content": "submit rejected, fix and call submit again:\n1 validation error for Answer\nreports_results\n  Field required [type=missing, input_value={'reason': \"Table 'Benchm...lt', 'protocol': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_015k5ErQEbXgS4Fa4oPgqsKd",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Table 'Benchmark Scores' (appendix) prints CharXiv reasoning validation scores for starts, specialists and Uni-MOPD.\", \"results\": [{\"method\": \"Qwen3-VL-30B-A3B-Instruct (Base)\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Start\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 42.6, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Multi-Domain SFT\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Start\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 55.9, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Tuned merge\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Start\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 60.6, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Uniform merge\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Start\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 57.2, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"STEM specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 62.3, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"VQA specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 60.5, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"OCR specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 65.8, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"GUI specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 56.0, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Embodied specialist\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"Specialist\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 45.2, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Uni-MOPD\", \"backbone\": \"Qwen3-VL-30B-A3B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"uniform merge after 50 MOPD updates\", \"version\": null, \"split\": \"validation\", \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 64.2, \"location\": \"Table (Benchmark Scores)\", \"latex_label\": \"tab:benchmark-scores\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_015k5ErQEbXgS4Fa4oPgqsKd",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Table 'Benchmark Scores' (appendix) prints CharXiv reasoning validation scores for starts, specialists and Uni-MOPD.",
+     "results": [
+      {
+       "method": "Qwen3-VL-30B-A3B-Instruct (Base)",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Start",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 42.6,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Multi-Domain SFT",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Start",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 55.9,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Tuned merge",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Start",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 60.6,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Uniform merge",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Start",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 57.2,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "STEM specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 62.3,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "VQA specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 60.5,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "OCR specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 65.8,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "GUI specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 56.0,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Embodied specialist",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "Specialist",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 45.2,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Uni-MOPD",
+       "backbone": "Qwen3-VL-30B-A3B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "uniform merge after 50 MOPD updates",
+       "version": null,
+       "split": "validation",
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 64.2,
+       "location": "Table (Benchmark Scores)",
+       "latex_label": "tab:benchmark-scores",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_015k5ErQEbXgS4Fa4oPgqsKd",
+  "content": "Submitted."
+ }
+]

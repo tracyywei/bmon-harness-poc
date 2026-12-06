@@ -1,0 +1,83 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CulturalBench (aliases: Cultural Bench, Culturalbench, CULTURALBENCH, CulturalBench-Easy, CulturalBench-Hard)\nmetrics: Accuracy (higher is better)\nsplits: -\nsubsets: Question-Type: Single-Mode (also written Single-mode / Single-Mode Questions / single-mode / Single mode), Multi-Mode (also written Multi-mode / Multiple-mode / Multi-Mode Questions / multi-mode / Multi mode / multi-modes); Domain: Daily life (also written Daily Life), Social Etiquette (also written Social etiquette), Wider Society (also written Wider society); Region: North Africa (also written Northern Africa), South Africa (also written Southern Africa), West Africa (also written Western Africa), North America, South America, East Asia (also written Eastern Asia), South Asia (also written Southern Asia), Southeast Asia (also written South East Asia / South-East Asia / SE Asia), Middle East/West Asia (also written Middle East / West Asia / Middle East / West Asia / Middle East/ West Asia), East Europe (also written Eastern Europe), North Europe (also written Northern Europe), South Europe (also written Southern Europe), West Europe (also written Western Europe), Oceania\nversions: Easy (also written CulturalBench-Easy / CulturalBench Easy / Easy version / Multiple choice), Hard (also written CulturalBench-Hard / CulturalBench Hard / Hard version / True/False)\nDEFAULTS\n- a score whose split the paper does not state is ranked as test\n\nPAPER: includegraphics[width=0.18textwidth] lossfunk-logo.jpg [0.8em] Language Models Entangle Language and Culture\nThe LaTeX source has 506 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01EhbYh7b3ZhvPGYiXhhLvkv",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"CulturalBench|Cultural Bench\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01EhbYh7b3ZhvPGYiXhhLvkv",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "CulturalBench|Cultural Bench",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01EhbYh7b3ZhvPGYiXhhLvkv",
+  "content": "9 matching lines\n61: \\begin{abstract}\n62: Users should not be systemically disadvantaged by the language they use for interacting with LLMs; i.e. users across languages should get responses of similar quality irrespective of language used. In this work, we create a set of real-world open-ended questions based on our analysis of the WildChat dataset and use it to evaluate whether responses vary by language, specifically, whether answer quality depends on the language used to query the model. We also investigate how language and culture are entangled in LLMs such that choice of language changes the cultural information and context used in the response by using LLM-as-a-Judge to identify the cultural context present in responses. To further investigate this, we evaluate LLMs on a translated subset of the CulturalBench benchmark across multiple languages. Our evaluations reveal that LLMs consistently provide lower quality answers to open-ended questions in low resource languages. We find that language significantly impacts the cultural context used by the model. This difference in context impacts the quality of the downstream answer.\n63: \\end{abstract}\n--\n69: \n70: To further investigate the related nature of language and culture, we use LLM as a Judge to evaluate if asking the same query in different languages lead to culturally different answers. Our findings reveal that even for generic advice seeking questions, prompting in different languages leads to qualitatively and culturally different answers. To validate the entangled nature of language and culture, we use CulturalBench \\cite{chiu2025culturalbenchrobustdiversechallenging}: a benchmark which tests cultural factual knowledge. It has 1696 factual knowledge questions spanning 45 geographic regions. We take a subset of this benchmark with more than 750 questions from 29 regions, and  create a translated version to evaluate LLM performance on the benchmark across languages. Our findings indicate that the performance of LLMs on factual questions related to any geographical location varies significantly across languages.\n71: \n--\n77:  \\item To the best of our knowledge, this work presents the first qualitative evaluation of LLM responses across languages for generic, advice-seeking queries.\n78:  \\item We create and (will) release a translated version of the CulturalBench dataset.\n79:  \\item We demonstrate that language and culture are entangled in LLMs such that the choice of language used in the query impacts the cultural context used in the response.\n--\n153: \\includegraphics[width=\\columnwidth]{cult-bench-multilingual-qwen3-14b.pdf}\n154: \\caption{\\textbf{Accuracy on translated subset of CulturalBench by language and country for Qwen3-14b}}\n155: \\label{fig:culturalbench_accuracy}\n156: \\end{figure}\n157: \n158: To further verify this, we translated a subset of the CulturalBench dataset to Hindi, Chinese, Brazilian Portuguese, Swahili and Hebrew. We evaluated Qwen3-14b on all the translated and the original English version of the benchmark with temperature set to 0. Results show that across languages, the accuracy on cultural questions related to each country varies significantly (Figure \\ref{fig:culturalbench_accuracy}). We hypothesize that the relation between language and culture depends on the amount of pretraining data about a particular culture available in that language and the overall representation of that language in the training data. To ensure that the performance difference across languages are significant, we perform the Kruskal-Wallis test. We find that H = 45.5158 and p = $1.1395\\times10^{-8}$ verifying that the performance across languages is statistically different. To further verify that the differences are not due to random perturbations, we perform an experiment evaluating the performance on CulturalBench by appending random strings to the queries, based on \\cite{mukherjee2024culturalconditioningplaceboeffectiveness} showcasing that adding random strings to queries can lead to similar variations as cultural prompting. We note that while addition of random strings leads to reduced performance, different strings do not lead to variations in performance similar to performance difference across languages. We also perform the Kruskal-Wallis test to evaluate differences across random strings, and find that H = 1.0228 and p = $7.9574\\times10^{-1}$. This verifies that performance changes across languages are more significant than random perturbations in the query.\n159: \n--\n495: \n496: \\section{CulturalBench Random Strings Ablation}\n497: \\label{sec:cult-bench-random-string}\n498: \\begin{center}\n499: \\includegraphics[width=\\columnwidth]{culturalbench-random-string.pdf}\n500: \\captionof{figure}{\\textbf{Accuracy of Qwen3-14b on subset of CulturalBench with addition of random strings by country}}\n501: \\label{fig:cult-bench-rand-strings}"
+ },
+ {
+  "role": "assistant",
+  "content": "Only figures without printed numbers, and a modified translated subset.",
+  "tool_calls": [
+   {
+    "id": "toolu_01QRy7vCSoY9SdRKRWqG2D88",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reason\": \"CulturalBench results appear only in figures (per-country accuracy bars) with no printed numeric scores; the text gives only Kruskal-Wallis statistics.\", \"reports_results\": false, \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "text": "Only figures without printed numbers, and a modified translated subset.",
+    "type": "text"
+   },
+   {
+    "id": "toolu_01QRy7vCSoY9SdRKRWqG2D88",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reason": "CulturalBench results appear only in figures (per-country accuracy bars) with no printed numeric scores; the text gives only Kruskal-Wallis statistics.",
+     "reports_results": false,
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01QRy7vCSoY9SdRKRWqG2D88",
+  "content": "Submitted."
+ }
+]

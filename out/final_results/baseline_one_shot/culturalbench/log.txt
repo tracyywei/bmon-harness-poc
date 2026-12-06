@@ -1,0 +1,26 @@
+extract arxiv:2610.17456: 26 claims; reports_results=True
+extract arxiv:2610.11585: 20 claims; reports_results=True
+extract arxiv:2610.02622: 0 claims; reports_results=False
+extract arxiv:2609.39076: 29 claims; reports_results=True
+extract arxiv:2609.28990: 0 claims; reports_results=False
+extract arxiv:2609.25298: 0 claims; reports_results=False
+extract arxiv:2609.06831: 0 claims; reports_results=False
+extract arxiv:2609.16006: 0 claims; reports_results=False
+extract arxiv:2607.19243: 0 claims; reports_results=False
+extract arxiv:2607.08034: 0 claims; reports_results=False
+extract arxiv:2606.07877: 0 claims; reports_results=False
+extract arxiv:2605.25360: 0 claims; reports_results=False
+extract arxiv:2605.19190: 0 claims; reports_results=False
+extract arxiv:2605.10310: 0 claims; reports_results=False
+extract arxiv:2604.13069: no LaTeX source, skipped
+extract arxiv:2603.12117: 0 claims; reports_results=False
+extract arxiv:2602.01161: 0 claims; reports_results=False
+extract arxiv:2601.21257: 0 claims; reports_results=False
+extract arxiv:2601.15337: 0 claims; reports_results=False
+extract arxiv:2511.21322: 0 claims; reports_results=False
+extract arxiv:2511.05681: 0 claims; reports_results=False
+extract arxiv:2510.19733: 174 claims; reports_results=True
+extract arxiv:2510.14014: no LaTeX source, skipped
+extract arxiv:2510.11178: 0 claims; reports_results=False
+extract arxiv:2510.08608: 0 claims; reports_results=False
+extract arxiv:2508.07069: 0 claims; reports_results=False

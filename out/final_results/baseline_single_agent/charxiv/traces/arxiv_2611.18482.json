@@ -1,0 +1,117 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: MMFlash: Faster Speculative Decoding for Vision-Language Models\nThe LaTeX source has 1002 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_014px9KeouGkZeQ2FioqshUs",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_014px9KeouGkZeQ2FioqshUs",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_014px9KeouGkZeQ2FioqshUs",
+  "content": "10 matching lines\n277:     \\cmidrule(lr){3-6} \\cmidrule(lr){7-10} \\cmidrule(lr){11-16}\n278:     & & \\multicolumn{2}{c}{ChartQA} & \\multicolumn{2}{c}{CharXiv}\n279:       & \\multicolumn{2}{c}{MMStar} & \\multicolumn{2}{c}{MMBench}\n--\n434: \\noindent \\textbf{Evaluations.} \n435: We evaluate our method on seven multimodal benchmarks covering text recognition and document understanding (ChartQA~\\citep{masry2022chartqa} and CharXiv~\\citep{wang2024charxiv}), general visual question answering (MMStar~\\citep{chen2024we} and MMBench~\\citep{liu2024mmbench}), and STEM tasks (DynaMath~\\citep{zou2025dynamath}, MathVista~\\citep{lu2024mathvista}, and MathVerse~\\citep{zhang2024mathverse}). All evaluations are conducted in a zero-shot setting on the same 200 random samples per benchmark (Appendix~\\ref{supp:inference_eval}), following the LMMs-Eval framework\\footnote{\\url{https://github.com/evolvinglmms-lab/lmms-eval}}.\n436: \n--\n466:     \\midrule\n467:     \\multirow{3}{*}{CharXiv}\n468:       & Baseline & 238 & 794 & 1306 & 2094 & 2733 & -- \\\\\n--\n523:     \\cmidrule(lr){3-6} \\cmidrule(lr){7-10} \\cmidrule(lr){11-16}\n524:     & & \\multicolumn{2}{c}{ChartQA} & \\multicolumn{2}{c}{CharXiv}\n525:       & \\multicolumn{2}{c}{MMStar} & \\multicolumn{2}{c}{MMBench}\n--\n594:     \\multirow{2}{*}{Setting}\n595:       & \\multicolumn{2}{c}{CharXiv} & \\multicolumn{2}{c}{MMBench} & \\multicolumn{2}{c}{DynaMath} \\\\\n596:     \\cmidrule(lr){2-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-7}\n--\n677: \\noindent \\textbf{Ablation on Test-Time Block Size.} \n678: Since the block size is a core design choice of MMFlash, we first ablate the test-time block size by evaluating MMFlash with block sizes of 8 and 16, where 16 matches the block length used during training. As shown in Table~\\ref{tab:block_size}, MMFlash performs best with a block size of 16, which is aligned with the training configuration. When the test-time block size is smaller than that used in training, MMFlash remains robust: the average speedup decreases by only 5.3\\% and still surpasses all baselines in Table~\\ref{tab:speedup_qwen3}. In contrast, the average acceptance length drops by 18.7\\%, since a smaller block caps the number of tokens accepted per draft block and thus under-utilizes the drafter. For instance, 28.8\\% and 27.6\\% of draft blocks saturate the maximum acceptance length of 8 on ChartQA and CharXiv, respectively. Overall, the MMFlash drafter generalizes well to smaller test-time block sizes, which supports dynamic block-size scheduling in real-world serving.\n679: \n--\n704:     \\multirow{2}{*}{Setting}\n705:       & \\multicolumn{2}{c}{CharXiv} & \\multicolumn{2}{c}{MMBench} & \\multicolumn{2}{c}{DynaMath} \\\\\n706:     \\cmidrule(lr){2-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-7}\n--\n858:     \\midrule\n859:     \\multirow{3}{*}{CharXiv}\n860:       & Baseline & 284 & 1022 & 1783 & 2690 & 3772 & -- \\\\\n--\n932:     \\multirow{2}{*}{Setting}\n933:       & \\multicolumn{2}{c}{CharXiv} & \\multicolumn{2}{c}{MMBench} & \\multicolumn{2}{c}{DynaMath} \\\\\n934:     \\cmidrule(lr){2-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-7}\n--\n967:     \\multirow{2}{*}{Setting}\n968:       & \\multicolumn{2}{c}{CharXiv} & \\multicolumn{2}{c}{MMBench} & \\multicolumn{2}{c}{DynaMath} \\\\\n969:     \\cmidrule(lr){2-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-7}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01Dxho1XVzXedDpE53fk5LuN",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"accuracy|score\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS1gUKEAgUGAI4AUIIdGhpbmtpbmcSDE1IV0cMT2PGDYoKJxoMlwsNhcElt5d9FxW5IjAGA2zrfcnICOcQpEBOxKpFUh5ko0mUr1E1zS5K5aHXTu5/eOu4/BUj32S/IODNi3Uq8wSZ5hxjE02QV+JKQgeAt50SX3AWDiLFlUGVurXfYlNCpxEhgKDfBhoutpnmeI2JsMhAJtym8sXuQ23LCaLRXUV0AJF9IWBV5HBD4Yq+VqLhWgwuFAEeem2aPTOy4CEdD/Kq3sdUEeiUhmSJrx4aPlpdVNUma4L8TF0MEbzkD3bMtfmxPfqxrgRnyRwJGLU/JDlILXJWo6MtQAvyy+ovmC1NPNewu8aNiIE9RFDQYAESP0zXMe4WfBFWONt5K+6fhbYp0jWiBcwCRdN+1oh41QY6uj8wMnUBNP0NSuBOpbu/EQk8LGaYA4+ZtPNbCSFZGtyLrgQ6XGreJ6G52ZlmRS/BTj7FdMW25/SeqgOuOSl3JRlL0veB+LHMOE1qKXValJRhR0oYLgE7nXJzKQqqTBRj9uJMp8KrjtKuHJuYfDPrAcftsptVrW0N7Wr1PzVbFJHAXDY3w5QYVQNSrG7y+qvJpydBrBPHMIDo8ndYWp7bBB11WZYNb0AI0a+Z/STYQ7V680TscPsxSM6trDc9CAOR8sYod8rHm+aAF5/RvPeixM6m2CSOKCMZP9mxVOKs2/an0d7O4fAuwP7LE6lfYtxJJ0rh7fD4qgoIy3BgIZkgRTKe50cNBCqJ5q2b+JpGoNkPnPOWUlkMVYgSLEVjVZdaHmu6LBL/M8a1YvsuBUce3U5qwwEgLzFfHf5phi47Tpby18NZ5TilCKEx/FsufCTPKi85/1Y6GQdof65TBH6KpPJCEv3BxwyRKTGn81l+9z2P7plbvHvIvtVIZiise0zCzfsy1uoby9Y1hbaPhyFrEBAUkwATp5qg5vrBW99GzJOJTBwYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01Dxho1XVzXedDpE53fk5LuN",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "accuracy|score"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Dxho1XVzXedDpE53fk5LuN",
+  "content": "7 matching lines\n74: \\caption{Overview of MMFlash. (a)~The target VLM is run twice on the same prefix $x_{<t}$, with and without the image $I$, and the visual dependence score $d_t$ is the KL divergence between the two next-token distributions. Each masked position of a block keeps its base weight $b_k$ and gains a visual bonus that depends on $d_t$. (b)~The MMFlash drafter adopts a simple sparse attention pattern for video inputs, shrinking a context of more than 40K tokens to about 1.6K.} \n123: To address this challenge, we propose MMFlash (Figure~\\ref{fig:overview}), a simple and effective framework for VLMs. Its core is a visually aware loss reweighting scheme that uses the above visual dependence scores to emphasize visually dependent tokens in the DFlash cross-entropy objective. \n216: Then, we conduct an empirical study on Qwen3.5-4B with two DFlash drafters: (1) the officially released drafter\\footnote{\\url{https://huggingface.co/z-lab/Qwen3.5-4B-DFlash}}, trained on text-only data; and (2) a drafter we train following the official recipe on roughly 900K multimodal samples drawn from LLaVA-OV-1.5-Instruct-Data\\footnote{\\url{https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-1.5-Instruct-Data}}. Every drafted token is scored by the visual dependence defined above and assigned to a quartile from Q1 (least visual-dependent) to Q4 (most). We then report two statistics per quartile: the acceptance rate of drafted tokens; and the share of truncation points that fall in each quartile, where the truncation point of a block is the first token at which the drafter's prediction disagrees with the target's. As shown in Figure~\\ref{fig:motivation}, across benchmarks and drafters the acceptance rate falls monotonically with visual dependence (46\\% in Q1 vs.\\ 22\\% in Q4 on average, a 2.1$\\times$ gap), while truncation points pile up at the image-dependent end: Q4 holds 44\\% of them against 7\\% in Q1, and Q3-Q4 together account for 72-80\\%. We further report the acceptance rate of drafted blocks grouped by the visual dependence of their first predicted token in Appendix~\\ref{supp:empirical_study} (Figure~\\ref{fig:motivation_supp}). The block-level view shows the same trend: a block that opens on an image-dependent token retains far less of its draft, with acceptance falling from 33\\% in Q1 to 14\\% in Q4 on average (a 2.4$\\times$ gap).\n227: The study above shows where a DFlash drafter loses its acceptance under the multimodal setting: on the tokens whose prediction the image decides. DFlash's objective is blind to this. Its weight $w_k$ depends only on the position inside a block, so a token that merely continues a phrase and a token that reads a number off a chart receive the same gradient. Yet the quantity that exposes the gap, the visual dependence $d$, is computed from the target alone, needs no drafter, and can be scored once offline for the training data. MMFlash therefore turns the diagnostic of Section~\\ref{sec:motivation} into a training signal: it reweights the block loss so that the drafter spends its capacity where the image matters, and only while it has not yet learned those tokens.\n230: For every token $t$ of a training response, we compute its visual dependence $d_t$ with Equation~\\ref{eq:vdep}, \\ie, with the target model, the image $I$, and the prefix $x_{<t}$ fixed. The score $d_t$ is precomputed once offline and stored with the training data, incurring no additional training cost. Following the analysis in Section~\\ref{sec:motivation}, we likewise bucket the tokens in the training set $\\mathcal{D}$ by this score, and denote by $\\tilde g_t\\in[0,1]$ the quantile of $d_t$ among all tokens in $\\mathcal{D}$ (see Appendix~\\ref{supp:quantile} for details). Visual dependence tells us where the image matters; it does not tell us whether the target has settled on a prediction there. The drafter is trained to reproduce the target's choice, and extra effort pays off only where there is a definite choice to reproduce: on a token whose with-image distribution is still flat, the target picks among near-tied candidates, and that pick is not predictable from its features no matter how the token is weighted. We therefore scale the score by the target's confidence with the image, measured by the entropy $H_t$ of its with-image distribution $p(\\cdot \\mid x_{<t}, I)$:\n248: The score says which tokens deserve effort. Two more things decide whether effort at a block position is useful at all: whether verification will ever reach that position, and whether the drafter still has something to learn there. MMFlash therefore keeps the cross-entropy fit of DFlash and replaces its positional weight by a product of three factors. For the $B-1$ masked positions of a block, each position $k$ inherits the static visual grounding $g_k\\in[0,1]$ of its target token from Equation~\\ref{eq:gate}, which marks whether the token is worth extra effort at all. We combine it with two further factors in the training loss, where $\\operatorname{sg}(\\cdot)$ denotes the stop-gradient operator:\n822: Raw KL values are unbounded and heavy-tailed, so we first map them to the unit interval by their rank in the corpus $\\mathcal{D}$ of all scored tokens,"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01Td8RNEQp3FKmDjePL8agKN",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": false, \"reason\": \"CharXiv is used only to measure speculative-decoding speedup and acceptance length. The paper prints no CharXiv accuracy scores.\", \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01Td8RNEQp3FKmDjePL8agKN",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": false,
+     "reason": "CharXiv is used only to measure speculative-decoding speedup and acceptance length. The paper prints no CharXiv accuracy scores.",
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Td8RNEQp3FKmDjePL8agKN",
+  "content": "Submitted."
+ }
+]

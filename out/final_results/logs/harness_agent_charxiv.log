@@ -1,0 +1,30 @@
+charxiv: started out/final_results/harness_agent/charxiv from out/final_results/harness/charxiv
+━━ CharXiv ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  papers   25 seen     claims 463     ranked rows 402     boards 65     cost $0.37
+  review   17 rows: 16 accepted, 1 renamed
+    ✓ Qwen2.5-VL-7B                             73.9  T6 r12 c3 gives Qwen2.5-VL-7B "73.9/42.5" under CharXiv (DQ/RQ), so 73
+    ✓ InternVL3-8B                              73.6  T6 row 3 lists InternVL3-8B at 73.6/37.6 under CharXiv (DQ/RQ), so 73.
+    ✓ InternVL3.5-8B                            72.2  T6 row 4 gives CharXiv (DQ/RQ) = 72.2/44.4 for InternVL3.5-8B, so 72.2
+    ✓ InternVL3.5-8B                            70.6  T1 r6 c3 (CharXiv-D) reports 70.6 for InternVL3.5-8B, so it is a Descr
+    ✓ InternVL3-8B                              66.7  T1 r5 c3 (CharXiv-D) gives 66.7 for InternVL3-8B, so the cell matches.
+    ✓ Qwen2.5-VL-7B                             65.0  T1 row 1, column CharXiv-D reports 65.0 for Qwen2.5-VL-7B, which is th
+    ✎ Base model (before ReconSpatial spatia    74.7  T5 is the SFT table for Qwen3.6-35B-A3B, so the "Base" row is the unfi
+    ✓ Qwen3.5-9B                                73.0  T6 row 'CharXiv RQ', column Qwen3.5-9B shows 73.0. CharXiv RQ is the r
+    ✓ Qwen3.5-9B                                69.8  T20 r4 c3 shows the unedited Qwen3.5-9B at 69.8 on CharXiv. The captio
+    ✓ Qwen3.5-9B                                66.3  T3 row CharXiv-RQ, column Base, shows 66.30, and the setup names the b
+    ✓ InternVL3 8B                              44.6  T1 row 'CharXiv', column 'InternVL3 8B' is 44.60. The paper doesn't sa
+    ✓ InternVL3.5-8B                            44.4  T6 row 4 lists InternVL3.5-8B with CharXiv (DQ/RQ) = 72.2/44.4, so 44.
+    … 5 more in report.json
+  validation · Reasoning · Accuracy  (higher is better)
+    1  Qwen3.8-27B                       79.9  
+    2  Qwen3.6-35B-A3B                   78.0  ≠ conflict
+    3  Qwen3.5-35B-A3B (thinking)        77.8  
+    4  Nemotron 3.5 Super (no tools)    77.05  
+    5  Qwen3.6-35B-A3B (thinking)        75.0  
+    6  Qwen3.6-35B-A3B                   74.7  ≠ conflict ✓ agent
+    7  Qwen3.5-9B (thinking)             74.3  
+    8  Qwen3.6-27B                       74.2  
+       … 75 more
+  to check 0 unsure, 1 conflict rows
+  eval     agent decisions 100.0% correct (17 scored vs gold); renames 1/1 (were 0); pipeline vs agent: out/final_results/evaluation/charxiv/comparison.md
+  dashboard http://localhost:5174/#b=final_results/harness_agent/charxiv&v=review  (not running: cd dashboard && npm run dev)

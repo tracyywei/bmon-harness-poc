@@ -1,0 +1,389 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: Reconstruction as Spatial Evaluation: Diagnosing Cross-View Spatial Intelligence in Large Vision-Language Models\nThe LaTeX source has 2168 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01JDQtJCRUPm9pYthHK7cast",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01JDQtJCRUPm9pYthHK7cast",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01JDQtJCRUPm9pYthHK7cast",
+  "content": "2 matching lines\n1036: \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\n1037: \\textbf{Variant} & MMMU & \\shortstack{MMBench\\\\CN} & \\shortstack{Visual\\\\Puzzles} & \\shortstack{Baby\\\\Vision} & CharXiv & AI2D & \\shortstack{Real\\\\WorldQA} & \\shortstack{Hallusion\\\\Bench} & \\textcolor{trainGeneral}{\\textbf{Avg.}} \\\\\n1038: \\midrule\n--\n2018: answers~\\citep{song2025visualpuzzles}, BabyVision~\\citep{chen2026babyvision},\n2019: the CharXiv reasoning task~\\citep{wang2024charxiv}, AI2D~\\citep{kembhavi2016diagram},\n2020: RealWorldQA~\\citep{xai2024realworldqa}, and HallusionBench~\\citep{guan2024hallusionbench}."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01UnAC2fi8ECw5ZqdrEcHTEn",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 1015, \"end\": 1070}"
+    }
+   },
+   {
+    "id": "toolu_011mePKxD7GkzXNHLGjRDJcU",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"General-benchmark|general benchmark|general-purpose benchmarks\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01UnAC2fi8ECw5ZqdrEcHTEn",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 1015,
+     "end": 1070
+    },
+    "name": "read",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_011mePKxD7GkzXNHLGjRDJcU",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "General-benchmark|general benchmark|general-purpose benchmarks"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01UnAC2fi8ECw5ZqdrEcHTEn",
+  "content": "1015:   \\fi\n1016:   \\newcommand{\\trainingcompactcell}[2]{\n1017:     \\colorbox{#1!10}{\\makebox[2.4em][r]{\\strut#2}}}\n1018:   \\resizebox{\\linewidth}{!}{\n1019:   \\begin{minipage}{1.05\\linewidth}\n1020:   \\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}l@{\\hspace{7pt}}*{11}{r}@{}}\n1021: \\multicolumn{12}{@{}l@{}}{\\trainingband{trainSpatial}{(a) Spatial benchmarks}} \\\\[3pt]\n1022: \\toprule\n1023: \\textbf{Variant} & SITE & BLINK & \\shortstack{View\\\\Spatial} & ERQA & \\shortstack{Omni\\\\Spatial} & 3DSR & MMSI & \\shortstack{Emb\\\\Spatial} & \\shortstack{SITE\\\\Video} & \\shortstack{Ref\\\\Spatial} & \\textcolor{trainSpatial}{\\textbf{Avg.}} \\\\\n1024: \\midrule\n1025: Base & \\trainingcompactcell{white}{56.48} & \\trainingcompactcell{white}{68.15} & \\trainingcompactcell{white}{48.72} & \\trainingcompactcell{white}{58.25} & \\trainingcompactcell{white}{57.99} & \\trainingcompactcell{white}{64.41} & \\trainingcompactcell{white}{38.50} & \\trainingcompactcell{white}{82.72} & \\trainingcompactcell{white}{71.26} & \\trainingcompactcell{white}{63.36} & \\trainingcompactcell{trainSpatial}{60.98} \\\\\n1026: SFT 10k & \\trainingcompactcell{white}{63.12} & \\trainingcompactcell{white}{73.82} & \\trainingcompactcell{white}{52.92} & \\trainingcompactcell{white}{59.75} & \\trainingcompactcell{white}{\\textbf{62.95}} & \\trainingcompactcell{white}{67.09} & \\trainingcompactcell{white}{39.82} & \\trainingcompactcell{white}{83.74} & \\trainingcompactcell{white}{72.12} & \\trainingcompactcell{white}{\\textbf{65.46}} & \\trainingcompactcell{trainSpatial}{64.08} \\\\\n1027: SFT 20k & \\trainingcompactcell{white}{64.71} & \\trainingcompactcell{white}{\\textbf{76.62}} & \\trainingcompactcell{white}{53.57} & \\trainingcompactcell{white}{60.75} & \\trainingcompactcell{white}{62.56} & \\trainingcompactcell{white}{\\textbf{68.66}} & \\trainingcompactcell{white}{42.42} & \\trainingcompactcell{white}{84.18} & \\trainingcompactcell{white}{\\textbf{73.22}} & \\trainingcompactcell{white}{63.45} & \\trainingcompactcell{trainSpatial}{65.01} \\\\\n1028: \\textcolor{trainSpatial}{\\textbf{SFT 50k}} & \\trainingcompactcell{white}{\\textbf{65.54}} & \\trainingcompactcell{white}{75.42} & \\trainingcompactcell{white}{\\textbf{54.20}} & \\trainingcompactcell{white}{\\textbf{62.75}} & \\trainingcompactcell{white}{62.30} & \\trainingcompactcell{white}{68.53} & \\trainingcompactcell{white}{\\textbf{42.50}} & \\trainingcompactcell{white}{\\textbf{84.56}} & \\trainingcompactcell{white}{72.84} & \\trainingcompactcell{white}{62.64} & \\trainingcompactcell{trainSpatial}{\\textbf{65.13}} \\\\\n1029: \\bottomrule\n1030: \\end{tabular*}\n1031: \\par\\vspace{8pt}\n1032: \\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}l@{\\hspace{7pt}}*{9}{r}@{}}\n1033: \\multicolumn{10}{@{}l@{}}{\\trainingband{trainGeneral}{(b) General benchmarks}} \\\\[3pt]\n1034: \\toprule\n1035:  & \\multicolumn{2}{c}{\\textcolor{trainGeneral}{\\shortstack{Multimodal\\\\knowledge}}} & \\multicolumn{2}{c}{\\textcolor{trainGeneral}{\\shortstack{Visual\\\\reasoning}}} & \\multicolumn{2}{c}{\\textcolor{trainGeneral}{\\shortstack{Charts and\\\\diagrams}}} & \\multicolumn{2}{c}{\\textcolor{trainGeneral}{\\shortstack{Scene / perceptual\\\\reliability}}} & \\\\\n1036: \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\n1037: \\textbf{Variant} & MMMU & \\shortstack{MMBench\\\\CN} & \\shortstack{Visual\\\\Puzzles} & \\shortstack{Baby\\\\Vision} & CharXiv & AI2D & \\shortstack{Real\\\\WorldQA} & \\shortstack{Hallusion\\\\Bench} & \\textcolor{trainGeneral}{\\textbf{Avg.}} \\\\\n1038: \\midrule\n1039: Base & \\trainingcompactcell{white}{80.89} & \\trainingcompactcell{white}{89.94} & \\trainingcompactcell{white}{53.42} & \\trainingcompactcell{white}{24.23} & \\trainingcompactcell{white}{74.70} & \\trainingcompactcell{white}{92.26} & \\trainingcompactcell{white}{82.75} & \\trainingcompactcell{white}{78.55} & \\trainingcompactcell{trainGeneral}{72.09} \\\\\n1040: SFT 10k & \\trainingcompactcell{white}{81.56} & \\trainingcompactcell{white}{90.79} & \\trainingcompactcell{white}{\\textbf{63.36}} & \\trainingcompactcell{white}{\\textbf{30.67}} & \\trainingcompactcell{white}{76.30} & \\trainingcompactcell{white}{92.55} & \\trainingcompactcell{white}{82.88} & \\trainingcompactcell{white}{76.34} & \\trainingcompactcell{trainGeneral}{74.30} \\\\\n1041: SFT 20k & \\trainingcompactcell{white}{82.00} & \\trainingcompactcell{white}{90.94} & \\trainingcompactcell{white}{62.24} & \\trainingcompactcell{white}{27.06} & \\trainingcompactcell{white}{\\textbf{78.10}} & \\trainingcompactcell{white}{\\textbf{92.78}} & \\trainingcompactcell{white}{83.01} & \\trainingcompactcell{white}{78.13} & \\trainingcompactcell{trainGeneral}{74.28} \\\\\n1042: \\textcolor{trainGeneral}{\\textbf{SFT 50k}} & \\trainingcompactcell{white}{\\textbf{82.56}} & \\trainingcompactcell{white}{\\textbf{91.56}} & \\trainingcompactcell{white}{61.30} & \\trainingcompactcell{white}{27.84} & \\trainingcompactcell{white}{77.00} & \\trainingcompactcell{white}{\\textbf{92.78}} & \\trainingcompactcell{white}{\\textbf{83.66}} & \\trainingcompactcell{white}{\\textbf{79.92}} & \\trainingcompactcell{trainGeneral}{\\textbf{74.58}} \\\\\n1043: \\bottomrule\n1044: \\end{tabular*}\n1045: \n1046:   \\par\\vspace{8pt}\n1047:   \\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lrrrrrrr@{}}\n1048: \\multicolumn{8}{@{}l@{}}{\\trainingband{trainRecon}{(c) \\textsc{ReconSpatial}}} \\\\[3pt]\n1049: \\toprule\n1050: \\textbf{Configuration} & \\traininghead{trainSpatial}{GP} & \\traininghead{trainGeneral}{SR} & \\multicolumn{3}{c}{\\traininghead{trainRecon}{Reconstruction}} & \\traininghead{trainNav}{Nav.} & \\traininghead{trainOverall}{Overall} \\\\\n1051: \\cmidrule(lr){4-6}\n1052:  & Avg. & Avg. & S & M & Avg. & & \\\\\n1053: \\midrule\n1054: Base (reference) & \\trainingcell{white}{38.44} & \\trainingcell{white}{20.03} & \\trainingcell{white}{42.52} & \\trainingcell{white}{19.48} & \\trainingcell{white}{31.00} & \\trainingcell{white}{8.10} & \\trainingcell{white}{24.39} \\\\\n1055: Spatial SFT (10k) & \\trainingcell{white}{49.29} & \\trainingcell{white}{35.91} & \\trainingcell{white}{50.11} & \\trainingcell{white}{26.48} & \\trainingcell{white}{38.29} & \\trainingcell{white}{\\textbf{11.80}} & \\trainingcell{white}{33.82} \\\\\n1056: Spatial SFT (20k) & \\trainingcell{white}{50.43} & \\trainingcell{white}{40.87} & \\trainingcell{white}{52.70} & \\trainingcell{white}{26.33} & \\trainingcell{white}{39.52} & \\trainingcell{white}{8.40} & \\trainingcell{white}{34.80} \\\\\n1057: \\textcolor{trainSpatial}{\\textbf{Spatial SFT (50k)}} & \\trainingcell{trainSpatial}{\\textbf{54.22}} & \\trainingcell{trainSpatial}{\\textbf{43.37}} & \\trainingcell{trainSpatial}{\\textbf{54.74}} & \\trainingcell{trainSpatial}{\\textbf{26.60}} & \\trainingcell{trainSpatial}{\\textbf{40.67}} & \\trainingcell{trainSpatial}{10.40} & \\trainingcell{trainSpatial}{\\textbf{37.17}} \\\\\n1058: \\bottomrule\n1059: \\end{tabular*}\n1060: \n1061:   \\end{minipage}}\n1062: \\end{minipage}\\par\n1063: \\endgroup\n1064: \n1065: \\Needspace{14\\baselineskip}\n1066: \\section{Conclusion and Limitations}\n1067: \n1068: In this work, \\textsc{ReconSpatial} establishes multi-view 3D scene reconstruction as a\n1069: principled benchmark connecting local spatial perception with holistic scene\n1070: coherence and downstream planning. Across 18 frontier LVLMs, our evaluations"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_011mePKxD7GkzXNHLGjRDJcU",
+  "content": "3 matching lines\n962: model improves nine of ten spatial and all eight general benchmarks\n967: General benchmark gains include 7.9 points on VisualPuzzles~\\citep{song2025visualpuzzles}\n1033: \\multicolumn{10}{@{}l@{}}{\\trainingband{trainGeneral}{(b) General benchmarks}} \\\\[3pt]"
+ },
+ {
+  "role": "assistant",
+  "content": "Need the base model name and table label.",
+  "tool_calls": [
+   {
+    "id": "toolu_01R8WfN4VmA8vTQukRqpbUtP",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"Qwen3|base model|\\\\\\\\label\\\\{tab:train|\\\\\\\\label\\\\{tab:.*(sft|train)\"}"
+    }
+   },
+   {
+    "id": "toolu_01Ne2E6Pbhc6VEUHJsK3vXjH",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 950, \"end\": 1014}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "text": "Need the base model name and table label.",
+    "type": "text"
+   },
+   {
+    "id": "toolu_01R8WfN4VmA8vTQukRqpbUtP",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "Qwen3|base model|\\\\label\\{tab:train|\\\\label\\{tab:.*(sft|train)"
+    },
+    "name": "search",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01Ne2E6Pbhc6VEUHJsK3vXjH",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 950,
+     "end": 1014
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01R8WfN4VmA8vTQukRqpbUtP",
+  "content": "32 matching lines\n241: ~\\citep{bai2025qwen3,comanici2025gemini,achiam2023gpt,fu2025video,fu2026mme},\n600: Qwen3.7-Plus \\citep{bai2025qwen3} and Qwen3.8-Max \\citep{qwen2026qwen38max};\n637:     \\raisebox{-0.15em}{\\includegraphics[width=1em,height=1em,keepaspectratio]{figures/model_logos/qwen.pdf}}\\hspace{0.25em}Qwen3.8-Max\n663:     \\raisebox{-0.15em}{\\includegraphics[width=1em,height=1em,keepaspectratio]{figures/model_logos/qwen.pdf}}\\hspace{0.25em}Qwen3.7-Plus\n674:     \\raisebox{-0.15em}{\\includegraphics[width=1em,height=1em,keepaspectratio]{figures/model_logos/qwen.pdf}}\\hspace{0.25em}Qwen3.8-Max\n700:     \\raisebox{-0.15em}{\\includegraphics[width=1em,height=1em,keepaspectratio]{figures/model_logos/qwen.pdf}}\\hspace{0.25em}Qwen3.7-Plus\n729:     \\raisebox{-0.15em}{\\includegraphics[width=1em,height=1em,keepaspectratio]{figures/model_logos/qwen.pdf}}\\hspace{0.25em}Qwen3.8-Max\n755:     \\raisebox{-0.15em}{\\includegraphics[width=1em,height=1em,keepaspectratio]{figures/model_logos/qwen.pdf}}\\hspace{0.25em}Qwen3.7-Plus\n773: Overall, followed by Qwen3.8-Max at 48.4. Across capability tiers, runner-up \n774: rankings vary: Qwen3.8-Max ranks second in both atomic levels, \n839: GPT-5.6-Sol, GPT-6-Astra, Qwen3.8-Max, and Gemini-3.8-Flash with ground-truth\n898: Qwen3.8-Max & 9.5 & 11.0 & 66.2 & \\textbf{78.6} \\\\\n928: alignment or rescaling. In the indoor case, Qwen3.8-Max preserves recognizable\n933: absolute placement; Qwen3.8-Max has a mean position error of 9.02~m. These\n957: fine-tune Qwen3.6-35B-A3B\\footnote{\\url{https://huggingface.co/Qwen/Qwen3.6-35B-A3B}}\n959: Reconstruction, using reasoning traces generated by Qwen3.8-Max and filtered\n1005:   \\captionof{table}{Spatial supervised fine-tuning (SFT) of Qwen3.6-35B-A3B on\n1011:   \\label{tab:training_transfer}\n1111: preparation. Separately, Qwen3.8-Max was employed to generate reasoning traces\n1733: Qwen3.8-Max & 56.3 & 34.2 & 77.0 & 28.5 & 72.1 & 47.4 \\\\\n1744: Qwen3.7-Plus & 43.2 & 15.6 & 72.3 & 14.1 & 42.6 & 29.1 \\\\\n1812: 159 instances from 60 distinct scenes. GPT-5.6-Sol, GPT-6-Astra, Qwen3.8-Max,\n1846: Qwen3.8-Max & Metric depth cues & +9.5 & +13.9 \\\\\n1922: GPT-6-Astra, Qwen3.8-Max, and Gemini-3.8-Flash on all 346 episodes, each model\n1939: models. Self-generated maps increase success for GPT-6-Astra, Qwen3.8-Max,\n1941: identification raises success for GPT-5.6-Sol and Qwen3.8-Max, changes\n1981: Qwen3.8-Max & Images & 9.5 & 31.2 & 16.2 & 9.8 & 9.2 \\\\\n1999: We fine-tune Qwen3.6-35B-A3B separately on 10k, 20k, and 50k examples spanning\n2002: Qwen3.8-Max. Multiple-choice examples are selected by answer correctness,\n2087: Qwen3.8-Max scores 86.1 on Structure yet only 24.9 on Metric, with a mean\n2133: (Figure~\\ref{fig:case_navigation_long}). In the lounge, Qwen3.8-Max reaches\n2139: furniture, whereas Qwen3.8-Max both crosses the furniture and misses the goal."
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Ne2E6Pbhc6VEUHJsK3vXjH",
+  "content": "950: \\end{minipage}\\par\n951: \n952: \\Needspace{22\\baselineskip}\n953: \\subsection{Spatial Supervision and Transfer}\n954: \\label{sec:training}\n955: \n956: To evaluate the effectiveness and transfer of our spatial supervision, we\n957: fine-tune Qwen3.6-35B-A3B\\footnote{\\url{https://huggingface.co/Qwen/Qwen3.6-35B-A3B}}\n958: on up to 50k examples spanning Geometric Perception, Spatial Relations, and\n959: Reconstruction, using reasoning traces generated by Qwen3.8-Max and filtered\n960: against the ground truth, without general-domain training data.\n961: On external evaluations, the 50k\n962: model improves nine of ten spatial and all eight general benchmarks\n963: (Table~\\ref{tab:training_transfer}). Across the ten public spatial benchmarks, including\n964: SITE-Bench~\\citep{wang2025site}, BLINK~\\citep{fu2024blink},\n965: ViewSpatial-Bench~\\citep{li2025viewspatial}, and ERQA~\\citep{gemini2025gemini_robotics},\n966: the mean score rises from 60.98 to 65.13.\n967: General benchmark gains include 7.9 points on VisualPuzzles~\\citep{song2025visualpuzzles}\n968: and 3.6 points on BabyVision~\\citep{chen2026babyvision}.\n969: Most external transfer gains are already present at 10k examples, with smaller\n970: gains from further scaling. The full benchmark list and evaluation settings\n971: are provided in Appendix~\\ref{app:training_benchmarks}.\n972: \n973: On \\textsc{ReconSpatial}, performance improves steadily with training scale, from 24.39\n974: to 37.17 Overall, with monotonic gains in the aggregate Geometric Perception,\n975: Spatial Relations, and Reconstruction scores. Navigation success rises from\n976: an 8.1\\% baseline to at most 11.8\\% and varies non-monotonically with data\n977: scale. Cross-view spatial supervision thus yields broad external transfer\n978: and steady gains in perception and reconstruction on \\textsc{ReconSpatial}, while\n979: translating these gains into reliable planning remains an open challenge.\n980: \n981: \n982: \\begingroup\n983: \\definecolor{trainSpatial}{HTML}{365E82}\n984: \\definecolor{trainGeneral}{HTML}{73558F}\n985: \\definecolor{trainRecon}{HTML}{A15B26}\n986: \\definecolor{trainNav}{HTML}{367262}\n987: \\definecolor{trainOverall}{HTML}{384959}\n988: \\definecolor{trainMuted}{HTML}{89939E}\n989: \\definecolor{trainGain}{HTML}{276B50}\n990: \\definecolor{trainDrop}{HTML}{A45032}\n991: \\newcommand{\\trainingcell}[2]{\n992:   \\colorbox{#1!9}{\\makebox[3em][r]{\\strut#2}}}\n993: \\newcommand{\\traininghead}[2]{\n994:   \\colorbox{#1!15}{\\strut\\textcolor{#1}{\\textbf{#2}}}}\n995: \\newcommand{\\trainingband}[2]{\n996:   \\rlap{\\colorbox{#1!13}{\\makebox[\\dimexpr\\linewidth-2\\fboxsep\\relax]{\\strut}}}\n997:   \\hspace{\\fboxsep}\\strut\\textcolor{#1}{\\textbf{#2}}}\n998: \n999: \\par\\noindent\\begin{minipage}{\\linewidth}\n1000:   \\centering\n1001:   \\small\n1002:   \\renewcommand{1.15}{1.32}\n1003:   \\setlength{\\tabcolsep}{2pt}\n1004:   \\setlength{\\fboxsep}{0.7pt}\n1005:   \\captionof{table}{Spatial supervised fine-tuning (SFT) of Qwen3.6-35B-A3B on\n1006:   \\textbf{(a)} spatial, \\textbf{(b)} general, and \\textbf{(c)} \\textsc{ReconSpatial}\n1007:   evaluations. The external and \\textsc{ReconSpatial} panels report all three spatial-data\n1008:   doses and their starting-checkpoint reference. Scores\n1009:   are percentages and column-best values are bold; GP/SR and S/M denote\n1010:   Geometric Perception/Spatial Relations and Structure/Metric.}\n1011:   \\label{tab:training_transfer}\n1012:   \\ifdefined\\XeTeXversion\n1013:     \\renewcommand{bx}{bx}\n1014:     \\fontencoding{OT1}\\fontfamily{cmr}\\fontsize{10}{12}\\selectfont"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_0129aa3DrvjrzWV4an8ZVJq3",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 2008, \"end\": 2030}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_0129aa3DrvjrzWV4an8ZVJq3",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 2008,
+     "end": 2030
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_0129aa3DrvjrzWV4an8ZVJq3",
+  "content": "2008: common local inference pipeline.\n2009: \n2010: Spatial evaluations include SITE-Bench and SITE-Bench-Video~\\citep{wang2025site},\n2011: BLINK~\\citep{fu2024blink}, ViewSpatial-Bench~\\citep{li2025viewspatial},\n2012: ERQA~\\citep{gemini2025gemini_robotics}, OmniSpatial~\\citep{jia2026omnispatial},\n2013: 3DSRBench~\\citep{ma20253dsrbench}, MMSI-Bench~\\citep{yang2026mmsi},\n2014: EmbSpatialBench~\\citep{du2024embspatial}, and RefSpatialBench~\\citep{zhou2025roborefer}.\n2015: \n2016: General evaluations cover the MMMU validation split~\\citep{yue2024mmmu},\n2017: MMBench-CN v1.1~\\citep{liu2024mmbench}, VisualPuzzles with direct\n2018: answers~\\citep{song2025visualpuzzles}, BabyVision~\\citep{chen2026babyvision},\n2019: the CharXiv reasoning task~\\citep{wang2024charxiv}, AI2D~\\citep{kembhavi2016diagram},\n2020: RealWorldQA~\\citep{xai2024realworldqa}, and HallusionBench~\\citep{guan2024hallusionbench}.\n2021: \n2022: \\clearpage\n2023: \\section{Qualitative Case Studies}\n2024: \\label{app:case_studies}\n2025: \n2026: We show individual predictions to illustrate the patterns behind the aggregate\n2027: scores. The cases were chosen as illustrations, including failures of the\n2028: strongest model, and do not estimate how often each error occurs. All\n2029: reconstructions are plotted in their raw metric coordinates with shared axes.\n2030: Section~\\ref{sec:case_studies} compares the three reconstruction domains;"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01WxB7LxXXRT29xoXzCeoy4o",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reason\": \"Table 2 (tab:training_transfer) reports CharXiv reasoning accuracy for Qwen3.6-35B-A3B base and three SFT variants.\", \"results\": [{\"method\": \"Qwen3.6-35B-A3B (Base)\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"base checkpoint before spatial SFT\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 74.7, \"location\": \"Table (b) General benchmarks, tab:training_transfer\", \"latex_label\": \"tab:training_transfer\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B + Spatial SFT 10k\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"SFT 10k examples\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 76.3, \"location\": \"Table (b) General benchmarks, tab:training_transfer\", \"latex_label\": \"tab:training_transfer\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B + Spatial SFT 20k\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"SFT 20k examples\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 78.1, \"location\": \"Table (b) General benchmarks, tab:training_transfer\", \"latex_label\": \"tab:training_transfer\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B + Spatial SFT 50k\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"SFT 50k examples\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 77.0, \"location\": \"Table (b) General benchmarks, tab:training_transfer\", \"latex_label\": \"tab:training_transfer\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01WxB7LxXXRT29xoXzCeoy4o",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reason": "Table 2 (tab:training_transfer) reports CharXiv reasoning accuracy for Qwen3.6-35B-A3B base and three SFT variants.",
+     "results": [
+      {
+       "method": "Qwen3.6-35B-A3B (Base)",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "base checkpoint before spatial SFT",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 74.7,
+       "location": "Table (b) General benchmarks, tab:training_transfer",
+       "latex_label": "tab:training_transfer",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B + Spatial SFT 10k",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "SFT 10k examples",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 76.3,
+       "location": "Table (b) General benchmarks, tab:training_transfer",
+       "latex_label": "tab:training_transfer",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B + Spatial SFT 20k",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "SFT 20k examples",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 78.1,
+       "location": "Table (b) General benchmarks, tab:training_transfer",
+       "latex_label": "tab:training_transfer",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B + Spatial SFT 50k",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "SFT 50k examples",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 77.0,
+       "location": "Table (b) General benchmarks, tab:training_transfer",
+       "latex_label": "tab:training_transfer",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01WxB7LxXXRT29xoXzCeoy4o",
+  "content": "submit rejected, fix and call submit again:\n1 validation error for Answer\nreports_results\n  Field required [type=missing, input_value={'reason': 'Table 2 (tab:...lt', 'protocol': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01FYWwqHNutuAM2j9e9egMM3",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"The training-transfer table (tab:training_transfer) reports CharXiv reasoning accuracy for the Qwen3.6-35B-A3B base model and three SFT variants.\", \"results\": [{\"method\": \"Qwen3.6-35B-A3B (Base)\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"base checkpoint before spatial SFT\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 74.7, \"location\": \"Table (b) General benchmarks, tab:training_transfer\", \"latex_label\": \"tab:training_transfer\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B + Spatial SFT 10k\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"SFT 10k examples\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 76.3, \"location\": \"Table (b) General benchmarks, tab:training_transfer\", \"latex_label\": \"tab:training_transfer\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B + Spatial SFT 20k\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"SFT 20k examples\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 78.1, \"location\": \"Table (b) General benchmarks, tab:training_transfer\", \"latex_label\": \"tab:training_transfer\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B + Spatial SFT 50k\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"SFT 50k examples\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 77.0, \"location\": \"Table (b) General benchmarks, tab:training_transfer\", \"latex_label\": \"tab:training_transfer\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01FYWwqHNutuAM2j9e9egMM3",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "The training-transfer table (tab:training_transfer) reports CharXiv reasoning accuracy for the Qwen3.6-35B-A3B base model and three SFT variants.",
+     "results": [
+      {
+       "method": "Qwen3.6-35B-A3B (Base)",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "base checkpoint before spatial SFT",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 74.7,
+       "location": "Table (b) General benchmarks, tab:training_transfer",
+       "latex_label": "tab:training_transfer",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B + Spatial SFT 10k",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "SFT 10k examples",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 76.3,
+       "location": "Table (b) General benchmarks, tab:training_transfer",
+       "latex_label": "tab:training_transfer",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B + Spatial SFT 20k",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "SFT 20k examples",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 78.1,
+       "location": "Table (b) General benchmarks, tab:training_transfer",
+       "latex_label": "tab:training_transfer",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B + Spatial SFT 50k",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "SFT 50k examples",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 77.0,
+       "location": "Table (b) General benchmarks, tab:training_transfer",
+       "latex_label": "tab:training_transfer",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01FYWwqHNutuAM2j9e9egMM3",
+  "content": "Submitted."
+ }
+]

@@ -1,0 +1,155 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CulturalBench (aliases: Cultural Bench, Culturalbench, CULTURALBENCH, CulturalBench-Easy, CulturalBench-Hard)\nmetrics: Accuracy (higher is better)\nsplits: -\nsubsets: Question-Type: Single-Mode (also written Single-mode / Single-Mode Questions / single-mode / Single mode), Multi-Mode (also written Multi-mode / Multiple-mode / Multi-Mode Questions / multi-mode / Multi mode / multi-modes); Domain: Daily life (also written Daily Life), Social Etiquette (also written Social etiquette), Wider Society (also written Wider society); Region: North Africa (also written Northern Africa), South Africa (also written Southern Africa), West Africa (also written Western Africa), North America, South America, East Asia (also written Eastern Asia), South Asia (also written Southern Asia), Southeast Asia (also written South East Asia / South-East Asia / SE Asia), Middle East/West Asia (also written Middle East / West Asia / Middle East / West Asia / Middle East/ West Asia), East Europe (also written Eastern Europe), North Europe (also written Northern Europe), South Europe (also written Southern Europe), West Europe (also written Western Europe), Oceania\nversions: Easy (also written CulturalBench-Easy / CulturalBench Easy / Easy version / Multiple choice), Hard (also written CulturalBench-Hard / CulturalBench Hard / Hard version / True/False)\nDEFAULTS\n- a score whose split the paper does not state is ranked as test\n\nPAPER: The Role of Dataset Linguistic Structure in the Cultural Awareness of Large Language Models\nThe LaTeX source has 1967 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01XG6EwkM4Xbw75MPHVQqZ77",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"CulturalBench|Cultural Bench\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01XG6EwkM4Xbw75MPHVQqZ77",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "CulturalBench|Cultural Bench",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01XG6EwkM4Xbw75MPHVQqZ77",
+  "content": "33 matching lines\n102: Cultural datasets also remain under-represented for many non-Western languages~\\citep{pawar2025survey}, and it remains unclear how their linguistic properties influence model behavior. Prior work further suggests that different model architectures may respond differently to the same training data~\\citep{yauney2023data, zhang2025unveiling}.\n103: We therefore ask whether cultural fine-tuning datasets exhibit consistent, measurable patterns in semantic content, lexical diversity, and stylistic variability that can be quantified prior to training, and whether such properties are predictive of, and actionable for, downstream cultural behavior across different model families. To answer these questions, we (i) characterize multilingual datasets using lightweight linguistic metrics and PCA, (ii) test associations between PCA dimensions and cultural benchmark performance across models, and (iii) probe actionability through controlled high/low/random subset fine-tuning. Our contributions are threefold:\n104: \n--\n187: contexts, while offering sufficient publicly available fine-tuning datasets\n188: and cultural benchmarks for systematic comparison. The datasets cover\n189: question answering, examinations, social media, news, instruction tuning,\n--\n228: \\textit{Knowledge:}\n229: CulturalBench-Easy/Hard~\\citep{chiu2024culturalbench},\n230: CultureAtlas~\\citep{fung2024massively},\n--\n257: \\textit{Knowledge:}\n258: CulturalBench-Easy/Hard~\\citep{chiu2024culturalbench};\n259: \\textit{Values:}\n--\n274: \\textit{Knowledge:}\n275: CulturalBench-Easy/Hard~\\citep{chiu2024culturalbench},\n276: CultureAtlas~\\citep{fung2024massively},\n--\n446: DeepSeek and compute Pearson correlations, with 95\\% confidence intervals,\n447: between its PC1--PC3 scores and cultural benchmark performance. Given the 9--13 datasets available per language, these correlations and\n448: their confidence intervals are interpreted descriptively.\n--\n456: DeepSeek. Japanese VSM13 shifts from PC2 for LLaMA to PC1 for DeepSeek,\n457: while CulturalBench-Easy is negatively associated with PC1 across model\n458: families. Chinese results are similarly distributed across PC1--PC3.\n--\n478: JP & LLaMA    & VSM13              & PC2 &  0.73 & [0.17, 0.95] \\\\\n479: JP & Mistral  & CulturalBench-Easy & PC1 & -0.68 & [-0.94, -0.04] \\\\\n480: JP & DeepSeek & LLM-Globe-Closed   & PC2 &  0.54 & [0.16, 0.92] \\\\\n--\n850: Arabic &\n851: CulturalBench (Easy, Hard)~\\citep{chiu2024culturalbench}, \n852: CultureAtlas~\\citep{fung2024massively}, \n--\n862: Japanese &\n863: CulturalBench (Easy, Hard)~\\citep{chiu2024culturalbench} &\n864: VSM13~\\citep{hofstede2013vsm}, \n--\n869: Chinese &\n870: CulturalBench (Easy, Hard)~\\cite{chiu2024culturalbench}, \n871: CultureAtlas~\\citep{fung2024massively}, \n--\n955: \n956: PC1 & CulturalBench-Easy\n957: & -0.51 [-0.89, 0.36]\n--\n960: \n961: PC1 & CulturalBench-Hard\n962: & -0.64 [-0.93, -0.06]\n--\n1024: \n1025: PC2 & CulturalBench-Easy\n1026: & 0.18 [-0.87, 0.76]\n--\n1029: \n1030: PC2 & CulturalBench-Hard\n1031: & 0.43 [-0.54, 0.97]\n--\n1093: \n1094: PC3 & CulturalBench-Easy\n1095: & 0.40 [0.03, 0.84]\n--\n1098: \n1099: PC3 & CulturalBench-Hard\n1100: & -0.33 [-0.95, 0.59]\n--\n1146: For Japanese (Table~\\ref{tab:japanese_correlations}), cultural knowledge benchmarks\n1147: most frequently align with PC1. For CulturalBench-Easy, the PC1 correlations\n1148: are $-0.66$ for LLaMA, $-0.68$ for Mistral, and $-0.43$ for DeepSeek.\n--\n1171: \n1172: PC1 & CulturalBench-Easy\n1173: & -0.66 [-0.96, 0.25]\n--\n1176: \n1177: PC1 & CulturalBench-Hard\n1178: & -0.36 [-0.81, 0.04]\n--\n1210: \n1211: PC2 & CulturalBench-Easy\n1212: & 0.50 [0.04, 0.83]\n--\n1215: \n1216: PC2 & CulturalBench-Hard\n1217: & -0.05 [-0.51, 0.73]\n--\n1249: \n1250: PC3 & CulturalBench-Easy\n1251: & 0.02 [-0.62, 0.83]\n--\n1254: \n1255: PC3 & CulturalBench-Hard\n1256: & -0.27 [-0.74, 0.55]\n--\n1297: across components with no consistent dominant axis. For LLaMA,\n1298: LLM-GLOBE (Open) correlates with PC1 ($-0.50$), CulturalBench-Hard with\n1299: PC2 ($0.40$), and CMoralEval with PC3 ($0.62$). For Mistral, several of\n1300: the strongest associations occur on PC1, including CulturalBench-Easy\n1301: ($-0.37$), LLM-GLOBE (Closed) ($0.77$), and VSM13 ($0.51$), while\n--\n1329: \n1330: PC1 & CulturalBench-Easy\n1331: & -0.18 [-0.77, 0.16]\n--\n1334: \n1335: PC1 & CulturalBench-Hard\n1336: & -0.02 [-0.62, 0.83]\n--\n1378: \n1379: PC2 & CulturalBench-Easy\n1380: & -0.20 [-0.76, 0.24]\n--\n1383: \n1384: PC2 & CulturalBench-Hard\n1385: & 0.40 [0.08, 0.77]\n--\n1427: \n1428: PC3 & CulturalBench-Easy\n1429: & 0.12 [-0.20, 0.76]\n--\n1432: \n1433: PC3 & CulturalBench-Hard\n1434: & -0.32 [-0.73, 0.17]\n--\n1492: \n1493: This appendix presents the full correlation heatmaps between dataset PCA components (PC1\u2013PC3) and downstream cultural benchmark performance, reported separately for each language and model. Each cell in Figs.~\\ref{fig:arabic_corr_heatmaps}, \\ref{fig:japanese_corr_heatmaps}, and \\ref{fig:chinese_corr_heatmaps} shows the correlation coefficient between a PCA component score (columns) and a benchmark score (rows).\n1494: "
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01GpxH7YB6KjFC4wt9jaPq5e",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"accuracy|high-PC|low-PC|random subset\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS9wUKEAgUGAI4AUIIdGhpbmtpbmcSDBWfitCBqJ2gc5ybeRoMW2E3ivTFi5gWESXxIjBemWONfmFivo6u6VimPK8su8WcIVljAUcgmd2qpFpGMK7HrifO11fnRTxVK4bOfX0qlAVDbXALrhbO90prRwCSQC4BUgMxciactZT5W5R853DpD439hgYL+scpDJWiRfPfow3Ri5R6ZB/3QEw1u7SOq/Aby0QvXOMnTZI56vzGgnnJmHwm4oMjuixUh2KYHGTuqp+2BlJYQvNZ0Q1SHRXUhTLdPMtVTzDZN+HFpuqVmRzEQsu5GDAH1HnryjAlCTf6OS3nBa36SoRd0Trjpplnj1JPu+QolUPn2JfdRzekxF2o1EwzxNe466VO4LWIIDuwXy83g5zSn0GJTW2K/T5BP+Fmhknw13FlB8HEfRALuyYSv9qYOo5vlL8MdIAMIf62rwai1WCGvY1HHzEg+ITYG2YEHOEjlnEjKdNia9Vok/DVqGJTcCXqSYZ1fksZrgUCa3eWRMdlnsNfFqnbRGPdoBKiZ3ZzbZmWX5MrzzUTcI22u5svGQhbMPqL3bj37ije9xfhON9BRFcrHuOZ5dMLaaC7/G5pg+pn24jcthCl4QKYHxZJcr7plUaPIoOJceUEwTKq/h5WDfbljZwsE8JzV5WvaVffZm1diEwU/dZTsMmo6aOkDVF9NAXrKynSjAH+Aw3lzWgW2SrBdgfpoHsKY+/dWUSxb0WU7ISAXdVEcp1mHSQ/1rurxF7Kfqae+sYqHHmviuu6qVW2L34aX8nmltLJn2oaBMYWcXwG/Eu4o6IrCYhVqKHXqJmlddHic7Mpgam+mbrP1xPdk5XfmIYhXizmzRMySLpEL4lFmyOp5CR10EMpizLR+wL8Ar/QU1uFsbmoZ5QE3KHuQLlB0qVfPyVbFIoQlpwJxWejeRUk1pUmw+/1sYDG4KDyrk8LXfJKWlb7eIgEBj6EzIbRPbQbrHea7sohM4YbLD7k3yFUcVD5sn8n2+oYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01GpxH7YB6KjFC4wt9jaPq5e",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "accuracy|high-PC|low-PC|random subset"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01GpxH7YB6KjFC4wt9jaPq5e",
+  "content": "65 matching lines, first 60 shown\n88: The resulting components form broadly interpretable axes: PC1 is generally dominated by semantic structure, PC2 captures diversity and lexical variation, and PC3 reflects more language-specific organization. We fine-tune LLaMA, Mistral, and DeepSeek models and evaluate them on benchmarks of cultural knowledge, values, and norms. Although the PCA-derived dataset descriptors are associated with downstream performance, the strongest relationships vary across models, benchmarks, and languages, indicating that no single component serves as a universal predictor. Controlled, size-matched subset interventions further show that PCA-guided selection can improve cultural performance when the relevant component and direction are validated against random sampling. PC3 provides the strongest signal for Arabic, while High-PC1 is most effective for Japanese, particularly for LLaMA. Chinese results are weaker and more model-specific and remain exploratory because of smaller subset sizes. Overall, our findings show that lightweight dataset descriptors can support pre-training data diagnostics, but effective cultural adaptation requires language- and architecture-aware selection rather than a universal linguistic criterion. \n103: We therefore ask whether cultural fine-tuning datasets exhibit consistent, measurable patterns in semantic content, lexical diversity, and stylistic variability that can be quantified prior to training, and whether such properties are predictive of, and actionable for, downstream cultural behavior across different model families. To answer these questions, we (i) characterize multilingual datasets using lightweight linguistic metrics and PCA, (ii) test associations between PCA dimensions and cultural benchmark performance across models, and (iii) probe actionability through controlled high/low/random subset fine-tuning. Our contributions are threefold:\n169: coordinate. For each selected dataset, the \\textsc{High-PC} subset contains examples from the upper tail of the ranking, the \\textsc{Low-PC} subset contains examples from the lower tail, and a size-matched \\textsc{Random} subset serves as the baseline. Subset sizes are adjusted to preserve non-overlapping tails, and random examples are drawn from unused examples whenever possible using a fixed seed.\n172: For each model and language, we fine-tune a separate copy of the same pre-trained checkpoint on every complete source dataset. For the controlled subset intervention, we additionally fine-tune separate copies on the \\textsc{High-PC}, \\textsc{Low-PC}, and size-matched \\textsc{Random}\n176: We analyse the results at two levels. First, for models fine-tuned on complete datasets, we compute Pearson correlations between each dataset's PCA score and its downstream benchmark performance. This analysis tests whether the dataset-level dimensions identified before training are associated with subsequent cultural performance, but is interpreted as descriptive rather than causal. Second, we conduct a controlled subset intervention by comparing the performance of models fine-tuned on \\textsc{High-PC} and \\textsc{Low-PC} subsets with the performance of the corresponding \\textsc{Random} baseline. We summarise these comparisons using benchmark-level wins, ties, and losses, together with the mean performance difference normalised by each benchmark's observed score range. This intervention tests whether the PCA-derived ranking identifies examples that affect cultural performance beyond the effect of subset size alone. \n505: in the Methodology, and size-matched \\textsc{High-PC},\n506: \\textsc{Low-PC}, and \\textsc{Random} subsets are constructed. Each subset\n517: \\textsc{High-PC} and \\textsc{Low-PC} model is compared with its\n562: (\\textsc{High-PC} or \\textsc{Low-PC}), entries report\n621: relative to size-matched Random subsets. H and L denote\n622: \\textsc{High-PC} and \\textsc{Low-PC} selection, respectively. \n631: the recurrence of improvement relative to size-matched Random subsets;\n636: High-PC3 yields nine improvements, four ties, and two declines, while\n637: Low-PC3 yields eight improvements, four ties, and three declines. Both\n641: more favourably to High-PC3, whereas DeepSeek responds most favourably to\n642: Low-PC3. Arabic PC3 is therefore the strongest overall selection\n645: Japanese shows a different pattern. High-PC1 produces eight improvements,\n647: and three declines for Low-PC1. This advantage is driven most strongly by\n648: LLaMA, for which High-PC1 improves all five source-dataset interventions.\n650: High-PC3 and Low-PC3 each produce four improvements, ten ties, and one\n651: decline. Thus, Japanese High-PC1 provides the clearest within-dataset\n653: largely retained by Random subsets from the selected source datasets.\n657: Chinese improvements under Low-PC2, with seven improvements, three ties,\n659: declines under High-PC2. However, this aggregate advantage is not\n660: consistent across architectures: DeepSeek and LLaMA favour Low-PC2,\n662: also predominantly neutral, with High-PC3 yielding two improvements, ten\n663: ties, and three declines and Low-PC3 yielding four improvements, nine\n664: ties, and two declines. The Chinese results therefore identify Low-PC2 as\n673: Japanese effects are more source dependent. High-PC1 is the clearest positive pattern for LLaMA, while PC2 and PC3 produce larger gains only for particular model--dataset combinations; notably, PC3 yields substantial\n674: margins despite its tie-dominated directional profile. Chinese results are similarly model specific: Low-PC1 is most favourable for LLaMA, Low-PC2 and PC3 for DeepSeek, and PC3 for Mistral. Thus, PCA-guided selection can produce meaningful gains, but the preferred component and direction depend on both the model and source dataset. Chinese results remain exploratory because of the smaller available subsets.\n700: shows the clearest recurrent pattern under High-PC1, particularly for\n704: including Low-PC2 and PC3 for DeepSeek, Low-PC1 for LLaMA, and PC3 for\n711: is partly model dependent. Accordingly, High-PC and Low-PC subsets are best understood as opposite ends of an interpretable linguistic dimension, rather than as intrinsically good and bad data.\n727: High-PC1 is the clearest recurrent pattern, especially for LLaMA; PC3\n744: controlled High-PC, Low-PC, and Random subset interventions.\n1581: \\textsc{High-PC}, \\textsc{Low-PC}, and \\textsc{Random} subsets are\n1590: to the corresponding Random subset.\n1601: bars denote High-PC subsets and hatched bars denote Low-PC subsets. The\n1619:     High-PC subsets and hatched bars denote Low-PC subsets.}\n1635:     High-PC subsets and hatched bars denote Low-PC subsets.}\n1651:     High-PC subsets and hatched bars denote Low-PC subsets. Chinese results\n1699: horizontal diverging bars for the High-PC and Low-PC strategies. Bars\n1718: under High-PC1, whereas LLaMA and Mistral exhibit more favorable High-PC1\n1723: High-PC2 and Low-PC2 yield mixed and generally small or negative effects,\n1728: positive effects under both High-PC3 and Low-PC3, with Low-PC3 producing the\n1729: larger margins. LLaMA shows a broadly positive High-PC3 pattern, while\n1730: Mistral also produces several positive High-PC3 margins, although these are\n1785: PC1 provides the clearest positive magnitude evidence for LLaMA. High-PC1\n1794: positive Low-PC2 effects for some datasets, particularly Databricks Dolly and\n1801: broadly positive High-PC3 pattern, while LLaMA and Mistral exhibit larger\n1806: Overall, the Japanese magnitude results support High-PC1 as the clearest\n1865: Low-PC1. In contrast, all five Low-PC1 margins for Mistral are negative.\n1867: although Low-PC1 is favorable for LLaMA.\n1870: Low-PC2, which produces positive margins for four of the five source\n1872: predominantly negative High-PC2 effects and a mixed Low-PC2 pattern. The\n1873: clearest PC2 magnitude signal is therefore specific to Low-PC2 for DeepSeek.\n1876: strongest PC3 pattern under Low-PC3, with four of the five source datasets\n1879: under Low-PC3. Although the directional analysis characterizes PC3 as\n1884: patterns than the directional counts alone. PC3 and Low-PC2 provide the\n1885: strongest signals for DeepSeek, Low-PC1 is clearest for LLaMA, and PC3 is"
+ },
+ {
+  "role": "assistant",
+  "content": "Only correlations and win/tie/loss counts appear; no accuracy scores. Quick check of the tables near 560-640.",
+  "tool_calls": [
+   {
+    "id": "toolu_01RwkrKpUfYE3WLwMZDLQ1fL",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 555, \"end\": 630}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "text": "Only correlations and win/tie/loss counts appear; no accuracy scores. Quick check of the tables near 560-640.",
+    "type": "text"
+   },
+   {
+    "id": "toolu_01RwkrKpUfYE3WLwMZDLQ1fL",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 555,
+     "end": 630
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01RwkrKpUfYE3WLwMZDLQ1fL",
+  "content": "555: & 4/9/2 & 3/10/2\n556: & 4/6/5 & 7/3/5\n557: & 2/10/3 & 4/9/2 \\\\\n558: \\bottomrule\n559: \\end{tabular}\n560: \\caption{Aggregate directional outcomes of PCA-guided subset selection.\n561: For each language, principal component, and subset type\n562: (\\textsc{High-PC} or \\textsc{Low-PC}), entries report\n563: Improvement/Tie/Decline counts across five source datasets and three model\n564: families, yielding \\(5\\times3=15\\) interventions per subset type.\\centering}\n565: \\label{tab:subset_directional}\n566: \\end{table}\n567: \n568: \\begin{table*}[htbp]\n569: \\centering\n570: \\small\n571: \\setlength{\\tabcolsep}{3pt}\n572: \\begin{tabular}{ll l r l r}\n573: \\toprule\n574: \\textbf{Lang.} & \\textbf{Model} &\n575: \\multicolumn{2}{c}{\\textbf{Largest improvement}} &\n576: \\multicolumn{2}{c}{\\textbf{Largest decline}} \\\\\n577: \\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\n578: & & \\textbf{Dataset (selection)} & \\textbf{Margin} &\n579: \\textbf{Dataset (selection)} & \\textbf{Margin} \\\\\n580: \\midrule\n581: AR & LLaMA &\n582: Al Jazeera News (PC3-L) & 0.173 &\n583: CIDAR (PC3-L) & -0.112 \\\\\n584: \n585: AR & Mistral &\n586: CIDAR (PC3-H) & 0.131 &\n587: Aya (PC3-H) & -0.188 \\\\\n588: \n589: AR & DeepSeek &\n590: CIDAR (PC3-L) & 0.117 &\n591: Open-ArabicaQA (PC1-H) & -0.302 \\\\\n592: \\midrule\n593: \n594: JP & LLaMA &\n595: WordNet (PC3-L) & 0.159 &\n596: JaQuAD (PC3-L) & -0.124 \\\\\n597: \n598: JP & Mistral &\n599: Wikipedia (PC3-H) & 0.156 &\n600: Databricks-Dolly-JA (PC2-H) & -0.056 \\\\\n601: \n602: JP & DeepSeek &\n603: Databricks-Dolly-JA (PC2-L) & 0.298 &\n604: WordNet (PC1-H) & -0.153 \\\\\n605: \\midrule\n606: \n607: ZH & LLaMA &\n608: COIG-PC (PC1-L) & 0.244 &\n609: Zhihu (PC2-H) & -0.116 \\\\\n610: \n611: ZH & Mistral &\n612: LogiQA (PC3-L) & 0.125 &\n613: COIG-PC (PC1-L) & -0.109 \\\\\n614: \n615: ZH & DeepSeek &\n616: Zhihu (PC2-L) & 0.248 &\n617: COIG-PC (PC1-H) & -0.235 \\\\\n618: \\bottomrule\n619: \\end{tabular}\n620: \\caption{Largest positive and negative dataset-level normalized margins\n621: relative to size-matched Random subsets. H and L denote\n622: \\textsc{High-PC} and \\textsc{Low-PC} selection, respectively. \n623: Complete dataset-level normalized margins are provided in Appendix~\\ref{appendix:magnitude_results}.\\centering}\n624: \\label{tab:margin_extremes}\n625: \\end{table*}\n626: \n627: \\paragraph{Directional consistency.}\n628: Table~\\ref{tab:subset_directional} summarizes the dataset-level\n629: Improvement/Tie/Decline classifications after pooling the five selected\n630: source datasets across the three model families. These outcomes describe"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01AjHbJSyt82okNfygbL2LaJ",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": false, \"reason\": \"CulturalBench is used only as an evaluation target for correlation analyses with PCA components and for aggregate win/tie/loss counts. The paper prints no accuracy score on it.\", \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01AjHbJSyt82okNfygbL2LaJ",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": false,
+     "reason": "CulturalBench is used only as an evaluation target for correlation analyses with PCA components and for aggregate win/tie/loss counts. The paper prints no accuracy score on it.",
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01AjHbJSyt82okNfygbL2LaJ",
+  "content": "Submitted."
+ }
+]

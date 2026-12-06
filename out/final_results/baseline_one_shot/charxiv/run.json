@@ -1,0 +1,8 @@
+{
+  "system": "one_shot",
+  "model": "anthropic/claude-sonnet-5.5",
+  "max_tokens": 64000,
+  "no_cache": true,
+  "papers_from": "out/final_results/harness_agent",
+  "prompt_sha256": "0855a0a3297e"
+}

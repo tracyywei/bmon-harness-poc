@@ -1,0 +1,142 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: Seeing What Matters, Verifying What Pays: Load-Adaptive Speculative Decoding for Vision-Language Models\nThe LaTeX source has 2340 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01KbH5hg4CG8E1qws9KD42G9",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01KbH5hg4CG8E1qws9KD42G9",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01KbH5hg4CG8E1qws9KD42G9",
+  "content": "2 matching lines\n1054: OCRBench-v2~\\cite{fu2024ocrbenchv2}, DocVQA~\\cite{mathew2020docvqa},\n1055: olmOCR~\\cite{poznanski2025olmocr}, CharXiv~\\cite{wang2024charxiv},\n1056: TextVQA~\\cite{singh2019textvqa}, MMMU-Pro~\\cite{yue2024mmmupro},\n--\n1154: LCB (LiveCodeBench), MT-B (MT-Bench), ODoc (OmniDocBench), OCR2 (OCRBench-v2),\n1155: DVQA (DocVQA), olmO (olmOCR), CXiv (CharXiv), TVQA (TextVQA), MMMU (MMMU-Pro),\n1156: and MMMT (MM-MT-Bench).}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_011z5kbBvJ71JwP5RYvYd1hh",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"CXiv\", \"context\": 1}"
+    }
+   },
+   {
+    "id": "toolu_01KWcpY4QuvRAqTbnyHW6SMn",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 1040, \"end\": 1160}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_011z5kbBvJ71JwP5RYvYd1hh",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "CXiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01KWcpY4QuvRAqTbnyHW6SMn",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 1040,
+     "end": 1160
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_011z5kbBvJ71JwP5RYvYd1hh",
+  "content": "5 matching lines\n1154: LCB (LiveCodeBench), MT-B (MT-Bench), ODoc (OmniDocBench), OCR2 (OCRBench-v2),\n1155: DVQA (DocVQA), olmO (olmOCR), CXiv (CharXiv), TVQA (TextVQA), MMMU (MMMU-Pro),\n1156: and MMMT (MM-MT-Bench).}\n--\n1171: \\cmidrule(lr){4-6} \\cmidrule(lr){7-9} \\cmidrule(lr){10-10} \\cmidrule(lr){11-14} \\cmidrule(lr){15-18} \\cmidrule(lr){19-20}\n1172:  &  &  & GSM8K & MATH & AIME & HEval & MBPP & LCB & MT-B & ODoc & OCR2 & DVQA & olmO & CXiv & TVQA & MMMU & GQA & COCO & MMMT \\\\\n1173: \\midrule\n--\n1272: \\cmidrule(lr){4-6} \\cmidrule(lr){7-9} \\cmidrule(lr){10-10} \\cmidrule(lr){11-14} \\cmidrule(lr){15-18} \\cmidrule(lr){19-20}\n1273:  &  &  & GSM8K & MATH & AIME & HEval & MBPP & LCB & MT-B & ODoc & OCR2 & DVQA & olmO & CXiv & TVQA & MMMU & GQA & COCO & MMMT \\\\\n1274: \\midrule\n--\n1797: \\cmidrule(lr){3-5} \\cmidrule(lr){6-8} \\cmidrule(lr){9-9} \\cmidrule(lr){10-13} \\cmidrule(lr){14-17} \\cmidrule(lr){18-19}\n1798:  &  & GSM8K & MATH & AIME & HEval & MBPP & LCB & MT-B & ODoc & OCR2 & DVQA & olmO & CXiv & TVQA & MMMU & GQA & COCO & MMMT \\\\\n1799: \\midrule\n--\n1900: \\cmidrule(lr){3-5} \\cmidrule(lr){6-8} \\cmidrule(lr){9-9} \\cmidrule(lr){10-13} \\cmidrule(lr){14-17} \\cmidrule(lr){18-19}\n1901:  &  & GSM8K & MATH & AIME & HEval & MBPP & LCB & MT-B & ODoc & OCR2 & DVQA & olmO & CXiv & TVQA & MMMU & GQA & COCO & MMMT \\\\\n1902: \\midrule"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01KWcpY4QuvRAqTbnyHW6SMn",
+  "content": "1040: \n1041: \\subsection{Experimental Setup}\n1042: \\label{sec:setup}\n1043: \n1044: \\textbf{Verifiers and workloads.}\n1045: We evaluate six frozen VLM verifiers: Qwen3.5-4B/9B (Q3.5),\n1046: InternVL3.5-4B/8B (IVL3.5), and Gemma~4 E2B/E4B (G4).\n1047: The seven text benchmarks cover mathematics, code, and dialogue:\n1048: GSM8K~\\cite{cobbe2021gsm8k},\n1049: MATH-500~\\cite{hendrycks2021math,lightman2023math500}, AIME25,\n1050: HumanEval~\\cite{chen2021humaneval}, MBPP~\\cite{austin2021mbpp},\n1051: LiveCodeBench~\\cite{jain2024livecodebench}, and MT-Bench~\\cite{zheng2023mtbench}.\n1052: The ten multimodal benchmarks cover documents, charts, visual reasoning,\n1053: captioning, and dialogue: OmniDocBench~\\cite{ouyang2024omnidocbench},\n1054: OCRBench-v2~\\cite{fu2024ocrbenchv2}, DocVQA~\\cite{mathew2020docvqa},\n1055: olmOCR~\\cite{poznanski2025olmocr}, CharXiv~\\cite{wang2024charxiv},\n1056: TextVQA~\\cite{singh2019textvqa}, MMMU-Pro~\\cite{yue2024mmmupro},\n1057: GQA~\\cite{hudson2019gqa}, COCO Caption~\\cite{chen2015cococaptions},\n1058: and MM-MT-Bench~\\cite{agrawal2024pixtral}.\n1059: The business-model experiment additionally evaluates two verifiers\n1060: fine-tuned on in-house business data for schema-guided extraction.\n1061: \n1062: \\textbf{Drafters and baselines.}\n1063: The visual drafter is trained on one million prompts: 600K sampled uniformly\n1064: from the twelve categories of LLaVA-OneVision-1.5~\\cite{an2025llavaonevision15}\n1065: and 400K from NVIDIA Nemotron~\\cite{nathawani2025nemotron} and\n1066: CodeAlpaca~\\cite{chaudhary2023codealpaca}. Responses are regenerated by the\n1067: corresponding verifier. The six-layer drafter uses 32 attention heads for\n1068: Q3.5/IVL3.5 and eight for G4, a compressed 32{,}768-token vocabulary, and\n1069: eight auxiliary verifier layers. Its default visual selector retains eight\n1070: tokens from three full-attention layers, with 128 nominees per layer.\n1071: Training uses ten epochs, Muon, a learning rate decayed from $10^{-4}$ to\n1072: $10^{-6}$, and the position weighting of Eq.~\\eqref{eq:position-weight}\n1073: with $\\alpha{=}0.5$. The visual experiments compare autoregressive decoding\n1074: (AR), EAGLE-3 for the two Qwen3.5 verifiers, native MTP heads, and DFlash\n1075: trained on text (T) or multimodal data (M). DFlash uses the same\n1076: block-drafter architecture without a direct visual-input branch.\n1077: EAGLE-3 and MTP draft autoregressively and use 50{,}000-token and full 248{,}320-token vocabularies,\n1078: respectively. The dynamic-verification experiments use checkpoints from an\n1079: additional dynamic-head training stage; all verification strategies for a\n1080: given verifier share that checkpoint and visual-input policy.\n1081: \n1082: \\textbf{Protocol and metrics.}\n1083: Each general benchmark supplies at most 100 prompts, outputs are capped at\n1084: 1024 tokens, and decoding is greedy unless\n1085: $T{=}1$ is specified. The business workload contains 100 held-out prompts\n1086: and uses a 4096-token cap. The drafter predicts $\\Gamma{=}15$ candidate\n1087: positions given the root token. Fixed-load sweeps use client concurrency\n1088: $R\\in\\{1,4,8,16,32,64\\}$; the selector-cost experiment uses the five loads\n1089: shown in its table. We report accepted length\n1090: $\\tau=\\mathbb{E}[a]+1$, including the bonus token, and output throughput\n1091: over elapsed benchmark time, including prefill and decoding.\n1092: Per-benchmark speedup divides speculative throughput by AR throughput for\n1093: the same verifier, sampling temperature, concurrency, and prompts.\n1094: For text and multimodal summaries, we first take the unweighted mean\n1095: throughput over the benchmarks in that group and then divide by the\n1096: corresponding AR mean. Avg.\\ $\\tau$ additionally averages over the six loads.\n1097: The adaptive policy uses tree budgets $\\{15,31,63\\}$, five linear-length\n1098: buckets with slack $\\Delta{=}1$, the profiled knee $W^{\\star}$ of\n1099: Eq.~\\eqref{eq:knee}, and the piecewise-constant truncation profile\n1100: $\\delta(W)$ of Eq.~\\eqref{eq:marginal-threshold}.\n1101: \n1102: \\textbf{Hardware.}\n1103: The general visual-drafting comparisons use RTX 6000 Ada GPUs (48\\,GB) for\n1104: Q3.5-4B, IVL3.5-4B/8B, and G4-E4B, and RTX A6000 GPUs (48\\,GB) for\n1105: Q3.5-9B and G4-E2B. The business-model and visual-input-policy\n1106: experiments use RTX A6000 GPUs; selector implementation costs and the\n1107: auxiliary-feature ablation use RTX 6000 Ada GPUs.\n1108: The main verification-strategy comparison uses RTX A6000 GPUs;\n1109: Table~\\ref{tab:verify-concurrency-devices} repeats the concurrency study on\n1110: an RTX 5090 (32\\,GB), an A800 (80\\,GB), and an H100 (80\\,GB).\n1111: Image preprocessing follows each verifier's processor.\n1112: \n1113: \\subsection{Visual-Aware Drafting}\n1114: \\label{sec:visual-experiments}\n1115: \\label{sec:ablation}\n1116: \n1117: All comparisons in this subsection verify the full 15-position block with a\n1118: linear draft; dynamic truncation and draft trees are disabled. Differences\n1119: among drafters therefore reflect the quality of their proposals alone, while\n1120: the measured throughput includes the complete cost of producing them,\n1121: including visual selection.\n1122: \n1123: \\subsubsection{Acceptance and speedup across verifiers, benchmarks, and loads}\n1124: Table~\\ref{tab:ablation-visual} reports the accepted length per benchmark at\n1125: $R{=}1$. Uni-LaSpec exceeds DFlash~(M), which shares its architecture and\n1126: training data but has no direct visual input, on 198 of the 204\n1127: verifier--temperature--benchmark entries and on 117 of the 120 multimodal\n1128: entries. At $T{=}0$, the multimodal mean of Q3.5-4B rises from 3.80 to 4.07\n1129: accepted tokens and that of G4-E2B from 2.97 to 3.27. Across the six verifiers\n1130: and both temperatures, the multimodal gain over DFlash~(M) ranges from 4.8\\%\n1131: to 10.1\\%, roughly twice the 2.2--6.5\\% gain on text, and the gain over the\n1132: text-trained DFlash~(T) ranges from 12.7\\% to 31.7\\%. The same ordering holds in all three\n1133: model families, so the improvement does not depend on the verifier architecture;\n1134: Table~\\ref{tab:visual-input-policy} isolates the visual branch itself.\n1135: \n1136: The distribution of these gains shows where visual evidence matters. The\n1137: eight largest per-benchmark gains at $T{=}0$ all occur on COCO Caption and\n1138: GQA, whose answers name objects and attributes visible in the image: IVL3.5-8B\n1139: improves from 2.41 to 2.93 accepted tokens on COCO Caption (+21.6\\%), and\n1140: G4-E4B from 2.71 to 3.25 on GQA (+19.9\\%). These are the tokens that a\n1141: language prior cannot supply and that the selected patches can. Text\n1142: acceptance also improves for every verifier at both temperatures, e.g., from\n1143: 5.24 to 5.40 for Q3.5-4B, showing that the zero-initialized visual increment\n1144: and acceptance-aware training strengthen ordinary continuations rather than\n1145: trading them for visual ones. Against EAGLE-3, an autoregressive\n1146: feature-level drafter, Uni-LaSpec accepts 1.52--1.73$\\times$ as many tokens\n1147: on the multimodal group at $T{=}0$.\n1148: \n1149: \\begin{table*}[tp]\n1150: \\caption{\\normalfont Mean accepted length $\\tau$ per benchmark at concurrency $R{=}1$, reported by\n1151: verifier, drafter, and sampling temperature. DFlash (T) and DFlash (M) denote\n1152: training on text-only prompts and the full multimodal mixture, respectively.\n1153: Benchmark abbreviations: MATH (MATH-500), AIME (AIME25), HEval (HumanEval),\n1154: LCB (LiveCodeBench), MT-B (MT-Bench), ODoc (OmniDocBench), OCR2 (OCRBench-v2),\n1155: DVQA (DocVQA), olmO (olmOCR), CXiv (CharXiv), TVQA (TextVQA), MMMU (MMMU-Pro),\n1156: and MMMT (MM-MT-Bench).}\n1157: \\label{tab:ablation-visual}\n1158: \\centering\n1159: \n1160: "
+ },
+ {
+  "role": "assistant",
+  "content": "Only accepted lengths and speedups are measured on CharXiv, not accuracy.",
+  "tool_calls": [
+   {
+    "id": "toolu_011gUC3qDduAJjshALGsMBzu",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": false, \"reason\": \"CharXiv is used only as a speculative-decoding workload, and the paper reports accepted length and throughput speedup on it. It prints no accuracy scores.\", \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "text": "Only accepted lengths and speedups are measured on CharXiv, not accuracy.",
+    "type": "text"
+   },
+   {
+    "id": "toolu_011gUC3qDduAJjshALGsMBzu",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": false,
+     "reason": "CharXiv is used only as a speculative-decoding workload, and the paper reports accepted length and throughput speedup on it. It prints no accuracy scores.",
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_011gUC3qDduAJjshALGsMBzu",
+  "content": "Submitted."
+ }
+]

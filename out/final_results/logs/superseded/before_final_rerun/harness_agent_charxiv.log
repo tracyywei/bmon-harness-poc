@@ -1,0 +1,32 @@
+charxiv: started out/final_results/harness_agent/charxiv from out/final_results/harness_agent_pre_review/charxiv
+━━ CharXiv ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  papers   25 seen     claims 463     ranked rows 428 (+0 −1)     boards 62     cost $1.57
+  review   54 rows: 49 accepted, 2 renamed, 1 rejected, 2 left for you
+    ✓ Qwen2.5-VL-7B                             73.9  T6 row 12 lists Qwen2.5-VL-7B under "CharXiv (DQ/RQ)" as 73.9/42.5, so
+    ✓ InternVL3-8B                              73.6  T6 row 3 prints 73.6/37.6 under "CharXiv (DQ/RQ)", so 73.6 is the Desc
+    ✓ InternVL3.5-8B                            72.2  T6 row InternVL3.5-8B lists 72.2/44.4 under CharXiv (DQ/RQ), so 72.2 i
+    ✓ Qwen2.5-VL-7B                             71.2  T2 row 6, column "CharXiv / Desc." is 71.2 for the base Qwen2.5-VL-7B,
+    ✓ InternVL3.5-8B                            70.6  T1 r6 c3 gives 70.6 under CharXiv-D for InternVL3.5-8B. The conflictin
+    ✓ InternVL3-8B                              66.7  T1 row InternVL3-8B, column CharXiv-D, shows 66.7. The paper evaluated
+    ✓ Qwen2.5-VL-7B                             65.0  T1 row 'Qwen2.5-VL-7B', column CharXiv-D gives 65.0, which is a descri
+    ✓ DBTrimKV + ShelfKV - 4-bit keys           84.0  The paper's text says "On the CharXiv follow-ups, it reaches 84.0% wit
+    ✓ DBTrimKV + ShelfKV - prev. query          83.7  T5 r1 c3 is 83.7 for ShelfKV with the previous query, hosted on DBTrim
+    ✓ DBTrimKV + ShelfKV - 4-bit keys           81.7  T5 r3 c2 is 81.7 for ShelfKV with 4-bit keys at the 256-entry budget o
+    ✓ DBTrimKV + whole image in attention       81.3  T2 r9 c2 gives 81.3 on CharXiv for "Whole image in attention". The cap
+    ✓ DBTrimKV + ShelfKV - 16-bit keys          81.3  T5 row "ShelfKV, 16-bit keys" under "CharXiv / 384" is 81.3. The paper
+    … 42 more in report.json
+  registry suggestion: If these follow-up scores are kept, tag them as Descriptive (follow-up after reasoning) rather than leaving the subset empty, which defaults to Reasoning.
+  registry suggestion: Treat "DBTrimKV + ShelfKV - 16-bit keys (256 GPU entries/head)" and "ShelfKV - 16-bit candidate keys on GPU (259 GPU entries/head)" as the same setting. Both are at the 256 budget, with the entry count differing only in how it is counted.
+  validation · Reasoning · Accuracy  (higher is better)
+    1  Qwen3.8-27B                       79.9  
+    2  Qwen3.6-35B-A3B                   78.0  ≠ conflict
+    3  Qwen3.5-35B-A3B (thinking)        77.8  
+    4  Nemotron 3.5 Super (no tools)    77.05  
+    5  Qwen3.6-35B-A3B (thinking)        75.0  
+    6  Qwen3.6-35B-A3B                   74.7  ≠ conflict ✓ agent
+    7  Qwen3.5-9B (thinking)             74.3  
+    8  Qwen3.6-27B                       74.2  
+       … 77 more
+  to check 0 unsure, 3 conflict rows
+  eval     agent decisions 61.5% correct (52 scored vs gold); renames 2/2 (were 0); pipeline vs agent: out/final_results/evaluation/charxiv/comparison.md
+  dashboard http://localhost:5174/#b=final_results/harness_agent/charxiv&v=review  (not running: cd dashboard && npm run dev)

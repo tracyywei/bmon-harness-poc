@@ -1,0 +1,7 @@
+openreview-py
+pymupdf
+acl-anthology
+requests
+pydantic
+pandas
+litellm==1.99.4

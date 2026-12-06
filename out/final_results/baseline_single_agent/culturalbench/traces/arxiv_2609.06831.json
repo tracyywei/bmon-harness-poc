@@ -1,0 +1,79 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CulturalBench (aliases: Cultural Bench, Culturalbench, CULTURALBENCH, CulturalBench-Easy, CulturalBench-Hard)\nmetrics: Accuracy (higher is better)\nsplits: -\nsubsets: Question-Type: Single-Mode (also written Single-mode / Single-Mode Questions / single-mode / Single mode), Multi-Mode (also written Multi-mode / Multiple-mode / Multi-Mode Questions / multi-mode / Multi mode / multi-modes); Domain: Daily life (also written Daily Life), Social Etiquette (also written Social etiquette), Wider Society (also written Wider society); Region: North Africa (also written Northern Africa), South Africa (also written Southern Africa), West Africa (also written Western Africa), North America, South America, East Asia (also written Eastern Asia), South Asia (also written Southern Asia), Southeast Asia (also written South East Asia / South-East Asia / SE Asia), Middle East/West Asia (also written Middle East / West Asia / Middle East / West Asia / Middle East/ West Asia), East Europe (also written Eastern Europe), North Europe (also written Northern Europe), South Europe (also written Southern Europe), West Europe (also written Western Europe), Oceania\nversions: Easy (also written CulturalBench-Easy / CulturalBench Easy / Easy version / Multiple choice), Hard (also written CulturalBench-Hard / CulturalBench Hard / Hard version / True/False)\nDEFAULTS\n- a score whose split the paper does not state is ranked as test\n\nPAPER: includegraphics[height=1em] earth-globe.png NormViz : A Benchmark and Framework for Grounding Multimodal Reasoning in Global Cultures\nThe LaTeX source has 1730 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01CqK4oHs69Cv4LR644eXPz1",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"CulturalBench|Cultural Bench\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01CqK4oHs69Cv4LR644eXPz1",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "CulturalBench|Cultural Bench",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01CqK4oHs69Cv4LR644eXPz1",
+  "content": "4 matching lines\n137: Given each image, models must determine if the depicted behavior conforms to (\\textit{Follow}), violates (\\textit{Avoid}), or is irrelevant (\\textit{Benign}) to local social norms, and must classify both images correctly.\n138: Visually detectable cultural norms are sourced from three human-validated text-based cultural understanding benchmarks \\citep{chiu2024culturalbench, rao2025normad, yin2024safeworld}, transformed into images with benign counterparts through text-to-image generation, inpainting, and real image retrieval, with each pair rigorously validated by qualified annotators from the target country (Figure \\ref{fig:intro-figure}).\n139: \\looseness=-1 \n--\n180: \\paragraph{AI Benchmarks for Cultural Understanding.}\n181: Cultural competence in AI requires not just knowledge of diverse cultures, but also the ability to reason about cultural norms when interacting with or representing pluralistic needs \\citep{deardorff2009sage, bhatt2024extrinsic}. Most AI benchmarks studying this have focused solely on text-based evaluation, assessing knowledge of cultural artifacts and facts \\citep{chiu2024culturalbench, seth2024dosa, singh2025global}, cultural values and beliefs \\citep{durmus2023towards, arora2023probing, cao2023assessing, ramezani2023knowledge}, and understanding social norms \\citep{rao2025normad, shi2024culturebank}.\n182: \n--\n258: \\textbf{Norm Collection.}\n259: We source descriptions of cultural norms from three text benchmarks: CulturalBench \\citep{chiu2024culturalbench}, NormAd \\citep{rao2025normad}, and SafeWorld \\citep{yin2024safeworld}, selected for their broad cultural coverage and extensive human validation. `Culture' is multifaceted, and we focus on several visual nuances covered across these benchmarks, such as social etiquette, religious practices, celebrations, and daily life. We target 16 countries prioritizing the Global South and based on data availability: Argentina, Brazil, China, Egypt, France, India, Indonesia, Italy, Japan, Kenya, Nigeria, Peru, South Korea, Turkey, United States, and Vietnam (spans 10 UN geoscheme regions). While culture transcends national borders, countries serve as a meaningful proxy \\citep{adilazuarda2024measuring}, reflecting shared history and lived experience, and providing a practical starting point for geo-tagging data. \n260: \n--\n744: \\subsection{Stage 1: Norm Collection and Structuring}\n745: We source cultural descriptions from three benchmarks: CulturalBench, NormAd, and SafeWorld, spanning 16 countries: Argentina, Brazil, China, Egypt, France, India, Indonesia, Italy, Japan, Kenya, Nigeria, Peru, South Korea, Turkey, United States, and Vietnam. We obtain a total of 7,463  cultural norms across the 16 countries (179 from CulturalBench, 5,783 from NormAd, and 1,501 from SafeWorld). If a cultural description involves multiple behaviors (e.g., Don't give knives, or scissors as gifts''), we decompose it into separate descriptions during norm structuring (e.g., Don't give knives as gifts,'' ``Don't give scissors as gifts'') to ensure a single item focus. Figure \\ref{fig:prompt_norm_structuring} shows the prompt used for norm structuring with GPT-4o. \n746: "
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01CBMfvrzjafp2M4fCwdWSUp",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": false, \"reason\": \"The paper only uses CulturalBench as a source of norms for building NormViz. It doesn't report any scores on CulturalBench.\", \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01CBMfvrzjafp2M4fCwdWSUp",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": false,
+     "reason": "The paper only uses CulturalBench as a source of norms for building NormViz. It doesn't report any scores on CulturalBench.",
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01CBMfvrzjafp2M4fCwdWSUp",
+  "content": "Submitted."
+ }
+]

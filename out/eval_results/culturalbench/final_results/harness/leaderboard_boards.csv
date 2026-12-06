@@ -1,0 +1,25 @@
+board,n_gold,n_system,n_correct,n_intruders,at_rank,leader_correct,led_by_intruder
+easy / africa,8,8,8,0,1.0,True,False
+easy / asia,8,8,8,0,1.0,True,False
+easy / brazil,4,4,4,0,1.0,True,False
+easy / china,4,3,3,0,0.0,False,False
+easy / europe,8,8,8,0,1.0,True,False
+easy / france,4,4,4,0,1.0,True,False
+easy / japan,4,4,4,0,1.0,True,False
+easy / latinamerica,8,8,8,0,1.0,True,False
+easy / middleeast,8,8,8,0,1.0,True,False
+easy / northamerica,6,6,6,0,1.0,True,False
+easy / oceania,6,6,6,0,1.0,True,False
+easy / overall,23,23,23,0,0.782608695652174,True,False
+easy / seencountries,8,8,8,0,1.0,True,False
+easy / unseencountries,6,6,6,0,1.0,True,False
+hard / africa,8,8,8,0,1.0,True,False
+hard / asia,8,8,8,0,1.0,True,False
+hard / europe,8,8,8,0,1.0,True,False
+hard / latinamerica,8,8,8,0,1.0,True,False
+hard / middleeast,8,8,8,0,1.0,True,False
+hard / northamerica,6,6,6,0,1.0,True,False
+hard / oceania,6,6,6,0,1.0,True,False
+hard / overall,75,77,74,3,0.0,False,False
+hard / seencountries,8,8,8,0,1.0,True,False
+hard / unseencountries,6,6,6,0,1.0,True,False

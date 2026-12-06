@@ -1,0 +1,4 @@
+culturalbench: 235 claims (196 accepted), 63 leaderboards, 32 ranked rows flagged needs_review, 14 flagged conflict -> out/final_results/harness_agent_pre_review/culturalbench/
+  LLM: 24 calls (0 cached), 236217 prompt + 48564 completion tokens, $1.42, $0.0072 per accepted claim
+  by stage: extract $0.87, identify $0.27, verify $0.27
+  dashboard http://localhost:5174/#b=final_results/harness_agent_pre_review/culturalbench&v=leaderboard  (not running: cd dashboard && npm run dev)

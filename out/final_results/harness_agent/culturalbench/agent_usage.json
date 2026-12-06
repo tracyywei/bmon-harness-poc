@@ -1,0 +1,82 @@
+{
+  "models": {
+    "anthropic/claude-sonnet-5.5": {
+      "calls": 40,
+      "cache_hits": 0,
+      "prompt_tokens": 184447,
+      "completion_tokens": 5985,
+      "reasoning_tokens": 0,
+      "cached_prompt_tokens": 86369,
+      "cost_usd": 0.31362690000000004,
+      "seconds": 68.71456800005399,
+      "http_errors": 0,
+      "parse_errors": 0
+    }
+  },
+  "stages": {
+    "agent.review": {
+      "calls": 40,
+      "cache_hits": 0,
+      "prompt_tokens": 184447,
+      "completion_tokens": 5985,
+      "reasoning_tokens": 0,
+      "cached_prompt_tokens": 86369,
+      "cost_usd": 0.31362690000000004,
+      "seconds": 68.71456800005399,
+      "http_errors": 0,
+      "parse_errors": 0,
+      "models": {
+        "anthropic/claude-sonnet-5.5": {
+          "calls": 40,
+          "cache_hits": 0,
+          "prompt_tokens": 184447,
+          "completion_tokens": 5985,
+          "reasoning_tokens": 0,
+          "cached_prompt_tokens": 86369,
+          "cost_usd": 0.31362690000000004,
+          "seconds": 68.71456800005399,
+          "http_errors": 0,
+          "parse_errors": 0
+        }
+      }
+    }
+  },
+  "papers": {
+    "arxiv:2510.19733": {
+      "calls": 38,
+      "cache_hits": 0,
+      "prompt_tokens": 178616,
+      "completion_tokens": 5717,
+      "reasoning_tokens": 0,
+      "cached_prompt_tokens": 84304,
+      "cost_usd": 0.30132840000000005,
+      "seconds": 65.45730179210659,
+      "http_errors": 0,
+      "parse_errors": 0
+    },
+    "arxiv:2610.17456": {
+      "calls": 2,
+      "cache_hits": 0,
+      "prompt_tokens": 5831,
+      "completion_tokens": 268,
+      "reasoning_tokens": 0,
+      "cached_prompt_tokens": 2065,
+      "cost_usd": 0.0122985,
+      "seconds": 3.2572662079473957,
+      "http_errors": 0,
+      "parse_errors": 0
+    }
+  },
+  "total": {
+    "calls": 40,
+    "cache_hits": 0,
+    "prompt_tokens": 184447,
+    "completion_tokens": 5985,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 86369,
+    "cost_usd": 0.31362690000000004,
+    "seconds": 68.71456800005399,
+    "http_errors": 0,
+    "parse_errors": 0
+  }
+}

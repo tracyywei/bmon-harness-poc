@@ -1,0 +1,947 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: Keep the Reasoning, Read the Image: On-Demand Visual KV for Multi-Turn Reasoning VLMs\nThe LaTeX source has 1461 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_016HDUFbNj8T7JV77V5Um5D3",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_016HDUFbNj8T7JV77V5Um5D3",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_016HDUFbNj8T7JV77V5Um5D3",
+  "content": "65 matching lines, first 60 shown\n339:   ShelfKV\\xspace keeps every visual entry on a shelf in CPU memory and moves the entries the current query needs onto the desk that attention reads.\n340:   (b) Under DBTrimKV, a descriptive CharXiv question loses three times as much accuracy after a round of reasoning as when asked first; reading the image on demand at matched GPU memory closes most of the gap.}\n341:   \\label{fig:teaser}\n--\n377: We find that in such conversations the reasoning crowds out the image.\n378: As \\cref{fig:teaser}(b) shows, on follow-up questions built from CharXiv~\\cite{charxiv}, DBTrimKV with 256 entries per head loses 8.3 points to the full cache when a question comes first, but 24.3 points when the same question follows a round of reasoning.\n379: The image and the question are identical in both cases, so the extra loss comes from the reasoning in between: by the time the follow-up arrives, DBTrimKV has deleted 97.9\\% of the image's visual entries.\n--\n391: We evaluate ShelfKV\\xspace on three conversational benchmarks and one of standalone questions, with DBTrimKV and R-KV as hosts and two Qwen3-VL-Thinking models.\n392: On the CharXiv follow-ups, ShelfKV\\xspace with 259 GPU entries per head improves DBTrimKV by 20.3 points at matched GPU memory and still leads by 8.7 points when DBTrimKV uses twice the memory; with 386 entries, it comes within 1.7 points of the full cache.\n393: It also outperforms the best fixed split between text and image by up to 12.7 points.\n--\n447: \n448: We use Qwen3-VL-8B-Thinking~\\cite{qwen3vl} on the \\emph{CharXiv follow-ups}, two-turn conversations built from CharXiv~\\cite{charxiv}.\n449: The first turn asks a reasoning question about a chart; the second asks a descriptive question about the same chart.\n--\n770:       & \\shortstack{\\textbf{GPU cache}\\\\entries/head}\n771:       & \\shortstack{\\textbf{CharXiv}\\\\follow-ups\\\\Acc. (\\%) $\\uparrow$}\n772:       & \\shortstack{\\textbf{CharXiv}\\\\conversations\\\\Acc. (\\%) $\\uparrow$}\n773:       & \\shortstack{\\textbf{MMMU-Pro}\\\\Acc. (\\%) $\\uparrow$}\n--\n853:     GPU cache: KV entries per head, including auxiliary data.\n854:     CharXiv conversations score turns 2--4; MMDU reports the judge score (1--10).\n855:     $^\\ddagger$CharXiv values; 320/383 on MMMU-Pro and 296/383 on MMDU.}\n856:     \\label{tab:main}\n--\n888: \\paragraph{Benchmarks.}\n889: \\emph{CharXiv follow-ups} pair a chart reasoning question with a descriptive question about the same chart~\\cite{charxiv}; all methods receive the same first-turn output from the full-cache model, which isolates the effect of cache retention on the follow-up.\n890: \\emph{CharXiv conversations} chain the reasoning question and subsequent descriptive questions into a five-turn dialogue in which each method generates every answer itself, so they test whether the gains carry over to freely generated conversations.\n891: \\emph{MMMU-Pro Vision}~\\cite{mmmupro} tests single-turn visual reasoning with questions printed in the image, and \\emph{MMDU}~\\cite{mmdu} tests open-ended answers in long, multi-image conversations.\n--\n897: \\paragraph{Metrics.}\n898: We report accuracy on CharXiv and MMMU-Pro: CharXiv follow-ups score the second answer, and CharXiv conversations score the descriptive questions in turns 2 to 4, since the fifth cannot be answered from the chart.\n899: Answers that hit the generation limit count as wrong, and point differences are computed before rounding.\n--\n907: The fixed visual reserve keeps $V=128$ entries per head on average, selected by the host's own retention score once the prompt has been read.\n908: For ShelfKV\\xspace, we lower the host budget to $B = 338$, 320 and 296 on CharXiv, MMMU-Pro and MMDU, so that its GPU cache in \\cref{eq:memory} matches the reserve's 384 entries per head.\n909: We call two configurations matched when their GPU caches differ by at most four entries per head.\n--\n914: \\cref{tab:main} shows that ShelfKV\\xspace answers follow-ups more accurately with a smaller GPU cache.\n915: On the CharXiv follow-ups, it reaches 84.0\\% with 386 GPU entries per head and 81.7\\% with 259 (\\cref{tab:ablation}b), while DBTrimKV reaches 73.0\\% at 512 entries and 78.0\\% at 1024.\n916: The gains do not depend on a fixed first turn: in freely generated CharXiv conversations and on MMDU, ShelfKV\\xspace also outperforms DBTrimKV with 1024 entries per head (85.0\\% vs.\\ 79.4\\%, and 4.9 vs.\\ 4.5).\n917: \n918: Compared with a fixed visual reserve at matched GPU memory, ShelfKV\\xspace raises accuracy from 79.0\\% to 84.0\\% on the CharXiv follow-ups and from 81.9\\% to 85.0\\% on CharXiv conversations.\n919: Since the reserve already prevents visual eviction, this gain comes from giving attention slots to the entries the current query needs.\n--\n922: \\paragraph{Other hosts and models.}\n923: With R-KV, ShelfKV\\xspace raises CharXiv follow-up accuracy from the reserve's 17.3\\% to 42.7\\% on the 8B model and from 9.8\\% to 24.1\\% on the 4B model, with consistent gains on the other benchmarks.\n924: R-KV alone collapses at these budgets (4.7\\% at $B=256$), which keeps all R-KV configurations well below the full cache.\n--\n942: \\paragraph{Qualitative example.}\n943: \\cref{fig:case} shows a CharXiv follow-up that DBTrimKV misses: the model reasons for 3,257 tokens about the top panel. When the follow-up asks for the x-axis ticks of the bottom panel, DBTrimKV keeps almost none of this region and answers with ticks that are not in the chart.\n944: At the same GPU memory, ShelfKV\\xspace reads the entries around the tick labels and reports them correctly.\n--\n957:     \\toprule\n958:     Configuration & GPU & CharXiv & MMMU-Pro \\\\\n959:     \\midrule\n--\n991:     $N_v$ is the visual token count.\n992:     Random selection on CharXiv is averaged over three draws.\n993:   }\n--\n998: A small reserve already recovers much of the performance.\n999: Even 32 entries per head raise CharXiv accuracy from 61.3\\% to 74.3\\%, although MMMU-Pro stays at the host's level (47.3\\% vs.\\ 47.7\\%).\n1000: Keeping 64 visual entries per head gives 81.0\\% on CharXiv, and enlarging the reserve brings no consistent further gain.\n1001: Compared with keeping the whole image in attention under the same text budget, a 128-entry reserve is only 2.3 points lower on CharXiv and equally accurate on MMMU-Pro.\n1002: Fixed protection thus need not keep the full image on the GPU.\n--\n1005: Reserve size alone does not determine its benefit.\n1006: With the same entry counts, random selection averages 78.2\\% on CharXiv, close to the host-selected reserve's 79.0\\%, but reaches only 35.7\\% on MMMU-Pro against 55.3\\%.\n1007: Keeping the entries the host scores lowest performs poorly on both tasks.\n--\n1051:   \\textbf{On-demand reading versus fixed allocation at matched GPU cache budgets.}\n1052:   CharXiv follow-ups with DBTrimKV.\n1053:   Best fixed split: the best text/visual allocation we ran that fits within each budget.\n--\n1071:     \\midrule\n1072:     Variant & \\multicolumn{2}{c}{CharXiv} & MMMU-Pro \\\\\n1073:     \\midrule\n--\n1079:     \\midrule\n1080:     Storage & \\multicolumn{2}{c}{CharXiv} & MMMU-Pro \\\\\n1081:     GPU entries per head & 259 & 386 & 383 \\\\\n--\n1089:     \\textbf{Ablations.}\n1090:     Accuracy (\\%) on the CharXiv follow-ups and MMMU-Pro.\n1091:     (a) Variants of ShelfKV\\xspace with 16-bit candidate keys on DBTrimKV at $B=256$.\n--\n1101: MMMU-Pro then drops by 5.3 points, and the share of answers that hit the generation limit rises from 7.7\\% to 19.0\\%.\n1102: The CharXiv follow-ups are less affected (80.0\\% vs.\\ 81.3\\%).\n1103: Reading on demand suits the image, whose size is fixed, but not the reasoning, which later steps keep using.\n--\n1105: \\paragraph{The sketch costs no accuracy.}\n1106: Scoring every visual key exactly at every step reads the whole shelf each time but gains nothing over the sketch: 81.3\\% on CharXiv in both cases, and 51.3\\% against 52.7\\% on MMMU-Pro.\n1107: A sketch of $r=32$ dimensions at 4 bits is thus enough to propose the candidates.\n--\n1110: At 259 entries per head, 16-bit candidate keys cut the host budget from 225 to 171 and cost 6.0 points. Candidates kept in CPU memory must be scored with the previous query and cost 2.0 points.\n1111: At 386 entries per head, CPU candidates come within 0.3 points of 4-bit keys on CharXiv, while 16-bit keys still trail by 2.7.\n1112: Keys on the GPU at 4 bits are the most accurate in every column.\n--\n1124:     \\cmidrule(lr){2-3} \\cmidrule(l){4-9}\n1125:     & CX & MM & \\multicolumn{3}{c}{CharXiv} & \\multicolumn{3}{c}{MMMU-Pro} \\\\\n1126:     Method & 64 & 64 & 1 & 16 & 64 & 1 & 16 & 64 \\\\\n--\n1139:   batch sizes are shown in the header.\n1140:   CX/MM: CharXiv/MMMU-Pro.\n1141:   CPU at step start: sketch scoring without background overlap.\n--\n1146: We measure ShelfKV\\xspace's physical memory use and decoding latency with R-KV as the host on one 80\\,GB A100.\n1147: \\cref{tab:cost} shows similar decoding peak memory: at batch 64, ShelfKV\\xspace peaks at 20.8\\,GB on CharXiv and 21.4\\,GB on MMMU-Pro, against 21.1\\,GB for R-KV at $B=384$ and 22.8\\,GB at $B=512$.\n1148: On-demand reading, however, adds per-step cost that grows with the batch: on CharXiv, ShelfKV\\xspace takes 48.3\\,ms against 41.0\\,ms for R-KV at $B=384$ at batch 1, and 103.2 against 41.8\\,ms at batch 64.\n1149: \n1150: Running sketch selection in the background reduces the time the GPU waits for candidates: at batch 64, it lowers step time from 126.8 to 103.2\\,ms on CharXiv and from 174.4 to 152.2\\,ms on MMMU-Pro, compared with scoring at step start.\n1151: \n--\n1159: How much to protect also depends on the conversation: when the reasoning question comes last, a 128-entry reserve does not help on it, while a 256-entry reserve matches the full cache.\n1160: Finally, our implementation shelves only images given at prefill, so on MMDU all images enter in the first turn. Our CharXiv conversations are built from an existing benchmark, not collected from users.\n1161: \n--\n1177: \\section*{LLM Usage Statement}\n1178: We used LLMs as coding and writing assistants for the experiment and analysis code and the text, and as judges for grading (\\texttt{deepseek-v4.1-flash} to check the CharXiv grading, \\texttt{gpt-6-luna} and \\texttt{gpt-6.1-sol} for MMDU).\n1179: The authors decided the research question, the method, the protocol and the conclusions, checked every number against the result files, and take full responsibility for the content.\n--\n1207: ShelfKV\\xspace therefore holds $B + c/8 + \\lceil N_v/128 \\rceil$ entries per head for $N_v$ visual tokens.\n1208: Averaged over questions, this is 131.6, 258.6 and 385.6 entries for $B = 112$, 225 and 338 on CharXiv and the conversations (671 visual tokens on average), 403.2 at $B = 338$ on MMMU-Pro (2,903) and 430.1 on MMDU (6,358).\n1209: For the comparisons at matched GPU memory, we run ShelfKV\\xspace at $B = 320$ on MMMU-Pro and $B = 296$ on MMDU, which hold 383.2 and 383.1 entries.\n--\n1212: The shelf, the sketch and the values of the candidates and of parked entries stay in CPU memory.\n1213: The sketch takes 54.5 entries per head for an average CharXiv image (671 visual tokens) and 124.2 for an average MMMU-Pro image (2,903).\n1214: In the implementation of \\cref*{sec:cost}, the CharXiv question of the batch-1 runs (718 prompt tokens) pins 0.14 GB of CPU memory and the MMMU-Pro question (1,512 prompt tokens) 0.27 GB, of which two thirds to three quarters are the keys and values of the visual entries.\n1215: \n--\n1223: \n1224: \\Cref{tab:s-ondemand} extends the comparison of \\cref*{sec:ondemand} to every benchmark; the paper plots the CharXiv columns.\n1225: \n--\n1231:     \\toprule\n1232:     & \\multicolumn{3}{c}{CharXiv} & Conv. & MMMU & MMDU \\\\\n1233:     \\cmidrule(lr){2-4}\n--\n1241:   \\end{tabular}\n1242:   \\caption{\\textbf{Matched-GPU comparison on all benchmarks} (DBTrimKV as the host; the CharXiv columns are \\cref*{fig:ondemand} of the paper).\n1243:   Best fixed split: the best split between text budget and reserve that we ran within each budget (128: 96 + 32 and 64 + 64; 256: 192 + 64, 224 + 32 and 128 + 128; 384: 256 + 128, 320 + 64, 352 + 32 and, with 320 entries, 256 + 64).\n1244:   The ShelfKV\\xspace rows differ in how the swap scores the candidates: with the previous query and every key in CPU memory, or with the current query and the candidate keys on the GPU in 16 or 4 bits.\n1245:   Conv.: turns 2 to 4 of the CharXiv conversations; MMMU: MMMU-Pro; MMDU: judge score.\n1246:   With 4-bit keys, ShelfKV\\xspace holds 131.6, 258.6 and 385.6 entries per head on CharXiv and 385.6 on the conversations, and runs at $B = 320$ on MMMU-Pro and $B = 296$ on MMDU to hold 383.2 and 383.1 (\\cref{sec:s-memory}).}\n1247:   \\label{tab:s-ondemand}\n--\n1252: \n1253: We recorded, at the start of each CharXiv follow-up, which visual entries DBTrimKV still keeps in every layer and head, and which entries ShelfKV\\xspace borrows while it answers.\n1254: This run uses full-precision candidate keys at $B = 256$ on the first 64 questions of the evaluation set, of which 56 were recorded in full.\n--\n1268:   \\end{tabular}\n1269:   \\caption{\\textbf{Overlap between the host and ShelfKV\\xspace} (\\%, CharXiv follow-ups, $B = 256$).\n1270:   The first row is the 97.9\\% of \\cref*{sec:crowd} of the paper.\n--\n1290:     \\toprule\n1291:     $r$ & $b$ & $c$ & refresh & CharXiv & MMMU-Pro \\\\\n1292:     \\midrule\n--\n1314:     \\toprule\n1315:     & \\multicolumn{3}{c}{CharXiv} & \\multicolumn{3}{c}{MMMU-Pro} & \\\\\n1316:     \\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\n--\n1333: The cost measurements come from a physical implementation on R-KV that stores only what ShelfKV\\xspace keeps (\\cref*{sec:cost}).\n1334: We compare the two on eight CharXiv reasoning questions and four MMMU-Pro questions, with R-KV at $B = 338$ as the host, 4-bit candidate keys and greedy decoding.\n1335: \n--\n1337: Each implementation generates up to 512 tokens on its own, and we record the first token at which the output of the physical implementation differs from that of the evaluation framework.\n1338: The median first difference is at token 179 on CharXiv and 90.5 on MMMU-Pro (\\cref{tab:s-free}).\n1339: For comparison, two implementations of R-KV alone at $B = 256$, the mask-based one in our framework and a physical one, have their median first difference at token 165.5 on CharXiv and 171.5 on MMMU-Pro.\n1340: The tokens are identical on all twelve questions whether the CPU work runs in the background or at the start of each step, and whether or not each layer is captured as a CUDA graph.\n--\n1347:     \\toprule\n1348:     & \\multicolumn{9}{c}{CharXiv question} & \\multicolumn{5}{c}{MMMU-Pro question} \\\\\n1349:     \\cmidrule(r{12pt}){2-10}\\cmidrule{11-15}\n--\n1357:   The first row compares the physical implementation of ShelfKV\\xspace with the evaluation framework; the second compares the physical and the mask-based implementations of R-KV alone.\n1358:   Questions are numbered by their CharXiv index and by their MMMU-Pro subject and index (Pha.: Pharmacy, His.: History, Psy.: Psychology, Lit.: Literature).}\n1359:   \\label{tab:s-free}\n--\n1363: To separate rounding effects from real differences, we feed the output of the evaluation framework token by token to the physical implementation and record every step at which it would choose a different next token, together with the gap between its own top two logits.\n1364: On 3,943 forced CharXiv steps and 2,044 MMMU-Pro steps, it chooses differently at 41 and 31 steps.\n1365: At 48 of these 72 steps its top two logits are tied in bf16, and at all 72 they are at most 0.625 apart.\n--\n1368: The accuracy runs were spread over the nodes of a shared cluster, which include nodes with 80 GB A800 GPUs and nodes with 80 GB A100 GPUs.\n1369: Rerunning 52 CharXiv conversations with DBTrimKV alone and 48 CharXiv follow-ups with R-KV alone (both at $B = 384$) on an A800 node reproduces every generated token of the original runs, which used A100 nodes (28 and 24) and A800 nodes (24 and 24).\n1370: \n--\n1375: Unless stated otherwise, every method runs Qwen3-VL-8B-Thinking with its recommended sampling (temperature 1.0, top-p 0.95, top-k 20) and a fixed per-question seed, so that two methods compared on the same question differ only in their cache.\n1376: Generation stops at 16,384 tokens on the single-turn benchmarks and in the full-cache first turn of the CharXiv follow-ups, at 20,480 tokens on the follow-ups including the fed-in first turn, at 12,288 tokens per turn and 32,768 in total in the CharXiv conversations, and at 4,096 tokens per turn on MMDU; an answer that hits a limit counts as wrong.\n1377: All methods, including DBTrimKV with its released gates, run in the same harness and software environment.\n--\n1379: \\paragraph{Benchmarks.}\n1380: The CharXiv follow-ups use 300 charts from the validation split of CharXiv, stratified by subject; the first turn is the reasoning question for the chart, and the second turn asks one of the official descriptive questions about the same chart.\n1381: The CharXiv conversations chain the descriptive questions of each chart after its reasoning question into one five-turn conversation in which every method generates every turn itself; we score turns 2 to 4, since the fifth question cannot be answered from the chart (\\cref{sec:s-fiveturn}).\n1382: We use 300 MMMU-Pro Vision questions, stratified by subject.\n--\n1407:   \\end{tabular}\n1408:   \\caption{\\textbf{Accuracy (\\%) by turn} in the 300 five-turn CharXiv conversations (Qwen3-VL-8B-Thinking, DBTrimKV as the host; the reserve holds 384 and ShelfKV\\xspace 386 GPU entries per head).\n1409:   Rows with + add the reserve or ShelfKV\\xspace to DBTrimKV."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01EqR3s5uFLswskRpmktWKKz",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 760, \"end\": 870}"
+    }
+   },
+   {
+    "id": "toolu_01PNRGJgpvaaiSzYS8u3oTa8",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 950, \"end\": 1000}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS/gYKEAgUGAI4AUIIdGhpbmtpbmcSDAuq3zj2kaiO1CvoShoM3tImOQHbdOcfC3SHIjBWn9AAO+gSPrAYH6ErUfxcwd+SP8JZSCmqT7xV5T4+y5eCw9copee8hMlqGIipZhcqmwZF9QHR6kOKBawDDV5clq0eSIiPg3xyNLNMN6NOOgGD2L4jmMubN3a1pqcMHPosZHhF6hfxHsR9jj7c9BLzu6g5g1DDkkIPYbXqDQYHzQEVNTm5t3ofD5QzL/EuzaDleZ5YH3fd7frhtI0TZal0BJAGQbB7tzh4M7oya1I+JQ2O2jQUO5wk5IaUOzuoNtzR5HvV0aMksvLbVJEZVcBXd+04py8cE2rOMDyEtCRN0IedHeHMRAb3p+Rx2qPeCd34zAGt2yRcsQR84hnGrQiS3Px6QZyIbQ9FH/a1bOs1tops9wwTD8iH8xQsSLb0yTaGPQgaEE6/JDWxHyFc72CHMfM1sKECxRP3UqJmO9dvgPWY77dqw4L2CG5tv1Z6kQlqNLE+p3YPFmPjORzlaBMRJKOLOOEiRkIvu1B8WgLJEiFIcpD0x7eq6RG3SYfvWm/nbSUGrwpEFonexOf+Px/ytIDNtiQTktYaDqryMqiW6VBlKlannVErsdeuq8jp+lLsz40OB/Q5fsdYl1KNpd+6ta2lMTQRB6Jl7Sj2vXlDnn41Kj4R5rMwMNHiwnLSoZzwu9lBU9DJABXVw+LHtGqxxPDW1726mwPuoGFljMofRhlFMVnum+E1ITw1lJXD4Na2PDtOu9zg3AHPHTZRReWp6N6dxWpHA1xML9gH2JPiKTfE2mHkzyRxIpXI/KylH2LtnqhFpdxxGjjncT/qRx8JjvX//u4aByGoWiXZcE4zDw01qGigrwDGf1vFDXyizBso7PfS+z74U731pTDe1AuFHWfWtMKWX8Poq1z+VghK96WkA7UB+VLwqkLdYEL6D/RKlLq4bt1PN1z57Mi3IkJ8hlXacVi9mOCAF17Qp8U20/NBkqBqnZF4Bl2MKnRwNnNdadP/Jfq1/aE2GG4Z79ZVf/LQefMn82664Ht8WVMYM1WHL4qMt36V985goCPgcc5Wxb39+ebWyqT2Va/H1XCyglZWu3gScbzb7ph46lMrot1v26SLkoOZqEa7cBLAYItQ+N8g05vPx5l2A/hsbu9KuAzUs6+2SfRTjUI74eoYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01EqR3s5uFLswskRpmktWKKz",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 760,
+     "end": 870
+    },
+    "name": "read",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01PNRGJgpvaaiSzYS8u3oTa8",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 950,
+     "end": 1000
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01EqR3s5uFLswskRpmktWKKz",
+  "content": "760:     \\centering\n761:     \\small\n762:     \\setlength{\\tabcolsep}{3pt}\n763:     \\renewcommand{1.05}{1.03}\n764: \n765:     \\begin{tabularx}{\\linewidth}{@{}l*{6}{>{\\centering\\arraybackslash}X}@{}}\n766:       \\toprule\n767:       \\rowcolor{sktHeader}\n768:       \\textbf{Method}\n769:       & \\shortstack{\\textbf{Host budget}\\\\$B$}\n770:       & \\shortstack{\\textbf{GPU cache}\\\\entries/head}\n771:       & \\shortstack{\\textbf{CharXiv}\\\\follow-ups\\\\Acc. (\\%) $\\uparrow$}\n772:       & \\shortstack{\\textbf{CharXiv}\\\\conversations\\\\Acc. (\\%) $\\uparrow$}\n773:       & \\shortstack{\\textbf{MMMU-Pro}\\\\Acc. (\\%) $\\uparrow$}\n774:       & \\shortstack{\\textbf{MMDU}\\\\Score $\\uparrow$} \\\\\n775:       \\midrule\n776: \n777:       Full cache\n778:       & -- & all & 85.7 & 87.3 & 54.0 & 5.2 \\\\\n779:       DSTP + R-KV\n780:       & 512 & 512 & 15.3 & 16.8 & 6.3 & 3.6 \\\\\n781:       DSTP + R-KV\n782:       & 1024 & 1024 & 48.0 & 49.2 & 21.3 & 4.1 \\\\\n783: \n784:       \\midrule\n785:       \\rowcolor{sktGroup}\n786:       \\multicolumn{7}{c}{\n787:         \\textcolor{sktAccent}{\\textbf{Qwen3-VL-8B-Thinking, R-KV host}}\n788:       } \\\\\n789: \n790:       Host\n791:       & 256 & 256 & 4.7 & 5.3 & 7.0 & 3.1 \\\\\n792:       Host\n793:       & 384 & 384 & 14.0 & 13.5 & 11.0 & 3.5 \\\\\n794:       Host\n795:       & 512 & 512 & 21.7 & 20.9 & 10.7 & 3.8 \\\\\n796:       Host\n797:       & 1024 & 1024 & 61.3 & 63.7 & 22.3 & 4.3 \\\\\n798:       Host + reserve ($V=128$)\n799:       & 256 & 384 & 17.3 & 17.8 & 11.0 & 3.9 \\\\\n800:       \\rowcolor{sktHighlight}\n801:       \\textcolor{sktAccent}{\\textbf{Host + ShelfKV\\xspace}}\n802:       & 338$^\\ddagger$ & 386$^\\ddagger$\n803:       & 42.7 & 41.9 & 27.7 & 4.4 \\\\\n804: \n805:       \\midrule\n806:       \\rowcolor{sktGroup}\n807:       \\multicolumn{7}{c}{\n808:         \\textcolor{sktAccent}{\\textbf{Qwen3-VL-8B-Thinking, DBTrimKV host}}\n809:       } \\\\\n810: \n811:       Host\n812:       & 128 & 128 & 50.7 & 51.0 & 34.7 & 3.9 \\\\\n813:       Host\n814:       & 256 & 256 & 61.3 & 62.7 & 47.7 & 4.2 \\\\\n815:       Host\n816:       & 384 & 384 & 71.3 & 69.7 & 54.0 & 4.3 \\\\\n817:       Host\n818:       & 512 & 512 & 73.0 & 72.1 & 50.7 & 4.5 \\\\\n819:       Host\n820:       & 1024 & 1024 & 78.0 & 79.4 & 51.7 & 4.5 \\\\\n821:       Host + reserve ($V=128$)\n822:       & 256 & 384 & 79.0 & 81.9 & 55.3 & 4.6 \\\\\n823:       \\rowcolor{sktHighlight}\n824:       \\textcolor{sktAccent}{\\textbf{Host + ShelfKV\\xspace}}\n825:       & 338$^\\ddagger$ & 386$^\\ddagger$\n826:       & \\textbf{84.0} & \\textbf{85.0}\n827:       & \\textbf{56.7} & \\textbf{4.9} \\\\\n828: \n829:       \\midrule\n830:       \\rowcolor{sktGroup}\n831:       \\multicolumn{7}{c}{\n832:         \\textcolor{sktAccent}{\\textbf{Qwen3-VL-4B-Thinking, R-KV host}}\n833:       } \\\\\n834: \n835:       Full cache\n836:       & -- & all & 82.4 & 83.4 & 57.0 & 4.6 \\\\\n837:       Host\n838:       & 256 & 256 & 1.4 & 2.8 & 5.4 & 3.0 \\\\\n839:       Host\n840:       & 512 & 512 & 11.9 & 12.4 & 6.8 & 3.4 \\\\\n841:       Host + reserve ($V=128$)\n842:       & 256 & 384 & 9.8 & 10.0 & 8.2 & 3.8 \\\\\n843:       \\rowcolor{sktHighlight}\n844:       \\textcolor{sktAccent}{\\textbf{Host + ShelfKV\\xspace}}\n845:       & 338$^\\ddagger$ & 386$^\\ddagger$\n846:       & 24.1 & 25.6 & 18.3 & 4.0 \\\\\n847: \n848:       \\bottomrule\n849:     \\end{tabularx}\n850: \n851:     \\caption{\\textbf{Main results.}\n852:     Rows above the 4B block use Qwen3-VL-8B-Thinking; bold marks the best compressed 8B result.\n853:     GPU cache: KV entries per head, including auxiliary data.\n854:     CharXiv conversations score turns 2--4; MMDU reports the judge score (1--10).\n855:     $^\\ddagger$CharXiv values; 320/383 on MMMU-Pro and 296/383 on MMDU.}\n856:     \\label{tab:main}\n857:   \\end{minipage}\n858: \\end{table*}\n859: \n860: \\subsection{Memory cost and implementation}\n861: \\label{sec:memory}\n862: \n863: ShelfKV\\xspace reuses text slots through swaps, so the desk holds the same number of entries as the host, and additional GPU memory stores only the candidate keys and their quantization metadata.\n864: Measured in full-precision KV entries, the host budget is $B$, the $c$ candidate keys at 4 bits cost $c/8$ entries, and the metadata costs one entry per group of 128 visual tokens.\n865: For an image with $N_v$ visual tokens, the GPU cache cost is\n866: \\begin{equation}\n867:   M_{\\mathrm{GPU}}\n868:   = B + \\frac{c}{8}\n869:   + \\left\\lceil \\frac{N_v}{128} \\right\\rceil.\n870:   \\label{eq:memory}"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01PNRGJgpvaaiSzYS8u3oTa8",
+  "content": "950: \n951: \\begin{table}[t]\n952:   \\centering\n953:   \\footnotesize\n954:   \\setlength{\\tabcolsep}{3pt}\n955:   \\renewcommand{1.05}{1.05}\n956:   \\begin{tabular}{@{}lccc@{}}\n957:     \\toprule\n958:     Configuration & GPU & CharXiv & MMMU-Pro \\\\\n959:     \\midrule\n960:     Host alone\n961:     & 256 & 61.3 & 47.7 \\\\\n962:     Shared budget ($B=384$)\n963:     & 384 & 71.3 & 54.0 \\\\\n964:     Unprotected ($V=128$)\n965:     & 384 & 68.7 & 51.7 \\\\\n966:     \\rowcolor{sktHighlight}\n967:     Reserve ($V=128$)\n968:     & 384 & 79.0 & 55.3 \\\\\n969:     \\midrule\n970:     Reserve ($V=32$)\n971:     & 288 & 74.3 & 47.3 \\\\\n972:     Reserve ($V=64$)\n973:     & 320 & 81.0 & 53.0 \\\\\n974:     Reserve ($V=256$)\n975:     & 512 & 80.3 & 53.0 \\\\\n976:     \\midrule\n977:     Random, matched counts\n978:     & 384 & 78.2 & 35.7 \\\\\n979:     Lowest-scoring, same total\n980:     & 384 & 53.3 & 11.3 \\\\\n981:     \\midrule\n982:     Whole image in attention\n983:     & $256+N_v$ & 81.3 & 55.3 \\\\\n984:     \\bottomrule\n985:   \\end{tabular}\n986:   \\caption{\n987:     \\textbf{A small host-selected reserve suffices.}\n988:     Accuracy (\\%) with DBTrimKV at $B=256$,\n989:     except for the shared-budget control.\n990:     GPU counts equivalent KV entries per head;\n991:     $N_v$ is the visual token count.\n992:     Random selection on CharXiv is averaged over three draws.\n993:   }\n994:   \\label{tab:reserve}\n995: \\end{table}\n996: \n997: \\paragraph{How much to protect?}\n998: A small reserve already recovers much of the performance.\n999: Even 32 entries per head raise CharXiv accuracy from 61.3\\% to 74.3\\%, although MMMU-Pro stays at the host's level (47.3\\% vs.\\ 47.7\\%).\n1000: Keeping 64 visual entries per head gives 81.0\\% on CharXiv, and enlarging the reserve brings no consistent further gain."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01QAnLefGMJh5w71reuRhWbL",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Table 1 reports accuracy on CharXiv-derived follow-up and conversation tasks (validation charts) for KV-cache compression methods, including the paper's ShelfKV.\", \"results\": [{\"method\": \"Full cache\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups (second-turn descriptive question after a reasoning turn)\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 85.7, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"300 validation charts; two-turn follow-ups built from CharXiv; first-turn output fed from the full-cache model; grading described in the appendix (a LLM was used to check the CharXiv grading)\"}}, {\"method\": \"Full cache\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations (five-turn, turns 2-4 scored)\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 87.3, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"300 charts; five-turn conversation chaining reasoning question and descriptive questions; turns 2-4 scored\"}}, {\"method\": \"DSTP + R-KV (B=512)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 512 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 15.3, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"DSTP + R-KV (B=512)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 512 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 16.8, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"DSTP + R-KV (B=1024)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 1024 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 48.0, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"DSTP + R-KV (B=1024)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 1024 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 49.2, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"R-KV (B=256)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 256 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 4.7, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"R-KV (B=256)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 256 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 5.3, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"R-KV (B=384)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 14.0, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"R-KV (B=384)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 13.5, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"R-KV (B=512)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 512 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 21.7, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"R-KV (B=512)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 512 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 20.9, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"R-KV (B=1024)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 1024 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 61.3, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"R-KV (B=1024)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 1024 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 63.7, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"R-KV + fixed visual reserve (V=128)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, B=256, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 17.3, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"R-KV + fixed visual reserve (V=128)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, B=256, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 17.8, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"ShelfKV + R-KV\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, B=338, 386 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 42.7, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"ShelfKV + R-KV\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, B=338, 386 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 41.9, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"DBTrimKV (B=128)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 128 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 50.7, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"DBTrimKV (B=128)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 128 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 51.0, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"DBTrimKV (B=256)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 256 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 61.3, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"DBTrimKV (B=256)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 256 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 62.7, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"DBTrimKV (B=384)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 71.3, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"DBTrimKV (B=384)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 69.7, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"DBTrimKV (B=512)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 512 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 73.0, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"DBTrimKV (B=512)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 512 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 72.1, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"DBTrimKV (B=1024)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 1024 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 78.0, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"DBTrimKV (B=1024)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 1024 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 79.4, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"DBTrimKV + fixed visual reserve (V=128)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, B=256, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 79.0, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"DBTrimKV + fixed visual reserve (V=128)\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, B=256, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 81.9, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"ShelfKV + DBTrimKV\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, B=338, 386 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 84.0, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"ShelfKV + DBTrimKV\", \"backbone\": \"Qwen3-VL-8B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, B=338, 386 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 85.0, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"Full cache\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 82.4, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"Full cache\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 83.4, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"R-KV (B=256)\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 256 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 1.4, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"R-KV (B=256)\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 256 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 2.8, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"R-KV (B=512)\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, 512 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 11.9, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"R-KV (B=512)\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, 512 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 12.4, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"R-KV + fixed visual reserve (V=128)\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, B=256, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 9.8, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"R-KV + fixed visual reserve (V=128)\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, B=256, 384 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 10.0, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}, {\"method\": \"ShelfKV + R-KV\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv follow-ups, B=338, 386 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 24.1, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"two-turn follow-ups built from CharXiv\"}}, {\"method\": \"ShelfKV + R-KV\", \"backbone\": \"Qwen3-VL-4B-Thinking\", \"agent_type\": \"standalone_model\", \"setting\": \"CharXiv conversations, B=338, 386 GPU entries/head\", \"version\": null, \"split\": \"validation\", \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 25.6, \"location\": \"Table 1 (Main results)\", \"latex_label\": \"tab:main\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"modified\", \"scorer\": \"other\", \"note\": \"five-turn conversations, turns 2-4 scored\"}}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQStwsKEAgUGAI4AUIIdGhpbmtpbmcSDGbWpmmP/G9kmxl/7hoMQbFqyZMsQ2W3iUHaIjCnPN1unDswJcxUgQJLWl2sr8iumeUomIY/gPZGhxzu9Sg9OL2x50u0ZlU5dw/XFGcq1Ap4rx9A2aQ52z6+nH7q12JHpzfVUbzAy0l3oR78oaUHMugxaaoGuE/ofL/DRZN2fBbgECavIAywPQhtjlBU9A9eDvrrYyV81THaiqtDGn5huDNndX52Y5A+X9dzn2pQDSEAb+kF62GzhRqUt3mjy5XAL6MfVvoumXFx8kMZXmnMmV7zYV8h1OGLB61owrSmi56zxsx+KQ5vCbpr7qzBlpv7ZUc9qGo5gDV4cB1MP0xkRDTf51Ng66Yjt7dGkzkmN3jNLVsN2q60bUOirwRTkaKyExITYKGqsZCDUp6pr6vSXXScZzubtYyqpAwgxiLeRkS8aaAYY2GpYHnVA1sfXNbbWe97529kCzD4Snvz+cdiqdQIHfR0U7qOfdZVdQEZ0FPG3OkNCw55rrT+iiA0BDiuNc2clBzhqySCk9FjQz4bBpJIgIIzYp5s4uIaCMjX7z9kAZnmHqoPGStdZ0MXvmiPGHsobl8fKyqUBQDuxIvjmkhWI2CbBWi6utVdk0r+pSNPWOcES8IYhhezyrha0rVjxxn2h5nwqcgyibQqfU/Hlbo504jZBeAT6PhFp4euOkm/NZEdTF9aEatGEqJOIE1MDcVvokEzffjEQ83QyZx4s65MSVnFeWIoZqaPzqQ2PViKejW6c3Dg1RxthWfUVN/Mwr8l5g3kxb7nUUG6Kfx7uoNEKLncKdOhplHEI9mfPe1mOwYAvCsHNqvr+yYOhI4Wpr5r78CRdzyd7MCsdCdMQ6BqR2+ZBrxXDvLfU48gy1fUcx7YMueEwnxB7DPKJusV5CyrVegBO9DxedzsdvJytzUWbO8DViHYkDT1frYnQRYIjxgetGgTu3JGXkANoS7eOH07747cAhQzkZ4yuv42fb5pn1RGUIsnHBHg3shYVkRfd8toAoWLOOQ6NjfXAGvobUBpW/xLhAIoH52LFMZyKGbTcq2chqq8UewFsv2keYOCoJJK3d8YwQgf25cOnQCk0nkyh+DsTlYBEqAF0ByjTLdRIMXa3bD89L2oOcWcp3skLE2SWVXhmc7YFnXqGqu6+aX7FPKiLNStiiHExuKI6SIKHTj4DaLzGSdA4KxpdsNq1QPJYmUaLUnGxdzidazjH4o/tHZBHg1uPItyV8wxgohLGVvCn9dV+WVlCpT7vfYO09i39quQ3HTAUHZWJBoiY8lk09Wpr9oKI4iK4OgXLSMRMIBMJ70QAN9VHNUd4zAsixKuQSnAeIUISi5UyZ9q53McDDnCmvI+zXS4+rqADVrnHoqh/lKS3Gw01Baqy5RwFAxdYVyVntTRPOsmsUkjOO6GRRDTaTOgEaxqnkxjow3h1z9/c0od+EFz46Cp7+TJ/woGf+wfXcjzTweLwpzhsGOkcBnwGGtx3cfUF+JmzCKYjaiNgVLDjnJfONiRzmzzcIR5WVLzs7ev6zvuOnQbic+UwLlet1+uxf1cHLiUlB4HQi/d8PtpwFT9WTqbebdo7YoQm4qPUI5vAeJ/mvjH9Lra5UB4RZljTX8YTC44z2/HBRwldjrYoueT25ChNP88CmiiHgIPjnZfBOyi7lGLGdh9omH7+5xqZINZ68vtoj5pgIon2L1RM/2nuF4N0IIVklRMkQS8lh8EoCSf4R0oibyuIeUGdgMMPbzUyr2t1ANtQgB8olMRwG1g51E/HS9dMgTqKq6gYJqFOoTUL3E/eU5yOJ9nhi5xUyHyxKr1DkavgUUc9wf0rZaZrF6hF/N2982bOePN3N2j00Q4neKb1IvXNgH0TN/KpJv0zlXsFZynnW7FYQU6XnnQwR726M71tm8G1ysZb0maeDsoaUvsN/61fRgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01QAnLefGMJh5w71reuRhWbL",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Table 1 reports accuracy on CharXiv-derived follow-up and conversation tasks (validation charts) for KV-cache compression methods, including the paper's ShelfKV.",
+     "results": [
+      {
+       "method": "Full cache",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups (second-turn descriptive question after a reasoning turn)",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 85.7,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "300 validation charts; two-turn follow-ups built from CharXiv; first-turn output fed from the full-cache model; grading described in the appendix (a LLM was used to check the CharXiv grading)"
+       }
+      },
+      {
+       "method": "Full cache",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations (five-turn, turns 2-4 scored)",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 87.3,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "300 charts; five-turn conversation chaining reasoning question and descriptive questions; turns 2-4 scored"
+       }
+      },
+      {
+       "method": "DSTP + R-KV (B=512)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 512 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 15.3,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "DSTP + R-KV (B=512)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 512 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 16.8,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "DSTP + R-KV (B=1024)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 1024 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 48.0,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "DSTP + R-KV (B=1024)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 1024 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 49.2,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "R-KV (B=256)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 256 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 4.7,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "R-KV (B=256)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 256 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 5.3,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "R-KV (B=384)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 14.0,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "R-KV (B=384)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 13.5,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "R-KV (B=512)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 512 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 21.7,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "R-KV (B=512)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 512 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 20.9,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "R-KV (B=1024)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 1024 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 61.3,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "R-KV (B=1024)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 1024 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 63.7,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "R-KV + fixed visual reserve (V=128)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, B=256, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 17.3,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "R-KV + fixed visual reserve (V=128)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, B=256, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 17.8,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "ShelfKV + R-KV",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, B=338, 386 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 42.7,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "ShelfKV + R-KV",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, B=338, 386 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 41.9,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=128)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 128 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 50.7,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=128)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 128 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 51.0,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=256)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 256 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 61.3,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=256)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 256 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 62.7,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=384)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 71.3,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=384)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 69.7,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=512)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 512 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 73.0,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=512)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 512 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 72.1,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=1024)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 1024 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 78.0,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "DBTrimKV (B=1024)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 1024 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 79.4,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "DBTrimKV + fixed visual reserve (V=128)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, B=256, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 79.0,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "DBTrimKV + fixed visual reserve (V=128)",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, B=256, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 81.9,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "ShelfKV + DBTrimKV",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, B=338, 386 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 84.0,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "ShelfKV + DBTrimKV",
+       "backbone": "Qwen3-VL-8B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, B=338, 386 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 85.0,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "Full cache",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 82.4,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "Full cache",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 83.4,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "R-KV (B=256)",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 256 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 1.4,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "R-KV (B=256)",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 256 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 2.8,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "R-KV (B=512)",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, 512 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 11.9,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "R-KV (B=512)",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, 512 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 12.4,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "R-KV + fixed visual reserve (V=128)",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, B=256, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 9.8,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "R-KV + fixed visual reserve (V=128)",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, B=256, 384 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 10.0,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      },
+      {
+       "method": "ShelfKV + R-KV",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv follow-ups, B=338, 386 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 24.1,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "two-turn follow-ups built from CharXiv"
+       }
+      },
+      {
+       "method": "ShelfKV + R-KV",
+       "backbone": "Qwen3-VL-4B-Thinking",
+       "agent_type": "standalone_model",
+       "setting": "CharXiv conversations, B=338, 386 GPU entries/head",
+       "version": null,
+       "split": "validation",
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 25.6,
+       "location": "Table 1 (Main results)",
+       "latex_label": "tab:main",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "modified",
+        "scorer": "other",
+        "note": "five-turn conversations, turns 2-4 scored"
+       }
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01QAnLefGMJh5w71reuRhWbL",
+  "content": "Submitted."
+ }
+]

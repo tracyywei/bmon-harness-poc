@@ -1,0 +1,15 @@
+culturalbench: started out/final_results/harness_agent/culturalbench from out/final_results/harness/culturalbench
+━━ CulturalBench ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  papers   26 seen     claims 235     ranked rows 176     boards 55     cost $0.00
+  test · overall · Accuracy  (higher is better)
+    1  Mixture of Agents (MoA) (Pool 3: General-Purpose     85.3  
+    2  Multiagent Debate (Pool 3: General-Purpose LLMs)     83.0  
+    3  Heterogeneous Swarms (Pool 3: General-Purpose LL     80.3  
+    4  AggLM (Pool 3: General-Purpose LLMs)                 79.0  
+    5  Sparta Alignment (Pool 3: General-Purpose LLMs)      74.9  
+    6  Heterogeneous Swarms (Pool 1: Specialized Expert     74.6  
+    7  Multiagent Debate (Pool 1: Specialized Expert LL     73.2  
+    8  Mixture of Agents (MoA) (Pool 1: Specialized Exp     72.9  
+       … 15 more
+  eval     agent decisions – correct (0 scored vs gold); renames 0/0 (were 0); pipeline vs agent: out/final_results/evaluation/culturalbench/comparison.md
+  dashboard http://localhost:5174/#b=final_results/harness_agent/culturalbench&v=leaderboard  (not running: cd dashboard && npm run dev)

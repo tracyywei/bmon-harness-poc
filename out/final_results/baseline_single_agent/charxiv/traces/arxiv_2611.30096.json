@@ -1,0 +1,117 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: When\"A or B\"Is Less Likely than A: Coherent Probabilities for Vision Decision Models\nThe LaTeX source has 3381 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01A3mS6rfGpHxJmDrKawAGvT",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01A3mS6rfGpHxJmDrKawAGvT",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01A3mS6rfGpHxJmDrKawAGvT",
+  "content": "4 matching lines\n685: We evaluate on 1,050 items, 150 from each of seven benchmarks of the Jev Decision Index vision suite \\cite{decisionindex}:\n686: CV-Bench \\cite{cvbench}, BLINK \\cite{blink}, RealWorldQA \\cite{realworldqa}, CharXiv \\cite{charxiv}, InfographicVQA\n687: \\cite{infovqa}, Mind2Web \\cite{mind2web} and R-Bench \\cite{rbench}, with 3 to 6 options. Each item yields 8 questions\n--\n2487: \\label{sup:data}\n2488: The evaluation set has 1,050 items, 150 from each of CV-Bench, BLINK, RealWorldQA, CharXiv, InfographicVQA, Mind2Web and\n2489: R-Bench. Of these items, 141 have 3 options, 705 have 4, 29 have 5 and 175 have 6; 935 have one image and 115 have two. The\n2490: training set has 2,310 items, sampled from the same seven benchmarks with a different random seed: 400 each from CV-Bench, BLINK,\n2491: Mind2Web and R-Bench, 382 from CharXiv, 234 from RealWorldQA and 94 from InfographicVQA. No item appears in both sets.\n2492: Regroupings are drawn at random without access to the correct answer.\n--\n2689: \\toprule\n2690:  & CV-Bench & BLINK & RealWorldQA & CharXiv & InfoVQA & Mind2Web & R-Bench \\\\\n2691: \\midrule"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01XuhC7EMe1dz8G9hjNQwxNv",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 2660, \"end\": 2740}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01XuhC7EMe1dz8G9hjNQwxNv",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 2660,
+     "end": 2740
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01XuhC7EMe1dz8G9hjNQwxNv",
+  "content": "2660: hardest 25\\% + rarity bonus, 600 steps & 26.5 & 20.1 & 5.16 \\\\\n2661: \\bottomrule\n2662: \\end{tabularx}\n2663: \\end{table}\n2664: \\begin{table*}[tp]\n2665: \\centering\\small\n2666: \\setlength{\\tabcolsep}{2pt}\n2667: \\caption{\\textbf{Order-sensitivity floor and thresholded decisions, d3-lite.} Order floor: mean TV distance between a single-order answer and the order-averaged answer $P$. Decisions that differ: \\% of merged options whose thresholded decision differs from the decision implied by the original question. Values $\\times$100; means over 3 seeds (5 for \\textsc{Core}\\xspace).}\\label{tab:floor}\n2668: \\begin{tabularx}{\\textwidth}{@{}lYYYYY@{}}\n2669: \\toprule\n2670:  & Order & Partition & \\multicolumn{3}{c}{Decisions that differ, threshold} \\\\\n2671: \\cmidrule(l){4-6}\n2672:  & floor & violation & 0.3 & 0.5 & 0.7 \\\\\n2673: \\midrule\n2674: Base model & 3.3 & 14.8 & 20.4 & 18.6 & 13.6 \\\\\n2675: SFT & 5.7 & 19.3 & 18.9 & 17.9 & 17.2 \\\\\n2676: LLM-as-Jev & 3.7 & 14.4 & 18.3 & 16.9 & 13.9 \\\\\n2677: SFT$^\\dagger$ & 4.3 & 10.4 & 10.4 & 11.0 & 10.4 \\\\\n2678: LLM-as-Jev$^\\dagger$ & 3.6 & 9.4 & 10.8 & 8.4 & 7.6 \\\\\n2679: \\rowcolor{oursrow}\\textsc{Core}\\xspace & 2.4 & 5.8 & 7.8 & 7.4 & 6.0 \\\\\n2680: \\bottomrule\n2681: \\end{tabularx}\n2682: \\end{table*}\n2683: \n2684: \\begin{table*}[tp]\n2685: \\centering\\small\n2686: \\setlength{\\tabcolsep}{2pt}\n2687: \\caption{\\textbf{Partition violation per benchmark, d3-lite.} 150 evaluation items per benchmark; InfoVQA denotes InfographicVQA. Values $\\times$100; means over 3 seeds (5 for \\textsc{Core}\\xspace).}\\label{tab:bench}\n2688: \\begin{tabularx}{\\textwidth}{@{}lYYYYYYY@{}}\n2689: \\toprule\n2690:  & CV-Bench & BLINK & RealWorldQA & CharXiv & InfoVQA & Mind2Web & R-Bench \\\\\n2691: \\midrule\n2692: Base model & 17.6 & 16.0 & 11.8 & 14.9 & 10.7 & 17.1 & 15.2 \\\\\n2693: LLM-as-Jev$^\\dagger$ & 6.1 & 9.9 & 6.9 & 9.6 & 6.9 & 10.6 & 15.5 \\\\\n2694: \\rowcolor{oursrow}\\textsc{Core}\\xspace & 3.8 & 5.3 & 5.2 & 6.4 & 5.3 & 5.9 & 8.8 \\\\\n2695: \\bottomrule\n2696: \\end{tabularx}\n2697: \\end{table*}\n2698: \n2699: \\begin{table*}[tp]\n2700: \\centering\\small\n2701: \\setlength{\\tabcolsep}{2pt}\n2702: \\caption{\\textbf{Generative VLMs scored by the probability of the option letter (base models).} Values $\\times$100. Additivity error: mean over merged options. Last column: \\% of merged options whose probability is at least 5 points below that of their most probable member.}\\label{tab:vlm}\n2703: \\begin{tabularx}{\\textwidth}{@{}lYYYYYYYY@{}}\n2704: \\toprule\n2705:  & Acc. & ECE & Partition & Order & IIA add & IIA drop & Additivity error & $\\geq$5 points below member \\\\\n2706: \\midrule\n2707: Qwen3-VL-2B & 53.1 & 18.8 & 21.7 & 24.5 & 21.5 & 20.1 & $-$1.0 & 22.9 \\\\\n2708: Qwen3-VL-4B & 58.7 & 24.6 & 23.8 & 23.6 & 21.1 & 20.1 & $-$7.4 & 31.2 \\\\\n2709: Qwen3-VL-8B & 61.9 & 23.5 & 23.4 & 22.8 & 22.0 & 20.7 & $-$5.8 & 29.7 \\\\\n2710: \\bottomrule\n2711: \\end{tabularx}\n2712: \\end{table*}\n2713: \n2714: \n2715: \n2716: \\begin{table*}[tp]\n2717: \\centering\\scriptsize\n2718: \\setlength{\\tabcolsep}{2pt}\n2719: \\caption{\\textbf{All metrics with intervals, d3-lite (0.85B).} Methods of main-paper Tables 1 and 2 and Fig.~4. Values $\\times$100; mean $\\pm$ 95\\% Student-$t$ interval over seeds (3 per trained baseline, 5 for \\textsc{Core}\\xspace); the base model and the training-free corrections are deterministic. Orig.\\ acc.: accuracy of the order-averaged answer to the original question.}\\label{supt:lite}\n2720: \\begin{tabularx}{\\textwidth}{@{}lYYYYYYYYY@{}}\n2721: \\toprule\n2722:  & Acc.$\\uparrow$ & Orig.\\ acc.$\\uparrow$ & ECE$\\downarrow$ & Brier$\\downarrow$ & \\multicolumn{2}{c}{Partition$\\downarrow$} & Order$\\downarrow$ & \\multicolumn{2}{c}{IIA$\\downarrow$} \\\\\n2723: \\cmidrule(lr){6-7}\\cmidrule(l){9-10}\n2724:  & & & & & all & hard & & add & drop \\\\\n2725: \\midrule\n2726: Base model & 60.8 & 59.6 & 5.6 & 48.4 & 14.8 & 25.7 & 5.5 & 5.5 & 6.4 \\\\\n2727: \\multicolumn{10}{@{}l}{\\textit{training-free corrections}} \\\\\n2728: Temperature scaling & 60.8 & 59.6 & 1.9 & 47.9 & 14.6 & 23.3 & 4.7 & 4.9 & 5.6 \\\\\n2729: Sorted options & 61.1 & 59.6 & 5.9 & 48.1 & 13.9 & 22.9 & 0.0 & 4.1 & 5.5 \\\\\n2730: Order averaging & 61.3 & 59.8 & 4.7 & 48.1 & 14.2 & 24.2 & 2.9 & 4.0 & 5.1 \\\\\n2731: OBS & 61.3 & 59.5 & 6.4 & 49.7 & 11.6 & 15.0 & 5.3 & 5.6 & 5.5 \\\\\n2732: \\multicolumn{10}{@{}l}{\\textit{trained as published}} \\\\\n2733: SFT & 66.6 $\\pm$ 3.1 & 67.1 $\\pm$ 2.5 & 21.3 $\\pm$ 4.8 & 52.5 $\\pm$ 0.7 & 19.3 $\\pm$ 2.4 & 27.8 $\\pm$ 3.6 & 9.5 $\\pm$ 0.8 & 10.4 $\\pm$ 0.7 & 12.3 $\\pm$ 1.2 \\\\\n2734: LLM-as-Jev & 66.8 $\\pm$ 1.2 & 66.9 $\\pm$ 2.3 & 1.9 $\\pm$ 1.6 & 42.9 $\\pm$ 1.9 & 14.4 $\\pm$ 1.9 & 21.2 $\\pm$ 3.4 & 6.3 $\\pm$ 0.8 & 7.1 $\\pm$ 0.9 & 7.4 $\\pm$ 0.6 \\\\\n2735: ACRE & 66.4 $\\pm$ 1.4 & 66.1 $\\pm$ 3.0 & 7.4 $\\pm$ 4.4 & 44.6 $\\pm$ 3.5 & 15.9 $\\pm$ 4.3 & 23.7 $\\pm$ 4.3 & 10.0 $\\pm$ 6.9 & 8.5 $\\pm$ 4.0 & 10.3 $\\pm$ 6.4 \\\\\n2736: PA-GRPO & 63.8 $\\pm$ 0.9 & 62.1 $\\pm$ 2.1 & 16.8 $\\pm$ 1.9 & 51.9 $\\pm$ 3.1 & 16.0 $\\pm$ 3.3 & 24.6 $\\pm$ 3.5 & 10.6 $\\pm$ 6.6 & 9.9 $\\pm$ 5.5 & 11.4 $\\pm$ 3.5 \\\\\n2737: \\multicolumn{10}{@{}l}{\\textit{trained on our regrouped questions ($^\\dagger$)}} \\\\\n2738: SFT$^\\dagger$ & 69.3 $\\pm$ 1.4 & 67.7 $\\pm$ 2.1 & 16.0 $\\pm$ 5.2 & 45.8 $\\pm$ 3.8 & 10.4 $\\pm$ 0.9 & 12.6 $\\pm$ 0.9 & 7.3 $\\pm$ 0.3 & 8.3 $\\pm$ 0.4 & 10.3 $\\pm$ 0.7 \\\\\n2739: LLM-as-Jev$^\\dagger$ & 69.0 $\\pm$ 1.2 & 66.9 $\\pm$ 1.3 & 2.3 $\\pm$ 4.5 & 40.7 $\\pm$ 0.8 & 9.4 $\\pm$ 1.9 & 12.2 $\\pm$ 2.4 & 6.1 $\\pm$ 1.6 & 6.8 $\\pm$ 3.3 & 7.8 $\\pm$ 1.6 \\\\\n2740: ACRE$^\\dagger$ & 65.4 $\\pm$ 0.6 & 63.0 $\\pm$ 1.5 & 11.0 $\\pm$ 2.3 & 46.2 $\\pm$ 1.3 & 11.5 $\\pm$ 0.6 & 16.4 $\\pm$ 0.8 & 7.4 $\\pm$ 1.4 & 6.7 $\\pm$ 0.3 & 9.4 $\\pm$ 0.6 \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": "Partition violation isn't CharXiv accuracy; it's a different metric.",
+  "tool_calls": [
+   {
+    "id": "toolu_014LWduEPe4kPbUM6dmPgQRZ",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": false, \"reason\": \"CharXiv is only one of seven data sources, and the paper reports partition-violation (coherence) per benchmark, not CharXiv accuracy, so it prints no CharXiv accuracy score.\", \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "text": "Partition violation isn't CharXiv accuracy; it's a different metric.",
+    "type": "text"
+   },
+   {
+    "id": "toolu_014LWduEPe4kPbUM6dmPgQRZ",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": false,
+     "reason": "CharXiv is only one of seven data sources, and the paper reports partition-violation (coherence) per benchmark, not CharXiv accuracy, so it prints no CharXiv accuracy score.",
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_014LWduEPe4kPbUM6dmPgQRZ",
+  "content": "Submitted."
+ }
+]

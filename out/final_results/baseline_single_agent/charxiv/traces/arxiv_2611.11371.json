@@ -1,0 +1,122 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: D3Tree: Learning to Prune Block-Diffusion Draft Trees for Efficient Verification\nThe LaTeX source has 1663 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_015Vymw5vdUtq7R6hYfBHr5g",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_015Vymw5vdUtq7R6hYfBHr5g",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_015Vymw5vdUtq7R6hYfBHr5g",
+  "content": "2 matching lines\n724: $B=15$ tree under its load-dependent node budget. Benchmarks: GSM8K, MATH-500, AIME25, HumanEval, MBPP, LiveCodeBench,\n725: MT-Bench, OmniDocBench, OCRBench-v2, DocVQA, olmOCR, CharXiv, TextVQA,\n726: MMMU-Pro, GQA, COCO Caption, and MM-MT-Bench. Highest per verifier and\n--\n1100: OCRBench-v2~\\cite{fu2024ocrbenchv2}, DocVQA~\\cite{mathew2020docvqa},\n1101: olmOCR~\\cite{poznanski2025olmocr}, CharXiv~\\cite{wang2024charxiv},\n1102: TextVQA~\\cite{singh2019textvqa}, MMMU-Pro~\\cite{yue2024mmmupro},"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_015GGVtnge9gPgjfa65NTJNr",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 690, \"end\": 740}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS0gUKEAgUGAI4AUIIdGhpbmtpbmcSDF3dBOj7tLWnLHklJBoMsvqVXTDcDM2JEHEfIjD5zNw+Z4tpkgzqPwd4zPjalDAnnxjZK57EazB7KOxPwwlOAUIoY/kuGhCv76At6j0q7wTFicMtfRFEuXU6SFOGDUPZxt3XmHU0xvx5UeY59Maaht6yw38+BS8ug9cdpUAJD7vbwIAcBUhS7shDdf+MRnK8H6EUsZ0JO0NfRG3e2tMWSf9QepdZB1vsUT9PO/r8k3yVERc2jBqg25CVWBjduJCtILLjm90j7jq8yq1gHmcRsROhRpRmUYIpr0sbM3cEEFt9qs+49fDAoZv0hKYT001QklT9MxU26fYYawPbq0CNkgXdQg5FQYhKC47RnRmU3SgiGtEfQ9MfIgCLGVdj4w9CiRqY6zbATfo1JNvte0KUHr51shW/KI3R0JJlhWNEGH3A/iyYEJn9abfa+QcZFEwJT/nF93op7p0inf8heUAUT69A4/Rc1/rWAuVXIrglYIBdFiqypcKddZ6OqDbIfVYMBI4H5uYgraHqu4z8d6lphLkWdaP0e7fHoYTmXRtXkfeboXvLpyEh6Es+7CCO45AuttcC7z85u9gsD9ahb42VF52/qDp7E6GbPgkS1LccT4li19IbB0hKfCVpKT90dusC7fP/qHEWnuIH7j7MF24BNs0vzUd7UpAsZDWEdOUkUGrbgZ8/B9+9V/UCE2OGRZkF0S5YVbbYbNLfwvH6CvtzSL3WmYg4Agd2DzCuKrTADkzAHc4QhgONSQ4fM+k67dc9NCBkAxeRL5M5NBvXTKUD30jllSdaffom0wQbawEWKMRSx5azKSTpj8r6BcnTroE3zc4vTL7z+Wh9UJcZnOf4BoO7+hUBT9Irv8qhSv/itLhHiab+LNNQFFvKz5lHpMxEsQXsj3l01RaRTgkYAy6M0CWidbMd8GIuQ4yTWXRqRhgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_015GGVtnge9gPgjfa65NTJNr",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 690,
+     "end": 740
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_015GGVtnge9gPgjfa65NTJNr",
+  "content": "690: The budget follows the cost profile of the target. Its matrix\n691: multiplications process the query rows in tiles of $s$ rows, so the latency\n692: of a target pass is nearly flat within a tile and jumps when the width\n693: crosses a multiple of $s$ (by 12--30\\% on an RTX 6000 Ada with $s=64$).\n694: With a per-request allocation $\\bar n(R)$ that decreases with load, the\n695: budget fills the last tile that the roots and $\\bar n(R)$ nodes per request\n696: reach:\n697: \\begin{equation}\n698:  N_{\\rm tot}(R)=s\\left\\lceil\\frac{R\\,(1+\\bar n(R))}{s}\\right\\rceil-R.\n699:  \\label{eq:node-budget}\n700: \\end{equation}\n701: We use $B=15$, $s=64$, $R_{\\rm full}=8$, and $\\bar n(R)=7$ for\n702: $9\\leq R<24$ and $\\bar n(R)=5$ for $R\\geq24$. Hybrid targets with gated\n703: DeltaNet layers~\\cite{yang2025gated}, whose verification also advances\n704: recurrent states (Section~\\ref{sec:verification}), start pruning earlier:\n705: $R_{\\rm full}=4$, $\\bar n(R)=7$ for $5\\leq R<24$, and $\\bar n(R)=5$ for\n706: $R\\geq24$. These values are set on the RTX 6000 Ada; on the A800 we retune\n707: $\\bar n(R)$ for $R\\geq16$ (Section~\\ref{sec:device-results}). The budget counts draft\n708: rows only; prefill chunks scheduled in the same iteration-level\n709: batch~\\cite{yu2022orca,agrawal2024sarathi} are added on top of it. Without\n710: the allocation table, every step with $R>R_{\\rm full}$ applies one fixed\n711: threshold to all requests ($\\delta=0.05$ by default). No node floor is used.\n712: D3Tree always verifies trees; it never falls back to linear verification.\n713: \n714: \\subsection{Tree Verification and State Commitment}\n715: \\label{sec:verification}\n716: \n717: \n718: \\begin{table*}[t]\n719: \\caption{\\normalfont Accepted length $\\tau$ per benchmark at concurrency\n720: $R=1$, greedy decoding. All strategies for a verifier share the same drafter and\n721: runtime. DFlash verifies the full linear draft; DSpark a prefix chosen by the\n722: drafter's length head; DDTree the full best-first tree of $B=15$ nodes;\n723: CaDDTree a cost-selected prefix of its best-first tree; D3Tree prunes the\n724: $B=15$ tree under its load-dependent node budget. Benchmarks: GSM8K, MATH-500, AIME25, HumanEval, MBPP, LiveCodeBench,\n725: MT-Bench, OmniDocBench, OCRBench-v2, DocVQA, olmOCR, CharXiv, TextVQA,\n726: MMMU-Pro, GQA, COCO Caption, and MM-MT-Bench. Highest per verifier and\n727: benchmark in bold.}\n728: \\label{tab:tau-c1}\n729: \\centering\n730: \n731: \n732: \\footnotesize\n733: \\definecolor{famlin}{RGB}{249,245,252}\\definecolor{famtrunc}{RGB}{254,251,229}\\definecolor{famtree}{RGB}{240,249,242}\\definecolor{famcad}{RGB}{236,244,252}\\definecolor{famours}{RGB}{254,244,233}\n734: \\setlength{\\tabcolsep}{1.0pt}\n735: \\renewcommand{1.12}{1.1}\n736: \\begin{tabular}{lllccccccccccccccccc}\n737: \\toprule\n738:  & & & \\multicolumn{7}{c}{Text benchmarks} & \\multicolumn{10}{c}{Multimodal benchmarks} \\\\\n739: \\cmidrule(lr){4-10} \\cmidrule(lr){11-20}\n740: Model & Strategy & Budget & \\multicolumn{3}{c}{Math} & \\multicolumn{3}{c}{Code} & \\multicolumn{1}{c}{Chat} & \\multicolumn{4}{c}{Document \\& OCR} & \\multicolumn{4}{c}{General vision} & \\multicolumn{2}{c}{Capt.\\ \\& chat} \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": "The paper reports accepted length on CharXiv, not accuracy. It prints no CharXiv accuracy score.",
+  "tool_calls": [
+   {
+    "id": "toolu_0121a8fuJpoMLPS2Y7cRp7fg",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": false, \"reason\": \"CharXiv is used only as a speculative-decoding workload, and the paper reports accepted length \\u03c4 on it, not accuracy.\", \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "text": "The paper reports accepted length on CharXiv, not accuracy. It prints no CharXiv accuracy score.",
+    "type": "text"
+   },
+   {
+    "id": "toolu_0121a8fuJpoMLPS2Y7cRp7fg",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": false,
+     "reason": "CharXiv is used only as a speculative-decoding workload, and the paper reports accepted length \u03c4 on it, not accuracy.",
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_0121a8fuJpoMLPS2Y7cRp7fg",
+  "content": "Submitted."
+ }
+]

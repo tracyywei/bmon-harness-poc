@@ -7,5 +7,7 @@ __pycache__/
 .venv
 data/gold/
 scripts/
-out/v1
 analysis/
+.ruff_cache/
+registry/__pycache__/
+out/archive/

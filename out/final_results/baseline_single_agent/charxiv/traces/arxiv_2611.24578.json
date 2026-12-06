@@ -1,0 +1,948 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization\nThe LaTeX source has 1854 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_013hyvSwz6X8jsXet6n8HcQz",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_013hyvSwz6X8jsXet6n8HcQz",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_013hyvSwz6X8jsXet6n8HcQz",
+  "content": "8 matching lines\n298: Method & \\hd{Baby}{Vision} & BLINK & CharXiv & \\hd{Visu}{Logic} & \\hd{VLMs Are}{Biased} & Avg. & \\hd{ChartQA}{Pro} & \\hd{Hallusion}{Bench} & \\hd{Perception}{Bench} & \\hd{Spatial}{Viz} & \\hd{Visual}{Puzzles} & Avg. \\\\\n408: Variant & \\hd{Baby}{Vision} & BLINK & CharXiv & \\hd{Visu}{Logic} & \\hd{VLMs Are}{Biased} & Avg. & \\hd{ChartQA}{Pro} & \\hd{Hallusion}{Bench} & \\hd{Perception}{Bench} & \\hd{Spatial}{Viz} & \\hd{Visual}{Puzzles} & Avg. \\\\\n496: Five in-distribution (ID) benchmarks, BabyVision \\citep{chen2026babyvision}, BLINK \\citep{fu2024blink}, CharXiv \\citep{wang2024charxiv}, VisuLogic \\citep{xu2026visulogic}, and VLMs Are Biased \\citep{vo2025vision}, supply the development questions; five out-of-distribution (OOD) benchmarks, ChartQAPro \\citep{masry2025chartqapro}, HallusionBench \\citep{guan2024hallusionbench}, PerceptionBench \\citep{lin2026perceptionbench}, SpatialViz \\citep{wang2026spatialviz}, and VisualPuzzles \\citep{song2025visualpuzzles}, are held out from every loop, and each test set has 128 questions on unseen images.\n1224:  & \\shortstack{Baby\\\\Vision} & BLINK & CharXiv & \\shortstack{Visu\\\\Logic} & \\shortstack{VLMs Are\\\\Biased} & ID & \\shortstack{ChartQA\\\\Pro} & \\shortstack{Hallusion\\\\Bench} & \\shortstack{Perception\\\\Bench} & \\shortstack{Spatial\\\\Viz} & \\shortstack{Visual\\\\Puzzles} & OOD\\\\\n1245:  & \\shortstack{Baby\\\\Vision} & BLINK & CharXiv & \\shortstack{Visu\\\\Logic} & \\shortstack{VLMs Are\\\\Biased} & ID & \\shortstack{ChartQA\\\\Pro} & \\shortstack{Hallusion\\\\Bench} & \\shortstack{Perception\\\\Bench} & \\shortstack{Spatial\\\\Viz} & \\shortstack{Visual\\\\Puzzles} & OOD\\\\\n1266:  &  & \\shortstack{Baby\\\\Vision} & BLINK & CharXiv & \\shortstack{Visu\\\\Logic} & \\shortstack{VLMs Are\\\\Biased} & ID & \\shortstack{ChartQA\\\\Pro} & \\shortstack{Hallusion\\\\Bench} & \\shortstack{Perception\\\\Bench} & \\shortstack{Spatial\\\\Viz} & \\shortstack{Visual\\\\Puzzles} & OOD\\\\\n1300: Model & \\shortstack{Baby\\\\Vision} & BLINK & CharXiv & \\shortstack{Visu\\\\Logic} & \\shortstack{VLMs Are\\\\Biased} & Avg. & \\shortstack{ChartQA\\\\Pro} & \\shortstack{Hallusion\\\\Bench} & \\shortstack{Perception\\\\Bench} & \\shortstack{Spatial\\\\Viz} & \\shortstack{Visual\\\\Puzzles} & Avg. & $\\Delta$ ID / OOD\\\\\n1328: Variant & \\hd{Baby}{Vision} & BLINK & CharXiv & \\hd{Visu}{Logic} & \\hd{VLMs Are}{Biased} & Avg. & \\hd{ChartQA}{Pro} & \\hd{Hallusion}{Bench} & \\hd{Perception}{Bench} & \\hd{Spatial}{Viz} & \\hd{Visual}{Puzzles} & Avg. \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_014tpSGMhjEegg7C61A7PYBV",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 280, \"end\": 440}"
+    }
+   },
+   {
+    "id": "toolu_018gFv7BqZBy7eTmSLu4WH7N",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 1210, \"end\": 1360}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_014tpSGMhjEegg7C61A7PYBV",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 280,
+     "end": 440
+    },
+    "name": "read",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_018gFv7BqZBy7eTmSLu4WH7N",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 1210,
+     "end": 1360
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_014tpSGMhjEegg7C61A7PYBV",
+  "content": "280: \\end{equation}\n281: where each term reads the input along a readout $\\vect{u}_{l,i}$ and writes a value $\\vect{v}_{l,i}$, the key $\\vect{k}_l$ carries the entry's scope through $\\omega_\\beta(z)=z\\,\\sigma(\\beta z)$, $\\gamma$ is the step, and $r$ is far below the width $H$.\n282: Each term is one SwiGLU neuron, which passes its readout scaled by the key (Lemma~\\ref{lem:neuron}), so an edit rewrites $r{+}1$ neurons per block, every other weight stays bit-identical, and the MLP keeps its architecture.\n283: \n284: \\noindent\\textbf{Proposition 2.} \\emph{Adding every block's gap to the student's activations makes its output identical to the teacher's.}\n285: \\emph{Proof.} Appendix~\\ref{app:gap}, via Lemma~\\ref{lem:hybrid} and induction.\n286: \n287: \\begin{table*}[t]\n288: \\centering\n289: \\footnotesize\n290: \\setlength{\\tabcolsep}{0pt}\n291: \\setlength{\\aboverulesep}{0.25ex}\n292: \\setlength{\\belowrulesep}{0.4ex}\n293: \\newcommand{\\hd}[2]{\\shortstack{#1\\\\#2}}\n294: \\begin{tabular*}{\\textwidth}{@{}l@{\\extracolsep{\\fill}}cccccccccccc@{}}\n295: \\toprule\n296:  & \\multicolumn{6}{c}{In-distribution (ID)} & \\multicolumn{6}{c}{Held-out (OOD)} \\\\\n297: \\cmidrule{2-7}\\cmidrule{8-13}\n298: Method & \\hd{Baby}{Vision} & BLINK & CharXiv & \\hd{Visu}{Logic} & \\hd{VLMs Are}{Biased} & Avg. & \\hd{ChartQA}{Pro} & \\hd{Hallusion}{Bench} & \\hd{Perception}{Bench} & \\hd{Spatial}{Viz} & \\hd{Visual}{Puzzles} & Avg. \\\\\n299: \\midrule\n300: \\multicolumn{13}{@{}l}{\\textit{Closed-source models}}\\\\\n301: Claude Haiku 5.5 & 37.0\\smash{$_{\\pm2.7}$} & 72.9\\smash{$_{\\pm2.0}$} & 78.6\\smash{$_{\\pm3.0}$} & 35.9\\smash{$_{\\pm2.7}$} & 62.8\\smash{$_{\\pm0.5}$} & 57.4\\smash{$_{\\pm0.3}$} & 68.8\\smash{$_{\\pm0.8}$} & 79.2\\smash{$_{\\pm1.2}$} & 55.5\\smash{$_{\\pm2.1}$} & 57.8\\smash{$_{\\pm0.8}$} & 66.9\\smash{$_{\\pm2.7}$} & 65.6\\smash{$_{\\pm0.5}$}\\\\\n302: GPT-6 Luna & 35.7\\smash{$_{\\pm0.9}$} & 76.6\\smash{$_{\\pm1.4}$} & 74.7\\smash{$_{\\pm0.5}$} & 34.4\\smash{$_{\\pm1.6}$} & 50.8\\smash{$_{\\pm1.4}$} & 54.4\\smash{$_{\\pm0.5}$} & 63.3\\smash{$_{\\pm0.8}$} & 74.0\\smash{$_{\\pm2.0}$} & 33.1\\smash{$_{\\pm4.0}$} & 49.5\\smash{$_{\\pm3.5}$} & 67.2\\smash{$_{\\pm3.4}$} & 57.4\\smash{$_{\\pm0.9}$}\\\\\n303: \\midrule\n304: Qwen3.8-27B (base) & 39.1\\smash{$_{\\pm1.6}$} & 74.0\\smash{$_{\\pm1.2}$} & 79.9\\smash{$_{\\pm3.3}$} & 34.4\\smash{$_{\\pm2.7}$} & 74.7\\smash{$_{\\pm1.6}$} & 60.4\\smash{$_{\\pm1.3}$} & 68.0\\smash{$_{\\pm0.8}$} & 74.2\\smash{$_{\\pm0.8}$} & 50.3\\smash{$_{\\pm2.7}$} & 62.8\\smash{$_{\\pm0.9}$} & 67.4\\smash{$_{\\pm1.8}$} & 64.5\\smash{$_{\\pm0.5}$}\\\\\n305: \\midrule\n306: \\multicolumn{13}{@{}l}{\\textit{Prompting and sampling}}\\\\\n307: CoT~\\citep{wei2022chain} & 45.8\\smash{$_{\\pm2.3}$} & 72.1\\smash{$_{\\pm2.0}$} & 81.0\\smash{$_{\\pm3.7}$} & 38.0\\smash{$_{\\pm3.0}$} & 75.3\\smash{$_{\\pm2.5}$} & 62.4\\smash{$_{\\pm0.9}$} & 70.1\\smash{$_{\\pm0.5}$} & 76.8\\smash{$_{\\pm1.2}$} & 55.2\\smash{$_{\\pm0.9}$} & 65.1\\smash{$_{\\pm3.0}$} & 68.5\\smash{$_{\\pm3.7}$} & 67.1\\smash{$_{\\pm0.8}$}\\\\\n308: 4-shot examples & 38.5\\smash{$_{\\pm3.7}$} & 69.5\\smash{$_{\\pm2.8}$} & 76.0\\smash{$_{\\pm1.2}$} & 31.8\\smash{$_{\\pm0.9}$} & 68.0\\smash{$_{\\pm1.4}$} & 56.8\\smash{$_{\\pm1.5}$} & 65.6\\smash{$_{\\pm1.6}$} & 79.2\\smash{$_{\\pm0.9}$} & 52.1\\smash{$_{\\pm1.6}$} & 62.2\\smash{$_{\\pm3.3}$} & 69.8\\smash{$_{\\pm1.2}$} & 65.8\\smash{$_{\\pm1.4}$}\\\\\n309: Self-consistency~\\citep{wang2022self} & 42.2\\smash{$_{\\pm1.7}$} & 73.7\\smash{$_{\\pm1.7}$} & 84.4\\smash{$_{\\pm1.1}$} & 35.9\\smash{$_{\\pm1.7}$} & 74.7\\smash{$_{\\pm2.8}$} & 62.2\\smash{$_{\\pm0.4}$} & 68.5\\smash{$_{\\pm1.1}$} & 75.8\\smash{$_{\\pm1.1}$} & 52.3\\smash{$_{\\pm1.1}$} & 65.1\\smash{$_{\\pm1.1}$} & 66.4\\smash{$_{\\pm2.2}$} & 65.6\\smash{$_{\\pm0.4}$}\\\\\n310: Self-Refine~\\citep{madaan2023self} & 39.8\\smash{$_{\\pm6.2}$} & 72.9\\smash{$_{\\pm2.0}$} & 82.3\\smash{$_{\\pm1.2}$} & 42.4\\smash{$_{\\pm5.2}$} & 73.4\\smash{$_{\\pm3.1}$} & 62.2\\smash{$_{\\pm3.2}$} & 68.2\\smash{$_{\\pm1.2}$} & 80.5\\smash{$_{\\pm3.9}$} & 57.3\\smash{$_{\\pm3.5}$} & 65.1\\smash{$_{\\pm1.6}$} & 71.1\\smash{$_{\\pm2.1}$} & 68.4\\smash{$_{\\pm1.6}$}\\\\\n311: \\midrule\n312: \\multicolumn{13}{@{}l}{\\textit{Visual zoom-in}}\\\\\n313: ZoomEye~\\citep{shen2025zoomeye} & 31.3\\smash{$_{\\pm2.1}$} & 74.2\\smash{$_{\\pm3.6}$} & 76.8\\smash{$_{\\pm3.0}$} & 37.5\\smash{$_{\\pm0.8}$} & 60.4\\smash{$_{\\pm2.0}$} & 56.0\\smash{$_{\\pm1.7}$} & 65.9\\smash{$_{\\pm0.9}$} & 74.2\\smash{$_{\\pm1.6}$} & 48.7\\smash{$_{\\pm2.3}$} & 62.5\\smash{$_{\\pm2.1}$} & 68.5\\smash{$_{\\pm2.4}$} & 64.0\\smash{$_{\\pm0.4}$}\\\\\n314: Two-stage zoom-in & 47.9\\smash{$_{\\pm3.9}$} & 73.4\\smash{$_{\\pm4.7}$} & 84.9\\smash{$_{\\pm2.7}$} & 38.5\\smash{$_{\\pm5.5}$} & 72.4\\smash{$_{\\pm4.8}$} & 63.4\\smash{$_{\\pm0.4}$} & 69.8\\smash{$_{\\pm1.2}$} & 79.9\\smash{$_{\\pm0.9}$} & 57.8\\smash{$_{\\pm2.3}$} & 64.6\\smash{$_{\\pm0.9}$} & 70.1\\smash{$_{\\pm0.5}$} & 68.4\\smash{$_{\\pm0.5}$}\\\\\n315: \\midrule\n316: \\multicolumn{13}{@{}l}{\\textit{Harness evolution}}\\\\\n317: GEPA~\\citep{agrawal2026gepa} & 41.9\\smash{$_{\\pm3.0}$} & 73.7\\smash{$_{\\pm4.0}$} & 81.8\\smash{$_{\\pm1.6}$} & 40.4\\smash{$_{\\pm4.0}$} & 74.7\\smash{$_{\\pm1.6}$} & 62.5\\smash{$_{\\pm0.3}$} & 70.8\\smash{$_{\\pm1.2}$} & 79.4\\smash{$_{\\pm2.0}$} & 52.6\\smash{$_{\\pm1.2}$} & 62.0\\smash{$_{\\pm2.7}$} & 68.8\\smash{$_{\\pm1.6}$} & 66.7\\smash{$_{\\pm0.2}$}\\\\\n318: ACE~\\citep{zhang2026agentic} & 35.7\\smash{$_{\\pm0.5}$} & 70.8\\smash{$_{\\pm1.2}$} & 81.3\\smash{$_{\\pm1.4}$} & 36.5\\smash{$_{\\pm1.8}$} & 72.1\\smash{$_{\\pm3.2}$} & 59.3\\smash{$_{\\pm1.2}$} & 68.0\\smash{$_{\\pm1.4}$} & 79.2\\smash{$_{\\pm4.3}$} & 50.3\\smash{$_{\\pm2.0}$} & 61.2\\smash{$_{\\pm2.5}$} & 66.4\\smash{$_{\\pm5.4}$} & 65.0\\smash{$_{\\pm0.9}$}\\\\\n319: Meta-Harness~\\citep{lee2026meta} & 45.1\\smash{$_{\\pm3.7}$} & 73.4\\smash{$_{\\pm0.8}$} & 84.1\\smash{$_{\\pm1.6}$} & 40.9\\smash{$_{\\pm3.5}$} & 71.9\\smash{$_{\\pm0.8}$} & 63.1\\smash{$_{\\pm1.1}$} & 70.1\\smash{$_{\\pm2.3}$} & 77.3\\smash{$_{\\pm1.6}$} & 54.9\\smash{$_{\\pm3.9}$} & 65.6\\smash{$_{\\pm2.8}$} & 70.3\\smash{$_{\\pm1.6}$} & 67.7\\smash{$_{\\pm1.4}$}\\\\\n320: SkillOpt~\\citep{yang2026skillopt} & 41.7\\smash{$_{\\pm3.3}$} & 71.6\\smash{$_{\\pm1.2}$} & 81.8\\smash{$_{\\pm0.9}$} & 37.8\\smash{$_{\\pm1.2}$} & 75.8\\smash{$_{\\pm2.8}$} & 61.7\\smash{$_{\\pm0.2}$} & 70.8\\smash{$_{\\pm0.5}$} & 76.8\\smash{$_{\\pm1.6}$} & 54.2\\smash{$_{\\pm3.0}$} & 65.9\\smash{$_{\\pm3.9}$} & 69.0\\smash{$_{\\pm3.5}$} & 67.3\\smash{$_{\\pm1.2}$}\\\\\n321: VideoHarness-RSI~\\citep{xu2026videoharness} & 40.9\\smash{$_{\\pm0.5}$} & 75.0\\smash{$_{\\pm1.6}$} & 80.7\\smash{$_{\\pm0.5}$} & 37.8\\smash{$_{\\pm5.2}$} & 70.1\\smash{$_{\\pm3.5}$} & 60.9\\smash{$_{\\pm1.3}$} & 69.0\\smash{$_{\\pm0.5}$} & 76.0\\smash{$_{\\pm1.6}$} & 52.1\\smash{$_{\\pm3.2}$} & 64.1\\smash{$_{\\pm1.4}$} & 70.1\\smash{$_{\\pm2.3}$} & 66.3\\smash{$_{\\pm0.4}$}\\\\\n322: RRSI~\\citep{xia2026rrsi} & 42.4\\smash{$_{\\pm3.0}$} & 75.5\\smash{$_{\\pm0.5}$} & 81.3\\smash{$_{\\pm2.1}$} & 42.7\\smash{$_{\\pm2.5}$} & 83.6\\smash{$_{\\pm3.6}$} & 65.1\\smash{$_{\\pm1.3}$} & 69.8\\smash{$_{\\pm0.9}$} & 79.9\\smash{$_{\\pm1.6}$} & 54.9\\smash{$_{\\pm5.3}$} & 65.4\\smash{$_{\\pm4.4}$} & 71.4\\smash{$_{\\pm4.0}$} & 68.3\\smash{$_{\\pm2.0}$}\\\\\n323: \\midrule\n324: \\multicolumn{13}{@{}l}{\\textit{Fine-tuning}}\\\\\n325: SFT & 39.3\\smash{$_{\\pm1.6}$} & 72.4\\smash{$_{\\pm1.6}$} & 79.7\\smash{$_{\\pm2.3}$} & 37.0\\smash{$_{\\pm1.2}$} & 76.3\\smash{$_{\\pm3.0}$} & 60.9\\smash{$_{\\pm0.7}$} & 68.8\\smash{$_{\\pm2.7}$} & 75.3\\smash{$_{\\pm2.3}$} & 57.0\\smash{$_{\\pm3.6}$} & 63.3\\smash{$_{\\pm0.8}$} & 61.2\\smash{$_{\\pm2.0}$} & 65.1\\smash{$_{\\pm1.0}$}\\\\\n326: GRPO~\\citep{shao2024deepseekmath} & 45.6\\smash{$_{\\pm3.5}$} & 68.8\\smash{$_{\\pm1.4}$} & 79.2\\smash{$_{\\pm1.2}$} & 35.7\\smash{$_{\\pm2.5}$} & 76.8\\smash{$_{\\pm1.6}$} & 61.2\\smash{$_{\\pm0.8}$} & 67.7\\smash{$_{\\pm1.2}$} & 75.5\\smash{$_{\\pm2.7}$} & 52.6\\smash{$_{\\pm2.7}$} & 54.2\\smash{$_{\\pm2.7}$} & 69.3\\smash{$_{\\pm3.9}$} & 63.9\\smash{$_{\\pm0.7}$}\\\\\n327: PixelProof~\\citep{pixelproof2026} & 39.6\\smash{$_{\\pm3.2}$} & 75.0\\smash{$_{\\pm2.7}$} & 81.8\\smash{$_{\\pm2.0}$} & 39.3\\smash{$_{\\pm2.0}$} & 72.7\\smash{$_{\\pm2.1}$} & 61.7\\smash{$_{\\pm0.2}$} & 68.2\\smash{$_{\\pm2.4}$} & 75.3\\smash{$_{\\pm1.8}$} & 54.7\\smash{$_{\\pm2.1}$} & 60.9\\smash{$_{\\pm0.8}$} & 67.4\\smash{$_{\\pm2.7}$} & 65.3\\smash{$_{\\pm0.8}$}\\\\\n328: LBS-27B~\\citep{yao2026learning} & 49.0\\smash{$_{\\pm1.7}$} & 71.9\\smash{$_{\\pm1.1}$} & 80.5\\smash{$_{\\pm4.4}$} & 41.9\\smash{$_{\\pm2.8}$} & 70.1\\smash{$_{\\pm3.9}$} & 62.7\\smash{$_{\\pm2.1}$} & 67.7\\smash{$_{\\pm2.8}$} & 75.8\\smash{$_{\\pm1.1}$} & 52.3\\smash{$_{\\pm3.3}$} & 61.5\\smash{$_{\\pm6.1}$} & 64.1\\smash{$_{\\pm2.2}$} & 64.3\\smash{$_{\\pm0.2}$}\\\\\n329: \\midrule\n330: \\multicolumn{13}{@{}l}{\\textit{Harness internalization}}\\\\\n331: \\smash{\\rlap{\\color{pinkbg}\\rule[-12.5pt]{\\textwidth}{19.1pt}}}\\textbf{BaseRSI (ours)} & \\textbf{60.7}\\smash{$_{\\pm2.4}$} & \\textbf{76.6}\\smash{$_{\\pm1.4}$} & \\textbf{87.5}\\smash{$_{\\pm1.4}$} & \\textbf{44.8}\\smash{$_{\\pm2.0}$} & \\textbf{91.1}\\smash{$_{\\pm1.2}$} & \\textbf{72.1}\\smash{$_{\\pm0.4}$} & \\textbf{74.0}\\smash{$_{\\pm1.6}$} & \\textbf{81.3}\\smash{$_{\\pm2.1}$} & \\textbf{59.1}\\smash{$_{\\pm2.7}$} & \\textbf{66.1}\\smash{$_{\\pm2.5}$} & \\textbf{72.9}\\smash{$_{\\pm1.6}$} & \\textbf{70.7}\\smash{$_{\\pm0.4}$}\\\\\n332: $\\Delta$ over base model & $+$21.6 & $+$2.6 & $+$7.6 & $+$10.4 & $+$16.4 & $+$11.7 & $+$6.0 & $+$7.0 & $+$8.9 & $+$3.4 & $+$5.5 & $+$6.1\\\\\n333: \\bottomrule\n334: \\end{tabular*}\n335: \\caption{Main results on five in-distribution (ID) and five held-out (OOD) benchmarks: accuracy (\\%), mean$_{\\pm\\mathrm{std}}$ over three runs. All methods but the two closed-source reference models use Qwen3.8-27B with the same reasoning effort, token budget, and evaluator; BaseRSI (shaded) is the edited base model answering the original requests alone. $\\Delta$: gain over the base model, from unrounded means.}\n336: \\label{tab:main}\n337: \\vspace{-0.5em}\n338: \\end{table*}\n339: \n340: \\subsection{ReKey}\\label{sec:rekey}\n341: \n342: ReKey is the algorithm that computes the update of Eq.~\\eqref{eq:unit} from forward passes alone: it first measures the site of an edit, then writes the gap by regression into a few key--value neurons of every block, and finally measures its strength, all on the model's own responses (Figure~\\ref{fig:framework}, bottom right).\n343: \n344: \\runin{Site.}\n345: Before any fit, ReKey measures the site of an edit, the weights that an entry is written into.\n346: It replays the student's own responses with the outputs of its linear-attention layers set to those of the teacher and measures the fraction of the divergence from the teacher that this patch removes \\citep{pearl2022direct}:\n347: \\begin{equation}\\label{eq:share}\n348: \\eta(c)=1-\\overline{\\mathrm{KL}}\\big(\\pi^{c}_\\theta\\,\\big\\|\\,\\pi^{\\mathrm{lin}\\leftarrow c}_\\theta\\big)\\,\\big/\\,\\overline{\\mathrm{KL}}\\big(\\pi^{c}_\\theta\\,\\big\\|\\,\\pi_\\theta\\big),\n349: \\end{equation}\n350: where $\\pi^{\\mathrm{lin}\\leftarrow c}_\\theta$ is the patched student.\n351: Linear attention carries the request as a running state, which converts exactly into bias terms \\citep{chen2024exact}, whereas full attention retrieves single image tokens. A high fraction therefore sends the entry to the MLP neurons, which read the gap from the activations, and a low fraction sends it to the patch embedding, since such an entry changes what the model sees.\n352: For such a view entry and an up-sampling $B$ of the image, resampling the patch kernel $K$ \\citep{beyer2023flexivit} to $K'=B^{\\top}K$ makes the student embed every patch of the original image as the teacher embeds it after up-sampling (Lemma~\\ref{lem:adjoint}, Appendix~\\ref{app:interface}).\n353: \n354: \\runin{Reading.}\n355: ReKey then reads the gap of Eq.~\\eqref{eq:gap} on a response $y$ by teacher-forced forward passes of the base model over its tokens, which label every block:\n356: \\begin{equation}\\label{eq:pairs}\n357: \\mathcal{D}(y)=\\big\\{\\big(\\vect{x}_l(t),\\vect{g}_l(t)\\big)\\big\\}_{l,\\;t\\in\\mathcal{S}(y)},\n358: \\end{equation}\n359: where $\\vect{x}_l(t)$ is the input of the MLP of block $l$ at response position $t$ in the second term of Eq.~\\eqref{eq:gap} and $\\mathcal{S}(y)$ are the sampled response positions.\n360: The pairs are exact by Proposition~2 and supervise every block directly.\n361: \n362: \\runin{Writing.}\n363: For every block, the fit is a linear readout of the MLP input by ridge regression on the pairs:\n364: \\begin{equation}\\label{eq:ridge}\n365: \\hat W_l=\\argmin_{W}\\ \\mathbb{E}_{\\mathcal{D}_l}\\big\\|\\vect{g}-\\vect{b}_l-W^{\\top}P_l\\vect{x}\\big\\|^2+\\lambda\\|W\\|_F^2,\n366: \\end{equation}\n367: where $\\mathcal{D}_l$ are the pairs of block $l$ over the replayed responses, $\\vect{b}_l$ is the mean gap, $P_l$ removes the mean direction of the inputs (Lemma~\\ref{lem:linear}), and $\\lambda$ is the ridge weight.\n368: The fit is then reduced to the $r$ directions that carry most of its predictions over all responses \\citep{anderson1951estimating,izenman1975reduced}, so that it occupies only the few neurons a block can spare (Appendix~\\ref{app:rekey}).\n369: Each direction fills one key--value neuron of Eq.~\\eqref{eq:unit} with a readout $\\vect{u}_{l,i}$ and a value $\\vect{v}_{l,i}$, and one more neuron carries the mean gap $\\vect{b}_l$.\n370: Their key $\\vect{k}_l$ is fitted by ridge regression to tell the response positions where the gap is present from all other positions (Appendix~\\ref{app:algo}); as a function of the block's input, it carries the scope of an entry to unseen requests.\n371: \n372: \\runin{Strength.}\n373: Finally, the strength of an edit, its step $\\gamma$, is measured by a line search on held-out student responses \\citep{friedman2001greedy}:\n374: \\begin{equation}\\label{eq:stop}\n375: \\begin{gathered}\n376: \\gamma_j=\\argmin_{\\gamma\\in\\Gamma}\\ \\delta_j(\\gamma),\\qquad\n377: \\delta_j(\\gamma)=\\overline{\\mathrm{KL}}\\big(\\pi^{c}_\\theta\\,\\big\\|\\,\\pi_{\\gamma e^{(j)}}\\big),\n378: \\end{gathered}\n379: \\end{equation}\n380: where $\\gamma e^{(j)}$ is the refitted edit with step $\\gamma$ in Eq.~\\eqref{eq:unit}, $\\Gamma$ is a small set of steps, and $\\delta_j$ is the divergence that remains.\n381: \n382: \n383: \\noindent\\textbf{Proposition 3.} \\emph{On the fitted responses, the $r$ readout--value pairs of a block reproduce the predictions of the ridge fit as closely as any linear readout through $r$ dimensions can.}\n384: \\emph{Proof.} Appendix~\\ref{app:rekey}, via Lemmas~\\ref{lem:linear}--\\ref{lem:neuron} \\citep{eckart1936approximation}.\n385: \n386: \n387: \\section{Experiments}\\label{sec:exp}\n388: \n389: We evaluate BaseRSI through the following research questions (RQs).\n390: \\textbf{RQ1:} How does BaseRSI compare with prompting, visual zoom-in, harness evolution, and fine-tuning in distribution?\n391: \\textbf{RQ2:} Does its gain generalize to held-out (OOD) benchmarks and to other base models?\n392: \\textbf{RQ3:} Does the base model alone keep the gain of its harness after internalization, and do rounds on its own responses add to a one-shot edit (Section~\\ref{sec:rhc})?\n393: \\textbf{RQ4:} Does supervision inside the model carry more of this gain into the weights than supervision at its output (Section~\\ref{sec:regap})?\n394: \\textbf{RQ5:} Do a measured site and strength make the edit more effective than preset ones, and at what cost (Section~\\ref{sec:rekey})?\n395: \n396: \\begin{table*}[p]\n397: \\centering\n398: \\setlength{\\abovecaptionskip}{5pt}\n399: \\footnotesize\n400: \\setlength{\\tabcolsep}{0pt}\n401: \\setlength{\\aboverulesep}{0.25ex}\n402: \\setlength{\\belowrulesep}{0.4ex}\n403: \\providecommand{\\hd}[2]{\\shortstack{#1\\\\#2}}\n404: \\begin{tabular*}{\\textwidth}{@{}l@{\\extracolsep{\\fill}}cccccccccccc@{}}\n405: \\toprule\n406:  & \\multicolumn{6}{c}{In-distribution (ID)} & \\multicolumn{6}{c}{Held-out (OOD)} \\\\\n407: \\cmidrule{2-7}\\cmidrule{8-13}\n408: Variant & \\hd{Baby}{Vision} & BLINK & CharXiv & \\hd{Visu}{Logic} & \\hd{VLMs Are}{Biased} & Avg. & \\hd{ChartQA}{Pro} & \\hd{Hallusion}{Bench} & \\hd{Perception}{Bench} & \\hd{Spatial}{Viz} & \\hd{Visual}{Puzzles} & Avg. \\\\\n409: \\midrule\n410: Qwen3.8-27B (base) & 39.1 & 74.0 & 79.9 & 34.4 & 74.7 & 60.4 & 68.0 & 74.2 & 50.3 & 62.8 & 67.4 & 64.5\\\\\n411: view edit only & 58.9 & 75.8 & 84.1 & 43.0 & 78.4 & 68.0 & 73.7 & 79.7 & 54.9 & 63.3 & 72.1 & 68.8\\\\\n412: \\midrule\n413: \\multicolumn{13}{@{}l}{\\textit{Recursive Harness Internalization (Section~\\ref{sec:rhc})}}\\\\\n414: \\ \\ harness kept in the request & 58.6 & 76.3 & 85.4 & 40.6 & 87.0 & 69.6 & 73.2 & 77.1 & 57.8 & 61.7 & 72.1 & 68.4\\\\\n415: \\ \\ one round & 59.6 & 75.5 & 85.9 & 44.5 & 88.0 & 70.7 & 73.4 & 78.6 & 58.9 & 62.2 & 71.4 & 68.9\\\\\n416: \\ \\ teacher's responses only & 60.2 & 74.7 & 85.9 & 44.0 & 89.3 & 70.8 & 72.7 & 79.9 & 58.1 & 63.0 & 68.0 & 68.3\\\\\n417: \\midrule\n418: \\multicolumn{13}{@{}l}{\\textit{ReGap (Section~\\ref{sec:regap})}}\\\\\n419: \\ \\ output only (distillation) & 62.2 & 75.8 & 83.3 & 42.4 & 80.7 & 68.9 & 72.9 & 78.1 & 55.2 & 65.1 & 68.0 & 67.9\\\\\n420: \\ \\ last block only & 59.4 & 75.8 & 84.6 & 43.8 & 78.9 & 68.5 & 72.9 & 77.6 & 55.5 & 61.2 & 70.6 & 67.6\\\\\n421: \\ \\ direct difference as signal & 59.6 & 74.7 & 82.3 & 40.9 & 89.3 & 69.4 & 73.4 & 80.5 & 54.7 & 64.3 & 71.6 & 68.9\\\\\n422: \\midrule\n423: \\multicolumn{13}{@{}l}{\\textit{ReKey (Section~\\ref{sec:rekey})}}\\\\\n424: \\ \\ mean gap, no regression & 60.2 & 76.0 & 84.4 & 42.4 & 79.7 & 68.5 & 74.0 & 78.4 & 57.0 & 63.5 & 72.7 & 69.1\\\\\n425: \\ \\ site preset (view in MLP) & 38.3 & 73.4 & 81.3 & 38.0 & 81.8 & 62.6 & 67.7 & 76.8 & 52.6 & 61.2 & 67.7 & 65.2\\\\\n426: \\ \\ strength preset (1.0) & 59.4 & 74.0 & 84.1 & 42.4 & 82.3 & 68.4 & 72.9 & 78.6 & 56.3 & 63.8 & 71.4 & 68.6\\\\\n427: \\ \\ constant key & 60.4 & 76.3 & 85.4 & 43.2 & 89.8 & 71.0 & 71.9 & 80.7 & 56.5 & 63.3 & 72.7 & 69.0\\\\\n428: \\midrule\n429: \\multicolumn{13}{@{}l}{\\textit{Null edits on top of the view edit}}\\\\\n430: \\ \\ random readouts & 60.7 & 75.8 & 86.7 & 41.4 & 75.8 & 68.1 & 72.7 & 76.6 & 56.8 & 61.7 & 72.9 & 68.1\\\\\n431: \\ \\ random values & 60.2 & 75.8 & 84.1 & 41.4 & 77.9 & 67.9 & 73.4 & 77.3 & 58.3 & 63.5 & 72.9 & 69.1\\\\\n432: \\midrule\n433: \\smash{\\rlap{\\color{pinkbg}\\rule[-3.1pt]{\\textwidth}{10.0pt}}}\\textbf{BaseRSI} & \\textbf{60.7} & \\textbf{76.6} & \\textbf{87.5} & \\textbf{44.8} & \\textbf{91.1} & \\textbf{72.1} & \\textbf{74.0} & \\textbf{81.3} & \\textbf{59.1} & \\textbf{66.1} & \\textbf{72.9} & \\textbf{70.7}\\\\\n434: \\bottomrule\n435: \\end{tabular*}\n436: \\caption{Ablations of the three components of BaseRSI, accuracy (\\%), mean of three runs. Each group replaces one choice of the section it names; procedure-edit variants are deployed on the view edit (row 2). \\emph{Direct difference} uses the state difference of two runs as the signal; null edits keep the procedure edit's neurons, key, and norms but randomize its readouts or values (Appendix~\\ref{app:exp}).}\n437: \\label{tab:ablation}\n438: \\end{table*}\n439: \n440: "
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_018gFv7BqZBy7eTmSLu4WH7N",
+  "content": "1210: 2.6 & 0.0512 & 0.395 & $+$19.0 & $+$3.9\\\\\n1211: \\bottomrule\n1212: \\end{tabular*}\n1213: \\caption{Step of the procedure edit: mean held-out divergence and restoration, and accuracy change (points) against the base model on in-scope and out-of-scope validation questions.}\n1214: \\label{tab:m5c}\n1215: \\end{table}\n1216: \n1217: \\begin{table*}[t]\n1218: \\centering\n1219: \\renewcommand{1.25}{\\FAS}\n1220: \\scriptsize\n1221: \\setlength{\\tabcolsep}{0pt}\n1222: \\begin{tabular}{@{}p{0.135\\textwidth}*{5}{>{\\centering\\arraybackslash}p{0.0685\\textwidth}}>{\\centering\\arraybackslash}p{0.09\\textwidth}*{5}{>{\\centering\\arraybackslash}p{0.0685\\textwidth}}>{\\centering\\arraybackslash}p{0.09\\textwidth}@{}}\n1223: \\toprule\n1224:  & \\shortstack{Baby\\\\Vision} & BLINK & CharXiv & \\shortstack{Visu\\\\Logic} & \\shortstack{VLMs Are\\\\Biased} & ID & \\shortstack{ChartQA\\\\Pro} & \\shortstack{Hallusion\\\\Bench} & \\shortstack{Perception\\\\Bench} & \\shortstack{Spatial\\\\Viz} & \\shortstack{Visual\\\\Puzzles} & OOD\\\\\n1225: \\midrule\n1226: run 1 & 48 & 93 & 99 & 46 & 98 & 384 & 86 & 96 & 64 & 79 & 85 & 410\\\\\n1227: run 2 & 50 & 95 & 101 & 40 & 94 & 380 & 87 & 95 & 68 & 81 & 85 & 416\\\\\n1228: run 3 & 52 & 96 & 107 & 46 & 95 & 396 & 88 & 94 & 61 & 81 & 89 & 413\\\\\n1229: mean correct (of 128) & 50.0 & 94.7 & 102.3 & 44.0 & 95.7 & 77.3 & 87.0 & 95.0 & 64.3 & 80.3 & 86.3 & 82.6\\\\\n1230: mean (\\%) & 39.1 & 74.0 & 79.9 & 34.4 & 74.7 & 60.4 & 68.0 & 74.2 & 50.3 & 62.8 & 67.4 & 64.5\\\\\n1231: std (points) & 1.6 & 1.2 & 3.3 & 2.7 & 1.6 & 1.3 & 0.8 & 0.8 & 2.7 & 0.9 & 1.8 & 0.5\\\\\n1232: \\bottomrule\n1233: \\end{tabular}\n1234: \\caption{Base model (Qwen3.8-27B), three runs (sampling seeds 0, 1, 2). ID and OOD per run: correct answers out of 640.}\n1235: \\label{tab:full_runs_base}\n1236: \\end{table*}\n1237: \n1238: \\begin{table*}[t]\n1239: \\centering\n1240: \\renewcommand{1.25}{\\FAS}\n1241: \\scriptsize\n1242: \\setlength{\\tabcolsep}{0pt}\n1243: \\begin{tabular}{@{}p{0.135\\textwidth}*{5}{>{\\centering\\arraybackslash}p{0.0685\\textwidth}}>{\\centering\\arraybackslash}p{0.09\\textwidth}*{5}{>{\\centering\\arraybackslash}p{0.0685\\textwidth}}>{\\centering\\arraybackslash}p{0.09\\textwidth}@{}}\n1244: \\toprule\n1245:  & \\shortstack{Baby\\\\Vision} & BLINK & CharXiv & \\shortstack{Visu\\\\Logic} & \\shortstack{VLMs Are\\\\Biased} & ID & \\shortstack{ChartQA\\\\Pro} & \\shortstack{Hallusion\\\\Bench} & \\shortstack{Perception\\\\Bench} & \\shortstack{Spatial\\\\Viz} & \\shortstack{Visual\\\\Puzzles} & OOD\\\\\n1246: \\midrule\n1247: run 1 & 75 & 99 & 113 & 55 & 117 & 459 (71.7\\%) & 93 & 107 & 72 & 86 & 94 & 452 (70.6\\%)\\\\\n1248: run 2 & 81 & 96 & 110 & 60 & 115 & 462 (72.2\\%) & 97 & 102 & 79 & 81 & 91 & 450 (70.3\\%)\\\\\n1249: run 3 & 77 & 99 & 113 & 57 & 118 & 464 (72.5\\%) & 94 & 103 & 76 & 87 & 95 & 455 (71.1\\%)\\\\\n1250: sum & 233 & 294 & 336 & 172 & 350 & 1,385 & 284 & 312 & 227 & 254 & 280 & 1,357\\\\\n1251: mean (\\%) & 60.7 & 76.6 & 87.5 & 44.8 & 91.1 & 72.1 & 74.0 & 81.3 & 59.1 & 66.1 & 72.9 & 70.7\\\\\n1252: std (points) & 2.4 & 1.4 & 1.4 & 2.0 & 1.2 & 0.4 & 1.6 & 2.1 & 2.7 & 2.5 & 1.6 & 0.4\\\\\n1253: \\bottomrule\n1254: \\end{tabular}\n1255: \\caption{BaseRSI, correct answers out of 128 in each of three runs (sampling seeds 0, 1, 2), with mean and standard deviation.}\n1256: \\label{tab:full_runs_ours}\n1257: \\end{table*}\n1258: \n1259: \\begin{table*}[t]\n1260: \\centering\n1261: \\renewcommand{1.25}{\\FAS}\n1262: \\scriptsize\n1263: \\setlength{\\tabcolsep}{0pt}\n1264: \\begin{tabular}{@{}p{0.085\\textwidth}p{0.05\\textwidth}*{5}{>{\\centering\\arraybackslash}p{0.0685\\textwidth}}>{\\centering\\arraybackslash}p{0.09\\textwidth}*{5}{>{\\centering\\arraybackslash}p{0.0685\\textwidth}}>{\\centering\\arraybackslash}p{0.09\\textwidth}@{}}\n1265: \\toprule\n1266:  &  & \\shortstack{Baby\\\\Vision} & BLINK & CharXiv & \\shortstack{Visu\\\\Logic} & \\shortstack{VLMs Are\\\\Biased} & ID & \\shortstack{ChartQA\\\\Pro} & \\shortstack{Hallusion\\\\Bench} & \\shortstack{Perception\\\\Bench} & \\shortstack{Spatial\\\\Viz} & \\shortstack{Visual\\\\Puzzles} & OOD\\\\\n1267: \\midrule\n1268: 4-shot & run 1 & 44 & 85 & 97 & 40 & 86 & 352 & 82 & 100 & 65 & 75 & 89 & 411\\\\\n1269:  & run 2 & 51 & 90 & 99 & 40 & 89 & 369 & 84 & 102 & 66 & 81 & 91 & 424\\\\\n1270:  & run 3 & 53 & 92 & 96 & 42 & 86 & 369 & 86 & 102 & 69 & 83 & 88 & 428\\\\\n1271: \\addlinespace[2pt]\n1272: ZoomEye & run 1 & 41 & 91 & 101 & 48 & 80 & 361 & 85 & 93 & 64 & 82 & 85 & 409\\\\\n1273:  & run 2 & 37 & 94 & 94 & 47 & 75 & 347 & 83 & 97 & 64 & 77 & 91 & 412\\\\\n1274:  & run 3 & 42 & 100 & 100 & 49 & 77 & 368 & 85 & 95 & 59 & 81 & 87 & 407\\\\\n1275: \\addlinespace[2pt]\n1276: PixelProof & run 1 & 55 & 94 & 107 & 48 & 92 & 396 & 90 & 95 & 69 & 77 & 90 & 421\\\\\n1277:  & run 2 & 47 & 100 & 102 & 50 & 96 & 395 & 84 & 99 & 73 & 79 & 86 & 421\\\\\n1278:  & run 3 & 50 & 94 & 105 & 53 & 91 & 393 & 88 & 95 & 68 & 78 & 83 & 412\\\\\n1279: \\addlinespace[2pt]\n1280: SFT & run 1 & 52 & 92 & 102 & 47 & 95 & 388 & 92 & 98 & 74 & 80 & 78 & 422\\\\\n1281:  & run 2 & 51 & 95 & 99 & 46 & 96 & 387 & 86 & 93 & 68 & 82 & 81 & 410\\\\\n1282:  & run 3 & 48 & 91 & 105 & 49 & 102 & 395 & 86 & 98 & 77 & 81 & 76 & 418\\\\\n1283: \\addlinespace[2pt]\n1284: GRPO & run 1 & 63 & 87 & 100 & 47 & 99 & 396 & 88 & 97 & 67 & 69 & 83 & 404\\\\\n1285:  & run 2 & 54 & 87 & 101 & 48 & 96 & 386 & 87 & 93 & 71 & 66 & 92 & 409\\\\\n1286:  & run 3 & 58 & 90 & 103 & 42 & 100 & 393 & 85 & 100 & 64 & 73 & 91 & 413\\\\\n1287: \\bottomrule\n1288: \\end{tabular}\n1289: \\caption{Five baselines of Table~\\ref{tab:main}, correct answers out of 128 in three runs (seeds 0, 1, 2); ID and OOD: correct out of 640 per run.}\n1290: \\label{tab:full_runs_five}\n1291: \\end{table*}\n1292: \n1293: \\begin{table*}[t]\n1294: \\centering\n1295: \\renewcommand{1.25}{\\FAS}\n1296: \\footnotesize\n1297: \\setlength{\\tabcolsep}{0pt}\n1298: \\begin{tabular*}{\\textwidth}{@{}l@{\\extracolsep{\\fill}}ccccccccccccc@{}}\n1299: \\toprule\n1300: Model & \\shortstack{Baby\\\\Vision} & BLINK & CharXiv & \\shortstack{Visu\\\\Logic} & \\shortstack{VLMs Are\\\\Biased} & Avg. & \\shortstack{ChartQA\\\\Pro} & \\shortstack{Hallusion\\\\Bench} & \\shortstack{Perception\\\\Bench} & \\shortstack{Spatial\\\\Viz} & \\shortstack{Visual\\\\Puzzles} & Avg. & $\\Delta$ ID / OOD\\\\\n1301: \\midrule\n1302: Gemma-4-31B & 12.8 & 69.0 & 69.0 & 26.6 & 45.8 & 44.6 & 66.4 & 76.8 & 45.3 & 47.7 & 63.5 & 59.9 & --\\\\\n1303: \\ \\ + BaseRSI & 19.3 & 76.8 & 83.1 & 34.6 & 66.4 & 56.0 & 69.0 & 77.9 & 54.2 & 54.9 & 70.1 & 65.2 & $+$11.4 / $+$5.3\\\\\n1304: \\midrule\n1305: Qwen3.6-27B & 29.2 & 67.7 & 74.2 & 28.6 & 41.9 & 48.3 & 69.0 & 72.1 & 44.0 & 56.3 & 60.9 & 60.5 & --\\\\\n1306: \\ \\ + BaseRSI & 45.3 & 74.0 & 81.8 & 39.6 & 50.3 & 58.2 & 71.9 & 75.0 & 49.7 & 58.1 & 67.4 & 64.4 & $+$9.8 / $+$4.0\\\\\n1307: \\midrule\n1308: Qwen3.5-9B & 22.9 & 65.4 & 69.8 & 38.8 & 36.5 & 46.7 & 64.8 & 75.3 & 40.6 & 44.3 & 58.3 & 56.7 & --\\\\\n1309: \\ \\ + BaseRSI & 33.9 & 67.2 & 75.5 & 41.9 & 45.1 & 52.7 & 67.4 & 76.0 & 44.0 & 44.8 & 63.3 & 59.1 & $+$6.0 / $+$2.4\\\\\n1310: \\bottomrule\n1311: \\end{tabular*}\n1312: \\caption{BaseRSI on other base models: accuracy (\\%), three-run mean. $\\Delta$: gain over the unedited model, from unrounded means.}\n1313: \\label{tab:transfer}\n1314: \\end{table*}\n1315: \n1316: \\begin{table*}[t]\n1317: \\centering\n1318: \\renewcommand{1.25}{\\FAS}\n1319: \\scriptsize\n1320: \\setlength{\\tabcolsep}{0pt}\n1321: \\setlength{\\aboverulesep}{0.25ex}\n1322: \\setlength{\\belowrulesep}{0.4ex}\n1323: \\providecommand{\\hd}[2]{\\shortstack{#1\\\\#2}}\n1324: \\begin{tabular*}{\\textwidth}{@{}l@{\\extracolsep{\\fill}}cccccccccccc@{}}\n1325: \\toprule\n1326:  & \\multicolumn{6}{c}{In-distribution (ID)} & \\multicolumn{6}{c}{Held-out (OOD)} \\\\\n1327: \\cmidrule{2-7}\\cmidrule{8-13}\n1328: Variant & \\hd{Baby}{Vision} & BLINK & CharXiv & \\hd{Visu}{Logic} & \\hd{VLMs Are}{Biased} & Avg. & \\hd{ChartQA}{Pro} & \\hd{Hallusion}{Bench} & \\hd{Perception}{Bench} & \\hd{Spatial}{Viz} & \\hd{Visual}{Puzzles} & Avg. \\\\\n1329: \\midrule\n1330: Qwen3.8-27B (base) & 39.1 & 74.0 & 79.9 & 34.4 & 74.7 & 60.4 & 68.0 & 74.2 & 50.3 & 62.8 & 67.4 & 64.5\\\\\n1331: BaseRSI (full) & 60.7 & 76.6 & 87.5 & 44.8 & 91.1 & 72.1 & 74.0 & 81.3 & 59.1 & 66.1 & 72.9 & 70.7\\\\\n1332: \\midrule\n1333: \\multicolumn{13}{@{}l}{\\textit{Recursive Harness Internalization (Section~\\ref{sec:rhc})}}\\\\\n1334: \\ \\ harness kept in the request & 58.6 & 76.3 & 85.4 & 40.6 & 87.0 & 69.6 & 73.2 & 77.1 & 57.8 & 61.7 & 72.1 & 68.4\\\\\n1335: \\ \\ procedure edit only & 39.1 & 72.1 & 82.0 & 39.6 & 81.0 & 62.8 & 67.7 & 75.8 & 52.9 & 63.8 & 66.1 & 65.3\\\\\n1336: \\ \\ view edit only & 58.9 & 75.8 & 84.1 & 43.0 & 78.4 & 68.0 & 73.7 & 79.7 & 54.9 & 63.3 & 72.1 & 68.8\\\\\n1337: \\ \\ one round & 59.6 & 75.5 & 85.9 & 44.5 & 88.0 & 70.7 & 73.4 & 78.6 & 58.9 & 62.2 & 71.4 & 68.9\\\\\n1338: \\ \\ two rounds & 61.5 & 75.8 & 85.2 & 45.3 & 88.3 & 71.2 & 73.7 & 77.9 & 58.1 & 63.8 & 72.1 & 69.1\\\\\n1339: \\ \\ teacher's responses only & 60.2 & 74.7 & 85.9 & 44.0 & 89.3 & 70.8 & 72.7 & 79.9 & 58.1 & 63.0 & 68.0 & 68.3\\\\\n1340: \\ \\ base model's responses only & 58.1 & 77.1 & 86.5 & 40.9 & 90.1 & 70.5 & 72.7 & 81.3 & 56.8 & 59.9 & 68.8 & 67.9\\\\\n1341: \\ \\ macro average only & 59.6 & 75.3 & 85.9 & 44.3 & 90.6 & 71.1 & 72.9 & 79.2 & 59.4 & 61.7 & 70.6 & 68.8\\\\\n1342: \\midrule\n1343: \\multicolumn{13}{@{}l}{\\textit{ReGap (Section~\\ref{sec:regap})}}\\\\\n1344: \\ \\ output only (distillation) & 62.2 & 75.8 & 83.3 & 42.4 & 80.7 & 68.9 & 72.9 & 78.1 & 55.2 & 65.1 & 68.0 & 67.9\\\\\n1345: \\ \\ last block only & 59.4 & 75.8 & 84.6 & 43.8 & 78.9 & 68.5 & 72.9 & 77.6 & 55.5 & 61.2 & 70.6 & 67.6\\\\\n1346: \\ \\ last 16 blocks & 58.6 & 77.3 & 85.9 & 42.4 & 80.2 & 68.9 & 72.4 & 75.5 & 56.3 & 62.2 & 70.6 & 67.4\\\\\n1347: \\ \\ first 32 blocks & 58.9 & 79.2 & 84.9 & 42.2 & 82.6 & 69.5 & 72.9 & 77.3 & 57.3 & 62.8 & 70.6 & 68.2\\\\\n1348: \\ \\ 48 linear-attention blocks & 60.9 & 75.5 & 84.6 & 41.9 & 84.1 & 69.4 & 73.2 & 77.9 & 58.9 & 63.8 & 70.3 & 68.8\\\\\n1349: \\ \\ 16 full-attention blocks & 60.4 & 75.5 & 84.6 & 43.2 & 86.2 & 70.0 & 72.7 & 77.1 & 54.9 & 62.5 & 68.5 & 67.1\\\\\n1350: \\ \\ direct difference as signal & 59.6 & 74.7 & 82.3 & 40.9 & 89.3 & 69.4 & 73.4 & 80.5 & 54.7 & 64.3 & 71.6 & 68.9\\\\\n1351: \\ \\ last-block state & 56.8 & 76.6 & 86.2 & 43.5 & 79.9 & 68.6 & 73.4 & 76.0 & 54.4 & 64.8 & 69.8 & 67.7\\\\\n1352: \\ \\ tail + 64 positions & 60.7 & 75.0 & 85.2 & 42.7 & 89.8 & 70.7 & 73.2 & 77.1 & 56.5 & 63.0 & 72.1 & 68.4\\\\\n1353: \\ \\ 16 responses & 60.9 & 76.6 & 84.6 & 45.6 & 86.5 & 70.8 & 72.9 & 75.8 & 57.6 & 63.8 & 69.8 & 68.0\\\\\n1354: \\ \\ 64 responses & 57.0 & 76.0 & 85.9 & 43.2 & 89.8 & 70.4 & 73.2 & 81.8 & 57.6 & 63.8 & 71.1 & 69.5\\\\\n1355: \\ \\ random readouts & 60.7 & 75.8 & 86.7 & 41.4 & 75.8 & 68.1 & 72.7 & 76.6 & 56.8 & 61.7 & 72.9 & 68.1\\\\\n1356: \\ \\ random values & 60.2 & 75.8 & 84.1 & 41.4 & 77.9 & 67.9 & 73.4 & 77.3 & 58.3 & 63.5 & 72.9 & 69.1\\\\\n1357: \\midrule\n1358: \\multicolumn{13}{@{}l}{\\textit{ReKey (Section~\\ref{sec:rekey})}}\\\\\n1359: \\ \\ mean gap only (rank 0) & 60.2 & 76.0 & 84.4 & 42.4 & 79.7 & 68.5 & 74.0 & 78.4 & 57.0 & 63.5 & 72.7 & 69.1\\\\\n1360: \\ \\ rank 1 & 57.6 & 77.1 & 83.6 & 44.5 & 82.6 & 69.1 & 72.1 & 78.1 & 57.3 & 62.0 & 71.9 & 68.3\\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01YKdxSWLBigVio8UujMPVJ9",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"reasoning questions|descriptive|128 questions|split\", \"context\": 1}"
+    }
+   },
+   {
+    "id": "toolu_01Sf7frdQ2QgqDtsHXDQTgZD",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 1360, \"end\": 1400}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS8gYKEAgUGAI4AUIIdGhpbmtpbmcSDAWaVRpQNH8UsN+QTxoMNupXkytc8CyRi3O1IjCLq40QMxNu8hQO8hwidHUq1z8cHdcm9SR0f2nqb7JKLhhITxyqJJChYMGqlNDG9soqjwY71g9yuEkLcI59ety76ik+w/crKNzpyiBk/vT3LvFWi66uhIPHaTB7H8utEf/apy3sIsifytF06ZR8zg3lXmBizPfXQZmjU9Lg9I67LqYMNhwfqG/9Y+OuizAMIyjAJ9LMpkLdYOgTLhlo1RrGB6WfEPEWLZWZAlVnf/TahXPZiLxOcWemajmx3sGYIhdYjbPSA7pJJ83mFDvll1PVC5RO+N9uKwyBKtMfCnJkWhhQnzLvpiYWGJbUsfZ5Mu+PIc/2rC143S9E79eQXLmeRziogktSPGE/g91YzM9nob2w7NFTge+Qxa9TYYrD5cVOfQT5ZPEf5BrqN7lbBWJ9sQfqPdvmB1769EMmMlQkEh3paKB29RP8ni+ZGk2xSr3U2CXZKaG3EM327AmzcQDxAurHF9oyTYaPumL0C3HisPmWJmSKqGzU8KpfQm/q1iHVjZXQU1X2mhzPWxGBUAC6XV6u2j1xSOnlv4w46alqgOJZD5C9ScK7IFCo4yW66rM4vmeu4OVVOehjlpQNzHew7z+MBGVEx7T02Qq5A9cHyKhhxsljrMBxX/j0CtSsu1W2iI20/HlldzcJ3L+Z1/mNvRlWz6vvT3yZ7HEaPHKzCLzgDe3g6t/NnP3U9NDqrXi5InP0WLPFdAOgd9QncAo8oRZUsFMDSHFG3CoyODGsWrx5JGztRBkZzFXslDB/JL/xfljCPCO7hDM08TOGFaahbs0N1NXmhVkLqhaqrTjC5ckoOthafV+yVVtwIS/kUC4MHH5hELg8T4Eh6/zgBsoGNZzxXL7hcNDHS6OMdz+3mhoZ0cDnxk/n5jIV4/RNtRCkhHi9c6GHN5ml5ZTv9zbvo2Q5p0x1MxSwC+pAIh410W5urwe5h7moddo9K2dnOsEbpYRcAzLpkSuX8Jw5/5wdWZlxwHOvUWhasTYMJM/YkdylGJmq71E2/9G7rFEDxEE/VUT5d/s52piJYeSJDNZM2OfZcxKisIORlVCfruCSTm8ogUcTsJLBKQxaZG/sKpau6yCUroIcMdQf2+wzxjsBgzgYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01YKdxSWLBigVio8UujMPVJ9",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "reasoning questions|descriptive|128 questions|split",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01Sf7frdQ2QgqDtsHXDQTgZD",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 1360,
+     "end": 1400
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01YKdxSWLBigVio8UujMPVJ9",
+  "content": "7 matching lines\n495: \\runin{Setup.}\\label{sec:setup}\n496: Five in-distribution (ID) benchmarks, BabyVision \\citep{chen2026babyvision}, BLINK \\citep{fu2024blink}, CharXiv \\citep{wang2024charxiv}, VisuLogic \\citep{xu2026visulogic}, and VLMs Are Biased \\citep{vo2025vision}, supply the development questions; five out-of-distribution (OOD) benchmarks, ChartQAPro \\citep{masry2025chartqapro}, HallusionBench \\citep{guan2024hallusionbench}, PerceptionBench \\citep{lin2026perceptionbench}, SpatialViz \\citep{wang2026spatialviz}, and VisualPuzzles \\citep{song2025visualpuzzles}, are held out from every loop, and each test set has 128 questions on unseen images.\n497: We compare with prompting and sampling, visual zoom-in, harness evolution, and fine-tuning on the same base model, Qwen3.8-27B, and list two closed-source models for reference \\citep{claudehaiku55,gpt6luna} (Table~\\ref{tab:main}).\n--\n780: \\end{tabular}\n781: \\caption{Data routing; development questions are split by image.}\n782: \\label{tab:routing}\n--\n882: \n883: \\paragraph{Benchmarks and splits.}\n884: The five ID benchmarks supply 640 development questions, split by image into 270 fitting and 370 validation questions (54 and 74 per benchmark), and an ID test of 640 questions on disjoint images.\n885: The procedure edit is fitted on the 57 fitting questions that the router sends to the counting entry, and its key is fitted against 75 that it does not.\n886: The five OOD benchmarks supply 640 test questions and are held out from the proposer, the acceptance test, and every fit.\n887: Each test set has 128 questions, and a test score is the accuracy on them, averaged over three runs.\n888: The regression uses the fitting questions alone. A held-out fold of them, drawn by a hash of the question identifier, selects the ridge weight of each block, and the step and the restoration are measured on responses to further fitting questions held out from the regression. The validation questions serve the acceptance test alone. Every setting in Table~\\ref{tab:config} is chosen on the development questions. The view edit sets the patch size to 8 and, in the preprocessing configuration stored with the weights, 524,288 to 1,048,576 pixels per image, that is 2,048 to 4,096 image tokens of 2$\\times$2 patches; the request carries no image setting. The development splits are released together with the code.\n889: \n--\n1621: We take the cases from the 1,280 test questions.\n1622: On 38 of them the base model is wrong in all three runs with seeds 0 to 2 and BaseRSI right in all three, against 6 questions the other way, a split that sampling noise alone would make even; among these we keep the ones that the other methods on the same base model mostly miss, and add questions on which the base model is right in at most two of ten runs.\n1623: Some of these answers turn on the finer view and others on the procedure; we show both kinds, eight questions from four benchmarks, two of them held out (Figures~\\ref{fig:case_rings} to~\\ref{fig:case_chart}; Table~\\ref{tab:cases} gathers their runs by setting)."
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Sf7frdQ2QgqDtsHXDQTgZD",
+  "content": "1360: \\ \\ rank 1 & 57.6 & 77.1 & 83.6 & 44.5 & 82.6 & 69.1 & 72.1 & 78.1 & 57.3 & 62.0 & 71.9 & 68.3\\\\\n1361: \\ \\ rank 4 & 60.4 & 77.9 & 83.6 & 45.8 & 85.2 & 70.6 & 74.5 & 76.6 & 56.5 & 60.9 & 70.6 & 67.8\\\\\n1362: \\ \\ rank 8 & 59.4 & 75.8 & 84.4 & 42.7 & 84.9 & 69.4 & 73.7 & 77.3 & 56.0 & 62.0 & 71.4 & 68.1\\\\\n1363: \\ \\ regression-matrix directions & 60.9 & 76.3 & 83.3 & 42.7 & 89.1 & 70.5 & 73.4 & 77.9 & 56.8 & 63.5 & 68.2 & 68.0\\\\\n1364: \\ \\ random directions & 58.3 & 76.8 & 83.6 & 42.7 & 83.9 & 69.1 & 72.9 & 79.2 & 59.6 & 63.3 & 71.4 & 69.3\\\\\n1365: \\ \\ random neurons & 60.4 & 75.0 & 85.4 & 44.3 & 89.8 & 71.0 & 71.9 & 78.1 & 55.7 & 61.7 & 71.9 & 67.9\\\\\n1366: \\ \\ most active neurons & 49.7 & 71.4 & 82.3 & 38.5 & 83.6 & 65.1 & 71.9 & 75.5 & 55.2 & 52.6 & 71.4 & 65.3\\\\\n1367: \\ \\ constant key & 60.4 & 76.3 & 85.4 & 43.2 & 89.8 & 71.0 & 71.9 & 80.7 & 56.5 & 63.3 & 72.7 & 69.0\\\\\n1368: \\ \\ site preset (view in MLP) & 38.3 & 73.4 & 81.3 & 38.0 & 81.8 & 62.6 & 67.7 & 76.8 & 52.6 & 61.2 & 67.7 & 65.2\\\\\n1369: \\ \\ step 0.5 & 59.4 & 75.3 & 85.7 & 44.8 & 80.2 & 69.1 & 72.9 & 80.7 & 58.1 & 62.8 & 73.4 & 69.6\\\\\n1370: \\ \\ strength preset (step 1.0) & 59.4 & 74.0 & 84.1 & 42.4 & 82.3 & 68.4 & 72.9 & 78.6 & 56.3 & 63.8 & 71.4 & 68.6\\\\\n1371: \\ \\ step 1.5 & 59.4 & 76.0 & 85.9 & 42.2 & 86.7 & 70.1 & 74.0 & 78.6 & 59.1 & 59.6 & 70.1 & 68.3\\\\\n1372: \\ \\ step 2.0 & 59.6 & 76.6 & 84.9 & 45.3 & 92.2 & 71.7 & 73.4 & 80.2 & 57.0 & 63.8 & 71.1 & 69.1\\\\\n1373: \\ \\ step 2.6 & 60.7 & 77.3 & 85.2 & 43.8 & 91.4 & 71.7 & 73.4 & 79.4 & 55.7 & 62.0 & 70.6 & 68.2\\\\\n1374: \\bottomrule\n1375: \\end{tabular*}\n1376: \\caption{Ablation variants, accuracy (\\%) on each benchmark, mean over three runs.}\n1377: \\label{tab:ablation_full}\n1378: \\end{table*}\n1379: \n1380: \\begin{table*}[t]\n1381: \\centering\n1382: \\renewcommand{1.25}{\\FAS}\n1383: \\scriptsize\n1384: \\setlength{\\tabcolsep}{0pt}\n1385: \\begin{tabular*}{\\textwidth}{@{}l@{\\extracolsep{\\fill}}cccccccc@{}}\n1386: \\toprule\n1387: Setting & Restoration & In scope $\\Delta$ & Out of scope $\\Delta$ & In scope (of 102) & Out of scope (of 268) & ID & OOD & Runs\\\\\n1388: \\midrule\n1389: base model & -- & -- & -- & 72.3 & 147.3 & 77.3 & 82.6 & 3 / 3\\\\\n1390: one round & 0.583 $\\pm$ 0.044 & $+$16.3 & $+$4.4 & 89.0 & 159.0 & 90.5 & 88.2 & 3 / 3\\\\\n1391: two rounds & 0.590 $\\pm$ 0.043 & $+$17.6 & $+$6.0 & 90.3 & 163.3 & 91.1 & 88.5 & 3 / 3\\\\\n1392: BaseRSI (three rounds) & 0.593 $\\pm$ 0.043 & $+$19.0 & $+$7.0 & 91.7 & 166.0 & 92.3 & 90.5 & 3 / 3\\\\\n1393: base model's responses only & 0.515 $\\pm$ 0.038 & $+$17.3 & $+$5.5 & 90.0 & 162.0 & 90.3 & 86.9 & 3 / 3\\\\\n1394: macro average only (+ one entry) & 0.545 $\\pm$ 0.049 & $+$16.7 & $+$6.6 & 89.3 & 165.0 & 91.1 & 88.0 & 3 / 3\\\\\n1395: \\bottomrule\n1396: \\end{tabular*}\n1397: \\caption{Ablations of Recursive Harness Internalization in full. Restoration $\\pm$ standard error on 28 held-out responses; $\\Delta$ in points against the base model on 102 / 268 validation questions; ID and OOD: mean correct answers out of 128; runs: test runs / validation runs.}\n1398: \\label{tab:full_a2}\n1399: \\end{table*}\n1400: "
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01StqtR6Z7YBFP8ktXb6mVf5",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"The paper prints CharXiv accuracy columns, measured on its own 128-question test subsample, for many methods in Tables 1 and 2 and the appendix transfer table.\", \"results\": [{\"method\": \"Claude Haiku 5.5\", \"backbone\": \"Claude Haiku 5.5\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 78.6, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"GPT-6 Luna\", \"backbone\": \"GPT-6 Luna\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 74.7, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"Qwen3.8-27B (base)\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 79.9, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"CoT\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": \"prompting\", \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 81.0, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"4-shot examples\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": \"4-shot\", \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 76.0, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"Self-consistency\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 84.4, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"Self-Refine\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 82.3, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"ZoomEye\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"single_agent\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 76.8, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"Two-stage zoom-in\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"single_agent\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 84.9, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"GEPA\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"single_agent\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 81.8, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"ACE\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"single_agent\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 81.3, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"Meta-Harness\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"single_agent\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 84.1, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"SkillOpt\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"single_agent\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 81.8, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"VideoHarness-RSI\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"single_agent\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 80.7, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"RRSI\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"single_agent\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 81.3, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"SFT\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 79.7, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"GRPO\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 79.2, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"PixelProof\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 81.8, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"LBS-27B\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 80.5, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 87.5, \"location\": \"Table 1\", \"latex_label\": \"tab:main\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"Gemma-4-31B\", \"backbone\": \"Gemma-4-31B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 69.0, \"location\": \"Table (BaseRSI on other base models)\", \"latex_label\": \"tab:transfer\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI\", \"backbone\": \"Gemma-4-31B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 83.1, \"location\": \"Table (BaseRSI on other base models)\", \"latex_label\": \"tab:transfer\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"Qwen3.6-27B\", \"backbone\": \"Qwen3.6-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 74.2, \"location\": \"Table (BaseRSI on other base models)\", \"latex_label\": \"tab:transfer\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI\", \"backbone\": \"Qwen3.6-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 81.8, \"location\": \"Table (BaseRSI on other base models)\", \"latex_label\": \"tab:transfer\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"Qwen3.5-9B\", \"backbone\": \"Qwen3.5-9B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 69.8, \"location\": \"Table (BaseRSI on other base models)\", \"latex_label\": \"tab:transfer\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI\", \"backbone\": \"Qwen3.5-9B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 75.5, \"location\": \"Table (BaseRSI on other base models)\", \"latex_label\": \"tab:transfer\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - view edit only\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 84.1, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - harness kept in the request\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 85.4, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - one round\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 85.9, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - teacher's responses only\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 85.9, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - output only (distillation)\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 83.3, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - last block only\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 84.6, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - direct difference as signal\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 82.3, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - mean gap, no regression\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 84.4, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - site preset (view in MLP)\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 81.3, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - strength preset (1.0)\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 84.1, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - constant key\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 85.4, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - random readouts (null edit)\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 86.7, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}, {\"method\": \"BaseRSI - random values (null edit)\", \"backbone\": \"Qwen3.8-27B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": \"test\", \"subset\": null, \"metric\": \"Accuracy\", \"score\": 84.1, \"location\": \"Table 2 (ablations)\", \"latex_label\": \"tab:ablation\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"subsample\", \"scorer\": \"official\", \"note\": \"128-question test set on unseen images drawn from CharXiv; mean over three runs\"}}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS8A0KEAgUGAI4AUIIdGhpbmtpbmcSDFTY5wO/gKmVMFktBRoM7piMDdtJaENBszYcIjD7h1ssVqPhwOdkKyVq4fWLzrgy/ht44e2oaz44fFlGYFWzoP146ZrJaIZylNrPzyoqjQ3VimEmBopfST9k9PzixrnH75jdblDuaOTJ8JZuRsO1zNDIdDVgOQE73o0vvy3jlNo9SoibSQBVICr4oKtreycnJc622aJAE8aXJooVlMlhbeHNq/ElFWLl0wCAtipW1yfVsDTYQRbkaJtCgrke+VUEwPgzXMbMyfxqnJaYjjZAkM0g7Tdg812i3cD9z4vMu8+uf9vIE4s2dvORmFFURKJfNWmFJkdYXsmi4txTFJyM+8T03g/d03STHSgPNJq5QsRcwDoQ1Wopkqf0CpEhYn977eOXV8uZL3VNm3ft2v38Hq0WS0iqP/MwcgP1aTM0gs3rZAV3qP8bV6gSzqaBvtwuiv5Mtqyi25EJhQR+fcerywdl5TreVc7EMkRHLm03sku1fFsdaTcQQfBpQYWZGfxcTVCI1f47VMl/jGzaXX0zK3C6xMQCoa8ApRj6RK03+WfY2pS16g8sJDCzWM5YGbeGPH6U2+/i8qDNyd7cnZV/4Xyj2sqpRZbKlw0TNx7mbD7c+UEu+RkELVutJ2TiLafNpOhtOwBVsmn6CDysRdIvTwydVy6R8lwtUpkX6ZqI8KG7JDMS+8axNX7yAkpUZCSVMXsVYuJEefwidX2bC08tXfEzBBQ9P4F7P7HQiYOLgvadDFA9fXr+7T8jIeUFTAExfV0NawDaJRLJuH8YwDEuVHpUoP4dAW1fJuXDK+WU9T/RyPQH02TdeAm330XXSgZe7rCIYjIavV4MMrSiMW/GdL+Eci/r+GPjWoIh/m51K6OfpQVSN2+5IC6N154kvnZrghBNifsnchatQyGPdz80ZlvOBKVbufCI3ilKv6wdSI96JByzGVPwVc9M2KEVMVihdqaEjld3Fo6c4RAZUoSp1zFUCxP6YawS0vaRHc8hTA3xzGOs2IBBXCbthpRgLVNKs3+L73BNZafA9/pmSBZXdhipmnAkaH+vXAQ+wAl2sxZjr4Y84tpEyJ1iwh1q4z94yv9NomXzt56vMuMIw8cJBze+vj45rLaWQoaRoHVSoj93drR7F3+ymBYrH1EWVsLXx2h64XHbUJ4szNxJskmG5YPh55lbjtXLsK3aDad8hL/Ha1QgmDJsBxfvEjw6tixCMcSddFE5sxeZAx6zkO8Zcu69uVedJ1cpGpZAKvFQiNpUPinISmRNDVmpAZTCFN7vX1lMdGxQPc+Vgqb8JMwVzwMvGNe7xQ8p/UnSGneFBN0FgS1sv8qj2NTHEonvk3jD6/2awRkLMaSx3tnPBpWMOvrFU5H89gEbSCCxPTWcModkDjsXE4uWHES32ckw3aMB3Eaufa3r3mXkOanVNRzPpvUzxoC+6XxY4RrgiXpnoP4d3Xep53Gq2TKQVP5Hzd/SXewufL1WRBGNSpFEJ5Il2uuKJ7/OF5oS5e3Kw3r7IZeCE1Ma7DavpbhafprmH8JCpvRsjRmLV5rMGdUuplsARQ3sZXQGg8am5z1ZFU1Mf9QGa3bfwKNcCLpRDt4wIwbPB/xspmkey23p/33bobuMqJFYUqv+1WWVSI4oUv5nbvrzOlUjzvIeDh4TE+fZT2aD2dsOsWI5tjs/+TwEaFMNg8Hk6HKawe984tf39POAalN+he7A3zId5C54qJYQku6/mFhRLB8VfbOvDdbayFSK38dUX6FfU6jByARN2KDqtUFdcSJvIV+55x1bzsgIiLR/uKCH70B9riY85gcSKD8om3eLGcfVXBSsY6D8vGgk52WXDNgNyi2PIdXYV2CqWbVSSl0rWNruIbXAXZlTSdDUBsWB4E+ljItstje6aUkYYoJ8Rb6G0vnEeTUg+9OCU1cDjT0PYjOwnhr2yiAQzvog1OGGCIFW4rC8uAJ/AEJKqoFphuaJyAUhEu//42tGba063Vu6rmO81XrW0F9kz33GeRAS2C225Izf4lxijiuybi7vzudaXxH1lBr5l0L+Hd3M31azAI3sXgFN09MMONpiaESfW2wuxmWK08Eq2PQu4AOPX+oVosr9II3O3sQe9pNCnWLauGM2gh1aP1VnuoihAJ35YGzgsWwWJbfOPyx1kQhsuchnAAtQtYpfek4AlMZ1EYI7DeJFjmTU84f562OTc6w4H0zWX8zjN6RbVV/EdJzVTaZQsStxzwW5ZHnQqcfe4YMpHeQbfLXJBEX4eBOYL6qOAWacNWJr/JimD9EqQgnvh7HTI7Ov0nZ0ZoKvPBevoo055R49M53zXimiWCbzB28HFaJsHryZnJ+zphQYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01StqtR6Z7YBFP8ktXb6mVf5",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "The paper prints CharXiv accuracy columns, measured on its own 128-question test subsample, for many methods in Tables 1 and 2 and the appendix transfer table.",
+     "results": [
+      {
+       "method": "Claude Haiku 5.5",
+       "backbone": "Claude Haiku 5.5",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 78.6,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "GPT-6 Luna",
+       "backbone": "GPT-6 Luna",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 74.7,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "Qwen3.8-27B (base)",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 79.9,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "CoT",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": "prompting",
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 81.0,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "4-shot examples",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": "4-shot",
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 76.0,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "Self-consistency",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 84.4,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "Self-Refine",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 82.3,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "ZoomEye",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "single_agent",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 76.8,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "Two-stage zoom-in",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "single_agent",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 84.9,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "GEPA",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "single_agent",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 81.8,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "ACE",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "single_agent",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 81.3,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "Meta-Harness",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "single_agent",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 84.1,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "SkillOpt",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "single_agent",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 81.8,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "VideoHarness-RSI",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "single_agent",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 80.7,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "RRSI",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "single_agent",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 81.3,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "SFT",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 79.7,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "GRPO",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 79.2,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "PixelProof",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 81.8,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "LBS-27B",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 80.5,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 87.5,
+       "location": "Table 1",
+       "latex_label": "tab:main",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "Gemma-4-31B",
+       "backbone": "Gemma-4-31B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 69.0,
+       "location": "Table (BaseRSI on other base models)",
+       "latex_label": "tab:transfer",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI",
+       "backbone": "Gemma-4-31B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 83.1,
+       "location": "Table (BaseRSI on other base models)",
+       "latex_label": "tab:transfer",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "Qwen3.6-27B",
+       "backbone": "Qwen3.6-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 74.2,
+       "location": "Table (BaseRSI on other base models)",
+       "latex_label": "tab:transfer",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI",
+       "backbone": "Qwen3.6-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 81.8,
+       "location": "Table (BaseRSI on other base models)",
+       "latex_label": "tab:transfer",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "Qwen3.5-9B",
+       "backbone": "Qwen3.5-9B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 69.8,
+       "location": "Table (BaseRSI on other base models)",
+       "latex_label": "tab:transfer",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI",
+       "backbone": "Qwen3.5-9B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 75.5,
+       "location": "Table (BaseRSI on other base models)",
+       "latex_label": "tab:transfer",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - view edit only",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 84.1,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - harness kept in the request",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 85.4,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - one round",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 85.9,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - teacher's responses only",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 85.9,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - output only (distillation)",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 83.3,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - last block only",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 84.6,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - direct difference as signal",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 82.3,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - mean gap, no regression",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 84.4,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - site preset (view in MLP)",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 81.3,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - strength preset (1.0)",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 84.1,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - constant key",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 85.4,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - random readouts (null edit)",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 86.7,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      },
+      {
+       "method": "BaseRSI - random values (null edit)",
+       "backbone": "Qwen3.8-27B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": "test",
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 84.1,
+       "location": "Table 2 (ablations)",
+       "latex_label": "tab:ablation",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "subsample",
+        "scorer": "official",
+        "note": "128-question test set on unseen images drawn from CharXiv; mean over three runs"
+       }
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01StqtR6Z7YBFP8ktXb6mVf5",
+  "content": "Submitted."
+ }
+]

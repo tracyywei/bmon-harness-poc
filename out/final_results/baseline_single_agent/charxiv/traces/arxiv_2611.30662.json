@@ -1,0 +1,635 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce\nThe LaTeX source has 1079 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01W27Jv7X3hcYRCYqJprW2wu",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01W27Jv7X3hcYRCYqJprW2wu",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01W27Jv7X3hcYRCYqJprW2wu",
+  "content": "2 matching lines\n758: ChartQA (test)~\\citep{masry2022chartqa} & \\moderesult{\\underline{91.0}}{88.4} & \\moderesult{{\\bfseries 91.2}}{86.8} & \\moderesult{\\underline{91.0}}{87.0} & \\moderesult{89.4}{86.9} & \\moderesult{87.5}{83.4} \\\\\n759: CharXiv (RQ)~\\citep{wang2024charxiv} & \\moderesult{\\underline{76.8}}{70.4} & \\moderesult{{\\bfseries 77.8}}{69.9} & \\moderesult{75.0}{69.6} & \\moderesult{67.9}{68.3} & \\moderesult{63.6}{62.8} \\\\\n760: DocVQA (val)~\\citep{mathew2021docvqa} & \\moderesult{{\\bfseries 97.7}}{96.9} & \\moderesult{\\underline{97.5}}{96.6} & \\moderesult{97.3}{96.0} & \\moderesult{96.5}{94.6} & \\moderesult{89.9}{90.3} \\\\\n--\n880: ChartQA (test)~\\citep{masry2022chartqa} & \\moderesult{87.0}{82.6} & \\moderesult{89.7}{87.1} & \\moderesult{\\underline{90.6}}{87.2} & \\moderesult{{\\bfseries 90.8}}{87.8} & \\moderesult{89.9}{86.6} & \\moderesult{89.0}{88.2} \\\\*\n881: CharXiv (RQ)~\\citep{wang2024charxiv} & \\moderesult{50.7}{45.3} & \\moderesult{60.9}{59.5} & \\moderesult{70.3}{64.4} & \\moderesult{\\underline{73.1}}{68.6} & \\moderesult{{\\bfseries 74.3}}{67.9} & \\moderesult{60.7}{50.3} \\\\*\n882: DocVQA (val)~\\citep{mathew2021docvqa} & \\moderesult{94.1}{93.8} & \\moderesult{96.2}{96.4} & \\moderesult{97.1}{96.6} & \\moderesult{{\\bfseries 97.5}}{97.0} & \\moderesult{\\underline{97.3}}{96.1} & \\moderesult{96.5}{96.5} \\\\*"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01HPYvSEsYREDRazwixDa9TZ",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"moderesult|thinking|label\\\\{tab\", \"context\": 0}"
+    }
+   },
+   {
+    "id": "toolu_01NRhMRngCmUsszffXc9bpBr",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 725, \"end\": 760}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01HPYvSEsYREDRazwixDa9TZ",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "moderesult|thinking|label\\{tab",
+     "context": 0
+    },
+    "name": "search",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01NRhMRngCmUsszffXc9bpBr",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 725,
+     "end": 760
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01HPYvSEsYREDRazwixDa9TZ",
+  "content": "197 matching lines, first 60 shown\n72: We present WeMM-Ecom, a family of multimodal large language models that deliver frontier e-commerce capabilities while achieving state-of-the-art general-purpose performance at their respective scales. The family spans five sizes, from a 0.8B dense model to a 35B mixture-of-experts model with 3B active parameters. Our training pipeline begins with two-stage continued pre-training that progressively raises the proportion of e-commerce data within a diverse multimodal data mixture, followed by hybrid-thinking post-training that combines on-policy distillation and reinforcement learning to support both non-thinking and thinking modes. For evaluation, we construct a comprehensive suite of 28 e-commerce benchmarks (23 in-house and five public) covering eight business scenarios and complement it with 64 public general-purpose benchmarks. On the e-commerce suite, WeMM-Ecom-35B-A3B surpasses substantially larger open-source flagship models, including Qwen3.8-Flash-Next, HY4, and DeepSeek-V4.1-Flash-1017. On the general-purpose suite, every WeMM-Ecom model surpasses its similarly sized Qwen3.5 counterpart, with the lightweight variants (e.g., WeMM-Ecom-2B) showing clear advantages over leading lightweight models such as Qwen3.5-2B, MiniCPM-V-4.7-1B, and LFM3-VL-2B. Beyond benchmarks, WeMM-Ecom now powers hundreds of production use cases in WeChat, including catalog management, multimodal product search, and livestream commerce, serving billion-scale requests per day. We publicly release all model weights and detail our data curation, training recipe, and benchmark construction to facilitate future work on domain-specialized multimodal models.\n96: \\captionof{figure}{\\textbf{Comparing WeMM-Ecom against SoTA multimodal models.} On the e-commerce suite, WeMM-Ecom-35B-A3B surpasses models $5\\times$--$22\\times$ larger (e.g., \\mbox{Qwen3.8-Flash-Next-180B} and \\mbox{HY4-770B}) (left). On the general-purpose suite, WeMM-Ecom-2B scores highest among lightweight models across six domains in non-thinking mode (right).}\n119: To address these challenges, we present \\textbf{WeMM-Ecom}, a family of multimodal foundation models spanning four dense sizes (0.8B, 2B, 4B, and 9B) and a 35B mixture-of-experts (MoE) model with 3B active parameters (35B-A3B), initialized from Qwen3.5~\\citep{qwenteam2026qwen35}. We curate over 40 e-commerce tasks from product images, livestream frames, and business workflows. Because these tasks directly exercise visual grounding, OCR, and multi-image reasoning, they also strengthen general perception rather than competing with it. We pair them with broad general supervision in a two-stage continued pre-training (CPT) curriculum with an increased e-commerce share in the second stage (Figure~\\ref{fig:cpt_data_mixture}). Post-training then applies hybrid-thinking on-policy distillation (OPD), a single parameter-space merge with the post-trained Qwen3.5 weights that recovers general instruction-following and reasoning abilities, and group relative policy optimization (GRPO), enabling each model to support both thinking and non-thinking modes.\n121: We evaluate WeMM-Ecom\\ on a comprehensive 28-benchmark e-commerce suite across eight scenarios (207,117 instances) and 64 general benchmarks. Across all five sizes and both modes, WeMM-Ecom\\ consistently outperforms size-matched Qwen3.5 on e-commerce. WeMM-Ecom-35B-A3B ranks first among evaluated flagships (Figure~\\ref{fig:headline_results}), surpassing Qwen3.8-Flash-Next, HY4, and DeepSeek-V4.1-Flash-1017. In non-thinking mode, our 0.8B and 2B models each beat a larger Qwen3.5 model on e-commerce while showing clear advantages on general-purpose capabilities. WeMM-Ecom-2B also surpasses MiniCPM-V-4.7-1B~\\citep{yu2026minicpm} and LFM3-VL-2B~\\citep{liquidAI2026LFM3} on both e-commerce and general suites in both thinking and non-thinking modes.\n125: \\item \\textbf{We open-source WeMM-Ecom}, a family of five multimodal models ranging from a 0.8B dense model to a 35B-A3B MoE model, each supporting both thinking and non-thinking modes. WeMM-Ecom delivers leading e-commerce performance at every scale while matching or surpassing its Qwen3.5 counterpart on general benchmarks, and has been validated at scale in production.\n126: \\item \\textbf{We present a detailed training and data recipe for WeMM-Ecom}. We describe how more than 40 e-commerce tasks are constructed from product images, livestream frames, and business records; how they are mixed with general data and scheduled across two CPT stages; and how hybrid-thinking OPD, a one-time parameter-space merge, and GRPO are combined to produce the final models.\n134: We initialize each WeMM-Ecom\\ model from the corresponding Qwen3.5 Base checkpoint~\\citep{qwenteam2026qwen35} and perform full-parameter optimization across all training stages using the WeChat-YATT framework~\\citep{wu2025wechat}. Our pipeline first conducts CPT to instill fine-grained knowledge of products, variants, and business rules while preserving broad multimodal capabilities. Subsequently, post-training combines OPD for token-level teacher guidance, a single parameter-space merge with the post-trained Qwen3.5 weights, and reinforcement learning (RL) driven by task-specific verifiable rewards. All five model scales support thinking and non-thinking modes in a unified chat interface. Figure~\\ref{fig:training_pipeline} summarizes the training and evaluation pipeline.\n139: \\caption{\\textbf{Training and evaluation pipeline.} The e-commerce share increases in the second continued pre-training stage. Post-training combines on-policy distillation (OPD), checkpoint merging, and group relative policy optimization (GRPO). The resulting checkpoints support thinking and non-thinking modes and are evaluated on e-commerce and general benchmarks.}\n164: \\label{tab:cpt_domains}\n407: Following CPT, our post-training pipeline combines OPD, parameter-space model merging, and GRPO-based reinforcement learning. Both post-training stages optimize a single set of weights to support both thinking and non-thinking modes~\\citep{yu2026minicpm}.\n412: \\subsubsection{Hybrid Thinking}\n413: To support both deliberative chain-of-thought reasoning (thinking mode) and low-latency direct responses (non-thinking mode) within a single checkpoint, both OPD and RL assign training prompts to thinking and non-thinking modes at a $4{:}1$ ratio (Appendix~\\ref{app:mode_assignment}). Because per-response loss averaging assigns lower per-token weight to final answer tokens in longer reasoning traces, allocating a higher proportion of prompts to thinking mode balances supervision across both paradigms. During RL, all rollouts within a prompt group share the same operating mode.\n463: \\label{tab:training_recipe}\n513: We evaluate all five WeMM-Ecom\\ models in both thinking and non-thinking modes, using a single shared checkpoint per model scale across both operating modes and across both evaluation suites. Our primary comparison pairs each WeMM-Ecom\\ model with the corresponding post-trained Qwen3.5 baseline of the same parameter scale and mode across all 28 e-commerce benchmarks and 64 general-purpose benchmarks. \n517: We report the unweighted mean of primary metrics across the 28 e-commerce benchmarks and, separately, across the 64 general benchmarks on a 0--100 scale (where RefCOCO, RefCOCO+, and RefCOCOg are averaged into a single RefCOCO score and the English and Chinese splits of MMBench count as separate benchmarks). Tasks requiring open-ended semantic adjudication use Qwen3-30B-A3B-Instruct-2507~\\citep{yang2025qwen3} as an independent judge, distinct from the Qwen3.5-122B-A10B verifier used during RL training. In flagship comparisons, each external baseline is reported under its best-performing evaluated operating mode, i.e., whichever of thinking and non-thinking mode scores higher for that model. Detailed scoring protocols and decoding settings are provided in Appendix~\\ref{app:eval_details}.\n525: Table~\\ref{tab:results_ecom_flagship} compares WeMM-Ecom-35B-A3B against leading open-source flagships, including Qwen3.8-Flash-Next~\\citep{qiu2026design}, HY4~\\citep{tencent2026hy4}, MiMo-V2.6-Flash-RL~\\citep{qiao2026mimo}, DeepSeek-V4.1-Flash-1017~\\citep{deepseek2026v41flash1017}, and GLM-5.3-Flash~\\citep{zai2026glm53flash}. Despite having $5\\times$--$22\\times$ fewer total parameters, WeMM-Ecom-35B-A3B achieves the highest overall average of 74.4 in non-thinking mode, outperforming the strongest baseline, Qwen3.8-Flash-Next (73.2), by about 1.2 points. \n550: Table~\\ref{tab:results_ecom_dense} reports thinking and non-thinking results for all four dense WeMM-Ecom\\ models alongside Qwen3.5-9B and the e-commerce specialist Valley3-32B~\\citep{chen2026valley3}. WeMM-Ecom-9B achieves overall means of 72.5/72.1 (thinking/non-thinking), surpassing Qwen3.5-9B (67.3/65.7) by 5.2/6.4 points, Valley3-32B (64.6/68.6) by 7.9/3.5 points, and the $3\\times$ larger Qwen3.8-27B~\\citep{qwen2026qwen3827b} (71.8; Figure~\\ref{fig:headline_results}) by 0.7 points. At the compact scales, WeMM-Ecom-4B, 2B, and 0.8B reach 68.7/68.7, 64.2/63.3, and 57.6/56.7, respectively. Across all five model sizes and both operating modes, WeMM-Ecom\\ consistently outperforms size-matched Qwen3.5, with the largest non-thinking improvements reaching +15.5 and +12.3 points at 0.8B and 2B.\n554: \\caption{Comparison of WeMM-Ecom-35B-A3B with flagship open-source baselines on e-commerce benchmarks. Bold and underlining mark the highest and second-highest scores in each row.}\\label{tab:results_ecom_flagship}\n610:   \\item Each comparison model is reported in its best-performing evaluated operating mode (thinking or non-thinking).\n616: \\caption{Comparison of dense WeMM-Ecom models with baselines on e-commerce benchmarks. Results are thinking / non-thinking. Bold and underlining mark the highest and second-highest scores in each row. Region-level and Product-level Retrieval are scored differently in thinking and non-thinking modes; see Appendix~\\ref{app:eval_details}.}\\label{tab:results_ecom_dense}\n624: \\newcommand{\\moderesult}[2]{\\mbox{\\fontsize{8.5}{10}\\selectfont #1\\,/\\,#2}}\n631: E-commerce Knowledge & \\moderesult{26.7}{30.8} & \\moderesult{36.4}{38.6} & \\moderesult{50.9}{51.4} & \\moderesult{58.7}{59.4} & \\moderesult{57.5}{55.8} & \\moderesult{{\\bfseries 63.4}}{\\underline{62.8}} \\\\\n632: Entity Recognition & \\moderesult{53.1}{66.9} & \\moderesult{74.4}{76.6} & \\moderesult{78.4}{78.4} & \\moderesult{\\underline{80.2}}{77.3} & \\moderesult{79.8}{75.6} & \\moderesult{79.3}{{\\bfseries 80.6}} \\\\\n634: Attribute Selection & \\moderesult{66.2}{62.6} & \\moderesult{71.1}{71.3} & \\moderesult{73.3}{\\underline{74.1}} & \\moderesult{73.6}{{\\bfseries 74.5}} & \\moderesult{71.0}{70.1} & \\moderesult{69.2}{71.9} \\\\\n635: Attribute Extraction & \\moderesult{71.8}{75.2} & \\moderesult{77.6}{79.2} & \\moderesult{79.9}{80.4} & \\moderesult{\\underline{80.8}}{{\\bfseries 81.1}} & \\moderesult{77.0}{73.6} & \\moderesult{74.1}{78.6} \\\\\n636: Brand Attribution & \\moderesult{79.1}{79.2} & \\moderesult{82.6}{\\underline{83.3}} & \\moderesult{81.8}{80.8} & \\moderesult{{\\bfseries 83.5}}{81.0} & \\moderesult{79.8}{73.6} & \\moderesult{77.0}{80.3} \\\\\n637: Brand Extraction & \\moderesult{80.1}{80.8} & \\moderesult{81.0}{82.5} & \\moderesult{80.8}{83.2} & \\moderesult{81.2}{{\\bfseries 85.1}} & \\moderesult{81.8}{81.8} & \\moderesult{83.1}{\\underline{83.8}} \\\\\n639: Illegal Goods & \\moderesult{83.8}{84.2} & \\moderesult{88.4}{87.4} & \\moderesult{91.5}{91.5} & \\moderesult{{\\bfseries 91.9}}{91.7} & \\moderesult{91.0}{88.4} & \\moderesult{\\underline{91.8}}{90.3} \\\\\n640: Sales Restrictions & \\moderesult{82.6}{77.5} & \\moderesult{84.3}{83.1} & \\moderesult{89.3}{90.0} & \\moderesult{89.9}{{\\bfseries 90.8}} & \\moderesult{89.7}{83.3} & \\moderesult{\\underline{90.4}}{88.2} \\\\\n641: Image-Title Mismatch & \\moderesult{77.2}{38.5} & \\moderesult{82.7}{62.3} & \\moderesult{\\underline{88.3}}{82.2} & \\moderesult{85.7}{85.6} & \\moderesult{80.2}{70.1} & \\moderesult{{\\bfseries 89.1}}{86.7} \\\\\n645: Product OCR & \\moderesult{93.3}{93.8} & \\moderesult{96.3}{96.2} & \\moderesult{97.1}{\\underline{97.5}} & \\moderesult{{\\bfseries 97.6}}{97.3} & \\moderesult{97.2}{96.4} & \\moderesult{95.1}{96.1} \\\\\n647: Region-level Retrieval & \\moderesult{74.2}{83.5} & \\moderesult{78.8}{\\underline{84.4}} & \\moderesult{80.2}{84.3} & \\moderesult{80.7}{{\\bfseries 85.6}} & \\moderesult{76.9}{80.7} & \\moderesult{73.4}{81.6} \\\\\n648: Product-level Retrieval & \\moderesult{64.3}{85.3} & \\moderesult{60.9}{{\\bfseries 88.5}} & \\moderesult{64.7}{85.3} & \\moderesult{61.1}{\\underline{85.8}} & \\moderesult{61.6}{79.9} & \\moderesult{67.9}{83.6} \\\\\n649: SKU-level Retrieval & \\moderesult{53.7}{63.1} & \\moderesult{62.4}{{\\bfseries 64.8}} & \\moderesult{58.3}{\\underline{64.0}} & \\moderesult{61.9}{61.4} & \\moderesult{52.1}{32.0} & \\moderesult{33.0}{43.2} \\\\\n651: Chart Detection & \\moderesult{52.4}{50.6} & \\moderesult{64.4}{55.7} & \\moderesult{61.4}{66.9} & \\moderesult{{\\bfseries 73.4}}{\\underline{73.3}} & \\moderesult{60.8}{63.6} & \\moderesult{69.4}{65.4} \\\\\n652: Product Detection & \\moderesult{74.8}{75.1} & \\moderesult{68.6}{72.3} & \\moderesult{76.4}{78.5} & \\moderesult{\\underline{79.2}}{{\\bfseries 80.4}} & \\moderesult{70.0}{72.3} & \\moderesult{66.0}{71.8} \\\\\n653: Logo Detection & \\moderesult{45.5}{41.8} & \\moderesult{44.2}{43.1} & \\moderesult{\\underline{54.1}}{51.1} & \\moderesult{{\\bfseries 59.1}}{54.0} & \\moderesult{44.5}{43.4} & \\moderesult{41.5}{42.0} \\\\\n654: Qualification Detection & \\moderesult{16.6}{19.7} & \\moderesult{24.7}{25.1} & \\moderesult{27.9}{35.5} & \\moderesult{\\underline{49.0}}{{\\bfseries 51.4}} & \\moderesult{22.6}{37.2} & \\moderesult{34.3}{40.2} \\\\\n655: Dimension Detection & \\moderesult{30.5}{42.2} & \\moderesult{44.4}{38.7} & \\moderesult{40.5}{36.8} & \\moderesult{\\underline{77.2}}{{\\bfseries 85.9}} & \\moderesult{55.9}{75.2} & \\moderesult{41.1}{73.2} \\\\\n656: Livestream Detection & \\moderesult{55.9}{58.5} & \\moderesult{59.9}{\\underline{60.9}} & \\moderesult{59.2}{{\\bfseries 61.8}} & \\moderesult{58.6}{60.2} & \\moderesult{48.5}{52.0} & \\moderesult{40.9}{47.1} \\\\\n658: Chart Reasoning & \\moderesult{77.6}{65.9} & \\moderesult{96.3}{94.4} & \\moderesult{\\underline{99.2}}{98.3} & \\moderesult{{\\bfseries 99.4}}{95.9} & \\moderesult{98.7}{98.4} & \\moderesult{73.6}{89.5} \\\\\n659: Category Reasoning & \\moderesult{77.6}{76.6} & \\moderesult{80.2}{80.4} & \\moderesult{\\underline{83.4}}{82.2} & \\moderesult{{\\bfseries 84.2}}{82.4} & \\moderesult{83.0}{80.6} & \\moderesult{81.6}{81.6} \\\\\n660: Product Counting & \\moderesult{38.0}{34.4} & \\moderesult{63.2}{56.0} & \\moderesult{\\underline{79.8}}{70.8} & \\moderesult{{\\bfseries 80.4}}{68.6} & \\moderesult{77.4}{70.2} & \\moderesult{60.6}{74.2} \\\\\n661: Spatial Reasoning & \\moderesult{3.8}{1.2} & \\moderesult{13.4}{10.6} & \\moderesult{\\underline{32.4}}{24.4} & \\moderesult{{\\bfseries 38.2}}{21.6} & \\moderesult{29.2}{20.6} & \\moderesult{16.4}{17.4} \\\\\n663: ShoppingMMLU~\\citep{jin2024shopping} & \\moderesult{61.1}{50.2} & \\moderesult{70.5}{60.6} & \\moderesult{74.9}{69.7} & \\moderesult{{\\bfseries 76.6}}{72.5} & \\moderesult{\\underline{76.0}}{69.4} & \\moderesult{73.3}{73.8} \\\\\n664: RAIR~\\citep{lu2025rair} & \\moderesult{37.0}{23.8} & \\moderesult{36.1}{36.6} & \\moderesult{40.5}{36.1} & \\moderesult{44.3}{42.7} & \\moderesult{\\underline{44.6}}{41.5} & \\moderesult{{\\bfseries 48.7}}{44.5} \\\\\n665: ChineseEcomQA~\\citep{chen2025chineseecomqa} & \\moderesult{50.6}{45.4} & \\moderesult{57.6}{46.9} & \\moderesult{61.1}{61.1} & \\moderesult{\\underline{64.3}}{60.0} & \\moderesult{61.4}{54.8} & \\moderesult{59.8}{{\\bfseries 66.9}} \\\\\n666: EcomMMMU (GTS)~\\citep{ling2025ecommmmu} & \\moderesult{40.5}{41.5} & \\moderesult{41.1}{41.7} & \\moderesult{50.6}{50.4} & \\moderesult{\\underline{51.5}}{{\\bfseries 52.0}} & \\moderesult{48.6}{42.0} & \\moderesult{46.8}{48.5} \\\\\n667: IndustryBench-MIPU~\\citep{qi2026industrybench} & \\moderesult{44.9}{39.7} & \\moderesult{57.6}{51.9} & \\moderesult{{\\bfseries 67.1}}{57.0} & \\moderesult{66.5}{61.4} & \\moderesult{\\underline{66.6}}{56.1} & \\moderesult{{\\bfseries 67.1}}{57.4} \\\\\n669: {\\bfseries Overall mean (28)} & \\moderesult{57.6}{56.7} & \\moderesult{64.2}{63.3} & \\moderesult{68.7}{68.7} & \\moderesult{{\\bfseries 72.5}}{\\underline{72.1}} & \\moderesult{67.3}{65.7} & \\moderesult{64.6}{68.6} \\\\\n678: Fine-grained visual localization and cross-listing variant matching account for the largest capability leaps on the e-commerce suite. At the 9B scale, WeMM-Ecom\\ improves upon Qwen3.5-9B across all eight scenario means in thinking mode and seven of eight in non-thinking mode. Product Grounding improves by 15.7 points in thinking mode and 10.3 points in non-thinking mode, while Product Retrieval gains 13.4 points in non-thinking mode---directly reflecting the bounding-box localization and multi-level equivalence supervision introduced in Section~\\ref{sec:ecom_data}.\n682: Excluding all six Product Grounding benchmarks retains clear positive gains over size-matched Qwen3.5 across all ten size--mode pairs---including non-thinking improvements of +11.1 and +8.7 points at 0.8B and 2B---and leaves WeMM-Ecom-35B-A3B with the highest mean among the models in Table~\\ref{tab:results_ecom_flagship} (75.7 for WeMM-Ecom-35B-A3B versus 75.5 for Qwen3.8-Flash-Next, 75.6 for HY4, and 73.9 for DeepSeek-V4.1-Flash-1017, keeping each model in its Table~\\ref{tab:results_ecom_flagship} operating mode). \n686: While overall e-commerce performance improves across scales, gains vary by task family: Qwen3.5-35B-A3B is slightly higher on Product Moderation in thinking mode, and Qwen3.5-9B slightly leads WeMM-Ecom-9B on E-commerce Reasoning in non-thinking mode. For structured localization tasks such as Chart Detection, our evaluation parser accepts class predictions under both \\texttt{category} and \\texttt{label} keys so that comparisons measure localization quality rather than JSON key conventions (Appendix~\\ref{app:grounding_protocol}). Even under this schema-compatible parser, WeMM-Ecom-35B-A3B outperforms Qwen3.5-35B-A3B on Chart Detection by 8.1 points in thinking mode and 13.0 points in non-thinking mode.\n696: Table~\\ref{tab:results_general_flagship} compares WeMM-Ecom-35B-A3B with Qwen3.5-35B-A3B~\\citep{qwenteam2026qwen35}, Qwen3.6-35B-A3B~\\citep{qwen2026qwen3635ba3b}, MiniCPM-V-4.7-35B-A3B~\\citep{yu2026minicpm}, and Gemma4-26B-A4B-it~\\citep{team2026gemma}. In thinking mode, WeMM-Ecom-35B-A3B achieves the highest overall average of 76.4, edging out both Qwen3.5-35B-A3B (76.2) and Qwen3.6-35B-A3B (76.3). In the corresponding non-thinking comparison, WeMM-Ecom-35B-A3B scores 72.6, outperforming Qwen3.5-35B-A3B (71.0) by 1.6 points.\n710: \\newcommand{\\moderesult}[2]{\\mbox{\\fontsize{8.5}{10}\\selectfont #1\\,/\\,#2}}\n712: \\caption{Comparison of WeMM-Ecom-35B-A3B with comparable baselines on general benchmarks. Results are thinking / non-thinking. Bold and underlining mark the highest and second-highest scores in each row.}\\label{tab:results_general_flagship}\\\\\n730: CMMMU (val)~\\citep{zhang2024cmmmu} & \\moderesult{\\underline{73.7}}{69.8} & \\moderesult{73.6}{69.1} & \\moderesult{{\\bfseries 73.8}}{67.1} & \\moderesult{70.6}{70.0} & \\moderesult{59.3}{60.9} \\\\*\n731: CMMU (val, MCQ)~\\citep{he2024cmmu} & \\moderesult{\\underline{93.2}}{91.9} & \\moderesult{{\\bfseries 93.4}}{91.4} & \\moderesult{92.3}{91.1} & \\moderesult{92.7}{92.8} & \\moderesult{71.7}{74.8} \\\\\n732: CSVQA~\\citep{jian2025csvqa} & \\moderesult{\\underline{83.5}}{73.6} & \\moderesult{83.3}{75.3} & \\moderesult{{\\bfseries 84.2}}{74.2} & \\moderesult{77.3}{81.8} & \\moderesult{43.5}{48.5} \\\\\n733: DynaMath~\\citep{zou2025dynamath} & \\moderesult{{\\bfseries 84.6}}{\\underline{83.5}} & \\moderesult{81.8}{79.8} & \\moderesult{81.5}{77.6} & \\moderesult{81.6}{81.7} & \\moderesult{64.6}{72.9} \\\\"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01NRhMRngCmUsszffXc9bpBr",
+  "content": "725: \\multicolumn{6}{r}{\\footnotesize Continued on next page} \\\\\n726: \\endfoot\n727: \\bottomrule\n728: \\endlastfoot\n729: \\resultgroupheading{6}{STEM and Multimodal Reasoning}\n730: CMMMU (val)~\\citep{zhang2024cmmmu} & \\moderesult{\\underline{73.7}}{69.8} & \\moderesult{73.6}{69.1} & \\moderesult{{\\bfseries 73.8}}{67.1} & \\moderesult{70.6}{70.0} & \\moderesult{59.3}{60.9} \\\\*\n731: CMMU (val, MCQ)~\\citep{he2024cmmu} & \\moderesult{\\underline{93.2}}{91.9} & \\moderesult{{\\bfseries 93.4}}{91.4} & \\moderesult{92.3}{91.1} & \\moderesult{92.7}{92.8} & \\moderesult{71.7}{74.8} \\\\\n732: CSVQA~\\citep{jian2025csvqa} & \\moderesult{\\underline{83.5}}{73.6} & \\moderesult{83.3}{75.3} & \\moderesult{{\\bfseries 84.2}}{74.2} & \\moderesult{77.3}{81.8} & \\moderesult{43.5}{48.5} \\\\\n733: DynaMath~\\citep{zou2025dynamath} & \\moderesult{{\\bfseries 84.6}}{\\underline{83.5}} & \\moderesult{81.8}{79.8} & \\moderesult{81.5}{77.6} & \\moderesult{81.6}{81.7} & \\moderesult{64.6}{72.9} \\\\\n734: LogicVista~\\citep{xiao2024logicvista} & \\moderesult{\\underline{78.0}}{74.0} & \\moderesult{{\\bfseries 79.0}}{72.0} & \\moderesult{\\underline{78.0}}{71.0} & \\moderesult{69.0}{72.0} & \\moderesult{63.0}{67.0} \\\\\n735: MATH-Vision~\\citep{wang2024measuring} & \\moderesult{79.6}{72.4} & \\moderesult{\\underline{80.9}}{72.6} & \\moderesult{{\\bfseries 81.7}}{73.3} & \\moderesult{66.0}{72.2} & \\moderesult{64.2}{65.4} \\\\\n736: MathVista (mini)~\\citep{lu2024mathvista} & \\moderesult{{\\bfseries 87.5}}{85.7} & \\moderesult{85.8}{83.7} & \\moderesult{86.2}{84.3} & \\moderesult{85.5}{\\underline{86.5}} & \\moderesult{75.9}{76.6} \\\\\n737: MMMU~\\citep{yue2024mmmu} & \\moderesult{80.1}{79.3} & \\moderesult{\\underline{80.8}}{78.6} & \\moderesult{{\\bfseries 82.9}}{79.1} & \\moderesult{78.3}{79.1} & \\moderesult{74.4}{73.1} \\\\\n738: MMMU-Pro~\\citep{yue2025mmmu} & \\moderesult{\\underline{74.1}}{69.2} & \\moderesult{{\\bfseries 74.5}}{69.5} & \\moderesult{{\\bfseries 74.5}}{69.0} & \\moderesult{62.7}{66.1} & \\moderesult{47.3}{56.1} \\\\\n739: VisualPuzzles~\\citep{song2025visualpuzzles} & \\moderesult{{\\bfseries 61.8}}{54.8} & \\moderesult{60.3}{53.5} & \\moderesult{\\underline{61.6}}{53.3} & \\moderesult{52.7}{56.3} & \\moderesult{46.0}{53.0} \\\\\n740: VisuLogic~\\citep{xu2026visulogic} & \\moderesult{31.7}{32.6} & \\moderesult{32.3}{31.2} & \\moderesult{{\\bfseries 33.3}}{28.1} & \\moderesult{29.5}{\\underline{32.7}} & \\moderesult{11.2}{27.7} \\\\\n741: ZeroBench (sub)~\\citep{roberts2025zerobench} & \\moderesult{\\underline{35.0}}{31.7} & \\moderesult{34.7}{30.2} & \\moderesult{{\\bfseries 36.8}}{29.9} & \\moderesult{25.5}{26.7} & \\moderesult{11.7}{21.0} \\\\\n742: \\resultgroupheading{6}{General VQA}\n743: CCBench~\\citep{opencompassccbench} & \\moderesult{78.2}{79.8} & \\moderesult{76.1}{77.5} & \\moderesult{76.5}{73.9} & \\moderesult{{\\bfseries 82.4}}{\\underline{81.2}} & \\moderesult{61.4}{61.6} \\\\*\n744: ChineseSimpleVQA~\\citep{gu2025see} & \\moderesult{{\\bfseries 58.8}}{56.1} & \\moderesult{\\underline{56.4}}{54.2} & \\moderesult{55.2}{54.7} & \\moderesult{52.1}{52.0} & \\moderesult{53.1}{47.4} \\\\\n745: CII-Bench~\\citep{zhang2025can} & \\moderesult{{\\bfseries 70.9}}{67.0} & \\moderesult{67.6}{67.1} & \\moderesult{\\underline{69.8}}{68.6} & \\moderesult{66.6}{68.8} & \\moderesult{67.1}{69.6} \\\\\n746: \\mbox{MMBench\\textsubscript{EN-DEV-v1.1}~\\citep{liu2024mmbench}} & \\moderesult{90.5}{89.3} & \\moderesult{90.6}{88.5} & \\moderesult{90.6}{88.4} & \\moderesult{\\underline{91.3}}{{\\bfseries 92.0}} & \\moderesult{86.1}{86.7} \\\\*\n747: \\mbox{MMBench\\textsubscript{CN-DEV-v1.1}~\\citep{liu2024mmbench}} & \\moderesult{\\underline{90.1}}{89.5} & \\moderesult{\\underline{90.1}}{88.6} & \\moderesult{89.6}{87.2} & \\moderesult{{\\bfseries 91.3}}{88.9} & \\moderesult{85.6}{84.9} \\\\\n748: MMStar~\\citep{chen2024we} & \\moderesult{{\\bfseries 79.1}}{78.1} & \\moderesult{\\underline{79.0}}{77.7} & \\moderesult{78.9}{78.0} & \\moderesult{77.1}{77.5} & \\moderesult{73.0}{72.2} \\\\\n749: MM-Vet~\\citep{yu2023mm} & \\moderesult{{\\bfseries 89.4}}{86.0} & \\moderesult{85.9}{82.5} & \\moderesult{\\underline{87.1}}{82.1} & \\moderesult{83.4}{84.3} & \\moderesult{79.1}{76.6} \\\\\n750: PerceptionBench~\\citep{lin2026perceptionbench} & \\moderesult{41.5}{38.4} & \\moderesult{{\\bfseries 43.6}}{37.3} & \\moderesult{\\underline{42.9}}{36.6} & \\moderesult{34.2}{35.8} & \\moderesult{32.4}{34.4} \\\\\n751: RealWorldQA~\\citep{xai2024realworldqa} & \\moderesult{83.0}{78.7} & \\moderesult{{\\bfseries 84.7}}{77.3} & \\moderesult{\\underline{83.1}}{81.7} & \\moderesult{76.3}{76.6} & \\moderesult{65.8}{67.2} \\\\\n752: SimpleVQA~\\citep{cheng2025simplevqa} & \\moderesult{{\\bfseries 67.6}}{60.8} & \\moderesult{\\underline{62.9}}{59.5} & \\moderesult{60.7}{58.3} & \\moderesult{61.0}{58.4} & \\moderesult{56.4}{54.0} \\\\\n753: WorldVQA~\\citep{zhou2026worldvqa} & \\moderesult{23.4}{24.0} & \\moderesult{\\underline{26.8}}{23.1} & \\moderesult{{\\bfseries 27.2}}{24.8} & \\moderesult{15.7}{16.1} & \\moderesult{14.9}{14.0} \\\\\n754: \\resultgroupheading{6}{Documents and Charts}\n755: AI2D (test)~\\citep{kembhavi2016diagram} & \\moderesult{89.4}{89.3} & \\moderesult{\\underline{90.4}}{88.9} & \\moderesult{{\\bfseries 91.0}}{89.4} & \\moderesult{90.3}{89.6} & \\moderesult{83.9}{84.7} \\\\*\n756: CC-OCR~\\citep{yang2025cc} & \\moderesult{85.1}{{\\bfseries 86.3}} & \\moderesult{85.5}{\\underline{86.2}} & \\moderesult{85.2}{86.1} & \\moderesult{77.3}{81.6} & \\moderesult{65.0}{76.0} \\\\\n757: ChartQAPro~\\citep{masry2025chartqapro} & \\moderesult{{\\bfseries 68.9}}{67.2} & \\moderesult{\\underline{68.2}}{66.3} & \\moderesult{\\underline{68.2}}{64.4} & \\moderesult{64.4}{65.6} & \\moderesult{58.9}{63.0} \\\\\n758: ChartQA (test)~\\citep{masry2022chartqa} & \\moderesult{\\underline{91.0}}{88.4} & \\moderesult{{\\bfseries 91.2}}{86.8} & \\moderesult{\\underline{91.0}}{87.0} & \\moderesult{89.4}{86.9} & \\moderesult{87.5}{83.4} \\\\\n759: CharXiv (RQ)~\\citep{wang2024charxiv} & \\moderesult{\\underline{76.8}}{70.4} & \\moderesult{{\\bfseries 77.8}}{69.9} & \\moderesult{75.0}{69.6} & \\moderesult{67.9}{68.3} & \\moderesult{63.6}{62.8} \\\\\n760: DocVQA (val)~\\citep{mathew2021docvqa} & \\moderesult{{\\bfseries 97.7}}{96.9} & \\moderesult{\\underline{97.5}}{96.6} & \\moderesult{97.3}{96.0} & \\moderesult{96.5}{94.6} & \\moderesult{89.9}{90.3} \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_011kQfomnCWcTVUB8bZirTME",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 708, \"end\": 724}"
+    }
+   },
+   {
+    "id": "toolu_01GQsYsrAPBVxMsfyCSN54Sw",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 850, \"end\": 882}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSuwUKEAgUGAI4AUIIdGhpbmtpbmcSDId5s6UdINdhTRY58BoMfXkCwFiVBwsXVEnUIjCrUJJOd2DnOluI/ybUhThRG1TiID5ZkILivNQGSCJ+FEI/pIzPo9c9dF8123WlrFkq2AQNngukzEey0V7pljBmc8N+9Jf280RiNT8x9X0FAwMbxRy+h6lYivccKEWNa41sy/MPu4YRthWtDjwPTPhFEZRtFNAJmyEvUGwbntgyT4lmnyveck1SQnfSS/dnLUG7pDurxXmqc0+U4eujE02sxb8KKO9mWFkaGQf5WkpqqYixp2D+/d53A4AAigUGWicQYGeFEgaRqgSh6AmoqIAOk9++oNVUCefZjfkUE+IC6Pw61NFWgbNfRXXE89HpgmOkUhkiNu6kplPlhnPcEnKIDvZKYX7VxSp4i2uvHYUgbiNZrwUufRxT09mi1wTe5c4p6XUDLQLKGxskSTIKr/iAJSGEAd1L75mGhluaWiOFfnBjsM/jlLLDFHajzWl2OoYICsbpFsWUHaMr8eDnEQe9RC2ifsMnh3+62MB13bkHTBS0lE0l4+fo7BS85c6zDd1/KM1HetTysj98QZ9b1RSINpT7KGvkavHgXdjvBX7DfPVymiaT3wEs0ZrLyfA3qV3BXD4vsnRUGr5Cw+pXgSwHndel8UuMy3y6ITbEGhK6I7LXoBsv72/sBe775kW75SLdPObI7APPmRVhPBQmlHuS66ercAUE7NDcurVboYX9JM5Dwc39e4Mo5foh29FH9UXke/iERm6pt3UAZDId6EadoEXlxeJV5Ae9GJ0OSaJwHLcIKMN7czpuQl8t3tanpCTzYn0Eeo9zFsUthzFafpE3dpcF5bz9LRpSVhJAh0Zwghort72pZ6sMn/kwIogGYJRV+cUvQDthRXPQUlXVTCCOaWA2H/wwNgGxvvYYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_011kQfomnCWcTVUB8bZirTME",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 708,
+     "end": 724
+    },
+    "name": "read",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01GQsYsrAPBVxMsfyCSN54Sw",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 850,
+     "end": 882
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_011kQfomnCWcTVUB8bZirTME",
+  "content": "708: \\newcommand{\\centerresultheader}[1]{\\raisebox{\\dimexpr(\\depth-\\height)/2\\relax}{#1}}\n709: \\fontsize{8.5}{10.0}\\selectfont\n710: \\newcommand{\\moderesult}[2]{\\mbox{\\fontsize{8.5}{10}\\selectfont #1\\,/\\,#2}}\n711: \\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{0.235\\linewidth}>{\\columncolor{resulthighlight}\\centering\\arraybackslash}p{\\dimexpr0.149\\linewidth-2\\tabcolsep\\relax}>{\\centering\\arraybackslash}p{\\dimexpr0.149\\linewidth-2\\tabcolsep\\relax}>{\\centering\\arraybackslash}p{\\dimexpr0.149\\linewidth-2\\tabcolsep\\relax}>{\\centering\\arraybackslash}p{\\dimexpr0.169\\linewidth-2\\tabcolsep\\relax}>{\\centering\\arraybackslash}p{\\dimexpr0.149\\linewidth-2\\tabcolsep\\relax}@{}}\n712: \\caption{Comparison of WeMM-Ecom-35B-A3B with comparable baselines on general benchmarks. Results are thinking / non-thinking. Bold and underlining mark the highest and second-highest scores in each row.}\\label{tab:results_general_flagship}\\\\\n713: \\toprule\n714: {\\bfseries Benchmark} & {\\bfseries WeMM-Ecom} & {\\bfseries Qwen3.5} & {\\bfseries Qwen3.6} & \\mbox{\\bfseries MiniCPM-V-4.7} & {\\bfseries Gemma4} \\\\\n715: \\midrule[.35pt]\n716: {\\bfseries Size} & {\\bfseries 35B-A3B} & {\\bfseries 35B-A3B} & {\\bfseries 35B-A3B} & {\\bfseries 35B-A3B} & {\\bfseries 26B-A4B} \\\\\n717: \\endfirsthead\n718: \\multicolumn{6}{l}{\\textbf{Table \\thetable\\ (continued)}} \\\\\n719: \\toprule\n720: {\\bfseries Benchmark} & {\\bfseries WeMM-Ecom} & {\\bfseries Qwen3.5} & {\\bfseries Qwen3.6} & \\mbox{\\bfseries MiniCPM-V-4.7} & {\\bfseries Gemma4} \\\\\n721: \\midrule[.35pt]\n722: {\\bfseries Size} & {\\bfseries 35B-A3B} & {\\bfseries 35B-A3B} & {\\bfseries 35B-A3B} & {\\bfseries 35B-A3B} & {\\bfseries 26B-A4B} \\\\\n723: \\endhead\n724: \\midrule"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01GQsYsrAPBVxMsfyCSN54Sw",
+  "content": "850: \\endlastfoot\n851: \\resultgroupheading{7}{STEM and Multimodal Reasoning}\n852: CMMMU (val)~\\citep{zhang2024cmmmu} & \\moderesult{41.8}{34.4} & \\moderesult{55.6}{51.3} & \\moderesult{65.4}{59.9} & \\moderesult{\\underline{69.9}}{66.2} & \\moderesult{{\\bfseries 70.9}}{65.1} & \\moderesult{61.1}{53.0} \\\\*\n853: CMMU (val, MCQ)~\\citep{he2024cmmu} & \\moderesult{53.7}{46.3} & \\moderesult{76.2}{72.4} & \\moderesult{89.1}{84.3} & \\moderesult{\\underline{91.2}}{88.6} & \\moderesult{{\\bfseries 91.8}}{87.9} & \\moderesult{80.4}{70.7} \\\\\n854: CSVQA~\\citep{jian2025csvqa} & \\moderesult{25.2}{25.8} & \\moderesult{51.5}{45.9} & \\moderesult{71.5}{61.4} & \\moderesult{{\\bfseries 79.9}}{69.7} & \\moderesult{\\underline{77.9}}{68.8} & \\moderesult{52.3}{36.6} \\\\\n855: DynaMath~\\citep{zou2025dynamath} & \\moderesult{60.0}{49.2} & \\moderesult{76.8}{71.8} & \\moderesult{\\underline{82.4}}{78.3} & \\moderesult{{\\bfseries 83.9}}{80.3} & \\moderesult{81.4}{74.0} & \\moderesult{73.6}{63.5} \\\\\n856: LogicVista~\\citep{xiao2024logicvista} & \\moderesult{48.0}{39.0} & \\moderesult{59.0}{57.0} & \\moderesult{70.0}{67.0} & \\moderesult{{\\bfseries 77.0}}{71.0} & \\moderesult{\\underline{75.0}}{68.0} & \\moderesult{60.0}{52.0} \\\\\n857: MATH-Vision~\\citep{wang2024measuring} & \\moderesult{27.4}{27.5} & \\moderesult{52.2}{50.0} & \\moderesult{70.1}{65.2} & \\moderesult{\\underline{76.3}}{70.9} & \\moderesult{{\\bfseries 77.7}}{69.7} & \\moderesult{55.9}{42.1} \\\\\n858: MathVista (mini)~\\citep{lu2024mathvista} & \\moderesult{68.1}{66.1} & \\moderesult{80.2}{79.0} & \\moderesult{\\underline{86.2}}{82.6} & \\moderesult{{\\bfseries 86.5}}{83.9} & \\moderesult{84.6}{83.3} & \\moderesult{83.0}{72.7} \\\\\n859: MMMU~\\citep{yue2024mmmu} & \\moderesult{54.0}{42.7} & \\moderesult{65.7}{63.3} & \\moderesult{75.6}{72.7} & \\moderesult{{\\bfseries 79.1}}{76.7} & \\moderesult{\\underline{78.7}}{75.1} & \\moderesult{72.3}{67.2} \\\\\n860: MMMU-Pro~\\citep{yue2025mmmu} & \\moderesult{35.1}{31.5} & \\moderesult{51.9}{49.8} & \\moderesult{65.4}{62.4} & \\moderesult{{\\bfseries 69.8}}{64.9} & \\moderesult{\\underline{69.3}}{66.0} & \\moderesult{56.9}{47.8} \\\\\n861: VisualPuzzles~\\citep{song2025visualpuzzles} & \\moderesult{32.3}{31.3} & \\moderesult{40.4}{41.7} & \\moderesult{49.2}{50.2} & \\moderesult{\\underline{56.9}}{53.8} & \\moderesult{{\\bfseries 58.1}}{49.0} & \\moderesult{42.0}{42.6} \\\\\n862: VisuLogic~\\citep{xu2026visulogic} & \\moderesult{24.0}{25.7} & \\moderesult{26.6}{25.8} & \\moderesult{29.4}{26.7} & \\moderesult{\\underline{32.0}}{28.9} & \\moderesult{{\\bfseries 34.2}}{29.7} & \\moderesult{26.6}{15.3} \\\\\n863: ZeroBench (sub)~\\citep{roberts2025zerobench} & \\moderesult{15.3}{11.4} & \\moderesult{21.9}{18.3} & \\moderesult{26.7}{29.0} & \\moderesult{{\\bfseries 33.5}}{28.1} & \\moderesult{\\underline{32.3}}{29.3} & \\moderesult{24.0}{16.5} \\\\\n864: \\resultgroupheading{7}{General VQA}\n865: CCBench~\\citep{opencompassccbench} & \\moderesult{40.0}{45.3} & \\moderesult{60.0}{64.7} & \\moderesult{66.1}{69.4} & \\moderesult{{\\bfseries 74.7}}{\\underline{74.5}} & \\moderesult{69.6}{70.2} & \\moderesult{67.8}{61.4} \\\\*\n866: ChineseSimpleVQA~\\citep{gu2025see} & \\moderesult{17.6}{18.9} & \\moderesult{32.1}{29.4} & \\moderesult{45.5}{41.4} & \\moderesult{\\underline{49.7}}{48.5} & \\moderesult{44.3}{45.7} & \\moderesult{{\\bfseries 50.2}}{44.6} \\\\\n867: CII-Bench~\\citep{zhang2025can} & \\moderesult{38.4}{37.8} & \\moderesult{48.9}{48.4} & \\moderesult{61.3}{56.6} & \\moderesult{{\\bfseries 65.6}}{\\underline{64.4}} & \\moderesult{{\\bfseries 65.6}}{63.6} & \\moderesult{57.0}{54.8} \\\\\n868: \\mbox{MMBench\\textsubscript{EN-DEV-v1.1}~\\citep{liu2024mmbench}} & \\moderesult{73.1}{73.0} & \\moderesult{85.0}{83.0} & \\moderesult{87.5}{86.7} & \\moderesult{{\\bfseries 90.2}}{\\underline{89.6}} & \\moderesult{88.2}{86.2} & \\moderesult{86.2}{82.8} \\\\*\n869: \\mbox{MMBench\\textsubscript{CN-DEV-v1.1}~\\citep{liu2024mmbench}} & \\moderesult{72.0}{70.3} & \\moderesult{83.5}{81.6} & \\moderesult{87.6}{87.3} & \\moderesult{{\\bfseries 89.4}}{\\underline{88.9}} & \\moderesult{87.2}{85.4} & \\moderesult{86.3}{83.0} \\\\\n870: MMStar~\\citep{chen2024we} & \\moderesult{62.9}{58.0} & \\moderesult{72.3}{71.3} & \\moderesult{76.5}{75.7} & \\moderesult{{\\bfseries 80.2}}{77.6} & \\moderesult{\\underline{77.7}}{74.6} & \\moderesult{73.2}{68.1} \\\\\n871: MM-Vet~\\citep{yu2023mm} & \\moderesult{66.0}{62.6} & \\moderesult{75.6}{72.0} & \\moderesult{\\underline{81.5}}{76.3} & \\moderesult{{\\bfseries 85.9}}{80.3} & \\moderesult{80.0}{76.9} & \\moderesult{77.4}{76.1} \\\\\n872: PerceptionBench~\\citep{lin2026perceptionbench} & \\moderesult{25.2}{23.6} & \\moderesult{31.3}{29.0} & \\moderesult{36.5}{32.8} & \\moderesult{{\\bfseries 41.4}}{36.5} & \\moderesult{\\underline{39.6}}{33.9} & \\moderesult{31.2}{28.3} \\\\\n873: RealWorldQA~\\citep{xai2024realworldqa} & \\moderesult{68.1}{66.1} & \\moderesult{75.6}{71.6} & \\moderesult{77.7}{78.2} & \\moderesult{{\\bfseries 81.1}}{77.0} & \\moderesult{\\underline{80.5}}{74.1} & \\moderesult{75.8}{72.2} \\\\\n874: SimpleVQA~\\citep{cheng2025simplevqa} & \\moderesult{42.7}{37.9} & \\moderesult{54.8}{48.3} & \\moderesult{\\underline{59.1}}{53.7} & \\moderesult{{\\bfseries 59.9}}{57.6} & \\moderesult{56.4}{53.8} & \\moderesult{58.4}{53.3} \\\\\n875: WorldVQA~\\citep{zhou2026worldvqa} & \\moderesult{8.2}{6.5} & \\moderesult{14.1}{13.8} & \\moderesult{20.6}{16.7} & \\moderesult{{\\bfseries 22.1}}{20.1} & \\moderesult{\\underline{20.7}}{19.4} & \\moderesult{14.9}{12.1} \\\\\n876: \\resultgroupheading{7}{Documents and Charts}\n877: AI2D (test)~\\citep{kembhavi2016diagram} & \\moderesult{73.9}{73.1} & \\moderesult{83.7}{82.7} & \\moderesult{87.8}{86.2} & \\moderesult{{\\bfseries 89.4}}{\\underline{88.3}} & \\moderesult{{\\bfseries 89.4}}{86.8} & \\moderesult{84.7}{84.8} \\\\*\n878: CC-OCR~\\citep{yang2025cc} & \\moderesult{73.6}{77.6} & \\moderesult{80.6}{81.8} & \\moderesult{82.4}{84.6} & \\moderesult{84.7}{{\\bfseries 85.6}} & \\moderesult{84.3}{\\underline{85.3}} & \\moderesult{63.7}{62.8} \\\\*\n879: ChartQAPro~\\citep{masry2025chartqapro} & \\moderesult{49.0}{33.8} & \\moderesult{58.4}{56.2} & \\moderesult{65.6}{64.7} & \\moderesult{{\\bfseries 68.2}}{66.8} & \\moderesult{\\underline{67.0}}{64.3} & \\moderesult{58.1}{43.4} \\\\*\n880: ChartQA (test)~\\citep{masry2022chartqa} & \\moderesult{87.0}{82.6} & \\moderesult{89.7}{87.1} & \\moderesult{\\underline{90.6}}{87.2} & \\moderesult{{\\bfseries 90.8}}{87.8} & \\moderesult{89.9}{86.6} & \\moderesult{89.0}{88.2} \\\\*\n881: CharXiv (RQ)~\\citep{wang2024charxiv} & \\moderesult{50.7}{45.3} & \\moderesult{60.9}{59.5} & \\moderesult{70.3}{64.4} & \\moderesult{\\underline{73.1}}{68.6} & \\moderesult{{\\bfseries 74.3}}{67.9} & \\moderesult{60.7}{50.3} \\\\*\n882: DocVQA (val)~\\citep{mathew2021docvqa} & \\moderesult{94.1}{93.8} & \\moderesult{96.2}{96.4} & \\moderesult{97.1}{96.6} & \\moderesult{{\\bfseries 97.5}}{97.0} & \\moderesult{\\underline{97.3}}{96.1} & \\moderesult{96.5}{96.5} \\\\*"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01VgT7LJGmQPhNHWbQjPkzvw",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 836, \"end\": 849}"
+    }
+   },
+   {
+    "id": "toolu_01Fn7tNKiNiFaq9LBboVAhMa",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"Qwen3.5-(0.8|2|4|9)B.*(baseline|Qwen3.5-Base)|Qwen3.8-27B\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01VgT7LJGmQPhNHWbQjPkzvw",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 836,
+     "end": 849
+    },
+    "name": "read",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01Fn7tNKiNiFaq9LBboVAhMa",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "Qwen3.5-(0.8|2|4|9)B.*(baseline|Qwen3.5-Base)|Qwen3.8-27B"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01VgT7LJGmQPhNHWbQjPkzvw",
+  "content": "836: {\\bfseries Benchmark} & \\multicolumn{4}{c}{\\centerresultheader{{\\bfseries WeMM-Ecom}}} & \\centerresultheader{{\\bfseries Qwen3.5}} & \\centerresultheader{\\mbox{\\bfseries GLM-4.6V-Flash}} \\\\\n837: \\midrule[.35pt]\n838: {\\bfseries Size} & {\\bfseries 0.8B} & {\\bfseries 2B} & {\\bfseries 4B} & {\\bfseries 9B} & {\\bfseries 9B} & {\\bfseries 9B} \\\\\n839: \\endfirsthead\n840: \\multicolumn{7}{l}{\\textbf{Table \\thetable\\ (continued)}} \\\\\n841: \\toprule\n842: {\\bfseries Benchmark} & \\multicolumn{4}{c}{\\centerresultheader{{\\bfseries WeMM-Ecom}}} & \\centerresultheader{{\\bfseries Qwen3.5}} & \\centerresultheader{\\mbox{\\bfseries GLM-4.6V-Flash}} \\\\\n843: \\midrule[.35pt]\n844: {\\bfseries Size} & {\\bfseries 0.8B} & {\\bfseries 2B} & {\\bfseries 4B} & {\\bfseries 9B} & {\\bfseries 9B} & {\\bfseries 9B} \\\\\n845: \\endhead\n846: \\midrule\n847: \\multicolumn{7}{r}{\\footnotesize Continued on next page} \\\\\n848: \\endfoot\n849: \\bottomrule"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Fn7tNKiNiFaq9LBboVAhMa",
+  "content": "2 matching lines\n550: Table~\\ref{tab:results_ecom_dense} reports thinking and non-thinking results for all four dense WeMM-Ecom\\ models alongside Qwen3.5-9B and the e-commerce specialist Valley3-32B~\\citep{chen2026valley3}. WeMM-Ecom-9B achieves overall means of 72.5/72.1 (thinking/non-thinking), surpassing Qwen3.5-9B (67.3/65.7) by 5.2/6.4 points, Valley3-32B (64.6/68.6) by 7.9/3.5 points, and the $3\\times$ larger Qwen3.8-27B~\\citep{qwen2026qwen3827b} (71.8; Figure~\\ref{fig:headline_results}) by 0.7 points. At the compact scales, WeMM-Ecom-4B, 2B, and 0.8B reach 68.7/68.7, 64.2/63.3, and 57.6/56.7, respectively. Across all five model sizes and both operating modes, WeMM-Ecom\\ consistently outperforms size-matched Qwen3.5, with the largest non-thinking improvements reaching +15.5 and +12.3 points at 0.8B and 2B.\n931: We presented WeMM-Ecom, a family of five multimodal large language models ranging from a dense 0.8B model to a 35B-A3B mixture-of-experts model, together with a 28-benchmark e-commerce evaluation suite that spans eight business scenarios and 207,117 instances. Each model is trained with two stages of continued pre-training that raise the e-commerce share from 45.8\\% to 61.1\\%, and then post-trained with hybrid-thinking on-policy distillation, a single parameter-space merge with the post-trained Qwen3.5 backbone, and GRPO, yielding one checkpoint that serves both thinking and non-thinking modes. Across all ten size--mode comparisons, WeMM-Ecom\\ improves on its Qwen3.5 baseline matched to size in e-commerce while matching or surpassing it on average across the 64 general benchmarks. We also show that WeMM-Ecom-35B-A3B attains the highest e-commerce average among evaluated open-source flagships with $5\\times$--$22\\times$ fewer total parameters, and WeMM-Ecom-9B surpasses the $3\\times$ larger Qwen3.8-27B. This indicates that domain specialization does not necessarily come at the expense of general capabilities, and scale does not gate the specialization benefit. "
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01LVwEudWUU1auHhxCFXQB7W",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 826, \"end\": 835}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSzQYKEAgUGAI4AUIIdGhpbmtpbmcSDGlr/EFEyMAaVUNpyxoMQ94eQ88BegiQw8XcIjDtMW2JDOgyINJUzagwvfhKguYWWXDXBEMJM27GyxpgmFJv5lmVl0A+iV6+btVcEU8q6gWteYU+l3CUqRa4z+xnUa9muIqkiE7WCvWsGWhGrxAXmEK9KtG8MtBXlkVPU6MrvER8sGWt8R20MjNNU6YuvI6NPY2h6fiI2gKeWGv2xCzoZxEhur4x5pvjQ296CNbJtjJ1wLLn5EpBL8EfbEXaHLF4qofWFaRwHKSZvQr9c9AEkC0qS551rHeLwHahFkWPwJwszVmEbqxKkUJxgOACoU7yXc7olxJ1LJFExTuKgiFDteQrQ/FBz1mBqRo1WI2pzumBTEj2lDpL50j6brHuGmF5e/8nyUjIYFlNN7M5nxc1zVbr7j9WKOSSvJScjWBpYsyegS6EBiXBcfBAX2AVKRRROrNTc+Mk+MRQc3ml98LGJAf04mP9Qcm2x2+S0cAbb+yP2gjef+4a3jPOY7svnyWRRSRF1eVlf0SDI6NGanqlCuFOa323AWtq/1YzkSupBitTevvNbu1Sbt6tnMwff7piMzyOkdWNPlJ8zNcEj8Sl5vHK2lcxBoVce/bKsUZEj/Y1YmdFmFLVTEPe2FAETQirnA9W6cdcNnxoaAei6sLW5rzvuLxTJqGj0gsNHD75k1n4TGv3SwTPZB+RidkUZMb6NITxv0NiK384oEF//IQZF1Trz5IFXgWFYFAoQuQcEH4bOY3uwge5k6XSH1+QhFqG39WSpj++iGUFmPtVkrD5LI9BV5JjMKxRxdRdQv7V41t+A967IuzhLDuepdrTNjtGX3RYXHA3xLOrpRdtA6YxiQCTZlsG1AO0exLU+s/wH+/doVRJeP27nATB3CVjnh5Xd/KznXQy2Oa66QObUgXyZYgXpgBQ5t3njyAgJau30joO0TRIrKjW3VUuRCVhvlqxPrFmUmrmxiVm12iHP/TX746YLi21YwI5I+mWHaZ2edV3lmMtCNYsxtEvEwLlNv76DRvDswh2NLb7U7Xv3vvKfN8F9XFBlkbGtYah2QIxOBwFMvUkJBpNhCJct79cTlXVlv6i5ik4hU8a8RgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01LVwEudWUU1auHhxCFXQB7W",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 826,
+     "end": 835
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01LVwEudWUU1auHhxCFXQB7W",
+  "content": "826: \\setlength{\\LTcapwidth}{\\linewidth}\n827: \\setlength{\\LTpre}{5pt}\n828: \\setlength{\\LTpost}{7pt}\n829: \\renewcommand{1.06}{1.00}\n830: \\newcommand{\\centerresultheader}[1]{\\raisebox{\\dimexpr(\\depth-\\height)/2\\relax}{#1}}\n831: \\fontsize{8.5}{10.0}\\selectfont\n832: \\newcommand{\\moderesult}[2]{\\mbox{\\fontsize{8.5}{10}\\selectfont #1\\,/\\,#2}}\n833: \\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{0.235\\linewidth}>{\\centering\\arraybackslash}p{\\dimexpr0.1186\\linewidth-2\\tabcolsep\\relax}>{\\centering\\arraybackslash}p{\\dimexpr0.1186\\linewidth-2\\tabcolsep\\relax}>{\\centering\\arraybackslash}p{\\dimexpr0.1186\\linewidth-2\\tabcolsep\\relax}>{\\columncolor{resulthighlight}\\centering\\arraybackslash}p{\\dimexpr0.1186\\linewidth-2\\tabcolsep\\relax}>{\\centering\\arraybackslash}p{\\dimexpr0.1186\\linewidth-2\\tabcolsep\\relax}>{\\centering\\arraybackslash}p{\\dimexpr0.1720\\linewidth-2\\tabcolsep\\relax}@{}}\n834: \\caption{Comparison of dense WeMM-Ecom models with baselines on general benchmarks. Results are thinking / non-thinking. Bold and underlining mark the highest and second-highest scores in each row.}\\label{tab:results_general_dense}\\\\\n835: \\toprule"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01BMdh71a4L6qnr5Q8XyDQDv",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Tables 7/8 (general benchmark comparisons) print CharXiv (RQ) scores for WeMM-Ecom and baselines in thinking and non-thinking modes.\", \"results\": [{\"method\": \"WeMM-Ecom-35B-A3B\", \"backbone\": \"Qwen3.5-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 76.8, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Ecom-35B-A3B\", \"backbone\": \"Qwen3.5-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 70.4, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Qwen3.5-35B-A3B\", \"backbone\": \"Qwen3.5-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 77.8, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3.5-35B-A3B\", \"backbone\": \"Qwen3.5-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 69.9, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 75.0, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3.6-35B-A3B\", \"backbone\": \"Qwen3.6-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 69.6, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"MiniCPM-V-4.7-35B-A3B\", \"backbone\": \"MiniCPM-V-4.7-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 67.9, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"MiniCPM-V-4.7-35B-A3B\", \"backbone\": \"MiniCPM-V-4.7-35B-A3B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 68.3, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Gemma4-26B-A4B\", \"backbone\": \"Gemma4-26B-A4B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 63.6, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Gemma4-26B-A4B\", \"backbone\": \"Gemma4-26B-A4B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 62.8, \"location\": \"Table (results_general_flagship)\", \"latex_label\": \"tab:results_general_flagship\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"WeMM-Ecom-0.8B\", \"backbone\": \"Qwen3.5-0.8B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 50.7, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Ecom-0.8B\", \"backbone\": \"Qwen3.5-0.8B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 45.3, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Ecom-2B\", \"backbone\": \"Qwen3.5-2B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 60.9, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Ecom-2B\", \"backbone\": \"Qwen3.5-2B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 59.5, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Ecom-4B\", \"backbone\": \"Qwen3.5-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 70.3, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Ecom-4B\", \"backbone\": \"Qwen3.5-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 64.4, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Ecom-9B\", \"backbone\": \"Qwen3.5-9B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 73.1, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WeMM-Ecom-9B\", \"backbone\": \"Qwen3.5-9B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 68.6, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Qwen3.5-9B\", \"backbone\": \"Qwen3.5-9B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 74.3, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3.5-9B\", \"backbone\": \"Qwen3.5-9B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 67.9, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GLM-4.6V-Flash-9B\", \"backbone\": \"GLM-4.6V-Flash-9B\", \"agent_type\": \"standalone_model\", \"setting\": \"thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 60.7, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GLM-4.6V-Flash-9B\", \"backbone\": \"GLM-4.6V-Flash-9B\", \"agent_type\": \"standalone_model\", \"setting\": \"non-thinking mode\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 50.3, \"location\": \"Table (results_general_dense)\", \"latex_label\": \"tab:results_general_dense\", \"origin\": \"rerun\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSqQoKEAgUGAI4AUIIdGhpbmtpbmcSDFE0Lq7jpekjaHqu0hoMJcPhZ5S0Ty1BUrriIjBTA4j5k2aOF9zpXZYqthu0smQtUMJv58FcA+SWNdb7xFm48Y2Pk8KGo1KpJo/U2M0qxglokEbziZW/0X5TOjhI4jC9b7hozy28/8uYA6UJhhfgJbX4UeZGdk6sl4zTj2J2W2C71JaTCVzX5SVUs5t/HQ3ZHMX/IRxJUkJivJyKvovAISIbPokjQvVkb9CoB1m4YmwfdJd5xqw+zYMn0SkFGqPwvd7vBJr9VopKwnnyOxWln59O+if8E0XDU2FuPKlr+MXQT4/sb8zF/0lZxaBKWmkMo5jl78clxMdZdPrHT65hcFPl3TG035jBR6987LnfbEumF/TIqGcJw+6f9QLhztaG+Cpinog2JRi+iK0GTzX9auRKx4ddkjlLpe9Euh+DH6lzs+vpUv8MQ0qrgLKc6kSVCVC/22caOmjNUp4EVnA9ifjPXsz/sVRB9mWYbYYQ3oYYo5G7w6TLMWtApJHGE+hR3xKaWzV739Kp2lJQgpiXdM7QgtmFzemRb0wAVa0gHZcV+fQHlA5mnfAW9DmGK69wS8+rA2SJuXvd6i5byQSnmdiZNllcfENdHJ5OKXiDkUjrM6NKelwijJkG+76Q6DUnjZmKV+u5q+CaXQBGqtgLQ1Mj/gYLYO5GhB8bNOzPhafxQ+ndEHpZb56QjYE4ZH3QHs8FJVY2rxTgxJqKd1GxauxB2qtCrH9iBd5PlXe5NfgOZxsBUvAzImv7R2Ff4U2uNA8SfbvuPMvhdseqnJxUz6aluV55dSrtrvYUGhZWIC66Us5yGvHbKN/RFd1CaUiedVhAjV766MqnmJFQJPhJhIFRWOPnb++l+6L5kUZ6FNbpmvVxR0O4nRYZCJVYDASx2PHfK/k+PTVjofEBGLGGmZc1JboURK2o3rKu2Fg9oxxWpeE99u9uCu3buOj22hqedbSe5cpZRMHoO9foFjcVqRKz7biUUJUJt1jgsDWTTkCfVbeJRtZbvCrUtdocwW4IFdPMLg1h1RzUIbKFJYUAbCC02UWpPvyenBeKHrY0UyNsNZSZrjI71d2Z85ZrfyZ00HnFKsbquO2OhvKI5sT4FH1WrMh4JWC4uXuggS5L7v/Wi7wtzDAkkxQwJd2Sk9OOr7J/JW3jf3vs6Kza0sKT9Btv/EztV8CYHere3lGP5zYPcteslFdhHXjmrMEpZdXaDx80rsaIbe0qRCBxXbgVLqEOzuHGFtwJB/+HIyEfDL8NlEDZOQ4lfFd0Y5ay4gZWUsG2ih7UgeALlEtXHBnkA7YeRvQG3543UfH6udcP+Fg5dWzZ8jwtUu6lX2bfrcQeGRzn4wNENHa2clgzZ76pY+l8TZlFIaxm9li7jACmOzggbsWXGp62J0NipAx3ZBtASKN4b7qahfv563Rv2TM8IIE7Puig8gni8Jcqs1mB6HxCEjmbeG+DCoEpx6SsmDItdBiNAFabsjAXu8Ytpdpf39xk/U/jmM3EzVS+Kfp2ChVhMUqazmiXK93LCRCtMxjZpKLYAV9489akWCMWp/JN+cRQzHZvrpuKSfwEgZRuXUfUakTlNWO4sFPGKVstnA3QcUlGC676vg3cbvjR+f2QX79y6ta0FcjgMgiMh8lzqCSqyf/3vSADimUYkKrSndZBo4vUnbxsezSkx8icxShJkVT8ze6CKg5SwBVkPZnAn5j9uuhcc74MKkhd0IhdYYq/9Lp5yrKZGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01BMdh71a4L6qnr5Q8XyDQDv",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Tables 7/8 (general benchmark comparisons) print CharXiv (RQ) scores for WeMM-Ecom and baselines in thinking and non-thinking modes.",
+     "results": [
+      {
+       "method": "WeMM-Ecom-35B-A3B",
+       "backbone": "Qwen3.5-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 76.8,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Ecom-35B-A3B",
+       "backbone": "Qwen3.5-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 70.4,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.5-35B-A3B",
+       "backbone": "Qwen3.5-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 77.8,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.5-35B-A3B",
+       "backbone": "Qwen3.5-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 69.9,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 75.0,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.6-35B-A3B",
+       "backbone": "Qwen3.6-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 69.6,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "MiniCPM-V-4.7-35B-A3B",
+       "backbone": "MiniCPM-V-4.7-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 67.9,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "MiniCPM-V-4.7-35B-A3B",
+       "backbone": "MiniCPM-V-4.7-35B-A3B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 68.3,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Gemma4-26B-A4B",
+       "backbone": "Gemma4-26B-A4B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 63.6,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Gemma4-26B-A4B",
+       "backbone": "Gemma4-26B-A4B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 62.8,
+       "location": "Table (results_general_flagship)",
+       "latex_label": "tab:results_general_flagship",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Ecom-0.8B",
+       "backbone": "Qwen3.5-0.8B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 50.7,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Ecom-0.8B",
+       "backbone": "Qwen3.5-0.8B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 45.3,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Ecom-2B",
+       "backbone": "Qwen3.5-2B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 60.9,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Ecom-2B",
+       "backbone": "Qwen3.5-2B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 59.5,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Ecom-4B",
+       "backbone": "Qwen3.5-4B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 70.3,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Ecom-4B",
+       "backbone": "Qwen3.5-4B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 64.4,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Ecom-9B",
+       "backbone": "Qwen3.5-9B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 73.1,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WeMM-Ecom-9B",
+       "backbone": "Qwen3.5-9B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 68.6,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.5-9B",
+       "backbone": "Qwen3.5-9B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 74.3,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.5-9B",
+       "backbone": "Qwen3.5-9B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 67.9,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GLM-4.6V-Flash-9B",
+       "backbone": "GLM-4.6V-Flash-9B",
+       "agent_type": "standalone_model",
+       "setting": "thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 60.7,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GLM-4.6V-Flash-9B",
+       "backbone": "GLM-4.6V-Flash-9B",
+       "agent_type": "standalone_model",
+       "setting": "non-thinking mode",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 50.3,
+       "location": "Table (results_general_dense)",
+       "latex_label": "tab:results_general_dense",
+       "origin": "rerun",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01BMdh71a4L6qnr5Q8XyDQDv",
+  "content": "Submitted."
+ }
+]

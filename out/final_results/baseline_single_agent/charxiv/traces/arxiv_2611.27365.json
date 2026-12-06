@@ -1,0 +1,492 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: WePM: Hierarchical Conflict Reconciliation for Unified MLLMs\nThe LaTeX source has 945 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01VkReveHZXZiUqzhYFMHnDi",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 2}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01VkReveHZXZiUqzhYFMHnDi",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 2
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01VkReveHZXZiUqzhYFMHnDi",
+  "content": "1 matching lines\n512: \\rowcolor{gray!8} OCRBench~\\cite{liu2023ocrbench} & 63.20 & 71.50 & 64.60 & 76.20 & \\underline{87.00} & \\themebf{91.10} & 85.60 & 86.10 & 82.90 & 85.70 \\\\\n513: TextVQA~\\cite{singh2019textvqa} & 68.26 & 66.90 & 55.44 & 69.72 & 56.45 & \\underline{86.30} & 82.88 & 57.68 & 85.14 & \\themebf{88.08} \\\\\n514: \\rowcolor{gray!8} CharXiv~\\cite{wang2024charxiv} & 27.52 & 34.20 & \\underline{46.74} & 38.20 & 45.26 & 44.60 & 45.04 & \\themebf{52.20} & 41.02 & 42.56 \\\\\n515: MMLongBench-Doc~\\cite{ma2024mmlongbench} & 15.69 & 19.61 & \\underline{33.79} & 22.62 & 23.23 & 33.48 & \\underline{33.79} & \\themebf{36.65} & 23.38 & 32.13 \\\\\n516: \\rowcolor{gray!8} OCRBench-V2~\\cite{fu2025ocrbenchv2} & 31.66 & 43.01 & 34.62 & 48.59 & 56.35 & \\underline{60.07} & 59.68 & \\themebf{62.51} & 50.04 & 59.50 \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01NToPPAkve47FZvGZn4FJUs",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 470, \"end\": 540}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01NToPPAkve47FZvGZn4FJUs",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 470,
+     "end": 540
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01NToPPAkve47FZvGZn4FJUs",
+  "content": "470: Retrieval instances combine negatives from their original datasets with additional hard negatives mined using the WeMM-9B embedding model~\\cite{zhou2026wemm}. After negative expansion and cross-device aggregation, embedding training uses an effective global batch size of approximately 20k, exposing the model to more confusable candidates during contrastive learning. For ULKD, Qwen3.5-27B Dense~\\cite{qwen3.5} provides generation-side supervision, while WeMM-9B embedding~\\cite{zhou2026wemm} provides embedding-side supervision. These capability-specific teachers guide the shared student through their corresponding generation and representation objectives.\n471: \n472: During full-capability training, generation, embedding, and decision batches are sampled in a 7:5:1 ratio according to the data distribution. Their training losses are reduced per supervised token, per query, and per typed decision instance, respectively. The controlled representation--generation weighting ablations use a separate schedule of three embedding and five generation batches per logical update. The weights in Table~\\ref{tab:semo-weighting} denote per-batch loss coefficients ($\\lambda_{\\mathrm{emb}}/\\lambda_{\\mathrm{gen}}$), not task-exposure ratios; $B$ in Table~\\ref{tab:mgvb-budget} denotes the MGVB visual-token budget.\n473: \n474: For comparisons with existing unified methods and controlled ablations, we use a shared-capability protocol covering 16 representation and generation benchmarks in five groups. Image retrieval (ImageRet.) comprises MSCOCO image-to-text retrieval~\\cite{lin2014coco}, CIRR~\\cite{liu2021cirr}, and VisDial~\\cite{das2017visualdialog}. Text retrieval (TextRet.) comprises ArguAna~\\cite{wachsmuth2018arguana}, FiQA-2018~\\cite{maia2018fiqa}, CQADupStack-Gaming~\\cite{hoogeveen2015cqadupstack}, and SCIDOCS~\\cite{cohan2020specter} from BEIR~\\cite{thakur2021beir}. Mathematical and scientific reasoning (Math) comprises MMMU~\\cite{yue2023mmmu}, MathVista~\\cite{lu2023mathvista}, and MathVision~\\cite{wang2024mathvision}. Visual question answering (VQA) comprises MM-Vet~\\cite{yu2023mmvet}, AI2D~\\cite{kembhavi2016ai2d}, and VSR-ZeroShot~\\cite{liu2022vsr}. OCR and document understanding (OCR) comprises OCRBench~\\cite{liu2023ocrbench}, ChartQA~\\cite{masry2022chartqa}, and TextVQA~\\cite{singh2019textvqa}. We reproduce all baseline results using the same input resolution and evaluation scripts as WePM.\n475: \n476: For both evaluation protocols, each benchmark score is reported using the benchmark's standard evaluation metric. Each group score is the arithmetic mean of its benchmark scores. The Embedding score averages ImageRet. and TextRet., the Generation score averages Math, VQA, and OCR, and Joint averages the Embedding and Generation scores, giving the two capabilities equal weight. Higher scores are better throughout. The full-capability protocol separately evaluates representation, generation, decision, resident memory, and HCD. The embedding evaluation includes text tasks from MTEB~\\cite{muennighoff2022mteb}, with their individual dataset sources cited in Table~\\ref{tab:single-task-embedding}.\n477: \n478: \\subsection{Comparison with Models on Single Task}\n479: \\label{sec:single_sota}\n480: \n481: We compare WePM with specialized models on generation, embedding, and typed-decision benchmarks. Although WePM uses one shared 4B backbone rather than a capability-specific model, it achieves strong average performance across all three evaluations, suggesting that joint capability learning can preserve task-level competitiveness.\n482: \n483: \\themebf{Generation.} As shown in Table~\\ref{tab:single-task-generation}, WePM-4B obtains the best overall average of 62.41, outperforming the strongest baseline, Qwen3.5-4B, by 0.58 points. It ranks first on 14 of the 39 benchmarks and second on another 8, with leading results spanning visual perception, factual VQA, embodied reasoning, and knowledge-intensive reasoning. The gains are especially pronounced on VLM's Are Blind (+12.45 over the runner-up), GPQA Diamond (+5.56), and SimpleVQA (+4.14), indicating that the unified training improves both fine-grained visual grounding and difficult reasoning rather than specializing in a narrow benchmark family. The 2B variant, WePM-2B, reaches 55.69 with half the parameters, exceeding the two 2B baselines by 11.20 and 16.42 points and surpassing three of the four 4B-scale baselines.\n484: \n485: \\themebf{Embedding.} Table~\\ref{tab:single-task-embedding} shows that WePM reaches an average of 72.86, narrowly exceeding the specialized Qwen3-VL-Embedding-8B model by 0.04 points. WePM ranks first on four benchmarks and second on two, and is particularly strong on semantic retrieval and clustering tasks. On AskUbuntuDupQuestions, it achieves 64.29, exceeding the strongest baseline by 20.85 points; it also leads on SCIDOCS, Banking77, and TwentyNewsgroups. The 2B variant, WePM-2B, reaches 70.73, matching the specialized Qwen3-VL-Embedding-2B (70.73) at the same scale and trailing WePM-4B by 2.13 points. These results show that the shared generative backbone can retain highly competitive representation quality without a dedicated embedding-only architecture.\n486: \n487: \\themebf{Decision.} As reported in Table~\\ref{tab:single-task-decision}, WePM achieves the highest average score of 61.11, slightly surpassing d3-mini-4.5B at 61.06. It obtains the best results on JevAny (MM) and Valen-General5k, ranks second on Open-Jev, and improves Valen-General5k by 8.88 points over the strongest external model. The 2B variant, WePM-2B, already reaches 55.81 and ranks fourth overall, above several 4B- and 9B-scale decision models. Together with the generation and embedding results, this confirms that WePM can incorporate a native typed-decision capability while preserving strong general-purpose generation and representation performance.\n488: \n489: \\begin{table*}[t]\n490: \\centering\n491: \\caption{Comparison on single-task generation benchmarks. Models are arranged as columns and sorted by Average in ascending order, with the two WePM variants listed last. The best result for each benchmark is highlighted and the second-best result is underlined; higher is better.}\n492: \\label{tab:single-task-generation}\n493: \\setlength{\\tabcolsep}{1.5pt}\n494: \\renewcommand{0.96}{0.92}\n495: \\scriptsize\n496: \\begin{tabularx}{\\textwidth}{@{}>{\\raggedright\\arraybackslash}m{0.24\\textwidth}*{8}{>{\\centering\\arraybackslash}m{\\dimexpr 0.0755\\textwidth-3pt\\relax}}>{\\cellcolor{jcolour!30}\\centering\\arraybackslash}m{\\dimexpr 0.0755\\textwidth-3pt\\relax}>{\\cellcolor{jcolour!30}\\centering\\arraybackslash}m{\\dimexpr 0.0755\\textwidth-3pt\\relax}@{}}\n497: \\specialrule{\\heavyrulewidth}{0pt}{0pt}\n498: \\rowcolor{jcolour!15}Benchmark & \\shortstack{SmolVLM2\\\\2B~\\cite{huggingface2025smolvlm2}} & \\shortstack{Gemma-4\\\\E2B-it~\\cite{gemmateam2026gemma4}} & \\shortstack{Phi-3.5V\\\\4B~\\cite{microsoft2024phi35vision}} & \\shortstack{Gemma-4\\\\E4B-it~\\cite{gemmateam2026gemma4}} & \\shortstack{MiniCPM-V\\\\4.0~\\cite{openbmb2025minicpmv4}} & \\shortstack{InternVL3\\\\8B~\\cite{zhu2025internvl3}} & \\shortstack{MiniCPM-o\\\\4.5~\\cite{openbmb2026minicpmo45}} & \\shortstack{Qwen3.5\\\\4B~\\cite{qwen3.5}} & \\cellcolor{jcolour!30}\\themebf{\\shortstack{WePM\\\\2B}} & \\cellcolor{jcolour!30}\\themebf{\\shortstack{WePM\\\\4B}} \\\\\n499: \\specialrule{\\lightrulewidth}{0pt}{0pt}\n500: \\rowcolor{gray!8} AI2D~\\cite{kembhavi2016ai2d} & 64.18 & 71.47 & 78.95 & 78.89 & 80.70 & 85.40 & 86.82 & \\themebf{87.56} & 82.45 & \\underline{87.24} \\\\\n501: MMStar~\\cite{chen2024mmstar} & 39.33 & 46.60 & 49.93 & 54.53 & 61.93 & 70.47 & \\themebf{71.53} & \\underline{71.13} & 61.47 & 68.13 \\\\\n502: \\rowcolor{gray!8} MMVet~\\cite{yu2023mmvet} & 22.48 & 24.31 & \\themebf{62.84} & 28.44 & 30.73 & \\underline{43.12} & 34.40 & 38.07 & 31.65 & 35.78 \\\\\n503: POPE~\\cite{li2023pope} & 89.10 & 87.13 & 90.19 & 89.12 & 91.50 & \\underline{92.30} & 91.48 & 91.81 & \\underline{92.30} & \\themebf{92.88} \\\\\n504: \\rowcolor{gray!8} VSR-ZeroShot~\\cite{liu2023vsr} & 70.21 & 61.21 & 59.41 & 69.48 & 77.91 & 83.88 & 82.16 & \\underline{84.04} & 75.45 & \\themebf{85.92} \\\\\n505: HallusionBench~\\cite{guan2024hallusionbench} & 58.02 & 61.03 & 64.39 & 65.72 & 64.30 & 64.57 & \\themebf{72.90} & 67.85 & 67.05 & \\underline{72.28} \\\\\n506: \\rowcolor{gray!8} SimpleVQA~\\cite{ji2025simplevqa} & 10.07 & 13.33 & 11.96 & 13.83 & 15.24 & 17.53 & 20.59 & \\underline{23.51} & 18.81 & \\themebf{27.65} \\\\\n507: RealWorldQA~\\cite{xai2024realworldqa} & 57.12 & 48.10 & 58.30 & 56.08 & 63.40 & 67.71 & 67.32 & \\underline{73.59} & 65.23 & \\themebf{73.86} \\\\\n508: \\rowcolor{gray!8} VLM's Are Blind~\\cite{rahmanzadehgervi2024vlmsblind} & 32.52 & 44.84 & 40.96 & 60.09 & 45.02 & 50.65 & 64.92 & 66.04 & \\underline{74.94} & \\themebf{78.49} \\\\\n509: LingoQA~\\cite{marcu2024lingoqa} & 12.00 & 7.40 & \\themebf{53.40} & 12.30 & 11.50 & 13.40 & 15.60 & 13.10 & \\underline{18.60} & 17.90 \\\\\n510: \\rowcolor{gray!8} BabyVision~\\cite{chen2026babyvision} & 11.60 & 11.60 & 12.11 & 10.57 & \\underline{17.27} & 12.89 & 13.66 & 13.14 & 16.24 & \\themebf{17.53} \\\\\n511: ChartQA~\\cite{masry2022chartqa} & 52.24 & 57.92 & 74.44 & 63.72 & 82.04 & \\underline{86.20} & 84.56 & \\themebf{89.80} & 83.60 & 86.08 \\\\\n512: \\rowcolor{gray!8} OCRBench~\\cite{liu2023ocrbench} & 63.20 & 71.50 & 64.60 & 76.20 & \\underline{87.00} & \\themebf{91.10} & 85.60 & 86.10 & 82.90 & 85.70 \\\\\n513: TextVQA~\\cite{singh2019textvqa} & 68.26 & 66.90 & 55.44 & 69.72 & 56.45 & \\underline{86.30} & 82.88 & 57.68 & 85.14 & \\themebf{88.08} \\\\\n514: \\rowcolor{gray!8} CharXiv~\\cite{wang2024charxiv} & 27.52 & 34.20 & \\underline{46.74} & 38.20 & 45.26 & 44.60 & 45.04 & \\themebf{52.20} & 41.02 & 42.56 \\\\\n515: MMLongBench-Doc~\\cite{ma2024mmlongbench} & 15.69 & 19.61 & \\underline{33.79} & 22.62 & 23.23 & 33.48 & \\underline{33.79} & \\themebf{36.65} & 23.38 & 32.13 \\\\\n516: \\rowcolor{gray!8} OCRBench-V2~\\cite{fu2025ocrbenchv2} & 31.66 & 43.01 & 34.62 & 48.59 & 56.35 & \\underline{60.07} & 59.68 & \\themebf{62.51} & 50.04 & 59.50 \\\\\n517: MathVista~\\cite{lu2023mathvista} & 46.00 & 41.00 & 48.60 & 49.50 & 64.10 & 71.00 & \\underline{80.20} & \\themebf{81.00} & 60.40 & 68.90 \\\\\n518: \\rowcolor{gray!8} MMMU~\\cite{yue2023mmmu} & 34.00 & 39.05 & 40.67 & 49.62 & 48.00 & 58.86 & \\themebf{63.33} & \\underline{60.86} & 46.67 & 54.67 \\\\\n519: TallyQA~\\cite{acharya2019tallyqa} & 69.50 & 63.46 & 71.70 & 65.66 & 77.09 & \\underline{81.14} & 76.97 & 79.08 & 75.72 & \\themebf{81.36} \\\\\n520: \\rowcolor{gray!8} CountBench~\\cite{paiss2023countbench} & 46.20 & 23.41 & 66.53 & 52.36 & 82.96 & 81.93 & \\themebf{87.27} & 84.19 & 82.96 & \\underline{84.80} \\\\\n521: ERQA~\\cite{team2025geminirobotics} & 31.50 & 31.75 & 30.25 & 34.50 & 38.25 & 37.25 & 40.50 & \\underline{43.75} & 39.25 & \\themebf{45.25} \\\\\n522: \\rowcolor{gray!8} EmbSpatialBench~\\cite{du2024embspatial} & 38.24 & 46.65 & 55.63 & 64.48 & 60.80 & 75.49 & 70.14 & \\underline{75.71} & 71.35 & \\themebf{76.87} \\\\\n523: MMBench-EN-DEV~\\cite{liu2023mmbench} & 71.94 & 76.07 & 79.90 & 82.26 & 85.11 & 89.60 & \\underline{91.04} & \\themebf{91.41} & 87.24 & 90.61 \\\\\n524: \\rowcolor{gray!8} MMBench-EN-TEST~\\cite{liu2023mmbench} & 73.24 & 76.48 & 79.87 & 83.48 & 84.98 & 86.51 & \\underline{90.05} & \\themebf{90.57} & 85.22 & 88.92 \\\\\n525: MMBench-CN-TEST~\\cite{liu2023mmbench} & 60.23 & 75.57 & 73.34 & 81.39 & 83.08 & 86.61 & \\underline{88.42} & \\themebf{89.25} & 83.08 & 87.07 \\\\\n526: \\rowcolor{gray!8} SLAKE~\\cite{liu2021slake} & 29.44 & 38.11 & 38.44 & 39.49 & 27.84 & 44.50 & 45.12 & \\themebf{57.50} & 41.07 & \\underline{53.74} \\\\\n527: PMC-VQA~\\cite{zhang2023pmcvqa} & 39.88 & 51.48 & 41.70 & 44.22 & 53.50 & 53.08 & 54.19 & \\themebf{60.50} & 54.07 & \\underline{58.79} \\\\\n528: \\rowcolor{gray!8} MedXpertQA-MM~\\cite{zuo2025medxpertqa} & 21.10 & 23.35 & 21.70 & 27.75 & 21.00 & 23.00 & 25.60 & \\themebf{36.05} & 23.90 & \\underline{27.85} \\\\\n529: MedXpertQA-Text~\\cite{zuo2025medxpertqa} & 9.92 & 14.61 & 10.65 & \\themebf{18.45} & 7.71 & 13.76 & 13.71 & \\underline{17.76} & 14.16 & 16.24 \\\\\n530: \\rowcolor{gray!8} C-Eval~\\cite{huang2023ceval} & 28.59 & 48.48 & 38.49 & 53.01 & 57.33 & \\themebf{81.58} & 73.61 & 71.85 & 62.87 & \\underline{75.23} \\\\\n531: MMLU-Redux~\\cite{gema2024mmluredux} & 36.27 & 57.87 & 55.83 & 56.57 & 57.30 & 74.53 & \\underline{74.93} & 71.40 & 65.43 & \\themebf{77.20} \\\\\n532: \\rowcolor{gray!8} MMLU-Pro~\\cite{wang2024mmlupro} & 17.17 & 44.61 & 33.47 & 55.11 & 37.67 & 58.12 & \\underline{63.66} & 59.69 & 47.86 & \\themebf{66.00} \\\\\n533: MMMLU~\\cite{openai2024mmmlu} & 40.26 & 66.94 & 62.51 & 65.70 & 60.37 & 76.29 & \\themebf{78.22} & 74.17 & 65.87 & \\underline{78.01} \\\\\n534: \\rowcolor{gray!8} Global-PIQA~\\cite{singh2025globalpiqa} & 25.53 & 44.41 & 28.67 & \\themebf{54.40} & 28.34 & 43.47 & \\underline{48.42} & 45.03 & 36.49 & 46.21 \\\\\n535: SuperGPQA~\\cite{duan2025supergpqa} & 12.14 & 20.82 & 18.49 & 14.77 & 18.36 & 29.68 & 33.54 & \\underline{36.13} & 23.59 & \\themebf{38.27} \\\\\n536: \\rowcolor{gray!8} GPQA Diamond~\\cite{rein2023gpqa} & 27.27 & 31.31 & 34.85 & \\underline{48.48} & 23.74 & 36.87 & 38.89 & 44.44 & 35.86 & \\themebf{54.04} \\\\\n537: IFEval~\\cite{zhou2023ifeval} & 28.90 & 49.16 & 32.73 & 50.96 & 47.12 & 46.04 & \\themebf{56.12} & \\underline{55.76} & 39.45 & 51.44 \\\\\n538: \\rowcolor{gray!8} BFCL v3~\\cite{yan2024bfcl} & 19.20 & 0.40 & 62.30 & 0.60 & 46.30 & \\underline{67.60} & 63.90 & \\themebf{70.60} & 59.10 & 60.80 \\\\\n539: \\specialrule{\\lightrulewidth}{0pt}{0pt}\n540: Ave. & 39.27 & 44.49 & 49.19 & 50.02 & 51.81 & 59.50 & 60.79 & \\underline{61.83} & 55.69 & \\themebf{62.41} \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01AdXQNpuXyY2yVbSWfAzjxJ",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"reproduc|evaluated with|VLMEvalKit|lmms-eval|official(ly)? report\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS+QUKEAgUGAI4AUIIdGhpbmtpbmcSDAHKhGMVFmnDSXn0ShoMt9qprH4pU70nO7BWIjCZxkWBXnK/vE6HLZFCe48YxPT6v2K1ijgLRVXJpFAK7r0Qu1OKUz9khdmZCUiAAscqlgWtSahtYlJZs4Txfdc/Qx1CvtBRLYiLguQBPc1/IR+eLeSq7ZN4JsKAC6oKf6pl5MwaTPw+pM6MlIw4mxDeXrHHg1ekgQ1c+w2Z+6SVIIMc8r+ZlYBUl3amB2gnLzKtkgehUZcTBtNqj7O7VqC02xb0UPOtI3W/VY+uZxy5y9PSfAM87T8S1WeEAq1uBRTGuRTP521efgH63SskzZfDkVSSMcEQB/Jk46SpQ9OIRQvGpTfnovVRvKbiJtP3NLEewWWaogyi1Wbh5c7ZS6gyJSSJVYUoICqld7b/NuWj1BmhrO2zrMXldDAULNe93wa7iBkk16uRgHK6SzQ8WeIv8koKkgm2+epFg2igQ0NFr7j93UCm8CH6k6E1chwahdCppxfLJqS5NuKAA1+0oSP2gAMgu7OSL/m1qDBD15R9+x3GqobL24WK3M6NMbK/Bbvzdx+E0adXleRK0nWnvRgnV4QelPFe7Lf5aFrODO2Ynfou91eDNDhfW3oPwZNNCWCArm1IWtzjQJn0az0wb9SxobB0unkb0HM2Ph7MfMurMXE+VpnvV+WbM82e73F92nx899UIIl3/XMtXCSmDuFfHkHUEGqjMMUvsj/oT6I9az9EEcQrdL1RFkphr2XlpzLpESP8GSarTnFv6wYcA2IRJVzvljsL0N+6TZzRZUzAUq16qxz4CFwl1NY2OfYxULJ9MYpSrBVln4HYT8nm65PjsXsSd8+FgY6OfwQEe7Y0vn+yLeGc22zE4QoZjf0Wgr/xcjQeQKbVU1UYfMMKiS/sb/CYNJlK1MW/0aooWIwHlJUZsICkg4ksBR2U7z0GP2fg7J2gvNC5x/jdjBjoANeOKMikdPVTEYogWqg+X1jhJOSLHdfn8HOZehRgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01AdXQNpuXyY2yVbSWfAzjxJ",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "reproduc|evaluated with|VLMEvalKit|lmms-eval|official(ly)? report"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01AdXQNpuXyY2yVbSWfAzjxJ",
+  "content": "1 matching lines\n474: For comparisons with existing unified methods and controlled ablations, we use a shared-capability protocol covering 16 representation and generation benchmarks in five groups. Image retrieval (ImageRet.) comprises MSCOCO image-to-text retrieval~\\cite{lin2014coco}, CIRR~\\cite{liu2021cirr}, and VisDial~\\cite{das2017visualdialog}. Text retrieval (TextRet.) comprises ArguAna~\\cite{wachsmuth2018arguana}, FiQA-2018~\\cite{maia2018fiqa}, CQADupStack-Gaming~\\cite{hoogeveen2015cqadupstack}, and SCIDOCS~\\cite{cohan2020specter} from BEIR~\\cite{thakur2021beir}. Mathematical and scientific reasoning (Math) comprises MMMU~\\cite{yue2023mmmu}, MathVista~\\cite{lu2023mathvista}, and MathVision~\\cite{wang2024mathvision}. Visual question answering (VQA) comprises MM-Vet~\\cite{yu2023mmvet}, AI2D~\\cite{kembhavi2016ai2d}, and VSR-ZeroShot~\\cite{liu2022vsr}. OCR and document understanding (OCR) comprises OCRBench~\\cite{liu2023ocrbench}, ChartQA~\\cite{masry2022chartqa}, and TextVQA~\\cite{singh2019textvqa}. We reproduce all baseline results using the same input resolution and evaluation scripts as WePM."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01FEzTxNBtdrZ5uWuARfQSQj",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reason\": \"Table of single-task generation benchmarks prints a CharXiv score for each of 10 models.\", \"results\": [{\"method\": \"SmolVLM2-2B\", \"backbone\": \"SmolVLM2-2B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 27.52, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Gemma-4 E2B-it\", \"backbone\": \"Gemma-4 E2B-it\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 34.2, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Phi-3.5V-4B\", \"backbone\": \"Phi-3.5V-4B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 46.74, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Gemma-4 E4B-it\", \"backbone\": \"Gemma-4 E4B-it\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 38.2, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"MiniCPM-V 4.0\", \"backbone\": \"MiniCPM-V 4.0\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 45.26, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"InternVL3-8B\", \"backbone\": \"InternVL3-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 44.6, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"MiniCPM-o 4.5\", \"backbone\": \"MiniCPM-o 4.5\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 45.04, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3.5-4B\", \"backbone\": \"Qwen3.5-4B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 52.2, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"WePM-2B\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 41.02, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WePM-4B\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 42.56, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSwQcKEAgUGAI4AUIIdGhpbmtpbmcSDM/+v0ja0G1UQ0JsARoMjCMsz11t6FpmHecoIjAgxeYltABDvxZMdnfVhZmXDIgYLJN28O/txtvAlJcaFSdLDsKVuwyQP6W1oxaFQfYq3gbgbVGaAJZ5dbR5p59jzQyzwVEmiUqZELK3XrFnDmnOH9tQDLwDXCqQ+gDaClYxS9h5i24xF4CNeSyKOySFTjsc2Cof4HVhpXszfYMlVgvFDaSjqQSRVbLRWX85GCAY6JR/1hbAM6YAbylHtlKgJd1XRYsEgSsqpo1ujx5BERNJKfmte4bHEENinjxX6NcMggnFzonkG9vzTecYe9sYcyg/kREBotBVEnwe7s5nNK5D0RbS0nJ3DhqVrrVLFnlOgBIC1zT7CrgiVxPvCMuQo6xB+tBSlnpnbNNrr/z6P90Bavf7Tu63cHKVkWE535KN6n0AbFSh04Ocd9ncEm9iTA6bY2+HjkJJraU2vLe7hbZNDltOntg6d84iopbZ5WKMxXSQjBi97oj0Vb96Ti5gvwBDO7nU2gwBfm4goZWlJ0rW6wnTpYuQsVOYruUN5AmTmmMLepLfxlgAlm39Tu2wq8pAiz4mF2F8Ak/v8hUMXhy/7YUKAZ0+e9mktSCjZjOCBE/+JpJywQ/qPcq3lEDFC2hHEcsRtbvTY46aQYthOh9g+JOEDKxWUnee599rUS9udfQobiCogHPGtly+o76/ilT021ymLdI1G2d91pWvQbP6AOPIciGvTHA3FhwT313N2OTlT4wbRZdhohLp0EZqoVNGV2Y/dhq0InMSyIrMAlZo4qgUsArI1sO0EFIRmQupVVBmogRfIqGoxaE7ZSxSLsbUnsA07fW2u4S/3GecqdgaAaTafLUPMknDGhn02qTxls/THN3oKJKBuUfkfKnlDH+x3jfjM4y9o5VWcUVn/+yeh5HKA35cqkPH6bwGGZB6aRB+CWHMAKWumCPgRq5be2Pbwgyzx5McIljPAel9NuCw/XT0c0RqY1f+jRCB8yDvQxcHz+n3ZcXaOOT7i3rzsJ2yC+ITzC5qaZaJm/70p3PnkPIr0OHpAmRS6/SLXjo7o0gr3nbc7KwS1tSoCFp8iF9rYffatvZXwamxzphArQP59A5Cdl+o3UEErt3HSFCPGvsb0ZehApz0eOY6QqS0seOKz8Bv6qRBP0XnrtASWc2mqb61eFLzKoGG599nCSSqw9fmOSPf7sF+EZJE5sHY5o0/ad+tLPjzhh/voJUcQtZf47WWa7cFKazGTRt53FgrGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01FEzTxNBtdrZ5uWuARfQSQj",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reason": "Table of single-task generation benchmarks prints a CharXiv score for each of 10 models.",
+     "results": [
+      {
+       "method": "SmolVLM2-2B",
+       "backbone": "SmolVLM2-2B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 27.52,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Gemma-4 E2B-it",
+       "backbone": "Gemma-4 E2B-it",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 34.2,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Phi-3.5V-4B",
+       "backbone": "Phi-3.5V-4B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 46.74,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Gemma-4 E4B-it",
+       "backbone": "Gemma-4 E4B-it",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 38.2,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "MiniCPM-V 4.0",
+       "backbone": "MiniCPM-V 4.0",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 45.26,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3-8B",
+       "backbone": "InternVL3-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 44.6,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "MiniCPM-o 4.5",
+       "backbone": "MiniCPM-o 4.5",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 45.04,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.5-4B",
+       "backbone": "Qwen3.5-4B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 52.2,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "WePM-2B",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 41.02,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WePM-4B",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 42.56,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01FEzTxNBtdrZ5uWuARfQSQj",
+  "content": "submit rejected, fix and call submit again:\n1 validation error for Answer\nreports_results\n  Field required [type=missing, input_value={'reason': 'Table of sing...lt', 'protocol': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01EpUvVk4dzLfgbUtvFzbQGG",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Table of single-task generation benchmarks prints a CharXiv score for each of 10 models.\", \"results\": [{\"method\": \"SmolVLM2-2B\", \"backbone\": \"SmolVLM2-2B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 27.52, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Gemma-4 E2B-it\", \"backbone\": \"Gemma-4 E2B-it\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 34.2, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Phi-3.5V-4B\", \"backbone\": \"Phi-3.5V-4B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 46.74, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Gemma-4 E4B-it\", \"backbone\": \"Gemma-4 E4B-it\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 38.2, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"MiniCPM-V 4.0\", \"backbone\": \"MiniCPM-V 4.0\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 45.26, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"InternVL3-8B\", \"backbone\": \"InternVL3-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 44.6, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"MiniCPM-o 4.5\", \"backbone\": \"MiniCPM-o 4.5\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 45.04, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3.5-4B\", \"backbone\": \"Qwen3.5-4B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 52.2, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"WePM-2B\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 41.02, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"WePM-4B\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 42.56, \"location\": \"Table single-task generation\", \"latex_label\": \"tab:single-task-generation\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01EpUvVk4dzLfgbUtvFzbQGG",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Table of single-task generation benchmarks prints a CharXiv score for each of 10 models.",
+     "results": [
+      {
+       "method": "SmolVLM2-2B",
+       "backbone": "SmolVLM2-2B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 27.52,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Gemma-4 E2B-it",
+       "backbone": "Gemma-4 E2B-it",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 34.2,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Phi-3.5V-4B",
+       "backbone": "Phi-3.5V-4B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 46.74,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Gemma-4 E4B-it",
+       "backbone": "Gemma-4 E4B-it",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 38.2,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "MiniCPM-V 4.0",
+       "backbone": "MiniCPM-V 4.0",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 45.26,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3-8B",
+       "backbone": "InternVL3-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 44.6,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "MiniCPM-o 4.5",
+       "backbone": "MiniCPM-o 4.5",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 45.04,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3.5-4B",
+       "backbone": "Qwen3.5-4B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 52.2,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "WePM-2B",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 41.02,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "WePM-4B",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 42.56,
+       "location": "Table single-task generation",
+       "latex_label": "tab:single-task-generation",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01EpUvVk4dzLfgbUtvFzbQGG",
+  "content": "Submitted."
+ }
+]

@@ -1,0 +1,824 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: dNaViT: Discrete Codes are General-Purpose Visual Representations\nThe LaTeX source has 1967 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_018urXyxmsYfsTdjrpN3yegN",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_018urXyxmsYfsTdjrpN3yegN",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_018urXyxmsYfsTdjrpN3yegN",
+  "content": "3 matching lines\n1338:         \\toprule\n1339:         \\textbf{Method} & \\textbf{OCRBench} & \\makecell{\\textbf{OCRBench V2}\\\\\\textbf{(en/zh)}} & \\makecell{\\textbf{CharXiv}\\\\\\textbf{(DQ/RQ)}} & \\textbf{DocVQA} & \\textbf{InfoVQA} & \\makecell{\\textbf{OmniDocBench}\\\\\\textbf{(en/zh)$\\downarrow$}} \\\\\n1340:         \\midrule\n--\n1479: DocVQA~\\citep{mathew2021docvqa}, InfoVQA~\\citep{mathew2022infographicvqa},\n1480: ChartQA~\\citep{masry2022chartqa}, CharXiv~\\citep{wang2024charxiv}, and\n1481: OmniDocBench~\\citep{ouyang2025omnidocbench}. The comparison includes models\n--\n1490: \\paragraph{OCR, Document, and Chart Understanding.}\n1491: Discrete representations are often assumed to discard the fine-grained visual details required for OCR and document understanding~\\citep{yu2026viq}. Table~\\ref{tab:dnavit_ocr} shows that dNaViT outperforms the compared discrete models and substantially narrows the gap to strong continuous models on text-centric tasks. It performs comparably to Qwen3-VL-8B on DocVQA and OmniDocBench and leads the compared models on both CharXiv tasks. These results demonstrate that discrete visual representations can support fine-grained OCR, document understanding, and chart interpretation, challenging the view that they are inherently unsuitable for fine-grained visual tasks.\n1492: "
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01JkXErXv98ExkRvnbvNUsaH",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 1325, \"end\": 1375}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01JkXErXv98ExkRvnbvNUsaH",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 1325,
+     "end": 1375
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01JkXErXv98ExkRvnbvNUsaH",
+  "content": "1325:     \\end{tabular*}\n1326:     \\vspace{3pt}\n1327: \\end{table}\n1328: \n1329: \\begin{table}[!t]\n1330:     \\centering\n1331:     \\caption{\\textbf{OCR, document, and chart understanding.}\n1332: Comprehensive comparison of vision-language models (VLMs) using continuous or discrete visual representations.}\n1333:     \\label{tab:dnavit_ocr}\n1334:     \\setlength{\\tabcolsep}{4pt}\n1335:     \\renewcommand{1.12}{1.12}\n1336:     \\small\n1337:     \\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lrrrrrr@{}}\n1338:         \\toprule\n1339:         \\textbf{Method} & \\textbf{OCRBench} & \\makecell{\\textbf{OCRBench V2}\\\\\\textbf{(en/zh)}} & \\makecell{\\textbf{CharXiv}\\\\\\textbf{(DQ/RQ)}} & \\textbf{DocVQA} & \\textbf{InfoVQA} & \\makecell{\\textbf{OmniDocBench}\\\\\\textbf{(en/zh)$\\downarrow$}} \\\\\n1340:         \\midrule\n1341:         \\multicolumn{7}{c}{\\textbf{\\textit{Continuous}}} \\\\\n1342:         \\midrule\n1343:         LLaVA-OV-1.5-8B~\\citep{an2025llava} & 829 & -- & 70.9/-- & 95.0 & 78.4 & -- \\\\\n1344:         LLaVA-OV-2-8B~\\citep{an2026llava} & 782 & -- & -- & 95.2 & 74.4 & -- \\\\\n1345:         InternVL3-8B~\\citep{zhu2025internvl3} & 880 & -- & 73.6/37.6 & 92.7 & 76.8 & -- \\\\\n1346:         InternVL3.5-8B~\\citep{wang2025internvl3} & 832 & -- & 72.2/44.4 & 92.3 & 76.2 & -- \\\\\n1347:         Kimi-VL-A3B~\\citep{kimi2025kimivl} & 867 & -- & -- & -- & 83.2 & -- \\\\\n1348:         MiMo-VL-7B-2508~\\citep{xiaomi2025mimovl} & 881 & -- & -- & -- & -- & -- \\\\\n1349:         Molmo2-8B~\\citep{clark2026molmo2} & -- & -- & -- & 93.2 & 80.1 & -- \\\\\n1350:         Nemotron-VL-12B~\\citep{nvidia2025nemotronnanov2vl} & 856 & 62.0/44.2 & 76.5/41.7 & 94.7 & 79.4 & -- \\\\\n1351:         Eagle2.5-8B~\\citep{chen2025eagle25} & 869 & -- & -- & 94.1 & 80.4 & -- \\\\\n1352:         Phi-4-multimodal~\\citep{microsoft2025phi4mini} & 844 & -- & -- & 93.2 & 72.7 & -- \\\\\n1353:         PLM-8B~\\citep{cho2025perceptionlm} & 870 & -- & -- & 94.6 & 80.9 & -- \\\\\n1354:         Qwen2.5-VL-7B~\\citep{Qwen2.5-VL} & 864 & 56.3/57.2 & 73.9/42.5 & 95.7 & 82.6 & 0.31/0.40 \\\\\n1355:         Qwen3-VL-8B~\\citep{bai2025qwen3vl} & 896 & 65.4/61.2 & 83.0/46.4 & 96.1 & 83.1 & 0.17/0.26 \\\\\n1356:         \\midrule\n1357:         \\multicolumn{7}{c}{\\textbf{\\textit{Discrete}}} \\\\\n1358:         \\midrule\n1359:         Emu3-Chat-8B~\\citep{wang2024emu3} & 687 & -- & 36.8\\textsuperscript{*}/14.1\\textsuperscript{*} & 76.3 & 42.7\\textsuperscript{*} & -- \\\\\n1360:         X-Omni-7B~\\citep{geng2025x} & 704 & -- & -- & 88.6 & -- & -- \\\\\n1361:         ViQ-7B~\\citep{yu2026viq} & 711 & -- & -- & 88.9 & 55.3 & -- \\\\\n1362:         UniAR-8B~\\citep{peng2026unified} & 833 & 43.0\\textsuperscript{*}/48.6\\textsuperscript{*} & 63.3\\textsuperscript{*}/26.8\\textsuperscript{*} & 91.4 & 68.9\\textsuperscript{*} & 0.48\\textsuperscript{*}/0.43\\textsuperscript{*} \\\\\n1363:         Kelix-8B~\\citep{ding2026kelix} & 867 & -- & -- & -- & -- & -- \\\\\n1364:         LLaDA2.0-Uni~\\citep{bie2026llada2uni} & 757 & -- & 68.4/-- & 89.5 & 70.1 & -- \\\\\n1365:         \n1366:   \\leavevmode\\rlap{\n1367:     \\color[HTML]{ECEBFF}\n1368:     \\rule[-\\dp\\@arstrutbox]{\\linewidth}{\n1369:       \\dimexpr\\ht\\@arstrutbox+\\dp\\@arstrutbox\\relax}\n1370:   }\\ignorespaces\n1371: \n1372:         \\textbf{dNaViT-8B} & 885 & 57.6/60.1 & 86.5/51.0 & 96.2 & 79.2 & 0.17/0.22 \\\\\n1373:         \\bottomrule\n1374:     \\end{tabular*}\n1375: \\end{table}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01CbeGM94HrUCgsTHrzseNdM",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"textsuperscript\\\\{\\\\*\\\\}|evaluated by|reproduc|our own evaluation\", \"context\": 1}"
+    }
+   },
+   {
+    "id": "toolu_01Gnjxik96weMRHSyd3xvTZA",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 1476, \"end\": 1490}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSqwUKEAgUGAI4AUIIdGhpbmtpbmcSDKZhyOCiMuL2eWwqMhoMG603gte+tDgf42wUIjCTYymcjXWgNochGNcRN2WihzBg6jCoP5yix8lv0Fkvjqc0NCXQNp5X4vaCaTM4nigqyAQ8HcZQHlggMjKz36SLFubToeFO6e/VbzkkZTQxyn2IylhkAJ2bY9oYqhcyNTLMkI/wIsHkJwjHaP9XJ3bI8yo7Di1ygip+UMz1ae2/16hDSv0nICGFG53DJi+pukEaQJTqIt8Yaz0IjuSfTNnRWcYza80d0omKVgEB9+H6qJK0GMEl5K0dQA//f3Ivq5LUDJAQ3IHWaLluDo+62ELByWviWfckhlTmAlaDNCYA48MM1J7TyrXAdpH1XlkI5BM1M5OC7T3aNiHS72z30ZTnD4Cf87ok9vzMbWFu0rNvVY4R7BU30PqOZB0xkDlP3BZGYRp8J3UWLzl1ciT3dA8HSfaWrr2JAulEt6MirO5bn2nnHE4tZZtqVQhxzweBd5pTt+bPep9NxZ+DNbL1zHbsXHCmOamHUTZp21FO5UPb1tWTxYgvikjxaKen3JpRHzraI+RF6ut91+geXtI3jB49k3R19Pee0R5Jb4No+wzdBMsPO36+0A7zk5V2Ng1iq2zDt9/Xe0dqDi1CFyTcMinBeKOnCkWSH23YPv0/ldIJvBgXbfldnla2AWyzbjXQjW/9qesGJmAAhTX7U5IcN0RsSpaciE3RXMRJAdW2oztJxI1s7Eg6/t5laH/QJXTqf3Sv0HrSfRu3MiTl+iaqO96hWaxPM8FNUINmblJqpLHX/30QlsoSzVL2Sp02f6+7oosiIpwMCREDVu4WMsiWr7z1PIwJNIeuDfYFYnBwBwbuwqQb25110D962t5TNqFP05ziA9Rc798GrswC2RgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01CbeGM94HrUCgsTHrzseNdM",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "textsuperscript\\{\\*\\}|evaluated by|reproduc|our own evaluation",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01Gnjxik96weMRHSyd3xvTZA",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 1476,
+     "end": 1490
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01CbeGM94HrUCgsTHrzseNdM",
+  "content": "8 matching lines\n1217:         \\midrule\n1218:         Emu3-Chat-8B~\\citep{wang2024emu3} & 31.6 & -- & 47.6\\textsuperscript{*} & 15.6\\textsuperscript{*} & 57.4 & 46.5\\textsuperscript{*} \\\\\n1219:         Tar-7B~\\citep{han2026vision} & 39.0 & -- & -- & -- & -- & -- \\\\\n1220:         ViQ-7B~\\citep{yu2026viq} & 49.1 & -- & -- & -- & -- & 54.2 \\\\\n1221:         UniAR-8B~\\citep{peng2026unified} & 44.3 & 22.7\\textsuperscript{*} & 50.8\\textsuperscript{*} & -- & 68.5 & 56.7\\textsuperscript{*} \\\\\n1222:         Kelix-8B~\\citep{ding2026kelix} & 54.1 & -- & 76.5 & -- & 72.1 & -- \\\\\n--\n1264:     \\caption{\\textbf{Image classification on ImageNet-1K and distribution-shift benchmarks.}\n1265:     Frozen representations are evaluated by linear probing on ImageNet-1K and direct transfer to ImageNet-A, ImageNet-R, ImageNet-V2, ImageNet-Sketch, and ObjectNet.\n1266:     All results report top-1 accuracy (\\%).\n--\n1358:         \\midrule\n1359:         Emu3-Chat-8B~\\citep{wang2024emu3} & 687 & -- & 36.8\\textsuperscript{*}/14.1\\textsuperscript{*} & 76.3 & 42.7\\textsuperscript{*} & -- \\\\\n1360:         X-Omni-7B~\\citep{geng2025x} & 704 & -- & -- & 88.6 & -- & -- \\\\\n1361:         ViQ-7B~\\citep{yu2026viq} & 711 & -- & -- & 88.9 & 55.3 & -- \\\\\n1362:         UniAR-8B~\\citep{peng2026unified} & 833 & 43.0\\textsuperscript{*}/48.6\\textsuperscript{*} & 63.3\\textsuperscript{*}/26.8\\textsuperscript{*} & 91.4 & 68.9\\textsuperscript{*} & 0.48\\textsuperscript{*}/0.43\\textsuperscript{*} \\\\\n1363:         Kelix-8B~\\citep{ding2026kelix} & 867 & -- & -- & -- & -- & -- \\\\\n--\n1668: \\label{sec:qualitative_examples}\n1669: We present qualitative examples of our 8B understanding model on challenging visual inputs: dense full-page documents in English (Fig.~\\ref{fig:qual_d_en_05}) and Chinese (Fig.~\\ref{fig:qual_d_zh_01}), cursive handwriting (Fig.~\\ref{fig:qual_h_en_01}), an engineering drawing (Fig.~\\ref{fig:qual_w23}), and diagram-grounded reasoning (Figs.~\\ref{fig:qual_e_mmmu_mechanical_engineering_29} and~\\ref{fig:qual_e_mmmu_math_25}). Each example places the source image inside the model response, with the instruction and the response set. Responses are reproduced verbatim, including the model's own errors. Long transcriptions are truncated at a paragraph boundary and marked as continuing, and for examples in which the model produces an explicit reasoning trace, only the final response is shown. These examples illustrate fine-grained recognition and reasoning rather than replace quantitative evaluation.\n1670: \n--\n1678: \n1679: Xiaotong Li\\textsuperscript{*}, Zhengrong Yue\\textsuperscript{*}, Xu Huang\\textsuperscript{*}, Jialv Zou\\textsuperscript{*}, Minhao Jing, Wenhao Yan, Haodong Li, Hai Huang, Bo Zhao, Yan Feng, Peng Pei,\n1680: Xunliang Cai\n1681: \n1682: \\noindent{\\small\\textsuperscript{*}Equal contribution.}\n1683: "
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Gnjxik96weMRHSyd3xvTZA",
+  "content": "1476: MathVista~\\citep{lu2024mathvista} and MathVision. For fine-grained visual\n1477: understanding, we evaluate OCRBench~\\citep{liu2024ocrbench}, OCRBench\n1478: V2~\\citep{fu2026ocrbench},\n1479: DocVQA~\\citep{mathew2021docvqa}, InfoVQA~\\citep{mathew2022infographicvqa},\n1480: ChartQA~\\citep{masry2022chartqa}, CharXiv~\\citep{wang2024charxiv}, and\n1481: OmniDocBench~\\citep{ouyang2025omnidocbench}. The comparison includes models\n1482: that use continuous visual representations and models that pass visual\n1483: information through a discrete bottleneck before language-model processing.\n1484: These are model-level comparisons with potentially different training data,\n1485: image resolutions, prompting, and scoring protocols.\n1486: \n1487: \\paragraph{STEM and General Understanding.}\n1488: Table~\\ref{tab:dnavit_understanding} demonstrates strong STEM reasoning and general understanding with discrete visual tokens. dNaViT leads the discrete models in this comparison and remains competitive with strong continuous-representation models, including comparable performance to Qwen3-VL-8B on MathVista. These results demonstrate that discrete visual representations can support strong multimodal reasoning and general understanding.\n1489: \n1490: \\paragraph{OCR, Document, and Chart Understanding.}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01Vt1jnzgQvFfKyMwdu87yEU",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"asterisk|\\\\\\\\*|marked with|denotes\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01Vt1jnzgQvFfKyMwdu87yEU",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "asterisk|\\\\*|marked with|denotes"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Vt1jnzgQvFfKyMwdu87yEU",
+  "content": "1967 matching lines, first 60 shown\n1: \\documentclass[]{style}\n2: \n3: \\definecolor{lastauthor}{RGB}{143, 68, 115}\n4: \n5: \\usepackage{marvosym}\n6: \\usepackage{eso-pic}\n7: \n8: \\newcommand{\\firstpagelongcatlogo}{\n9:   \\AddToShipoutPictureFG*{\n10:     \\AtPageUpperLeft{\n11:       \\put(\\LenToUnit{2.5cm},\\LenToUnit{-1.1cm}){\n12:         \\makebox(0,0)[lt]{\\includegraphics[height=3.0em]{assets/longcat-logo-full.pdf}}\n13:       }\n14:     }\n15:   }\n16: }\n17: \n18: \\title{dNaViT: Discrete Codes are General-Purpose Visual Representations}\n19: \n20: \\DeclareRobustCommand{\\dnavitteamblock}{\n21:   \\parbox{\\linewidth}{\\centering\n22:     {\\rmfamily\\bfseries Meituan LongCat Team}\n23:   }\n24: }\n25: \\affiliation{\\dnavitteamblock}\n26: \n27: \\usepackage[table]{xcolor}\n28: \\newcommand{\\new}[1]{\\textcolor{blue}{#1}}\n29: \\newcommand{\\rowcolor[HTML]{FFFBE6}}{\\rowcolor[HTML]{FFFBE6}}\n30: \\usepackage{amsmath}\n31: \\usepackage{amssymb}\n32: \\usepackage{graphicx}\n33: \\usepackage{booktabs}\n34: \\usepackage{xcolor}\n35: \\usepackage{hyperref}\n36: \\usepackage{cleveref}\n37: \\usepackage{natbib}\n38: \\usepackage{enumitem}\n39: \\usepackage{multirow}\n40: \\usepackage{subcaption}\n41: \\usepackage{microtype}\n42: \\usepackage{tabularx}\n43: \\renewcommand\\tabularxcolumn[1]{m{#1}}\n44: \n45: \\usepackage{makecell}\n46: \\newcommand{\\textit{i.e.}}{\\textit{i.e.}}\n47: \\newcommand{\\textit{e.g.}}{\\textit{e.g.}}\n48: \\newcommand{\\textit{cf.}}{\\textit{cf.}}\n49: \\newcommand{\\textit{et al.}}{\\textit{et al.}}\n50: \n51: \\newcommand{\\code}[1]{\\texttt{#1}}\n52: \\newcommand{\\file}[1]{\\texttt{#1}}\n53: \\newcommand{\\func}[1]{\\texttt{#1()}}\n54: \n55: \\newcommand{\\textsc{Tier~A}}{\\textsc{Tier~A}}\n56: \\newcommand{\\textsc{Tier~B}}{\\textsc{Tier~B}}\n57: \\newcommand{\\textsc{Tier~C}}{\\textsc{Tier~C}}\n58: \n59: \\newcommand{\\textsc{Parity}}{\\textsc{Parity}}\n60: \\newcommand{\\textsc{Partial}}{\\textsc{Partial}}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01UNjZtwToZEvGBcjo4mUJn7",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"own evaluation|we evaluate .*ourselves|re-?evaluated|evaluated by us|numbers marked|results marked\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01UNjZtwToZEvGBcjo4mUJn7",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "own evaluation|we evaluate .*ourselves|re-?evaluated|evaluated by us|numbers marked|results marked"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01UNjZtwToZEvGBcjo4mUJn7",
+  "content": "No line matches 'own evaluation|we evaluate .*ourselves|re-?evaluated|evaluated by us|numbers marked|results marked'."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_014CTB6JvsYrGXimkGeyombL",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reason\": \"Table 2 (tab:dnavit_ocr) prints CharXiv DQ/RQ scores for dNaViT-8B and many continuous and discrete baselines.\", \"results\": [{\"method\": \"dNaViT-8B\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 86.5, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"dNaViT-8B\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 51.0, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"LLaVA-OV-1.5-8B\", \"backbone\": \"LLaVA-OV-1.5-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 70.9, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"InternVL3-8B\", \"backbone\": \"InternVL3-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 73.6, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"InternVL3-8B\", \"backbone\": \"InternVL3-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 37.6, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"InternVL3.5-8B\", \"backbone\": \"InternVL3.5-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 72.2, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"InternVL3.5-8B\", \"backbone\": \"InternVL3.5-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 44.4, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Nemotron-VL-12B\", \"backbone\": \"Nemotron-VL-12B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 76.5, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Nemotron-VL-12B\", \"backbone\": \"Nemotron-VL-12B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 41.7, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Qwen2.5-VL-7B\", \"backbone\": \"Qwen2.5-VL-7B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 73.9, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Qwen2.5-VL-7B\", \"backbone\": \"Qwen2.5-VL-7B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 42.5, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Qwen3-VL-8B\", \"backbone\": \"Qwen3-VL-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 83.0, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Qwen3-VL-8B\", \"backbone\": \"Qwen3-VL-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 46.4, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Emu3-Chat-8B\", \"backbone\": \"Emu3-Chat-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 36.8, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"Emu3-Chat-8B\", \"backbone\": \"Emu3-Chat-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 14.1, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"UniAR-8B\", \"backbone\": \"UniAR-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 63.3, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"UniAR-8B\", \"backbone\": \"UniAR-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 26.8, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"LLaDA2.0-Uni\", \"backbone\": \"LLaDA2.0-Uni\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 68.4, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQShAkKEAgUGAI4AUIIdGhpbmtpbmcSDLpgytW6YxBFKwi8cBoMnjpYGTHyZ325woeXIjCm1B1aH+/KkO0x7GZaVD58AU9TtifVRe681opu+nkP8TfBH1Da2LWKU11k7Ez1cdAqoQiHrLTLZlH++UOwl2kVA2KCqdOcvAKKgw25ysCJwZKkhQuQdF29mMG3S0Z0X+kwGhhy0wuqOg8cZwG5a0XD39bniE+HpswPLmmRa0QF/AYAl33ZkJ5CuYXm6Tvml3QeMmUtGloGYBHlcgX4Ji0N/QU3XyHEaeorZGY6NmfsOYuIlnrm7wv6dsFCsGCHhqBSgtgkA7VbDCfXr6scyNnhOo/VFdf2nBM/UIyHA3LBN7KFE0Jju28BM33QbUBSXcggYKUEM03jKA36g4KVlLeUnChLFAgoIpWGcrPGuv3ERS3B2LFNu8i1VfHsJXRX4yg/pSqocORxn6jiCMSDramvNyrWKVmCXkzJRhaiuERiXKltH9YFuSe/wb65lh+frw+CVsOFVD5SUwzt10DSRWGMccFhoVCFioNveDA3sbTEsXkcZcP4Tloa5KLy2tnyJWU6s//aal9tSmWbkh5O5aTRZVMeQLu1CgxnaoLabb1XXUqR1v/G3DVZHagyTaMkn8j6ab1f2MCgG6+tz2xWgX9m7wTPpeUXhQNW7xqFZ973acGiLp2Pcqh2MJENwan8IMtl1wdobtKuhezgj2aMZKMQ9k9EcaR/979IFsgG/j9BfUOUHkD08wMq1rrICnVOJFY506je6EbFqodfv7VQHGoHXZWeZ8AvXw7VZQWvfMiq/XkiKGDZUgGGF3q0jcQhX7agDL5c84pORrEnVxdfN+RzlGw/Wx6AegfVhpwvJ4epTrqCPRgYkU6wwRTKL75S/cWbMD0PDEIRSrB+Pdft0EkmBpxpiz03DpcXcp26cgJSP5lad+6QI7Goq+SzpCehioE7TQOgamSiZWIYyW1zBfimOAiqR9rxU3aLnO0p1jJWKfmMwiilFfd0cZ1XkhJPcROKc7gOJWh7kXUMGNmKXkOibWFgQuuczhVXlumq9ku0joCrwpLSZOit25S5Zrd61DIvYgM3LR7BXR5ApLJeRtk643FUQCz9h4PtQt+5a3gQ8QgplLHBGXLMiTXQBcKfIkkn00hy3dftx/hbnoJn+HIpor/P/O5PjnylIUaCWbeaSbpc/0bIkTzSfrLMNB+j82IdbEsY6U09Eqpz4a9vdrtwPIVJiTaf1ZmK3QD+eyn7yZIbRQqnp6sxOo3HlB8zKdwQ7QJXu0GXMsmmkQDVmjDJHHEdIGDZchJWQaH9w8jt/qfIVdY46y2qIBG3WAy+5y454j1yh6LubLaCsalyyruj26e7rVRFS1mQJkbbuvgBQXilvwy7fhHQIuxlrPF1TkC4/IkTxx1EmJba1aobNtl2vPCMThI/iZcjN0rXXcFmeYeUJ7phY60Dxm0SqyeEGuPHZo7AP6yVl1E3DAzjaeiuEXACp+yly39sG+nWKeyCwecdozG/TsJmJr4kt/RDDlOGzFg2GAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_014CTB6JvsYrGXimkGeyombL",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reason": "Table 2 (tab:dnavit_ocr) prints CharXiv DQ/RQ scores for dNaViT-8B and many continuous and discrete baselines.",
+     "results": [
+      {
+       "method": "dNaViT-8B",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 86.5,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "dNaViT-8B",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 51.0,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "LLaVA-OV-1.5-8B",
+       "backbone": "LLaVA-OV-1.5-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 70.9,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3-8B",
+       "backbone": "InternVL3-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 73.6,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3-8B",
+       "backbone": "InternVL3-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 37.6,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3.5-8B",
+       "backbone": "InternVL3.5-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 72.2,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3.5-8B",
+       "backbone": "InternVL3.5-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 44.4,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Nemotron-VL-12B",
+       "backbone": "Nemotron-VL-12B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 76.5,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Nemotron-VL-12B",
+       "backbone": "Nemotron-VL-12B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 41.7,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Qwen2.5-VL-7B",
+       "backbone": "Qwen2.5-VL-7B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 73.9,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Qwen2.5-VL-7B",
+       "backbone": "Qwen2.5-VL-7B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 42.5,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3-VL-8B",
+       "backbone": "Qwen3-VL-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 83.0,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3-VL-8B",
+       "backbone": "Qwen3-VL-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 46.4,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Emu3-Chat-8B",
+       "backbone": "Emu3-Chat-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 36.8,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "Emu3-Chat-8B",
+       "backbone": "Emu3-Chat-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 14.1,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "UniAR-8B",
+       "backbone": "UniAR-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 63.3,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "UniAR-8B",
+       "backbone": "UniAR-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 26.8,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "LLaDA2.0-Uni",
+       "backbone": "LLaDA2.0-Uni",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 68.4,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_014CTB6JvsYrGXimkGeyombL",
+  "content": "submit rejected, fix and call submit again:\n1 validation error for Answer\nreports_results\n  Field required [type=missing, input_value={'reason': 'Table 2 (tab:...ed', 'protocol': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01KV3ZZgmCcaQRCSbzyCNAdd",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Table 2 (tab:dnavit_ocr) prints CharXiv DQ/RQ scores for dNaViT-8B and many continuous and discrete baselines.\", \"results\": [{\"method\": \"dNaViT-8B\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 86.5, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"dNaViT-8B\", \"backbone\": null, \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 51.0, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"LLaVA-OV-1.5-8B\", \"backbone\": \"LLaVA-OV-1.5-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 70.9, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"InternVL3-8B\", \"backbone\": \"InternVL3-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 73.6, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"InternVL3-8B\", \"backbone\": \"InternVL3-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 37.6, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"InternVL3.5-8B\", \"backbone\": \"InternVL3.5-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 72.2, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"InternVL3.5-8B\", \"backbone\": \"InternVL3.5-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 44.4, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Nemotron-VL-12B\", \"backbone\": \"Nemotron-VL-12B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 76.5, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Nemotron-VL-12B\", \"backbone\": \"Nemotron-VL-12B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 41.7, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Qwen2.5-VL-7B\", \"backbone\": \"Qwen2.5-VL-7B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 73.9, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Qwen2.5-VL-7B\", \"backbone\": \"Qwen2.5-VL-7B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 42.5, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Qwen3-VL-8B\", \"backbone\": \"Qwen3-VL-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 83.0, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Qwen3-VL-8B\", \"backbone\": \"Qwen3-VL-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 46.4, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}, {\"method\": \"Emu3-Chat-8B\", \"backbone\": \"Emu3-Chat-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 36.8, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"Emu3-Chat-8B\", \"backbone\": \"Emu3-Chat-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 14.1, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"UniAR-8B\", \"backbone\": \"UniAR-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 63.3, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"UniAR-8B\", \"backbone\": \"UniAR-8B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 26.8, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"unknown\", \"protocol\": null}, {\"method\": \"LLaDA2.0-Uni\", \"backbone\": \"LLaDA2.0-Uni\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 68.4, \"location\": \"Table (OCR, document, chart understanding)\", \"latex_label\": \"tab:dnavit_ocr\", \"origin\": \"copied\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01KV3ZZgmCcaQRCSbzyCNAdd",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Table 2 (tab:dnavit_ocr) prints CharXiv DQ/RQ scores for dNaViT-8B and many continuous and discrete baselines.",
+     "results": [
+      {
+       "method": "dNaViT-8B",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 86.5,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "dNaViT-8B",
+       "backbone": null,
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 51.0,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "LLaVA-OV-1.5-8B",
+       "backbone": "LLaVA-OV-1.5-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 70.9,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3-8B",
+       "backbone": "InternVL3-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 73.6,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3-8B",
+       "backbone": "InternVL3-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 37.6,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3.5-8B",
+       "backbone": "InternVL3.5-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 72.2,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "InternVL3.5-8B",
+       "backbone": "InternVL3.5-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 44.4,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Nemotron-VL-12B",
+       "backbone": "Nemotron-VL-12B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 76.5,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Nemotron-VL-12B",
+       "backbone": "Nemotron-VL-12B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 41.7,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Qwen2.5-VL-7B",
+       "backbone": "Qwen2.5-VL-7B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 73.9,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Qwen2.5-VL-7B",
+       "backbone": "Qwen2.5-VL-7B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 42.5,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3-VL-8B",
+       "backbone": "Qwen3-VL-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 83.0,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3-VL-8B",
+       "backbone": "Qwen3-VL-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 46.4,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      },
+      {
+       "method": "Emu3-Chat-8B",
+       "backbone": "Emu3-Chat-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 36.8,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "Emu3-Chat-8B",
+       "backbone": "Emu3-Chat-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 14.1,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "UniAR-8B",
+       "backbone": "UniAR-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 63.3,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "UniAR-8B",
+       "backbone": "UniAR-8B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 26.8,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "unknown",
+       "protocol": null
+      },
+      {
+       "method": "LLaDA2.0-Uni",
+       "backbone": "LLaDA2.0-Uni",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 68.4,
+       "location": "Table (OCR, document, chart understanding)",
+       "latex_label": "tab:dnavit_ocr",
+       "origin": "copied",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01KV3ZZgmCcaQRCSbzyCNAdd",
+  "content": "Submitted."
+ }
+]

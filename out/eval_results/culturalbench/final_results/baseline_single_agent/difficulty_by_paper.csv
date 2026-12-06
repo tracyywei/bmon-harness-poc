@@ -1,0 +1,5 @@
+paper_id,gold result cells,result tables (gold),tables in the paper,paper length (source lines),difficulty index,F1 cell,F1 all fields (combined)
+arxiv:2510.19733,174,3,11,1936,0.9375,1.0,0.7988505747126436
+arxiv:2609.39076,35,2,7,1294,0.625,0.90625,0.0
+arxiv:2610.11585,20,1,5,603,0.25,1.0,0.0
+arxiv:2610.17456,29,3,11,1178,0.6875,0.9454545454545454,0.8

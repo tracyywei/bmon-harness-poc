@@ -1,0 +1,811 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CulturalBench (aliases: Cultural Bench, Culturalbench, CULTURALBENCH, CulturalBench-Easy, CulturalBench-Hard)\nmetrics: Accuracy (higher is better)\nsplits: -\nsubsets: Question-Type: Single-Mode (also written Single-mode / Single-Mode Questions / single-mode / Single mode), Multi-Mode (also written Multi-mode / Multiple-mode / Multi-Mode Questions / multi-mode / Multi mode / multi-modes); Domain: Daily life (also written Daily Life), Social Etiquette (also written Social etiquette), Wider Society (also written Wider society); Region: North Africa (also written Northern Africa), South Africa (also written Southern Africa), West Africa (also written Western Africa), North America, South America, East Asia (also written Eastern Asia), South Asia (also written Southern Asia), Southeast Asia (also written South East Asia / South-East Asia / SE Asia), Middle East/West Asia (also written Middle East / West Asia / Middle East / West Asia / Middle East/ West Asia), East Europe (also written Eastern Europe), North Europe (also written Northern Europe), South Europe (also written Southern Europe), West Europe (also written Western Europe), Oceania\nversions: Easy (also written CulturalBench-Easy / CulturalBench Easy / Easy version / Multiple choice), Hard (also written CulturalBench-Hard / CulturalBench Hard / Hard version / True/False)\nDEFAULTS\n- a score whose split the paper does not state is ranked as test\n\nPAPER: Adapting English Quality Classifiers for Multilingual LLM Pretraining Data Selection\nThe LaTeX source has 603 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01GGVAyreP6Bes86PvUaf1JV",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"cultural\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01GGVAyreP6Bes86PvUaf1JV",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "cultural",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01GGVAyreP6Bes86PvUaf1JV",
+  "content": "9 matching lines\n58: Our approach proposes training a small multi-layer perceptron on top of Transformer encoder-only model embeddings, using multilingual text as input and scores obtained from English classifiers applied to machine-translated text as labels.\n59: Our 1B, 3B and 8B scale experiments show that our approach maintains the downstream LLM benchmark performance of existing multilingual model-based filtering baselines, without harming regional and cultural knowledge benchmarks.\n60: To further evaluate cross-lingual generalization, we compare classifier scores of high-quality synthetic data and web samples, and the correlation of classifier scores with LLM-based ones, revealing that the classifier can learn the scoring criteria of its original English variant, even for languages not included in its training data.\n--\n73: \n74: To evaluate our approach, we conduct experiments across 1B, 3B, and 8B parameter models. Our results show that our approach maintains downstream LLM benchmark performance comparable to existing multilingual filtering baselines, while preserving regional and cultural knowledge. Further analysis of cross-lingual generalization reveals that the classifier learns the scoring criteria of its original English variant, even for languages not included in the training set. This suggests a promising path toward scalable, language-agnostic data curation that leverages existing work in the high-resource space.\n75: \n--\n78:     \\item We propose an approach that trains multilingual variants of existing English quality classifiers without per-language annotated data. Furthermore, we release the weights of our multilingually adapted FineWeb-edu and DCLM quality classifiers\\footnote{\\href{https://huggingface.co/epfml/FineWeb2-HQ-PlusPlus-Classifier}{huggingface.co/epfml/FineWeb2-HQ-PlusPlus-Classifier}}.\n79:     \\item We empirically evaluate our quality classifiers by pretraining 1B, 3B, and 8B parameter LLMs and compare them to existing baselines, demonstrating comparable downstream benchmark performance. Additionally, we show that the multilingual adaptation process does not inherently introduce regional or cultural biases on downstream benchmarks.\n80:     \\item We analyze cross-lingual generalization properties of our quality classifiers, revealing that the classifiers learn the scoring criteria of the original English variant even for languages not seen during training.\n--\n111: \n112: In this section, we detail our experimental setup for LLM pretraining and cross-lingual generalization analysis, which we use to validate our approach. We then present our results on identifying the differences between combinations of different English base classifiers and embedding models, the impact of language quantity during classifier training, performance against other baselines, including a regional and cultural bias analysis, and analyze cross-lingual generalization of our classifiers.\n113: \n--\n117: \n118: \\paragraph{LLM Evaluation.} We evaluate the models using the lm-eval-harness~\\citep{eval-harness} library, using a benchmark suite targeting language understanding, reasoning, and global and local knowledge acquisition. Our benchmark suite consists of the lite subset of Global-MMLU (GMMLU;~\\citealt{singh2025globalmmluunderstandingaddressing}), INCLUDE~\\citep{romanou2024includeevaluatingmultilinguallanguage}, ARC Easy and Challenge~\\citep{clark2018thinksolvedquestionanswering}, multilingual translation of ARC (mARC;~\\citealt{lai2023okapiinstructiontunedlargelanguage}), HellaSwag (HS;~\\citealt{zellers2019hellaswagmachinereallyfinish}), multilingual translation of HellaSwag (mHS;~\\citealt{lai2023okapiinstructiontunedlargelanguage}), XNLI~\\citep{conneau2018xnlievaluatingcrosslingualsentence}, OpenBookQA (OBQA;~\\citealt{mihaylov2018suitarmorconductelectricity}), XWinoGrad (XWG;~\\citealt{muennighoff2023crosslingualgeneralizationmultitaskfinetuning,tikhonov2021itsheadsusingattention}), and the easy subset of CulturalBench~\\citep{chiu2025culturalbenchrobustdiversechallenging}. Inspired by FineTasks~\\citep{kydlicek2024finetasksmultilingualtasks}, we select our benchmarks based on our initial 1B model pretraining runs to prioritize consistent ordering, non-random signal and monotonic increase during training to maximize the obtained signal in our experiments. Furthermore, for Global-MMLU and INCLUDE, we use the cloze formulation since the multiple-choice formulation results in random-guess accuracy for smaller models~\\citep{kydlicek2024finetasksmultilingualtasks}. Similarly, we use CulturalBench only for 8B parameter models, since we observe volatile performance at smaller scales. When reporting results, we use the normalized accuracy metric, and in case of multilingual benchmarks, we average the per-language results of the benchmark.\n119: \n--\n232: \n233: \\paragraph{Does the Multilingual Adaptation Process Introduce Regional or Cultural Biases?} To ensure our multilingual adaptation doesn't introduce English-centric biases, we evaluate downstream LLM performance on regional (INCLUDE;~\\citealt{romanou2024includeevaluatingmultilinguallanguage}) and cultural (CulturalBench;~\\citealt{chiu2025culturalbenchrobustdiversechallenging}) knowledge benchmarks. To isolate adaptation-related biases from those inherent to the classifier, we analyze the FineWeb-edu-based mFW-edu classifier, which is based on a culture-neutral prompt targeting educational content, and compare it against the strongest native multilingual baseline, FWHQ+FW2HQ$^{+}$. To test the limits of cross-lingual transfer, we also include the mFW-edu$_{\\text{Eng}}$ classifier, a version of the classifier trained using only English data. Tables \\ref{tab:include_1B_30BT_monoling} and \\ref{tab:culturalbench_8B_multiling} summarize the performance of monolingual 1B models across four languages on INCLUDE and multilingual 8B models on CulturalBench, respectively. The results indicate that the adaptation process does not introduce a bias. mFW-edu performs comparably with the native multilingual baseline across both benchmarks. While the English-only adapted classifier (mFW-edu$_{\\text{Eng}}$) maintains parity with other approaches at the 1B scale, its performance drops at the 8B scale on the CulturalBench benchmark.\n234: \n--\n282: }\n283:     \\caption{Benchmark performance of 8B multilingual LLMs on the easy subset of the CulturalBench benchmark. We compare models trained on data selected using our multilingually adapted mFW-edu quality classifier paired with mmBERT embeddings trained on all data (mFW-edu), trained on English (mFW-edu$_{\\text{Eng}}$), and the FWHQ+FW2HQ$^{+}$ baseline. We retain the top 10\\% of documents based on the classifier scores.}\n284:     \\label{tab:culturalbench_8B_multiling}\n285: \\end{table}\n--\n287: \\begin{block}\n288: \\textbf{Takeaway.} The multilingual adaptation process does not inherently introduce regional or cultural biases, provided the base English classifier and embedding models are unbiased.\n289: \\end{block}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01VmnPEHw3brYdJfaEkvXzc2",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 262, \"end\": 286}"
+    }
+   },
+   {
+    "id": "toolu_01SvndGCPCfnBGfU9GsecDTM",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"CulturalBench|CB\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01VmnPEHw3brYdJfaEkvXzc2",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 262,
+     "end": 286
+    },
+    "name": "read",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01SvndGCPCfnBGfU9GsecDTM",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "CulturalBench|CB"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01VmnPEHw3brYdJfaEkvXzc2",
+  "content": "262:     \\small\n263:     \\centering\n264: \\resizebox{0.8\\textwidth}{!}{\n265: \\begin{tabular}{lccccc}\n266: \\toprule[2pt]\n267:  & \\textbf{China} & \\textbf{Japan} & \\textbf{France} & \\textbf{Brazil} & \\textbf{Avg. (All Subsets)} \\\\\n268: \\textbf{Model} &  &  &  &  & \\\\\n269: \n270: \\midrule[2pt]\n271: \\multicolumn{6}{l}{\\textit{8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and}} \\\\\n272: \\multicolumn{6}{l}{\\textit{Evaluation on All Available Languages}} \\\\\n273: \\midrule\n274: \n275: Pre-cooldown & 0.4915 & 0.6792 & \\textbf{0.6429} & \\textbf{0.4000} & 0.5764 \\\\\n276: FWHQ+FW2HQ$^{+}$ & 0.5424 & \\textbf{0.7925} & \\textbf{0.6429} & 0.3600 & 0.6143 \\\\\n277: mFW-edu (Ours) & \\textbf{0.5763} & 0.7170 & 0.5714 & \\textbf{0.4000} & \\textbf{0.6164} \\\\\n278: mFW-edu$_{\\text{Eng}}$ (Ours) & 0.5254 & 0.7358 & 0.5714 & 0.3600 & 0.5931 \\\\\n279: \n280: \\bottomrule\n281: \\end{tabular}\n282: }\n283:     \\caption{Benchmark performance of 8B multilingual LLMs on the easy subset of the CulturalBench benchmark. We compare models trained on data selected using our multilingually adapted mFW-edu quality classifier paired with mmBERT embeddings trained on all data (mFW-edu), trained on English (mFW-edu$_{\\text{Eng}}$), and the FWHQ+FW2HQ$^{+}$ baseline. We retain the top 10\\% of documents based on the classifier scores.}\n284:     \\label{tab:culturalbench_8B_multiling}\n285: \\end{table}\n286: "
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01SvndGCPCfnBGfU9GsecDTM",
+  "content": "6 matching lines\n118: \\paragraph{LLM Evaluation.} We evaluate the models using the lm-eval-harness~\\citep{eval-harness} library, using a benchmark suite targeting language understanding, reasoning, and global and local knowledge acquisition. Our benchmark suite consists of the lite subset of Global-MMLU (GMMLU;~\\citealt{singh2025globalmmluunderstandingaddressing}), INCLUDE~\\citep{romanou2024includeevaluatingmultilinguallanguage}, ARC Easy and Challenge~\\citep{clark2018thinksolvedquestionanswering}, multilingual translation of ARC (mARC;~\\citealt{lai2023okapiinstructiontunedlargelanguage}), HellaSwag (HS;~\\citealt{zellers2019hellaswagmachinereallyfinish}), multilingual translation of HellaSwag (mHS;~\\citealt{lai2023okapiinstructiontunedlargelanguage}), XNLI~\\citep{conneau2018xnlievaluatingcrosslingualsentence}, OpenBookQA (OBQA;~\\citealt{mihaylov2018suitarmorconductelectricity}), XWinoGrad (XWG;~\\citealt{muennighoff2023crosslingualgeneralizationmultitaskfinetuning,tikhonov2021itsheadsusingattention}), and the easy subset of CulturalBench~\\citep{chiu2025culturalbenchrobustdiversechallenging}. Inspired by FineTasks~\\citep{kydlicek2024finetasksmultilingualtasks}, we select our benchmarks based on our initial 1B model pretraining runs to prioritize consistent ordering, non-random signal and monotonic increase during training to maximize the obtained signal in our experiments. Furthermore, for Global-MMLU and INCLUDE, we use the cloze formulation since the multiple-choice formulation results in random-guess accuracy for smaller models~\\citep{kydlicek2024finetasksmultilingualtasks}. Similarly, we use CulturalBench only for 8B parameter models, since we observe volatile performance at smaller scales. When reporting results, we use the normalized accuracy metric, and in case of multilingual benchmarks, we average the per-language results of the benchmark.\n233: \\paragraph{Does the Multilingual Adaptation Process Introduce Regional or Cultural Biases?} To ensure our multilingual adaptation doesn't introduce English-centric biases, we evaluate downstream LLM performance on regional (INCLUDE;~\\citealt{romanou2024includeevaluatingmultilinguallanguage}) and cultural (CulturalBench;~\\citealt{chiu2025culturalbenchrobustdiversechallenging}) knowledge benchmarks. To isolate adaptation-related biases from those inherent to the classifier, we analyze the FineWeb-edu-based mFW-edu classifier, which is based on a culture-neutral prompt targeting educational content, and compare it against the strongest native multilingual baseline, FWHQ+FW2HQ$^{+}$. To test the limits of cross-lingual transfer, we also include the mFW-edu$_{\\text{Eng}}$ classifier, a version of the classifier trained using only English data. Tables \\ref{tab:include_1B_30BT_monoling} and \\ref{tab:culturalbench_8B_multiling} summarize the performance of monolingual 1B models across four languages on INCLUDE and multilingual 8B models on CulturalBench, respectively. The results indicate that the adaptation process does not introduce a bias. mFW-edu performs comparably with the native multilingual baseline across both benchmarks. While the English-only adapted classifier (mFW-edu$_{\\text{Eng}}$) maintains parity with other approaches at the 1B scale, its performance drops at the 8B scale on the CulturalBench benchmark.\n283:     \\caption{Benchmark performance of 8B multilingual LLMs on the easy subset of the CulturalBench benchmark. We compare models trained on data selected using our multilingually adapted mFW-edu quality classifier paired with mmBERT embeddings trained on all data (mFW-edu), trained on English (mFW-edu$_{\\text{Eng}}$), and the FWHQ+FW2HQ$^{+}$ baseline. We retain the top 10\\% of documents based on the classifier scores.}\n284:     \\label{tab:culturalbench_8B_multiling}\n374: \\tcblower\n557:     \\tcblower"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01JpMbSfffbCW1YgFPY12f9m",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"Llama|Apertus|architecture\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSrQgKEAgUGAI4AUIIdGhpbmtpbmcSDOP/ZA2vKFNpZaNv6xoMNQ3uKo9naDS3UYsQIjD6KAIyStQ3tixWl8LcG52VHYYUxbrvPD9TUnmaB6n/VH88c7yGyXSUda37Pz6WyMgqygeH++udk/FWM3HxLTlJ9nDX4NqaY6xktyEzBKpAWIbFOU1AzzI5aJE7NAlMnoqgG5mTAN5JJohUx+wNYpSIVsjYWYicFhKf8o+p+RZ4SBRdPe8tf9FhWbCYv5oZ/EPYk9aHWd9aSPSwirBFFD5FRo9rJ/mR4fmhGOBbEYKEzhm7dNyHEFhysWR9arOnkx6P8NwMTy11oCcyCcBBJonDE7aDg4xdr7Y+LDmvjpAaDnrwTwpLfZYbzFUrAoOKyZFygi42poEMroy7ypkzYRz+DRvKmgg+kRsocjVbLGp0x3FzUKcwAZjKiL/ob8Za2/mYm6mwwXp/u+2UtY2/jHNzvPe9n3Z8V3KmA9XE1aAPX9Cdbx1xdoqcOIf0vyzpUd1TabHJHN46Jfia5uXh03rw3p8DK+XgwFEHosWlVAlFkACEjx/PUb0iPPDHTxb4dCQoajFJJvDTeFYb5lruXi93E4JikJstLFC/grE1UfvPNuc8Ptqd17DHLUG+fb+ha0LOexQgiPIoCuB+ZHmETonY0J3TKIDyDa9iZZ0ZWiBPtISEQxlfeGiGQh64b5Jt0NlnLw3Ilh14uxsrhIJRTPcQ6+uYweKWL7nM13voAAFKuq1Z2XbDKDmBWIwxOdh8yMmtWI+HgpLaR6ogUxNYagjT5jGgmPbII0JONK9zCN9z1FcPwMBPMVgBpL5P2S1SAVAQLaJQy2HjLsVb4o4rehuRcA94bMus6cWJe1GrOOR7lqeUbNhneqWiRGs61pjbPj2sR/j+vtmDvs3IweWhvpWYR7qokPIvI7LW5Jq1dJHl+ijCtI+chnMLPJ1Av8xek3sVnXV1Jg/U0XFP7glQuoFPmUtZnmgbcqz6Xjnn/3doF+nlDh3R+aqwCSPUk55L8gT2Q458a9bsv0+hezordV8qVNwfJ1OlhY/GKDdb0dd7jAF3uUhwMM9qbznXV6VY1N05jomIIrwBgk01MtYmfiTh/Xr8JpeQarDCWU17T0yVdr9rCY13A/NtSv8CYM0X45VC+uOvOjcl4nKC7xjOWdePrCqUeE6CJWkiMSPDx/VnI0XXc/1i2+HXjw4gJNWI4c4QwILxRLDMQmL8FCoOKPqT+SJ/u2nq6hWnlp8FT+uVi63YSep9V9NKfhmp3OETFCw4nufQ38umBuN6IA4B8BlHwWN39gtQKf+eDB3KtHvGbIAJZsVKYk9kjbi0MrioqloPQTp00LszZsphUtUa8kail8LmrkMXeX8nLagz7pPD3zijHB6caC9YGL5OecysEtEkYPxYjCRFlmha5TGXGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01JpMbSfffbCW1YgFPY12f9m",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "Llama|Apertus|architecture"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01JpMbSfffbCW1YgFPY12f9m",
+  "content": "5 matching lines\n116: \\paragraph{LLM Pretraining.}  To evaluate our classifiers, we pretrain 1B, 3B, and 8B parameter LLMs on data filtered using quality classifier models. Following prior work \\citep{li2025datacomplmsearchgenerationtraining, messmer2026enhancingmultilingualllmpretraining}, we select the top 10\\% highest-quality data per language from FineWeb and FineWeb 2 using the datatrove~\\citep{penedo2024datatrove} library. For multilingual model training, we preserve the original language distribution and rehydrate FineWeb 2 data according to hyperparameters by \\citet{penedo2025fineweb2pipelinescale}. We use the Megatron-LM~\\citep{megatron-lm} framework and the Apertus~\\citep{apertus2025apertusdemocratizingopencompliant} architecture. All runs use a 4096 sequence length, the AdEMAMix optimizer \\citep{pagliardini2024ademamixoptimizerbetterfaster}, and a Warmup-Stable-Decay scheduler \\citep{hu2024minicpmunveilingpotentialsmall, hagele2024scalinglawscomputeoptimaltraining}. Specific training configurations vary across model sizes to balance our computational constraints and signal obtained from training the models, and are available in Appendix~\\ref{appendix:pretrain_configs}. For our experiments, we use a compute cluster with each node containing 4 H100 GPUs, and use 21 nodes for 1B parameter models, and 64 nodes for 3B and 8B models. In total, we use approximately 33k H100 GPU hours for training our models.\n427:     \\item Apertus-based 1B parameter multilingual models trained from scratch on 100B tokens of data in English and top 20 languages, with a batch size of  $\\sim$2M tokens, a peak learning rate of 1.5e-4, 4\\% linear warmup steps and 20\\% 1-sqrt decay steps.\n428:     \\item Apertus-based 1B monolingual models trained from scratch on 30B tokens of data for several languages, with a batch size of $\\sim$2M tokens, a peak learning rate of 1.5e-4, $\\sim$6\\% linear warmup steps and 20\\% 1-sqrt decay steps.\n429:     \\item Apertus-based 3B parameter model cooled down on 50B tokens of data in all FineWeb and FineWeb~2 languages starting from a 200B token pretrained checkpoint trained on a mixture of 85\\% FineWeb and 15\\% top-33\\% FineWeb2-HQ data from Apertus pretraining phase 1~\\citep{apertus2025apertusdemocratizingopencompliant}, with a batch size of $\\sim$2M tokens, from a peak learning rate of 1.5e-4, using 1-sqrt decay.\n430:     \\item Apertus 8B parameter model cooled down on 63B tokens of data in all FineWeb and FineWeb~2 languages starting from a 9.5T token pretrained Apertus checkpoint~\\citep{apertus2025apertusdemocratizingopencompliant}, with a batch size of $\\sim$4M tokens, from a peak learning rate of 1.1e-4, using 1-sqrt decay."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01GD6tkCKX1c1yWyZjGkh372",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reason\": \"Table 'tab:culturalbench_8B_multiling' prints accuracy on the easy subset of CulturalBench for four 8B models, for four countries and an average.\", \"results\": [{\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"China\", \"metric\": \"Accuracy\", \"score\": 0.4915, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Japan\", \"metric\": \"Accuracy\", \"score\": 0.6792, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"France\", \"metric\": \"Accuracy\", \"score\": 0.6429, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Brazil\", \"metric\": \"Accuracy\", \"score\": 0.4, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"overall\", \"metric\": \"Accuracy\", \"score\": 0.5764, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"China\", \"metric\": \"Accuracy\", \"score\": 0.5424, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Japan\", \"metric\": \"Accuracy\", \"score\": 0.7925, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"France\", \"metric\": \"Accuracy\", \"score\": 0.6429, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Brazil\", \"metric\": \"Accuracy\", \"score\": 0.36, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"overall\", \"metric\": \"Accuracy\", \"score\": 0.6143, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"China\", \"metric\": \"Accuracy\", \"score\": 0.5763, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Japan\", \"metric\": \"Accuracy\", \"score\": 0.717, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"France\", \"metric\": \"Accuracy\", \"score\": 0.5714, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Brazil\", \"metric\": \"Accuracy\", \"score\": 0.4, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"overall\", \"metric\": \"Accuracy\", \"score\": 0.6164, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"China\", \"metric\": \"Accuracy\", \"score\": 0.5254, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Japan\", \"metric\": \"Accuracy\", \"score\": 0.7358, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"France\", \"metric\": \"Accuracy\", \"score\": 0.5714, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Brazil\", \"metric\": \"Accuracy\", \"score\": 0.36, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"overall\", \"metric\": \"Accuracy\", \"score\": 0.5931, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01GD6tkCKX1c1yWyZjGkh372",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reason": "Table 'tab:culturalbench_8B_multiling' prints accuracy on the easy subset of CulturalBench for four 8B models, for four countries and an average.",
+     "results": [
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "China",
+       "metric": "Accuracy",
+       "score": 0.4915,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Japan",
+       "metric": "Accuracy",
+       "score": 0.6792,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "France",
+       "metric": "Accuracy",
+       "score": 0.6429,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Brazil",
+       "metric": "Accuracy",
+       "score": 0.4,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "overall",
+       "metric": "Accuracy",
+       "score": 0.5764,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "China",
+       "metric": "Accuracy",
+       "score": 0.5424,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "Japan",
+       "metric": "Accuracy",
+       "score": 0.7925,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "France",
+       "metric": "Accuracy",
+       "score": 0.6429,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "Brazil",
+       "metric": "Accuracy",
+       "score": 0.36,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "overall",
+       "metric": "Accuracy",
+       "score": 0.6143,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "China",
+       "metric": "Accuracy",
+       "score": 0.5763,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Japan",
+       "metric": "Accuracy",
+       "score": 0.717,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "France",
+       "metric": "Accuracy",
+       "score": 0.5714,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Brazil",
+       "metric": "Accuracy",
+       "score": 0.4,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "overall",
+       "metric": "Accuracy",
+       "score": 0.6164,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "China",
+       "metric": "Accuracy",
+       "score": 0.5254,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Japan",
+       "metric": "Accuracy",
+       "score": 0.7358,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "France",
+       "metric": "Accuracy",
+       "score": 0.5714,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Brazil",
+       "metric": "Accuracy",
+       "score": 0.36,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "overall",
+       "metric": "Accuracy",
+       "score": 0.5931,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01GD6tkCKX1c1yWyZjGkh372",
+  "content": "submit rejected, fix and call submit again:\n1 validation error for Answer\nreports_results\n  Field required [type=missing, input_value={'reason': \"Table 'tab:cu...lt', 'protocol': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_016jNkoUTigHFuu8ktR19NMh",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Table 'tab:culturalbench_8B_multiling' prints accuracy on the easy subset of CulturalBench for four 8B models, for four countries and an average.\", \"results\": [{\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"China\", \"metric\": \"Accuracy\", \"score\": 0.4915, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Japan\", \"metric\": \"Accuracy\", \"score\": 0.6792, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"France\", \"metric\": \"Accuracy\", \"score\": 0.6429, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Brazil\", \"metric\": \"Accuracy\", \"score\": 0.4, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Pre-cooldown\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, pre-cooldown checkpoint (9.5T tokens)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"overall\", \"metric\": \"Accuracy\", \"score\": 0.5764, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"China\", \"metric\": \"Accuracy\", \"score\": 0.5424, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Japan\", \"metric\": \"Accuracy\", \"score\": 0.7925, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"France\", \"metric\": \"Accuracy\", \"score\": 0.6429, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Brazil\", \"metric\": \"Accuracy\", \"score\": 0.36, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FWHQ+FW2HQ+\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by baseline classifier\", \"version\": \"Easy\", \"split\": null, \"subset\": \"overall\", \"metric\": \"Accuracy\", \"score\": 0.6143, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"China\", \"metric\": \"Accuracy\", \"score\": 0.5763, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Japan\", \"metric\": \"Accuracy\", \"score\": 0.717, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"France\", \"metric\": \"Accuracy\", \"score\": 0.5714, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Brazil\", \"metric\": \"Accuracy\", \"score\": 0.4, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"overall\", \"metric\": \"Accuracy\", \"score\": 0.6164, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"China\", \"metric\": \"Accuracy\", \"score\": 0.5254, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Japan\", \"metric\": \"Accuracy\", \"score\": 0.7358, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"France\", \"metric\": \"Accuracy\", \"score\": 0.5714, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"Brazil\", \"metric\": \"Accuracy\", \"score\": 0.36, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"mFW-edu_Eng\", \"backbone\": \"Apertus 8B\", \"agent_type\": \"standalone_model\", \"setting\": \"8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)\", \"version\": \"Easy\", \"split\": null, \"subset\": \"overall\", \"metric\": \"Accuracy\", \"score\": 0.5931, \"location\": \"Table (CulturalBench 8B)\", \"latex_label\": \"tab:culturalbench_8B_multiling\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_016jNkoUTigHFuu8ktR19NMh",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Table 'tab:culturalbench_8B_multiling' prints accuracy on the easy subset of CulturalBench for four 8B models, for four countries and an average.",
+     "results": [
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "China",
+       "metric": "Accuracy",
+       "score": 0.4915,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Japan",
+       "metric": "Accuracy",
+       "score": 0.6792,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "France",
+       "metric": "Accuracy",
+       "score": 0.6429,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Brazil",
+       "metric": "Accuracy",
+       "score": 0.4,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Pre-cooldown",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, pre-cooldown checkpoint (9.5T tokens)",
+       "version": "Easy",
+       "split": null,
+       "subset": "overall",
+       "metric": "Accuracy",
+       "score": 0.5764,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "China",
+       "metric": "Accuracy",
+       "score": 0.5424,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "Japan",
+       "metric": "Accuracy",
+       "score": 0.7925,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "France",
+       "metric": "Accuracy",
+       "score": 0.6429,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "Brazil",
+       "metric": "Accuracy",
+       "score": 0.36,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FWHQ+FW2HQ+",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by baseline classifier",
+       "version": "Easy",
+       "split": null,
+       "subset": "overall",
+       "metric": "Accuracy",
+       "score": 0.6143,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "China",
+       "metric": "Accuracy",
+       "score": 0.5763,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Japan",
+       "metric": "Accuracy",
+       "score": 0.717,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "France",
+       "metric": "Accuracy",
+       "score": 0.5714,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Brazil",
+       "metric": "Accuracy",
+       "score": 0.4,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "overall",
+       "metric": "Accuracy",
+       "score": 0.6164,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "China",
+       "metric": "Accuracy",
+       "score": 0.5254,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Japan",
+       "metric": "Accuracy",
+       "score": 0.7358,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "France",
+       "metric": "Accuracy",
+       "score": 0.5714,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "Brazil",
+       "metric": "Accuracy",
+       "score": 0.36,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "mFW-edu_Eng",
+       "backbone": "Apertus 8B",
+       "agent_type": "standalone_model",
+       "setting": "8B, 63B token cooldown on data selected by English-only-trained mFW-edu classifier (top 10%)",
+       "version": "Easy",
+       "split": null,
+       "subset": "overall",
+       "metric": "Accuracy",
+       "score": 0.5931,
+       "location": "Table (CulturalBench 8B)",
+       "latex_label": "tab:culturalbench_8B_multiling",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_016jNkoUTigHFuu8ktR19NMh",
+  "content": "Submitted."
+ }
+]

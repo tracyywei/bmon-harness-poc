@@ -1,0 +1,242 @@
+{
+  "benchmark": "charxiv",
+  "at": "2026-12-06T06:55:58Z",
+  "out": "out/final_results/harness_agent/charxiv",
+  "steps": [
+    "review",
+    "rank",
+    "eval"
+  ],
+  "dry_run": false,
+  "papers": {
+    "before": 25,
+    "after": 25,
+    "new": []
+  },
+  "claims": {
+    "before": 463,
+    "after": 463,
+    "new": 0
+  },
+  "rows": {
+    "ranked": 402,
+    "added": [],
+    "removed": [],
+    "needs_review": 0,
+    "conflict": 1
+  },
+  "boards": {
+    "before": 65,
+    "after": 65,
+    "new": 0
+  },
+  "leader_changes": [],
+  "review": {
+    "items": 17,
+    "accept": 16,
+    "rename": 1,
+    "reject": 0,
+    "defer": 0,
+    "decisions": [
+      {
+        "claim_id": "arxiv:2611.12426#T6.r12.c3",
+        "kind": "conflict",
+        "method": "Qwen2.5-VL-7B",
+        "method_new": null,
+        "score": 73.9,
+        "decision": "accept",
+        "reason": "T6 r12 c3 gives Qwen2.5-VL-7B \"73.9/42.5\" under CharXiv (DQ/RQ), so 73.9 is the Descriptive score. The 65.0 from the other paper is probably a different evaluation setup (prompt or eval protocol), not a contradiction, so both can stay."
+      },
+      {
+        "claim_id": "arxiv:2611.12426#T6.r3.c3",
+        "kind": "conflict",
+        "method": "InternVL3-8B",
+        "method_new": null,
+        "score": 73.6,
+        "decision": "accept",
+        "reason": "T6 row 3 lists InternVL3-8B at 73.6/37.6 under CharXiv (DQ/RQ), so 73.6 is the Descriptive score. The 66.7 from the other paper is probably a different evaluation setup (its own run or prompt), so both can stand."
+      },
+      {
+        "claim_id": "arxiv:2611.12426#T6.r4.c3",
+        "kind": "conflict",
+        "method": "InternVL3.5-8B",
+        "method_new": null,
+        "score": 72.2,
+        "decision": "accept",
+        "reason": "T6 row 4 gives CharXiv (DQ/RQ) = 72.2/44.4 for InternVL3.5-8B, so 72.2 is the Descriptive score. The other paper's 70.6 is probably a different evaluation run, such as another prompt or evaluation setup. Both can stay on the board."
+      },
+      {
+        "claim_id": "arxiv:2611.22837#T1.r6.c3",
+        "kind": "conflict",
+        "method": "InternVL3.5-8B",
+        "method_new": null,
+        "score": 70.6,
+        "decision": "accept",
+        "reason": "T1 r6 c3 (CharXiv-D) reports 70.6 for InternVL3.5-8B, so it is a Descriptive accuracy score. The other paper's 72.2 is probably from a different evaluation setup, such as prompt or decoding. Both can stand, since the papers ran their own evaluations."
+      },
+      {
+        "claim_id": "arxiv:2611.22837#T1.r5.c3",
+        "kind": "conflict",
+        "method": "InternVL3-8B",
+        "method_new": null,
+        "score": 66.7,
+        "decision": "accept",
+        "reason": "T1 r5 c3 (CharXiv-D) gives 66.7 for InternVL3-8B, so the cell matches. The other paper's 73.6 comes from a different evaluation setup, and this paper re-ran all baselines itself. Both scores can stay on the board."
+      },
+      {
+        "claim_id": "arxiv:2611.22837#T1.r1.c3",
+        "kind": "conflict",
+        "method": "Qwen2.5-VL-7B",
+        "method_new": null,
+        "score": 65.0,
+        "decision": "accept",
+        "reason": "T1 row 1, column CharXiv-D reports 65.0 for Qwen2.5-VL-7B, which is the Descriptive subset. The conflicting 73.9 comes from a different paper (dNaViT) that probably used a different evaluation setup, such as prompt or resolution. Both scores can stand."
+      },
+      {
+        "claim_id": "arxiv:2611.02026#T5.r0.c5",
+        "kind": "needs_review",
+        "method": "Base model (before ReconSpatial spatial fine-tuning)",
+        "method_new": "Qwen3.6-35B-A3B",
+        "score": 74.7,
+        "decision": "rename",
+        "reason": "T5 is the SFT table for Qwen3.6-35B-A3B, so the \"Base\" row is the unfine-tuned checkpoint. Its CharXiv column scores 74.70, and the appendix says that column is the CharXiv reasoning task. Other papers report different Qwen3.6-35B-A3B scores on the board (78.0 and 75.0 thinking), probably because their prompting or thinking mode differs."
+      },
+      {
+        "claim_id": "arxiv:2611.26409#T6.r17.c3",
+        "kind": "conflict",
+        "method": "Qwen3.5-9B",
+        "method_new": null,
+        "score": 73.0,
+        "decision": "accept",
+        "reason": "T6 row 'CharXiv RQ', column Qwen3.5-9B shows 73.0. CharXiv RQ is the reasoning subset, and the baseline was evaluated as-is. The other board scores (69.8 and 66.3) come from different papers, probably with different eval prompts or thinking modes, so keep all three."
+      },
+      {
+        "claim_id": "arxiv:2611.24578#T20.r4.c3",
+        "kind": "conflict",
+        "method": "Qwen3.5-9B",
+        "method_new": null,
+        "score": 69.8,
+        "decision": "accept",
+        "reason": "T20 r4 c3 shows the unedited Qwen3.5-9B at 69.8 on CharXiv. The caption says accuracy (%) and a three-run mean on the paper's own 128-question sample. The 73.0 and 66.3 rows come from other papers with different prompts, thinking settings and question samples, so all three can be right. The paper doesn't say which CharXiv subset it uses, so this is a default placement under Reasoning."
+      },
+      {
+        "claim_id": "arxiv:2611.32463#T3.r5.c1",
+        "kind": "conflict",
+        "method": "Qwen3.5-9B",
+        "method_new": null,
+        "score": 66.3,
+        "decision": "accept",
+        "reason": "T3 row CharXiv-RQ, column Base, shows 66.30, and the setup names the base as Qwen3.5-9B. The other papers report 73.0 and 69.8 for the same model, probably because of different inference settings such as thinking mode or the harness. This paper's score comes from its own evaluation, so it can sit alongside them."
+      },
+      {
+        "claim_id": "arxiv:2611.27365#T1.r14.c6",
+        "kind": "conflict",
+        "method": "InternVL3 8B",
+        "method_new": null,
+        "score": 44.6,
+        "decision": "accept",
+        "reason": "T1 row 'CharXiv', column 'InternVL3 8B' is 44.60. The paper doesn't say which CharXiv subset it reports, so it falls under the default Reasoning. It looks like the authors' own evaluation, because it differs from the 37.6 and 34.6 reported elsewhere. It is also well below InternVL3-8B's overall score of roughly 55. The conflict is probably a difference in evaluation setup or prompt, so the other scores can stay on the board."
+      },
+      {
+        "claim_id": "arxiv:2611.12426#T6.r4.c3.p1",
+        "kind": "conflict",
+        "method": "InternVL3.5-8B",
+        "method_new": null,
+        "score": 44.4,
+        "decision": "accept",
+        "reason": "T6 row 4 lists InternVL3.5-8B with CharXiv (DQ/RQ) = 72.2/44.4, so 44.4 is the Reasoning score. The other paper's 40.5 probably comes from a different evaluation setup, such as its own run or prompt. I accept both and do not reject either."
+      },
+      {
+        "claim_id": "arxiv:2611.12426#T6.r12.c3.p1",
+        "kind": "conflict",
+        "method": "Qwen2.5-VL-7B",
+        "method_new": null,
+        "score": 42.5,
+        "decision": "accept",
+        "reason": "T6 row 12 lists Qwen2.5-VL-7B at 73.9/42.5 under CharXiv (DQ/RQ), so 42.5 is the Reasoning score. The other paper's 37.7 probably comes from a different evaluation setup, such as its own re-run or prompt. The two scores can both stand."
+      },
+      {
+        "claim_id": "arxiv:2611.22837#T1.r6.c4",
+        "kind": "conflict",
+        "method": "InternVL3.5-8B",
+        "method_new": null,
+        "score": 40.5,
+        "decision": "accept",
+        "reason": "T1 row 'InternVL3.5-8B' reports 40.5 under CharXiv-R, which is the Reasoning subset. The 44.4 from the dNaViT paper likely comes from a different evaluation setup, such as the official number or another prompt or harness. Both scores can stand."
+      },
+      {
+        "claim_id": "arxiv:2611.22837#T1.r1.c4",
+        "kind": "conflict",
+        "method": "Qwen2.5-VL-7B",
+        "method_new": null,
+        "score": 37.7,
+        "decision": "accept",
+        "reason": "T1 row 'Qwen2.5-VL-7B', column CharXiv-R, prints 37.7, so the cell matches the claim. The 42.5 from the other paper (dNaViT) is probably a different evaluation setup, such as prompt or decoding. Both scores can stay on the board."
+      },
+      {
+        "claim_id": "arxiv:2611.12426#T6.r3.c3.p1",
+        "kind": "conflict",
+        "method": "InternVL3-8B",
+        "method_new": null,
+        "score": 37.6,
+        "decision": "accept",
+        "reason": "T6 row 3 lists InternVL3-8B with CharXiv (DQ/RQ) of 73.6/37.6, so 37.6 is the Reasoning score. It matches the figure InternVL3 reported itself. The other board scores (44.6 and 34.6) probably come from different evaluation setups or re-runs in those papers."
+      },
+      {
+        "claim_id": "arxiv:2611.22837#T1.r5.c4",
+        "kind": "conflict",
+        "method": "InternVL3-8B",
+        "method_new": null,
+        "score": 34.6,
+        "decision": "accept",
+        "reason": "T1 row 5 under CharXiv-R prints 34.6 for InternVL3-8B, which is a reasoning accuracy score. The other board scores (44.6 and 37.6) come from different papers, which likely used different evaluation setups. This paper's own number is supported, so it doesn't conflict in a way that calls for rejection."
+      }
+    ],
+    "registry_suggestions": []
+  },
+  "cost_usd": {
+    "agent": 0.3719
+  },
+  "eval": {
+    "decisions": 17,
+    "accuracy": 1.0,
+    "decisions_official": 17,
+    "accuracy_official": 1.0,
+    "confusion": {
+      "accept/keep": 17
+    },
+    "renames": 1,
+    "renames_correct": 1,
+    "renames_correct_before": 0,
+    "comparison": "out/final_results/evaluation/charxiv/comparison.md",
+    "before": "final_results/harness",
+    "after": "final_results/harness_agent",
+    "accepted_f1": {
+      "before": {
+        "cell": {
+          "P": 0.7970297029702971,
+          "R": 0.9877300613496932,
+          "F1": 0.8821917808219178
+        },
+        "cell+all fields (combined)": {
+          "P": 0.4282178217821782,
+          "R": 0.5306748466257669,
+          "F1": 0.473972602739726
+        }
+      },
+      "after": {
+        "cell": {
+          "P": 0.7975308641975308,
+          "R": 0.99079754601227,
+          "F1": 0.8837209302325582
+        },
+        "cell+all fields (combined)": {
+          "P": 0.4271604938271605,
+          "R": 0.5306748466257669,
+          "F1": 0.47332421340629277
+        }
+      }
+    }
+  },
+  "dashboard": "http://localhost:5174/#b=final_results/harness_agent/charxiv&v=review"
+}

@@ -1,17 +1,14 @@
-# --local: read papers from folders of <paper>/meta.json + LaTeX instead of Semantic Scholar + arXiv
-
 from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Callable
+from collections.abc import Callable
 
 from bmon.latex import load_dir
 from bmon.schemas import Benchmark, Doc, Paper
 
 
 def local_corpus(*roots: Path) -> tuple[Callable[[Benchmark, set[str]], list[Paper]], Callable[[Paper], Doc]]:
-    """-> (discover, fetch) for build_graph."""
     papers: dict[str, tuple[Path, dict]] = {}
     for root in roots:
         for meta in sorted(Path(root).glob("*/meta.json")):

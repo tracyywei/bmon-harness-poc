@@ -1,0 +1,117 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CulturalBench (aliases: Cultural Bench, Culturalbench, CULTURALBENCH, CulturalBench-Easy, CulturalBench-Hard)\nmetrics: Accuracy (higher is better)\nsplits: -\nsubsets: Question-Type: Single-Mode (also written Single-mode / Single-Mode Questions / single-mode / Single mode), Multi-Mode (also written Multi-mode / Multiple-mode / Multi-Mode Questions / multi-mode / Multi mode / multi-modes); Domain: Daily life (also written Daily Life), Social Etiquette (also written Social etiquette), Wider Society (also written Wider society); Region: North Africa (also written Northern Africa), South Africa (also written Southern Africa), West Africa (also written Western Africa), North America, South America, East Asia (also written Eastern Asia), South Asia (also written Southern Asia), Southeast Asia (also written South East Asia / South-East Asia / SE Asia), Middle East/West Asia (also written Middle East / West Asia / Middle East / West Asia / Middle East/ West Asia), East Europe (also written Eastern Europe), North Europe (also written Northern Europe), South Europe (also written Southern Europe), West Europe (also written Western Europe), Oceania\nversions: Easy (also written CulturalBench-Easy / CulturalBench Easy / Easy version / Multiple choice), Hard (also written CulturalBench-Hard / CulturalBench Hard / Hard version / True/False)\nDEFAULTS\n- a score whose split the paper does not state is ranked as test\n\nPAPER: Learning to Route Languages for Multilingual Policy Optimization\nThe LaTeX source has 2114 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01LKKL7VncTZgFUhQ7Yqqaft",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"CulturalBench|Cultural Bench\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01LKKL7VncTZgFUhQ7Yqqaft",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "CulturalBench|Cultural Bench",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01LKKL7VncTZgFUhQ7Yqqaft",
+  "content": "1 matching lines\n883: The second captures cross-cultural curiosity, reflecting realistic information needs about foreign regions. \n884: Starting from multilingual multicultural QA datasets~\\cite{hasan2025nativqa, chiu2024culturalbench} authored by native speakers, we translate data samples into a different set of languages that are mother tongues of our own in-house annotators and ask annotators to assess cross-cultural relevance from a foreign perspective, filtering out samples that do not elicit genuine curiosity, and revising retained questions and answers when necessary.\n885: "
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01NoG3Pj5dnvcadzqPDJW2xw",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"cultur\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS9QUKEAgUGAI4AUIIdGhpbmtpbmcSDPHFN+K12YF+W1z04BoMC8V3EmOy6dS2OxXkIjAyc+ldc09VL6mjK66kXLYTpamOKDz99PPsmsmyht09qdEqe9jkh7gCq8cgLDfwFIIqkgVW0ouHwxTizhQVad213t4VXHvby5rxU0i0p3aqI1lUzxRHHKDnogOQNT9OSVz+HGVdTodsXSv4wunHZ0OqDX8jFUhiUP9ID6tmINSSRY+GtBtXebhNlw5ZtIlwAGH35gMHzUm3akqZZaNf1Z2v2qQfGMGMe/mW5ShwSW++YpLugFHsatcyoSG713cHZv88JNspaaq0hUFdcSf8Zi6gZ0FIvnNqGFyb0Qh1El0Ji9qNeZw2l8XoXbVBz099Fx6+ODAqI+rwNWGnvFBr4tzD0BdBsVEMvs3B77cCLWhMlPz1kIvkVpFsyg1t/7rNrpAyLv5RQOagktkQMNWYED5eAfcbDd0+6FCg2WbEQvDF2KIxpuUhthuPUBoI8psnQtowWzkhhI1RbndY2GJIDrdHFyTJZZEt4+XmY1wypMdcPwPQN23OPsYPkegeuFtxHFf72+DyJJbpYgBvonquCocK9K4iPz5uIYtjTDm79olRFewY0j85XTVhSC7Z9LVN5LZIZTvLIoIwibb/e78QjiL2KLBMSr3W5CEZ1rwF+VyeGjjOl+YGUWid0+zhMwvrdmZgt4Y+9l9OakA4waDT8Ny6sTXzO1dH9DGN9mSyOrVCtU4YOqims2CokAzGrKltz1IsIVYpLeKCKUiz09o11i5bh2Zsd+l/6M/I2KBSv0hJ1CTS8NQFKbRoc3g+BbrwrxE8Pb39q2OChu8/+a+ZhKbiCcrGGpjYZ0m6ncglE9uNC7WY+yMjnRyabM3XGdwmX4Aeb8OZvooFb8bK31YMZvp6BfB0XZDQK+gyTDeApBYxctP3e8bdl9kQpj7cDLk3Mop4UL7iBeT1aUVgB6F7p+lzOjxl0eUPulpy98NHJM2CwL5tazrdGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01NoG3Pj5dnvcadzqPDJW2xw",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "cultur"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01NoG3Pj5dnvcadzqPDJW2xw",
+  "content": "23 matching lines\n133:     In this example, while Chinese and English responses provide common misconceptions about Greek etiquette, LRPO routes the query to an Arabic rollout that captures the correct cultural nuance, leading to higher reward and more accurate knowledge grounding. \n305: However, this pattern does not hold for factual questions~\\cite{wang-etal-2025-lost-multilinguality} or broader real-world user queries~\\cite{liu-etal-2025-translation}, where translation-based approaches may miss language-dependent variation in model reliability, especially for regional knowledge grounded in language and culture~\\cite{guo-etal-2025-care}. \n878: (2) cross-lingual, cross-cultural information seeking.\n882: The first focuses on fine-grained regional knowledge beyond country- or culture-level generalizations, with questions written by native annotators, targeting facts that are typically known only to locals (e.g. ``\\textit{What is the small white room at Peking University used for?}'').\n883: The second captures cross-cultural curiosity, reflecting realistic information needs about foreign regions. \n884: Starting from multilingual multicultural QA datasets~\\cite{hasan2025nativqa, chiu2024culturalbench} authored by native speakers, we translate data samples into a different set of languages that are mother tongues of our own in-house annotators and ask annotators to assess cross-cultural relevance from a foreign perspective, filtering out samples that do not elicit genuine curiosity, and revising retained questions and answers when necessary.\n1201: Interestingly, languages associated with culturally related contexts (e.g., Chinese and Japanese) tend to exhibit similar relative advantages.\n1435: These benefits are especially relevant for applications such as multilingual information access, education, and cross-cultural communication.\n1525: CARE-pro consists of two complementary annotation tracks: fine-grained insider knowledge and cross-lingual, cross-cultural information seeking. \n1527: For cross-cultural information seeking, annotators consider questions originally authored for one region and assess whether they elicit genuine curiosity from a foreign perspective after translation into their native language. \n1528: Samples that do not reflect realistic cross-cultural interest are filtered out, and retained questions and reference answers are revised when necessary to ensure clarity and correctness. \n1531: Figures~\\ref{fig:annotation-guideline-1}--\\ref{fig:annotation-guideline-3} presents the annotation guideline for fine-grained insider knowledge, and Figures~\\ref{fig:annotation-guideline-4}--\\ref{fig:annotation-guideline-6} shows the guideline for cross-cultural information seeking.\n1538: Each language includes two complementary components: fine-grained local insider knowledge and cross-cultural information seeking.\n1539: Across languages, the dataset comprises 313 local insider knowledge questions and 462 cross-cultural inquiries.\n1540: This composition supports the evaluation of both localized expertise and cross-cultural information needs in realistic multilingual settings.\n1782: * [[Regional Knowledge]] \u2014 Questions whose core content concerns a specific country/region, culture, local \n1786: * [[General Knowledge]] \u2014 Factual questions that do NOT depend on a specific region or culture.\n1865: You are a classifier that determines which REGION or CULTURE a user query is about. Given a user query:\n1866: 1. Identify the region(s) or culture(s) the query is primarily about.\n1867: 2. The region(s) should reflect cultural or country-level knowledge required to answer the question correctly.\n1870: \u2022 The region must be at the CULTURE or COUNTRY level.\n1875:   - The language used to ask the question may differ from the culture it refers to.\n1877: \u2022 If the query involves MULTIPLE distinct countries or cultures,"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01XNcCECHi8qYAT2aHQBkDf3",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": false, \"reason\": \"CulturalBench is only cited as a source for building the authors' in-house CARE-pro dataset, and the paper prints no CulturalBench scores.\", \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01XNcCECHi8qYAT2aHQBkDf3",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": false,
+     "reason": "CulturalBench is only cited as a source for building the authors' in-house CARE-pro dataset, and the paper prints no CulturalBench scores.",
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01XNcCECHi8qYAT2aHQBkDf3",
+  "content": "Submitted."
+ }
+]

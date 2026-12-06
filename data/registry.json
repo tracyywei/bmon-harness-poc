@@ -9,7 +9,8 @@
         "Culturalbench",
         "CULTURALBENCH",
         "CulturalBench-Easy",
-        "CulturalBench-Hard"
+        "CulturalBench-Hard",
+        "Culture-H"
       ],
       "arxiv_id": "2410.02677",
       "title": "CulturalBench: A Robust, Diverse, and Challenging Cultural Benchmark by Human-AI CulturalTeaming",
@@ -43,6 +44,7 @@
           "aliases": [
             "CulturalBench-Hard",
             "CulturalBench Hard",
+            "Culture-H",
             "Hard version",
             "True/False"
           ]
@@ -1068,6 +1070,8 @@
     {
       "id": "charxiv",
       "unqualified_subset": "Reasoning",
+      "unqualified_subset_evidence": "Abstract: \"Our results reveal a substantial, previously underestimated gap between the reasoning skills of the strongest proprietary model (i.e., GPT-4o), which achieves 47.1% accuracy, and the strongest open-source model (i.e., InternVL Chat V1.5), which achieves 29.2%.\" 47.1 and 29.2 are the Reasoning accuracies in Table 3 (tab:main_result); the paper reports no overall score.",
+      "default_split": "validation",
       "name": "CharXiv",
       "aliases": [
         "Charxiv",

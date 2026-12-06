@@ -1,0 +1,4 @@
+paper_id,claim_id,status,decision,method,score_str,subset_raw,metric,table,excerpt,status_pipeline,verdict_status,verdict_errors,failed_checks,protocol,is_aggregate,review_decision
+arxiv:2610.17456,arxiv:2610.17456#T4.r1.c7,accepted,exclude,Base (untrained policy) - LLM-Blender,0.806,,Accuracy,T4,Base & .818 & .613 & .144 & .635 & .035 & .720 & .806 & .804 & .572,accepted,accepted,[],[],,False,
+arxiv:2610.17456,arxiv:2610.17456#T4.r5.c7,accepted,exclude,Base (untrained policy) - Multiagent Debate,0.817,,Accuracy,T4,Base & .768 & .623 & .155 & .655 & .036 & .720 & .817 & .818 & .574,accepted,accepted,[],[],,False,
+arxiv:2610.17456,arxiv:2610.17456#T4.r9.c7,accepted,exclude,Base (untrained policy) - SLM-MUX,0.845,,Accuracy,T4,Base & .838 & .568 & .112 & .721 & .079 & .718 & .845 & .856 & .592,accepted,accepted,[],[],,False,

@@ -1,0 +1,436 @@
+{
+  "benchmark": "charxiv",
+  "funnel": {
+    "papers_with_claims": 15,
+    "papers_with_ranked_rows": 14,
+    "tables_with_claims": 34,
+    "claims_extracted": 463,
+    "claims_passed_checks": 456,
+    "claims_verified": 456,
+    "claims_accepted": 405,
+    "claims_needs_review": 0,
+    "claims_refuted": 51,
+    "claims_failed_checks": 7,
+    "claims_rejected_by_review": 0,
+    "ranked_rows": 402
+  },
+  "rates": {
+    "pass_checks": 0.984881,
+    "accept_given_verified": 0.888158,
+    "refute_given_verified": 0.111842,
+    "ranked_per_claim": 0.868251
+  },
+  "losses": {
+    "failed_checks": {
+      "column_not_benchmark": 4,
+      "unofficial_metric": 3
+    },
+    "refuted_by_error": {
+      "wrong_subset": 38,
+      "wrong_setting": 12,
+      "wrong_method": 1,
+      "wrong_benchmark": 1
+    },
+    "copies_dropped_on_boards": 3,
+    "passed_but_unranked": 3
+  },
+  "verifier": {
+    "skipped": false,
+    "claims_skipped": 0,
+    "errors_named": {
+      "wrong_subset": 38,
+      "wrong_split": 38,
+      "wrong_setting": 12,
+      "wrong_method": 1,
+      "wrong_benchmark": 1
+    },
+    "supported": 367,
+    "needs_review_why": {}
+  },
+  "fields": {
+    "methods_renamed_by_identify": 187,
+    "backbone_source": {
+      "setup_section": 374,
+      "paper": 71,
+      "knowledge": 17,
+      "none": 1
+    },
+    "backbone_blank": 1,
+    "generic_method_flagged": 1,
+    "multi_score_cells": 20,
+    "aggregate_cells": 9,
+    "non_official_protocol": 177,
+    "split_stated": 10,
+    "subset_stated": 203
+  },
+  "boards": {
+    "n": 65,
+    "with_citing_rows": 45,
+    "single_row": 10,
+    "with_backbone": 40,
+    "non_official_protocol": 9,
+    "registry_rows": 528,
+    "rows_needs_review": 0,
+    "rows_conflict": 18,
+    "split_source": {
+      "assumed": 392,
+      "stated": 10
+    },
+    "subset_source": {
+      "stated": 200,
+      "assumed": 202
+    }
+  },
+  "per_paper": {
+    "arxiv:2610.41629": {
+      "claims": 28,
+      "tables": 1,
+      "accepted": 28,
+      "ranked_rows": 28,
+      "cost_usd": 0.179919,
+      "llm_calls": 3
+    },
+    "arxiv:2611.02026": {
+      "claims": 4,
+      "tables": 1,
+      "accepted": 4,
+      "ranked_rows": 4,
+      "cost_usd": 0.227062,
+      "llm_calls": 7
+    },
+    "arxiv:2611.12426": {
+      "claims": 18,
+      "tables": 1,
+      "accepted": 18,
+      "ranked_rows": 18,
+      "cost_usd": 0.265728,
+      "llm_calls": 15
+    },
+    "arxiv:2611.22161": {
+      "claims": 4,
+      "tables": 1,
+      "accepted": 4,
+      "ranked_rows": 4,
+      "cost_usd": 0.092739,
+      "llm_calls": 3
+    },
+    "arxiv:2611.22837": {
+      "claims": 86,
+      "tables": 2,
+      "refuted": 1,
+      "accepted": 85,
+      "ranked_rows": 83,
+      "cost_usd": 0.586402,
+      "llm_calls": 17
+    },
+    "arxiv:2611.23769": {
+      "claims": 137,
+      "tables": 8,
+      "failed_checks": 4,
+      "refuted": 48,
+      "accepted": 85,
+      "ranked_rows": 85,
+      "cost_usd": 0.888177,
+      "llm_calls": 13
+    },
+    "arxiv:2611.24578": {
+      "claims": 81,
+      "tables": 6,
+      "refuted": 1,
+      "accepted": 80,
+      "ranked_rows": 79,
+      "cost_usd": 0.836144,
+      "llm_calls": 15
+    },
+    "arxiv:2611.25989": {
+      "claims": 14,
+      "tables": 1,
+      "accepted": 14,
+      "ranked_rows": 14,
+      "cost_usd": 0.145116,
+      "llm_calls": 3
+    },
+    "arxiv:2611.26409": {
+      "claims": 7,
+      "tables": 1,
+      "accepted": 7,
+      "ranked_rows": 7,
+      "cost_usd": 0.141669,
+      "llm_calls": 5
+    },
+    "arxiv:2611.27365": {
+      "claims": 10,
+      "tables": 1,
+      "refuted": 1,
+      "accepted": 9,
+      "ranked_rows": 9,
+      "cost_usd": 0.17187,
+      "llm_calls": 6
+    },
+    "arxiv:2611.30096": {
+      "claims": 3,
+      "tables": 1,
+      "failed_checks": 3,
+      "ranked_rows": 0,
+      "cost_usd": 0.07038,
+      "llm_calls": 2
+    },
+    "arxiv:2611.30662": {
+      "claims": 22,
+      "tables": 2,
+      "accepted": 22,
+      "ranked_rows": 22,
+      "cost_usd": 0.244609,
+      "llm_calls": 4
+    },
+    "arxiv:2611.32463": {
+      "claims": 14,
+      "tables": 1,
+      "accepted": 14,
+      "ranked_rows": 14,
+      "cost_usd": 0.149362,
+      "llm_calls": 5
+    },
+    "arxiv:2611.33648": {
+      "claims": 25,
+      "tables": 6,
+      "accepted": 25,
+      "ranked_rows": 25,
+      "cost_usd": 0.24262,
+      "llm_calls": 9
+    },
+    "arxiv:2611.34397": {
+      "claims": 10,
+      "tables": 1,
+      "accepted": 10,
+      "ranked_rows": 10,
+      "cost_usd": 0.138786,
+      "llm_calls": 3
+    }
+  },
+  "reviews": {
+    "decisions": 17,
+    "by": {
+      "agent": 17
+    },
+    "accepted": {
+      "needs_review->accepted": 1
+    },
+    "accepted_unchanged": 16,
+    "rejected": {},
+    "renamed": 1,
+    "not_in_claims": 0
+  },
+  "cost": {
+    "total_usd": 4.821911,
+    "llm_calls": 122,
+    "cache_hit_rate": 0.0,
+    "usd_per_claim": 0.010414,
+    "usd_per_accepted_claim": 0.011906,
+    "usd_per_ranked_row": 0.011995,
+    "tokens_per_claim": 2632.311015,
+    "wasted_on_parse_errors": 0,
+    "llm_seconds": 1219.394
+  },
+  "stages": {
+    "agent": {
+      "llm": {
+        "calls": 38,
+        "cache_hits": 0,
+        "prompt_tokens": 183009,
+        "completion_tokens": 6139,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.371874,
+        "seconds": 70.788271,
+        "http_errors": 0,
+        "parse_errors": 0
+      },
+      "steps": {
+        "agent.review": {
+          "calls": 38,
+          "cache_hits": 0,
+          "prompt_tokens": 183009,
+          "completion_tokens": 6139,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.371874,
+          "seconds": 70.788271,
+          "http_errors": 0,
+          "parse_errors": 0
+        }
+      }
+    },
+    "check": {
+      "seconds": 0.372,
+      "counts": {
+        "aggregate_cells": 9,
+        "claims": 463,
+        "column_not_benchmark": 4,
+        "generic_method_name": 1,
+        "in_row_block": 262,
+        "passed": 456,
+        "unofficial_metric": 3
+      }
+    },
+    "discover": {
+      "seconds": 0.793,
+      "counts": {
+        "candidates": 25
+      }
+    },
+    "extract": {
+      "seconds": 162.805,
+      "counts": {
+        "calls.extract": 25,
+        "calls.extract.coverage": 6,
+        "claims": 463,
+        "coverage_cells_asked": 84,
+        "coverage_recovered": 0,
+        "coverage_tables": 6,
+        "duplicate_claims": 0,
+        "first_pass_claims": 463,
+        "papers": 20,
+        "tables": 54
+      },
+      "llm": {
+        "calls": 31,
+        "cache_hits": 0,
+        "prompt_tokens": 273104,
+        "completion_tokens": 67574,
+        "reasoning_tokens": 0,
+        "cost_usd": 2.443896,
+        "seconds": 476.068183,
+        "http_errors": 0,
+        "parse_errors": 0
+      },
+      "steps": {
+        "extract": {
+          "calls": 25,
+          "cache_hits": 0,
+          "prompt_tokens": 232017,
+          "completion_tokens": 66657,
+          "reasoning_tokens": 0,
+          "cost_usd": 2.261208,
+          "seconds": 462.161579,
+          "http_errors": 0,
+          "parse_errors": 0
+        },
+        "extract.coverage": {
+          "calls": 6,
+          "cache_hits": 0,
+          "prompt_tokens": 41087,
+          "completion_tokens": 917,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.182688,
+          "seconds": 13.906604,
+          "http_errors": 0,
+          "parse_errors": 0
+        }
+      }
+    },
+    "identify": {
+      "seconds": 55.032,
+      "counts": {
+        "backbone_source.knowledge": 10,
+        "backbone_source.none": 1,
+        "backbone_source.paper": 52,
+        "backbone_source.setup_section": 247,
+        "calls.identify": 19,
+        "calls.identify.full_paper": 1,
+        "composed_with_backbone": 104,
+        "full_paper_methods": 3,
+        "full_paper_resolved": 3,
+        "methods": 310,
+        "no_answer": 0,
+        "papers": 15,
+        "renamed": 110
+      },
+      "llm": {
+        "calls": 20,
+        "cache_hits": 0,
+        "prompt_tokens": 425179,
+        "completion_tokens": 38249,
+        "reasoning_tokens": 0,
+        "cost_usd": 1.232848,
+        "seconds": 192.911854,
+        "http_errors": 0,
+        "parse_errors": 0
+      },
+      "steps": {
+        "identify": {
+          "calls": 19,
+          "cache_hits": 0,
+          "prompt_tokens": 375715,
+          "completion_tokens": 37901,
+          "reasoning_tokens": 0,
+          "cost_usd": 1.13044,
+          "seconds": 189.631923,
+          "http_errors": 0,
+          "parse_errors": 0
+        },
+        "identify.full_paper": {
+          "calls": 1,
+          "cache_hits": 0,
+          "prompt_tokens": 49464,
+          "completion_tokens": 348,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.102408,
+          "seconds": 3.279931,
+          "http_errors": 0,
+          "parse_errors": 0
+        }
+      }
+    },
+    "rank": {
+      "seconds": 0.404
+    },
+    "select": {
+      "seconds": 0.702,
+      "counts": {
+        "candidates": 25,
+        "kept": 20,
+        "no_arxiv_id": 0,
+        "no_relevant_table": 5,
+        "not_reached": 0,
+        "processed": 25,
+        "relevant_tables": 54,
+        "tables_parsed": 343
+      }
+    },
+    "verify": {
+      "seconds": 160.39,
+      "counts": {
+        "accepted": 404,
+        "calls": 33,
+        "claims": 456,
+        "missing_verdicts": 0,
+        "needs_review": 1,
+        "protocol_fixed": 24,
+        "refuted": 51
+      },
+      "llm": {
+        "calls": 33,
+        "cache_hits": 0,
+        "prompt_tokens": 184373,
+        "completion_tokens": 41133,
+        "reasoning_tokens": 1772,
+        "cost_usd": 0.773292,
+        "seconds": 479.625516,
+        "http_errors": 0,
+        "parse_errors": 0
+      },
+      "steps": {
+        "verify": {
+          "calls": 33,
+          "cache_hits": 0,
+          "prompt_tokens": 184373,
+          "completion_tokens": 41133,
+          "reasoning_tokens": 1772,
+          "cost_usd": 0.773292,
+          "seconds": 479.625516,
+          "http_errors": 0,
+          "parse_errors": 0
+        }
+      }
+    }
+  }
+}

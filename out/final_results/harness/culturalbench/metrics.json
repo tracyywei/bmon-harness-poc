@@ -1,0 +1,295 @@
+{
+  "benchmark": "culturalbench",
+  "funnel": {
+    "papers_with_claims": 4,
+    "papers_with_ranked_rows": 4,
+    "tables_with_claims": 9,
+    "claims_extracted": 261,
+    "claims_passed_checks": 261,
+    "claims_verified": 261,
+    "claims_accepted": 259,
+    "claims_needs_review": 1,
+    "claims_refuted": 1,
+    "claims_failed_checks": 0,
+    "claims_rejected_by_review": 0,
+    "ranked_rows": 245
+  },
+  "rates": {
+    "pass_checks": 1.0,
+    "accept_given_verified": 0.992337,
+    "refute_given_verified": 0.003831,
+    "ranked_per_claim": 0.938697
+  },
+  "losses": {
+    "failed_checks": {},
+    "refuted_by_error": {
+      "wrong_subset": 1
+    },
+    "copies_dropped_on_boards": 15,
+    "passed_but_unranked": 15
+  },
+  "verifier": {
+    "skipped": false,
+    "claims_skipped": 0,
+    "errors_named": {
+      "wrong_subset": 1
+    },
+    "supported": 260,
+    "needs_review_why": {
+      "flag_only": 1
+    }
+  },
+  "fields": {
+    "methods_renamed_by_identify": 165,
+    "backbone_source": {
+      "setup_section": 241,
+      "none": 10,
+      "paper": 10
+    },
+    "backbone_blank": 10,
+    "generic_method_flagged": 1,
+    "multi_score_cells": 58,
+    "aggregate_cells": 1,
+    "non_official_protocol": 35,
+    "split_stated": 35,
+    "subset_stated": 176
+  },
+  "boards": {
+    "n": 64,
+    "with_citing_rows": 35,
+    "single_row": 1,
+    "with_backbone": 30,
+    "non_official_protocol": 3,
+    "registry_rows": 870,
+    "rows_needs_review": 1,
+    "rows_conflict": 14,
+    "split_source": {
+      "assumed": 214,
+      "stated": 31
+    },
+    "subset_source": {
+      "stated": 170,
+      "null": 75
+    }
+  },
+  "per_paper": {
+    "arxiv:2510.19733": {
+      "claims": 174,
+      "tables": 3,
+      "accepted": 174,
+      "ranked_rows": 169,
+      "cost_usd": 0.563712,
+      "llm_calls": 6
+    },
+    "arxiv:2609.39076": {
+      "claims": 35,
+      "tables": 2,
+      "accepted": 35,
+      "ranked_rows": 31,
+      "cost_usd": 0.384853,
+      "llm_calls": 5
+    },
+    "arxiv:2610.11585": {
+      "claims": 20,
+      "tables": 1,
+      "refuted": 1,
+      "accepted": 19,
+      "ranked_rows": 19,
+      "cost_usd": 0.169201,
+      "llm_calls": 4
+    },
+    "arxiv:2610.17456": {
+      "claims": 32,
+      "tables": 3,
+      "needs_review": 1,
+      "accepted": 31,
+      "ranked_rows": 26,
+      "cost_usd": 0.35746,
+      "llm_calls": 8
+    }
+  },
+  "cost": {
+    "total_usd": 1.617906,
+    "llm_calls": 27,
+    "cache_hit_rate": 0.0,
+    "usd_per_claim": 0.006199,
+    "usd_per_accepted_claim": 0.006247,
+    "usd_per_ranked_row": 0.006604,
+    "tokens_per_claim": 1245.739464,
+    "wasted_on_parse_errors": 0,
+    "llm_seconds": 459.694
+  },
+  "stages": {
+    "check": {
+      "seconds": 0.163,
+      "counts": {
+        "aggregate_cells": 1,
+        "claims": 261,
+        "generic_method_name": 1,
+        "in_row_block": 79,
+        "passed": 261,
+        "version_inferred": 35
+      }
+    },
+    "discover": {
+      "seconds": 0.237,
+      "counts": {
+        "candidates": 26
+      }
+    },
+    "extract": {
+      "seconds": 92.867,
+      "counts": {
+        "calls.extract": 9,
+        "calls.extract.coverage": 4,
+        "claims": 261,
+        "coverage_cells_asked": 9,
+        "coverage_recovered": 0,
+        "coverage_tables": 4,
+        "duplicate_claims": 0,
+        "first_pass_claims": 261,
+        "papers": 6,
+        "tables": 26
+      },
+      "llm": {
+        "calls": 13,
+        "cache_hits": 0,
+        "prompt_tokens": 107211,
+        "completion_tokens": 28093,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.990704,
+        "seconds": 202.605372,
+        "http_errors": 0,
+        "parse_errors": 0
+      },
+      "steps": {
+        "extract": {
+          "calls": 9,
+          "cache_hits": 0,
+          "prompt_tokens": 82058,
+          "completion_tokens": 28053,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.889292,
+          "seconds": 196.595885,
+          "http_errors": 0,
+          "parse_errors": 0
+        },
+        "extract.coverage": {
+          "calls": 4,
+          "cache_hits": 0,
+          "prompt_tokens": 25153,
+          "completion_tokens": 40,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.101412,
+          "seconds": 6.009487,
+          "http_errors": 0,
+          "parse_errors": 0
+        }
+      }
+    },
+    "identify": {
+      "seconds": 23.781,
+      "counts": {
+        "backbone_source.none": 2,
+        "backbone_source.paper": 2,
+        "backbone_source.setup_section": 86,
+        "calls.identify": 4,
+        "calls.identify.full_paper": 1,
+        "composed_with_backbone": 47,
+        "full_paper_methods": 2,
+        "full_paper_resolved": 2,
+        "methods": 90,
+        "no_answer": 0,
+        "papers": 4,
+        "renamed": 54
+      },
+      "llm": {
+        "calls": 5,
+        "cache_hits": 0,
+        "prompt_tokens": 95668,
+        "completion_tokens": 11331,
+        "reasoning_tokens": 0,
+        "cost_usd": 0.304646,
+        "seconds": 58.406944,
+        "http_errors": 0,
+        "parse_errors": 0
+      },
+      "steps": {
+        "identify": {
+          "calls": 4,
+          "cache_hits": 0,
+          "prompt_tokens": 68348,
+          "completion_tokens": 11061,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.247306,
+          "seconds": 55.88967,
+          "http_errors": 0,
+          "parse_errors": 0
+        },
+        "identify.full_paper": {
+          "calls": 1,
+          "cache_hits": 0,
+          "prompt_tokens": 27320,
+          "completion_tokens": 270,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.05734,
+          "seconds": 2.517274,
+          "http_errors": 0,
+          "parse_errors": 0
+        }
+      }
+    },
+    "rank": {
+      "seconds": 0.121
+    },
+    "select": {
+      "seconds": 3.391,
+      "counts": {
+        "candidates": 26,
+        "fetch_errors": 2,
+        "kept": 6,
+        "no_arxiv_id": 0,
+        "no_relevant_table": 18,
+        "not_reached": 0,
+        "processed": 26,
+        "relevant_tables": 26,
+        "tables_parsed": 302
+      }
+    },
+    "verify": {
+      "seconds": 118.333,
+      "counts": {
+        "accepted": 259,
+        "calls": 9,
+        "claims": 261,
+        "missing_verdicts": 0,
+        "needs_review": 1,
+        "refuted": 1
+      },
+      "llm": {
+        "calls": 9,
+        "cache_hits": 0,
+        "prompt_tokens": 65439,
+        "completion_tokens": 17396,
+        "reasoning_tokens": 311,
+        "cost_usd": 0.322556,
+        "seconds": 198.68183,
+        "http_errors": 0,
+        "parse_errors": 0
+      },
+      "steps": {
+        "verify": {
+          "calls": 9,
+          "cache_hits": 0,
+          "prompt_tokens": 65439,
+          "completion_tokens": 17396,
+          "reasoning_tokens": 311,
+          "cost_usd": 0.322556,
+          "seconds": 198.68183,
+          "http_errors": 0,
+          "parse_errors": 0
+        }
+      }
+    }
+  }
+}

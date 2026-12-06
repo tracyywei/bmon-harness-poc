@@ -1,0 +1,207 @@
+# CulturalBench evaluation
+
+26 papers (4 keep), 258 gold cells. Accepted claims unless noted. [Brackets]: 95% CI, paper-level cluster bootstrap (B=10,000). Definitions: `evaluation/METRICS_SPEC.md`. Per-run detail: `<run>/summary.json` and CSVs.
+
+|  | final_results/harness_agent | final_results/harness | final_results/single_agent |
+|---|---|---|---|
+| Kind | harness | harness | single_agent |
+| Claims | 235 | 235 | 249 |
+| Accepted | 180 | 180 | 249 |
+| Published (accepted + needs_review) | 180 | 180 | 249 |
+| Not accepted | refuted 55 | refuted 55 | – |
+| Verifier | ran | ran | n/a |
+| Review decisions (reviews.json) | – | – | – |
+
+## 1. Paper relevance
+
+| Rule | final_results/harness_agent | final_results/harness | final_results/single_agent |
+|---|---|---|---|
+| ≥1 accepted claim (primary) | 26/26 (keep 4/4, drop 22/22) | 26/26 (keep 4/4, drop 22/22) | 26/26 (keep 4/4, drop 22/22) |
+| ≥1 claim | 26/26 (keep 4/4, drop 22/22) | 26/26 (keep 4/4, drop 22/22) | 26/26 (keep 4/4, drop 22/22) |
+| >=1 published claim | 26/26 (keep 4/4, drop 22/22) | 26/26 (keep 4/4, drop 22/22) | 26/26 (keep 4/4, drop 22/22) |
+| passed select (table mentions CulturalBench) | 24/26 (keep 4/4, drop 20/22); wrongly kept 2510.08608, 2602.01161 | 24/26 (keep 4/4, drop 20/22); wrongly kept 2510.08608, 2602.01161 | – |
+| reports_results=True (model's relevance call) | – | – | 26/26 (keep 4/4, drop 22/22) |
+
+Primary rule, keep P / R / F1: final_results/harness_agent 100.0 / 100.0 / 100.0; final_results/harness 100.0 / 100.0 / 100.0; final_results/single_agent 100.0 / 100.0 / 100.0.
+
+## 2. Extraction
+
+**Detection**: P / R / F1 over gold cells. A TP is a matched claim with the level's field correct.
+
+| Level | final_results/harness_agent | final_results/harness | final_results/single_agent | ΔF1 final_results/harness_agent − final_results/harness (paired) | ΔF1 final_results/harness_agent − final_results/single_agent (paired) |
+|---|---|---|---|---|---|
+| Cell (score) | 100.0 / 69.8 / **82.2** [34.3, 100.0] | 100.0 / 69.8 / **82.2** [34.3, 100.0] | 100.0 / 96.5 / **98.2** [90.6, 100.0] | +0.0 [+0.0, +0.0], p=1.00 | -16.0 [-60.3, +9.4], p=0.06 |
+| + method (normalized) | 80.6 / 56.2 / **66.2** [0.0, 83.1] | 80.6 / 56.2 / **66.2** [0.0, 83.1] | 91.2 / 88.0 / **89.5** [71.9, 100.0] | +0.0 [+0.0, +0.0], p=1.00 | -23.3 [-100.0, -9.4], p=0.00 |
+| + method (combined) | 91.7 / 64.0 / **75.3** [17.1, 83.1] | 91.7 / 64.0 / **75.3** [17.1, 83.1] | 92.4 / 89.1 / **90.7** [71.9, 100.0] | +0.0 [+0.0, +0.0], p=1.00 | -15.4 [-77.4, +11.0], p=0.06 |
+| + backbone (normalized) | 77.8 / 54.3 / **63.9** [0.0, 87.0] | 77.8 / 54.3 / **63.9** [0.0, 87.0] | 80.3 / 77.5 / **78.9** [0.0, 100.0] | +0.0 [+0.0, +0.0], p=1.00 | -15.0 [-60.3, +0.0], p=0.23 |
+| + location (table) | 100.0 / 69.8 / **82.2** [34.3, 100.0] | 100.0 / 69.8 / **82.2** [34.3, 100.0] | 100.0 / 96.5 / **98.2** [90.6, 100.0] | +0.0 [+0.0, +0.0], p=1.00 | -16.0 [-60.3, +9.4], p=0.06 |
+| + version | 80.6 / 56.2 / **66.2** [0.0, 87.0] | 80.6 / 56.2 / **66.2** [0.0, 87.0] | 100.0 / 96.5 / **98.2** [90.6, 100.0] | +0.0 [+0.0, +0.0], p=1.00 | -32.0 [-90.6, -13.0], p=0.00 |
+| + subset (strict) | 100.0 / 69.8 / **82.2** [34.3, 100.0] | 100.0 / 69.8 / **82.2** [34.3, 100.0] | 100.0 / 96.5 / **98.2** [90.6, 100.0] | +0.0 [+0.0, +0.0], p=1.00 | -16.0 [-60.3, +9.4], p=0.06 |
+| + subset (lenient) | 100.0 / 69.8 / **82.2** [34.3, 100.0] | 100.0 / 69.8 / **82.2** [34.3, 100.0] | 100.0 / 96.5 / **98.2** [90.6, 100.0] | +0.0 [+0.0, +0.0], p=1.00 | -16.0 [-60.3, +9.4], p=0.06 |
+| All fields (strict) | 42.2 / 29.5 / **34.7** [0.0, 49.4] | 42.2 / 29.5 / **34.7** [0.0, 49.4] | 44.2 / 42.6 / **43.4** [0.0, 72.7] | +0.0 [+0.0, +0.0], p=1.00 | -8.7 [-72.7, +0.0], p=0.26 |
+| All fields (normalized) | 72.8 / 50.8 / **59.8** [0.0, 83.1] | 72.8 / 50.8 / **59.8** [0.0, 83.1] | 73.9 / 71.3 / **72.6** [0.0, 92.5] | +0.0 [+0.0, +0.0], p=1.00 | -12.8 [-66.5, +0.0], p=0.23 |
+| All fields (combined) | 72.8 / 50.8 / **59.8** [0.0, 83.1] | 72.8 / 50.8 / **59.8** [0.0, 83.1] | 75.1 / 72.5 / **73.8** [0.0, 94.5] | +0.0 [+0.0, +0.0], p=1.00 | -13.9 [-77.4, +0.0], p=0.23 |
+
+- Method (combined): every gold-method token appears in the claim's method, backbone or setting, so an identity split differently across fields (`CoT` + `Qwen3.8-27B` vs `Qwen3.8-27B + CoT`) still counts. All fields (combined) uses it in place of method (normalized).
+- All claims (before verification), F1 cell / all fields (combined): final_results/harness_agent 95.3 / 66.5; final_results/harness 95.3 / 66.5; final_results/single_agent 98.2 / 73.8.
+- Macro-F1 cell / all fields (combined): final_results/harness_agent 65.3 / 25.1; final_results/harness 65.3 / 25.1; final_results/single_agent 96.3 / 46.8.
+- Leave-one-paper-out F1 (cell): final_results/harness_agent 70.8–86.4 (influential: 2510.19733 -11.4); final_results/harness 70.8–86.4 (influential: 2510.19733 -11.4); final_results/single_agent 94.3–99.3.
+
+**Field accuracy** (%) on matched accepted claims. Score is correct by construction (it is the matching key), so score errors show up as lost recall.
+
+| Field | final_results/harness_agent (n=180) | final_results/harness (n=180) | final_results/single_agent (n=249) |
+|---|---|---|---|
+| method (strict / normalized / combined) | 50.0 / 80.6 / 91.7 | 50.0 / 80.6 / 91.7 | 56.6 / 91.2 / 92.4 |
+| backbone (strict / normalized) | 77.8 / 77.8 | 77.8 / 77.8 | 80.3 / 80.3 |
+| location (table / cell) | 100.0 / – | 100.0 / – | 100.0 / – |
+| version | 80.6 | 80.6 | 100.0 |
+| subset (strict / lenient) | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 |
+| joint (strict / normalized / combined) | 42.2 / 72.8 / 72.8 | 42.2 / 72.8 / 72.8 | 44.2 / 73.9 / 75.1 |
+| *metric* (diagnostic) | 97.2 | 97.2 | 92.0 |
+| *agent_type* (diagnostic) | 77.2 | 77.2 | 81.1 |
+| *origin* (diagnostic) | – | – | – |
+| *method (fuzzy>=0.8)* (diagnostic) | 68.3 | 68.3 | 76.3 |
+
+**Field errors** on matched accepted claims (all pairs with categories: `<run>/matched_pairs.csv`).
+
+| Field | Error | final_results/harness_agent | final_results/harness | final_results/single_agent | Example (harness → gold) |
+|---|---|---|---|---|---|
+| method | split across method/backbone/setting (correct when combined) | 20 (11%) | 20 (11%) | 3 (1%) | `Mixture of Agents (MoA)` → `MoA` |
+|  | near-miss (similarity ≥0.8) | 6 (3%) | 6 (3%) | 11 (4%) | `Prepending culture desc.` → `Prepending cultural desc.` |
+|  | different | 6 (3%) | 6 (3%) | 8 (3%) | `Multiagent Fine-tuning` → `Multiagent FT` |
+|  | over-specified (gold ⊂ harness) | 3 (2%) | 3 (2%) | – | `Base policy (LLM-Blender)` → `Base` |
+| backbone | missing in harness | 28 (16%) | 28 (16%) | 29 (12%) | `None` → `Pool 1: Specialized Expert LLMs` |
+|  | different | 12 (7%) | 12 (7%) | 20 (8%) | `Pool 1 models: five Qwen2.5-7B variants, AgentFlow-Planner-7B, Llama-3.1-8B-Instruct, Aya-Expanse-8B, Pangea-7B` → `Pool 1: Specialized Expert LLMs` |
+| version | missing in harness | 35 (19%) | 35 (19%) | – | `None` → `CulturalBench-Hard` |
+
+**Accepted claims by claim attribute**: precision = share matching a gold cell; field accuracy on the matched ones (%).
+
+| Run | Attribute | Value | n | Precision | Method (comb.) | Backbone (norm.) | All fields (comb.) |
+|---|---|---|---|---|---|---|---|
+| final_results/harness_agent | backbone source (identify) | none | 28 | 100.0 | 78.6 | 0.0 | 0.0 |
+|  | backbone source (identify) | paper | 4 | 100.0 | 100.0 | 0.0 | 0.0 |
+|  | backbone source (identify) | setup_section | 148 | 100.0 | 93.9 | 94.6 | 88.5 |
+|  | multi-score cell (part > 0) | False | 122 | 100.0 | 87.7 | 67.2 | 59.8 |
+|  | multi-score cell (part > 0) | True | 58 | 100.0 | 100.0 | 100.0 | 100.0 |
+|  | under a row block | False | 134 | 100.0 | 95.5 | 100.0 | 95.5 |
+|  | under a row block | True | 46 | 100.0 | 80.4 | 13.0 | 6.5 |
+| final_results/harness | backbone source (identify) | none | 28 | 100.0 | 78.6 | 0.0 | 0.0 |
+|  | backbone source (identify) | paper | 4 | 100.0 | 100.0 | 0.0 | 0.0 |
+|  | backbone source (identify) | setup_section | 148 | 100.0 | 93.9 | 94.6 | 88.5 |
+|  | multi-score cell (part > 0) | False | 122 | 100.0 | 87.7 | 67.2 | 59.8 |
+|  | multi-score cell (part > 0) | True | 58 | 100.0 | 100.0 | 100.0 | 100.0 |
+|  | under a row block | False | 134 | 100.0 | 95.5 | 100.0 | 95.5 |
+|  | under a row block | True | 46 | 100.0 | 80.4 | 13.0 | 6.5 |
+
+**Gold-cell fate** (all fields = normalized):
+
+| Fate | final_results/harness_agent | final_results/harness | final_results/single_agent |
+|---|---|---|---|
+| accepted, all fields correct | 131 | 131 | 184 |
+| accepted, some field wrong | 49 | 49 | 65 |
+| extracted, refuted | 55 | 55 | 0 |
+| not extracted | 23 | 23 | 9 |
+
+## 3. Extraneous claims (no gold counterpart)
+
+|  | final_results/harness_agent | final_results/harness | final_results/single_agent |
+|---|---|---|---|
+| Extraneous, all claims | 0.0% (0/235) | 0.0% (0/235) | 0.0% (0/249) |
+| Extraneous, accepted claims | 0.0% (0/180) [0.0, 0.0] | 0.0% (0/180) [0.0, 0.0] | 0.0% (0/249) [0.0, 0.0] |
+| ↳ on an official-protocol board (corrupts a leaderboard) | 0.0% (0/180) | 0.0% (0/180) | 0.0% (0/249) |
+| Extraneous claims not accepted (filter recall) | – | – | – |
+| Not-accepted claims that are extraneous (filter precision) | 0.0% (0/55) | 0.0% (0/55) | – |
+| Valid cells not accepted | 23.4% (55/235) (refuted 55) | 23.4% (55/235) (refuted 55) | 0.0% (0/249) |
+| ↳ accepted, by paper | – | – | – |
+
+Categories other than hallucinated are automatic pre-labels; confirm in `<run>/extraneous_claims.csv`. Claims with a non-official protocol rank on boards of their own (key `protocol`), so they do not corrupt the official leaderboard; runs made before the protocol facet have none.
+
+## 4. Leaderboard inclusion
+
+Derived gold on matched accepted claims: `origin = copied` → exclude, else include. Conflicts are counted, not scored.
+
+|  | final_results/harness_agent | final_results/harness | final_results/single_agent |
+|---|---|---|---|
+| Matched accepted claims | 180 | 180 | 249 |
+| Accuracy / macro-F1 | 97.8 / 49.4 | 97.8 / 49.4 | 100.0 / 50.0 |
+| Copied cells found and accepted | 0/0 | 0/0 | 0/0 |
+| ↳ excluded | 0/0 | 0/0 | 0/0 |
+| ↳ flagged as conflict | 0/0 | 0/0 | 0/0 |
+| Conflicts predicted (all claims / on gold cells) | 0 / 0 | 0 / 0 | 0 / 0 |
+
+## 5. Pipeline stages
+
+What each step changes, on the run's own claims: detection after each step, and the paired difference to the system it is compared with (cluster bootstrap over papers). `passed checks` is what would be ranked with no verifier, so its row against `verifier published` is the verifier ablation, for free. Steps that change nothing are left out.
+
+| Run | System | Step | n | Cell P / R / F1 | All fields (comb.) P / R / F1 | ΔP cell | ΔR cell | ΔF1 all fields (comb.) |
+|---|---|---|---|---|---|---|---|---|
+| final_results/harness_agent | all claims | extract (harness: + identify) | 235 | 100.0 / 91.1 / 95.3 | 69.8 / 63.6 / 66.5 |  |  |  |
+|  | verifier published | verifier (ablation: off → on) (vs passed checks) | 180 | 100.0 / 69.8 / 82.2 | 72.8 / 50.8 / 59.8 | +0.0 [+0.0, +0.0] p=1.00 | -21.3 [-75.0, +0.0] p=0.23 | -6.7 [-9.4, +2.0] p=0.72 |
+| final_results/harness | all claims | extract (harness: + identify) | 235 | 100.0 / 91.1 / 95.3 | 69.8 / 63.6 / 66.5 |  |  |  |
+|  | verifier published | verifier (ablation: off → on) (vs passed checks) | 180 | 100.0 / 69.8 / 82.2 | 72.8 / 50.8 / 59.8 | +0.0 [+0.0, +0.0] p=1.00 | -21.3 [-75.0, +0.0] p=0.23 | -6.7 [-9.4, +2.0] p=0.72 |
+| final_results/single_agent | all claims | extract (harness: + identify) | 249 | 100.0 / 96.5 / 98.2 | 75.1 / 72.5 / 73.8 |  |  |  |
+
+**Renaming steps** on matched accepted claims: method accuracy before → after the step (identify: the extractor's label → identify's name; review renames: the pipeline's name → the reviewer's). The combined rule also reads the backbone, so it credits a placeholder ('Base') whose backbone names the model.
+
+| Run | Step | n | Renamed | Method (norm.) % | Method (comb.) % | Fixed / broken (norm.) | Fixed / broken (comb.) | Examples (before → after; gold) |
+|---|---|---|---|---|---|---|---|---|
+| final_results/harness_agent | identify | 180 | 31 | 80.0 → 80.6 | 89.4 → 91.7 | 16 / 15 | 16 / 12 | fixed `MTL (r=16)` → `Multi-cultural (MTL, r=16)`; broken `Prepending cultural desc.` → `Prepending culture desc.` (gold `Prepending cultural desc.`); broken `Multiagent FT` → `Multiagent Fine-tuning` (gold `Multiagent FT`) |
+| final_results/harness | identify | 180 | 31 | 80.0 → 80.6 | 89.4 → 91.7 | 16 / 15 | 16 / 12 | fixed `MTL (r=16)` → `Multi-cultural (MTL, r=16)`; broken `Prepending cultural desc.` → `Prepending culture desc.` (gold `Prepending cultural desc.`); broken `Multiagent FT` → `Multiagent Fine-tuning` (gold `Multiagent FT`) |
+
+Gold transcribes the printed label, so a rename that expands an abbreviation ('Het. Swarms' → 'Heterogeneous Swarms') counts as broken until the alias table exists; check the examples before reading a drop as a regression.
+
+**Verifier against gold**: every claim the verifier judged. *Bad* = matches no gold cell, or has a field wrong (all fields, combined). *Flagged* = refuted or needs_review by the verdict.
+
+|  | final_results/harness_agent | final_results/harness |
+|---|---|---|
+| Claims judged (extraneous / field wrong / correct) | 235 (0 / 71 / 164) | 235 (0 / 71 / 164) |
+| Flag precision (flagged that are bad) | 40.0% (22/55) [28.1, 53.2] | 40.0% (22/55) [28.1, 53.2] |
+| Flag recall (bad that are flagged) | 31.0% (22/71) [21.4, 42.5] | 31.0% (22/71) [21.4, 42.5] |
+| Refute precision / recall | 40.0 / 31.0 | 40.0 / 31.0 |
+| Flag rate: extraneous | – | – |
+| Flag rate: matched, some field wrong | 31.0% (22/71) [21.4, 42.5] | 31.0% (22/71) [21.4, 42.5] |
+| Flag rate: matched, all fields correct (false flag) | 20.1% (33/164) [14.7, 26.9] | 20.1% (33/164) [14.7, 26.9] |
+
+Per error type: precision = gold agrees the field is wrong when the verifier names it (matched claims); recall = the verifier names it when gold says the field is wrong. `wrong_split` never refutes.
+
+| Run | Error named | n | on extraneous | on correct claims | Gold field | Precision vs gold | Recall vs gold |
+|---|---|---|---|---|---|---|---|
+| final_results/harness_agent | wrong_setting | 55 | 0 | 33 | – | – | – |
+|  | wrong_subset | 13 | 0 | 10 | subset (lenient) | 0.0% (0/13) [0.0, 22.8] | – |
+|  | wrong_method | 0 | – | – | method (combined) | – | 0.0% (0/22) [0.0, 14.9] |
+|  | wrong_backbone | 0 | – | – | backbone (normalized) | – | 0.0% (0/55) [0.0, 6.5] |
+|  | wrong_version | 0 | – | – | version | – | 0.0% (0/35) [0.0, 9.9] |
+| final_results/harness | wrong_setting | 55 | 0 | 33 | – | – | – |
+|  | wrong_subset | 13 | 0 | 10 | subset (lenient) | 0.0% (0/13) [0.0, 22.8] | – |
+|  | wrong_method | 0 | – | – | method (combined) | – | 0.0% (0/22) [0.0, 14.9] |
+|  | wrong_backbone | 0 | – | – | backbone (normalized) | – | 0.0% (0/55) [0.0, 6.5] |
+|  | wrong_version | 0 | – | – | version | – | 0.0% (0/35) [0.0, 9.9] |
+
+## 7. Cost and effort
+
+Billed = what this run paid (a cached answer costs nothing again). *Est. uncached* prices each cached call at the mean cost of the uncached calls of the same stage and model; ≥ marks a lower bound (some cached calls had no uncached call to price them by). Per-output costs use est. uncached and accepted claims.
+
+|  | final_results/harness_agent | final_results/harness | final_results/single_agent |
+|---|---|---|---|
+| Billed | $1.01 | $1.01 | $1.26 |
+| Est. uncached | $1.01 | $1.01 | $1.26 |
+| LLM calls (cached) | 26 (0) | 26 (0) | 68 (0) |
+| Tokens (prompt + completion, uncached) | 268,841 + 41,939 | 268,841 + 41,939 | 450,989 + 72,535 |
+| Review step (bmon-agent) | – | – | – |
+| $ per paper | $0.0387 | $0.0387 | $0.0484 |
+| $ per correct cell | $0.0056 | $0.0056 | $0.0051 |
+| $ per fully correct claim (all fields, comb.) | $0.0077 | $0.0077 | $0.0067 |
+| ↳ stage extract (billed, calls) | $0.34, 8 | $0.34, 8 | – |
+| ↳ stage extract.coverage (billed, calls) | $0.07, 5 | $0.07, 5 | – |
+| ↳ stage identify (billed, calls) | $0.17, 4 | $0.17, 4 | – |
+| ↳ stage identify.full_paper (billed, calls) | $0.15, 2 | $0.15, 2 | – |
+| ↳ stage verify (billed, calls) | $0.27, 7 | $0.27, 7 | – |
+| ↳ stage single_agent (billed, calls) | – | – | $1.26, 68 |
+| Agent turns per paper (mean / median) | – | – | 2.8 / 2 |
+| Agent search / read calls per paper | – | – | 1.6 / 1.6 |
+| Share of the paper's lines read (mean / median) | – | – | 3.6% / 0.5% |
+| Papers with no valid submission | – | – | 2 |
+| Turns cut off at max_tokens | – | – | 0 |
+| Spearman ρ, share read vs cell recall | – | – | ρ=-0.74, p=0.26, n=4 |
+
+Wrote out/final_results/evaluation/culturalbench/: comparison.md, headline_table.tex, decisions_table.tex, and per run summary.json, matched_pairs.csv, extraneous_claims.csv, missed_or_wrong_gold.csv, per_paper.csv

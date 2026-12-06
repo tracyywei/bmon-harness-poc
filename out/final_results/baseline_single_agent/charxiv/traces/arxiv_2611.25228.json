@@ -1,0 +1,79 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: MKA: Evaluating Multimodal Knowledge Agents on end-to-end professional tasks\nThe LaTeX source has 920 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01Vtq5SBqMDQ37P1ThKnpLzu",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01Vtq5SBqMDQ37P1ThKnpLzu",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Vtq5SBqMDQ37P1ThKnpLzu",
+  "content": "4 matching lines\n116: \\end{figure}\n117: Real-world knowledge work is deeply visual. Professionals routinely read technical diagrams and schematics, interpret complex charts~\\citep{wang2024charxiv}, and work with messy scanned documents~\\citep{ma2024mmlongbenchdoc}---all while visually verifying the formatting and layout of their own work products.\n118: Yet today's frontier agents, shaped by coding-centric training~\\citep{wang2024codeact,jimenez2024swebench,merrill2026terminalbench}, exhibit a surprising degree of text-and-code bias rather than using vision as a tool. Given a workspace of files, they instinctively convert documents to plain text, Markdown, or CSVs, and often rely heavily on brittle OCR engines or traditional computer-vision scripts despite possessing far stronger native visual capabilities \\citep{deepmind2025gemini3,google2026agenticvision,anthropic2026claudeopus46,openai2026gpt5,openai2025o3,meta2026muse,bai2025qwen3vl,zhu2025internvl3,meta2025llama4}---and even when looking at images directly, models remain prone to geometric blindness and strong text-prior bias~\\citep{rahmanzadehgervi2024vlmsareblind,vo2025vlmsarebiased}.\n--\n120: \n121: Existing agentic benchmarks fail to expose this blind spot (Table~\\ref{tab:benchmark_comparison}; Section~\\ref{sec:related_work}). Multi-file workplace evaluations such as GDPval~\\citep{patwardhan2025gdpval} and APEX-Agents~\\citep{vidgen2026apexagents}, either allow task-critical signal to be extracted via scripts with negligible score loss, or focus on text- and spreadsheet-heavy domains. Meanwhile, visual QA suites \\citep{yue2024mmmupro,wang2024charxiv,chen2024mmstar,fu2024blink,garre2026gdppdf} test single-turn text responses without tool use, spreadsheet benchmarks \\citep{surgeai2026gdpxlsx,ma2024spreadsheetbench,zhu2026spreadsheetbench2} remain strictly tabular, browsing benchmarks~\\citep{wei2025browsecomp,li2025mmbrowsecomp} output short exact-match strings, and GUI benchmarks~\\citep{xie2024osworld,li2025screenspotpro} entangle reasoning with pixel-level clicking.\n122: \n--\n141: \\midrule\n142: \\raggedright MMMU-Pro / CharXiv~\\citep{yue2024mmmupro,wang2024charxiv} & Yes & No & No & No & No \\\\\n143: \\raggedright GDP.pdf~\\citep{garre2026gdppdf} & Yes & No & No (PDFs Only) & No & No \\\\\n--\n639: \\paragraph{Multimodal and Document Question Answering.}\n640: Foundational document and chart QA benchmarks~\\citep{mathew2021docvqa,masry2022chartqa,ma2024mmlongbenchdoc} and harder frontier suites such as MMMU~\\citep{yue2024mmmu}, CharXiv~\\citep{wang2024charxiv}, and MMMU-Pro~\\citep{yue2024mmmupro} require strong visual perception, but present pre-selected images or pages in a single, tool-free turn and grade multiple-choice or short text answers. Diagnostic suites including MMStar~\\citep{chen2024mmstar}, BLINK~\\citep{fu2024blink}, VLMs Are Blind~\\citep{rahmanzadehgervi2024vlmsareblind}, and VLMs Are Biased~\\citep{vo2025vlmsarebiased} further show that VLMs often bypass pixels via linguistic priors or fail at basic 2D geometric tracing. Extending document QA to enterprise files, Surge AI's GDP.pdf~\\citep{garre2026gdppdf} evaluates atomic criterion rubrics over dense, multi-document professional PDFs, yet still pre-attaches source PDFs in a single-turn prompt and grades a text response via a text-only judge---omitting iterative tool use, cross-format synthesis, and binary deliverable verification.\n641: \\paragraph{Frontier VLMs and Active Visual Tool Use.}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01Vxc7bmE3dPCjcLWgUQ5P76",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": false, \"reason\": \"The paper only cites CharXiv as related work and in a benchmark comparison table. It prints no CharXiv scores.\", \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01Vxc7bmE3dPCjcLWgUQ5P76",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": false,
+     "reason": "The paper only cites CharXiv as related work and in a benchmark comparison table. It prints no CharXiv scores.",
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Vxc7bmE3dPCjcLWgUQ5P76",
+  "content": "Submitted."
+ }
+]

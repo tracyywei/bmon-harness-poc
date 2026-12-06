@@ -1,22 +1,20 @@
-# arXiv LaTeX source -> Doc
-
 from __future__ import annotations
 
 import gzip
 import io
+import os
 import re
+import shutil
 import tarfile
+import threading
 import time
 from pathlib import Path
 
-import httpx
-
+from bmon import net
 from bmon.schemas import Doc, Table
 
-# ── brace helpers ──
 
 def group(s: str, i: int, o: str = "{", c: str = "}") -> tuple[str, int] | None:
-    """Balanced group starting at s[i] (after whitespace) -> (inner, end)."""
     while i < len(s) and s[i] in " \t\n":
         i += 1
     if i >= len(s) or s[i] != o:
@@ -34,7 +32,6 @@ def group(s: str, i: int, o: str = "{", c: str = "}") -> tuple[str, int] | None:
 
 
 def args(s: str, i: int, n: int) -> tuple[list[str], int] | None:
-    """n required {..} args, skipping optional [..] args."""
     out = []
     for _ in range(n):
         while (g := group(s, i, "[", "]")) is not None:
@@ -56,7 +53,6 @@ def env_end(s: str, pos: int, env: str) -> tuple[int, int] | None:
 
 
 def split_top(s: str, sep: str) -> list[str]:
-    """Split on `\\\\` or `&` at brace depth 0, outside nested environments."""
     parts, start, depth, envs, i = [], 0, 0, 0, 0
     while i < len(s):
         if s[i] == "\\":
@@ -77,8 +73,6 @@ def split_top(s: str, sep: str) -> list[str]:
     return parts + [s[start:]]
 
 
-# ── text cleaning ──
-
 SYMBOLS = {"pm": "±", "dagger": "†", "ddagger": "‡", "star": "*", "times": "×", "uparrow": "↑", "downarrow": "↓"}
 DROP = r"cellcolor|color|rowcolor|textcolor|hspace|vspace|label|footnotemark|resizebox|scalebox|rule"
 FORMAT = set("textbf textit textsc texttt textrm emph underline uline mathbf mathrm text bm boldsymbol makecell "
@@ -86,10 +80,9 @@ FORMAT = set("textbf textit textsc texttt textrm emph underline uline mathbf mat
 
 
 def clean(raw: str) -> str:
-    """LaTeX fragment -> plain text. Citations stay visible as [cite:key] (a provenance signal)."""
     s = re.sub(r"\\cite[a-z]*\*?(?:\[[^\]]*\])*\{([^}]*)\}", lambda m: f" [cite:{m.group(1)}]", raw)
     s = re.sub(r"\\(?:auto|c)?ref\{([^}]*)\}", r"[ref:\1]", s)
-    s = re.sub(r"\\(?:" + DROP + r")\*?(?:\[[^\]]*\])?\{[^{}]*\}", " ", s)  # textcolor keeps its 2nd arg
+    s = re.sub(r"\\(?:" + DROP + r")\*?(?:\[[^\]]*\])?\{[^{}]*\}", " ", s)
     s = re.sub(r"\\([%&_#$])", r"\1", s)
     s = re.sub(r"\\\\|\\[,;:! ]", " ", s)
 
@@ -97,7 +90,7 @@ def clean(raw: str) -> str:
         name, brace = m.group(1), m.group(2) or ""
         if name in SYMBOLS:
             return SYMBOLS[name] + brace
-        return brace if (name in FORMAT or brace) else name  # unknown bare macro: keep its name
+        return brace if (name in FORMAT or brace) else name
 
     s = re.sub(r"\\([A-Za-z]+)\*?(\s*\{)?", cmd, s)
     s = re.sub(r"[{}$^~]", " ", s)
@@ -109,18 +102,18 @@ def number(text: str) -> float | None:
     return float(m.group()) if m else None
 
 
-# ── tables ──
-
 TABULAR = {"tabular": 1, "tabular*": 2, "tabularx": 2, "longtable": 1, "longtable*": 1}
-SEPARATOR = re.compile(r"\\(?:midrule|hline|specialrule)\b")  # a rule that can end the header
+SEPARATOR = re.compile(r"\\(?:midrule|hline|specialrule)\b")
 RULES = re.compile(r"\\(?:toprule|midrule|bottomrule|hline|cmidrule|cline|addlinespace|specialrule)"
                    r"(?:\([^)]*\))?(?:\[[^\]]*\])?(?:\{[^{}]*\})*")
 
 
+CELL_COLOUR = re.compile(r"^(?:\\(?:rowcolor|cellcolor)\s*(?:\[[^\]]*\])?\s*\{[^{}]*\}\s*)+")
+
+
 def parse_rows(body: str) -> tuple[list[list[str]], list[list[str]], list[str]]:
-    """-> (header rows, body rows, raw body rows). Header = rows before the first \\midrule/\\hline/\\specialrule."""
     rows: list[tuple[list[str], str, bool]] = []
-    carry: dict[int, list] = {}  # \multirow carry-down: col -> [text, rows left]
+    carry: dict[int, list] = {}
     sep = False
     for chunk in split_top(body, "\\\\"):
         chunk = re.sub(r"^\s*\[[^\]]*\]", "", chunk)
@@ -131,7 +124,7 @@ def parse_rows(body: str) -> tuple[list[list[str]], list[list[str]], list[str]]:
         in_header = not (sep and rows) and not any(r[2] for r in rows)
         cells, spans = [], {}
         for raw in split_top(content, "&"):
-            raw, n = raw.strip(), 1
+            raw, n = CELL_COLOUR.sub("", raw.strip()), 1
             if raw.startswith("\\multicolumn") and (a := args(raw, len("\\multicolumn"), 3)):
                 (k, _, inner), end = a
                 n, raw = (int(k) if k.strip().isdigit() else 1), inner + raw[end:]
@@ -161,22 +154,17 @@ LT_PART = re.compile(r"\\end(firsthead|head|foot|lastfoot)\b")
 
 
 def longtable(inner: str) -> tuple[str, str | None, str | None]:
-    """longtable body -> (rows for parse_rows, caption, label). A longtable is not inside a table float, so its
-    \\caption and \\label sit among the rows. Keeps the first-page header (\\endfirsthead, else \\endhead) and drops
-    the repeated header and the footers (\\endfoot, \\endlastfoot), which hold no results."""
     cap = None
     if (c := re.search(r"\\caption\*?\s*(?:\[[^\]]*\])?(?=\s*\{)", inner)) and (g := group(inner, c.end())):
         cap, inner = clean(g[0]), inner[: c.start()] + inner[g[1] :]
     lab = m.group(1) if (m := re.search(r"\\label\{([^}]+)\}", inner)) else None
     inner = re.sub(r"\\label\{[^}]*\}", " ", inner)
     parts, pos = {}, 0
-    for m in LT_PART.finditer(inner):  # each marker ends the part before it
+    for m in LT_PART.finditer(inner):
         parts[m.group(1)], pos = inner[pos : m.start()], m.end()
     head, body = parts.get("firsthead", parts.get("head", "")), inner[pos:]
     return (head + "\n\\midrule\n" + body if head.strip() else body), cap, lab
 
-
-# ── document ──
 
 RELATED = re.compile(r"related\s+work|prior\s+work|background|literature", re.I)
 
@@ -214,24 +202,57 @@ def parse(body: str) -> Doc:
                             header=header, rows=rows, raw_rows=raw, section=sec, in_appendix=m.start() > app))
 
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
-    return Doc(source=body, related_spans=related, paragraphs=paragraphs, tables=tables)
+    return Doc(source=body, related_spans=related, paragraphs=paragraphs, tables=tables, sections=sections)
 
 
-def render(t: Table) -> str:
-    """Table with explicit coordinates for LLM prompts."""
+BLOCK_LOOK = re.compile(r"\\(textbf|textit|emph|textsc|underline|bfseries|itshape|scshape)\b")
+NUMERIC = re.compile(r"[\d.,%±\s+-]+")
+MAX_BLOCK_DEPTH = 2
+
+
+def row_blocks(t: Table) -> tuple[list[str], list[bool]]:
+    width = max(map(len, t.rows), default=0)
+    paths, heads = [], []
+    stack: list[tuple[tuple, str]] = []
+    for cells, raw in zip(t.rows, t.raw_rows):
+        first = cells[0].strip() if cells else ""
+        head = (width > 1 and bool(first) and not NUMERIC.fullmatch(first)
+                and not any(c.strip() for c in cells[1:]))
+        if not head:
+            paths.append(" / ".join(x for _, x in stack))
+            heads.append(False)
+            continue
+        align = re.search(r"\\multicolumn\{\s*\d+\s*\}\{([^}]*)\}", raw)
+        look = (align.group(1).strip() if align else "", tuple(sorted(set(BLOCK_LOOK.findall(raw)))))
+        if (k := next((i for i, (lk, _) in enumerate(stack) if lk == look), None)) is not None:
+            del stack[k:]
+        elif len(stack) >= MAX_BLOCK_DEPTH:
+            del stack[MAX_BLOCK_DEPTH - 1:]
+        paths.append(" / ".join(x for _, x in stack))
+        heads.append(True)
+        stack.append((look, first))
+    return paths, heads
+
+
+def render(t: Table, rows: range | None = None) -> str:
+    part = rows is not None and (rows.start, rows.stop) != (0, len(t.rows))
+    shown = rows if rows is not None else range(len(t.rows))
+    paths, heads = row_blocks(t)
+
+    def tag(i: int) -> str:
+        return " [block heading]" if heads[i] else f" [block: {paths[i]}]" if paths[i] else ""
+
     return "\n".join([
-        f"### {t.id} | label: {t.label} | section: {t.section} | appendix: {t.in_appendix}",
+        f"### {t.id} | label: {t.label} | section: {t.section} | appendix: {t.in_appendix}"
+        + (f" | showing rows r{shown.start}-r{shown.stop - 1} of {len(t.rows)}; other rows omitted" if part else ""),
         f"Caption: {t.caption}",
         "Columns: " + " | ".join(f"c{j}={t.col_header(j)}" for j in range(max(map(len, t.header + t.rows)))),
-        *(f"r{i}: " + " | ".join(f"c{j}={c}" for j, c in enumerate(row)) for i, row in enumerate(t.rows)),
+        *(f"r{i}{tag(i)}: " + " | ".join(f"c{j}={c}" for j, c in enumerate(t.rows[i])) for i in shown),
     ])
 
 
 def names_re(names: list[str]) -> re.Pattern:
     return re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(map(re.escape, names)) + r")(?![A-Za-z0-9])")
-
-
-# ── source loading ──
 
 
 def strip_comments(t: str) -> str:
@@ -256,7 +277,6 @@ def flatten(root: Path, path: Path, depth: int = 0) -> str:
 
 
 def expand_macros(t: str) -> str:
-    """Expand zero-argument \\newcommand{\\ours}{FooNet} so tables show the method's real name."""
     body = r"\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}"
     macros = {m.group(1): m.group(2) for m in re.finditer(r"\\(?:re)?newcommand\*?\s*\{?\\([A-Za-z]+)\}?\s*" + body, t)
               if "#1" not in m.group(2)}
@@ -267,37 +287,54 @@ def expand_macros(t: str) -> str:
     return t
 
 
-def load_dir(root: Path) -> Doc:
+def load_source(root: Path) -> str:
     mains = [p for p in root.rglob("*.tex") if "\\begin{document}" in read(p)]
     if not mains:
         raise FileNotFoundError(f"no main .tex under {root}")
-    full = expand_macros(flatten(root, max(mains, key=lambda p: len(read(p)))))
+    return expand_macros(flatten(root, max(mains, key=lambda p: len(read(p)))))
+
+
+def load_dir(root: Path) -> Doc:
+    full = load_source(root)
     m = re.search(r"\\begin\{document\}(.*?)(\\end\{document\}|$)", full, re.S)
     return parse(m.group(1))
 
 
 _last_fetch = 0.0
+_fetch_lock = threading.Lock()
 
 
 def arxiv_wait() -> None:
-    """arXiv asks for <= 1 request / 3 s, across its source downloads and its API."""
     global _last_fetch
-    time.sleep(max(0.0, 3 - (time.time() - _last_fetch)))
-    _last_fetch = time.time()
+    with _fetch_lock:
+        time.sleep(max(0.0, 3 - (time.time() - _last_fetch)))
+        _last_fetch = time.time()
 
 
-def fetch_arxiv(arxiv_id: str, cache: Path = Path(".cache/arxiv")) -> Doc:
-    """Download and extract arXiv source (untrusted: tarfile 'data' filter blocks path escapes)."""
+ARXIV_CACHE = Path(".cache/arxiv")
+
+
+def arxiv_dir(arxiv_id: str, cache: Path = ARXIV_CACHE) -> Path:
     dest = cache / arxiv_id.replace("/", "_")
     if not dest.exists():
         arxiv_wait()
-        data = httpx.get(f"https://arxiv.org/e-print/{arxiv_id}", follow_redirects=True, timeout=60).raise_for_status().content
+        data = net.get(f"https://arxiv.org/e-print/{arxiv_id}", follow_redirects=True, timeout=60
+                       ).raise_for_status().content
         if data[:4] == b"%PDF":
             raise FileNotFoundError("arXiv has only a PDF for this paper")
-        dest.mkdir(parents=True)
+        tmp = dest.with_name(f"{dest.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        tmp.mkdir(parents=True)
         try:
-            with tarfile.open(fileobj=io.BytesIO(data)) as tf:
-                tf.extractall(dest, filter="data")
-        except tarfile.ReadError:
-            (dest / "main.tex").write_bytes(gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data)
-    return load_dir(dest)
+            try:
+                with tarfile.open(fileobj=io.BytesIO(data)) as tf:
+                    tf.extractall(tmp, filter="data")
+            except tarfile.ReadError:
+                (tmp / "main.tex").write_bytes(gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data)
+            tmp.rename(dest)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return dest
+
+
+def fetch_arxiv(arxiv_id: str, cache: Path = ARXIV_CACHE) -> Doc:
+    return load_dir(arxiv_dir(arxiv_id, cache))

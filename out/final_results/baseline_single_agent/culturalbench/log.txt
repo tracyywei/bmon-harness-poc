@@ -1,0 +1,26 @@
+agent arxiv:2610.17456: 26 claims; reports_results=True; 6 turns, tools {'search': 5, 'read': 2, 'submit': 1}, read 253/1178 lines
+agent arxiv:2610.11585: 20 claims; reports_results=True; 5 turns, tools {'search': 3, 'read': 1, 'submit': 2}, read 53/603 lines
+agent arxiv:2610.02622: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 3/851 lines
+agent arxiv:2609.39076: 29 claims; reports_results=True; 3 turns, tools {'search': 1, 'read': 2, 'submit': 1}, read 155/1294 lines
+agent arxiv:2609.28990: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 3/1697 lines
+agent arxiv:2609.25298: 0 claims; reports_results=False; 3 turns, tools {'search': 2, 'submit': 1}, read 9/2074 lines
+agent arxiv:2609.06831: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 12/1730 lines
+agent arxiv:2609.16006: 0 claims; reports_results=False; 3 turns, tools {'search': 2, 'submit': 1}, read 8/1807 lines
+agent arxiv:2607.19243: 0 claims; reports_results=False; 3 turns, tools {'search': 2, 'submit': 1}, read 34/685 lines
+agent arxiv:2607.08034: 0 claims; reports_results=False; 3 turns, tools {'search': 2, 'submit': 1}, read 3/898 lines
+agent arxiv:2606.07877: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 6/3021 lines
+agent arxiv:2605.25360: 0 claims; reports_results=False; 3 turns, tools {'search': 2, 'submit': 1}, read 24/2114 lines
+agent arxiv:2605.19190: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 6/1148 lines
+agent arxiv:2605.10310: 0 claims; reports_results=False; 3 turns, tools {'search': 2, 'submit': 1}, read 29/552 lines
+agent arxiv:2604.13069: no LaTeX source, skipped
+agent arxiv:2603.12117: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 3/916 lines
+agent arxiv:2602.01161: 0 claims; reports_results=False; 4 turns, tools {'search': 2, 'read': 1, 'submit': 1}, read 230/1967 lines
+agent arxiv:2601.21257: 0 claims; reports_results=False; 3 turns, tools {'search': 2, 'submit': 1}, read 6/586 lines
+agent arxiv:2601.15337: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 23/506 lines
+agent arxiv:2511.21322: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 3/1911 lines
+agent arxiv:2511.05681: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 9/3923 lines
+agent arxiv:2510.19733: 174 claims; reports_results=True; 5 turns, tools {'search': 2, 'read': 2, 'submit': 2}, read 187/1936 lines
+agent arxiv:2510.14014: no LaTeX source, skipped
+agent arxiv:2510.11178: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 3/1564 lines
+agent arxiv:2510.08608: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 11/2119 lines
+agent arxiv:2508.07069: 0 claims; reports_results=False; 2 turns, tools {'search': 1, 'submit': 1}, read 3/1506 lines

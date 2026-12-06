@@ -1,0 +1,117 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: VisHead-Spec: Head-Routed Visual Attention for Multimodal Speculative Decoding\nThe LaTeX source has 713 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01A85BQJ45dsbLP58PaAzqMY",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01A85BQJ45dsbLP58PaAzqMY",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01A85BQJ45dsbLP58PaAzqMY",
+  "content": "1 matching lines\n171: \n172: \\textbf{Benchmark tasks.} MMSpec's test split contains 600 prompts, with 100 examples in each of six task categories \\citep{shen2026mmspec}. General VQA uses GQA \\citep{hudson2019gqa}, and text VQA uses TextVQA \\citep{singh2019textvqa}. Image captioning, chart understanding, and complex reasoning use COCO Captions \\citep{chen2015cococaptions}, CharXiv \\citep{wang2024charxiv}, and MMMU-Pro with ten options \\citep{yue2024mmmupro}, respectively. Multi-turn conversation uses ConvBench and MM-MT-Bench \\citep{liu2024bconvbench,agrawal2024pixtral}, of which we serve the first turn. Each request contains one image and the MMSpec system prompt.\n173: "
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_011Ap6wHBKu2G81Nc5aA1z8D",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"chart|accuracy\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSvAUKEAgUGAI4AUIIdGhpbmtpbmcSDIlJnqYiTD8nLu9pexoMThPPREies6YJabaqIjAzuNR+sn6iB42jVnQy7SZoPlL5F8MtHqtGGKkPjpK+FJZqAVtRfNmVftkEbwExDskq2QS/88DEBWMliWzEJCcJnj57nLgvL5dwhW9W4B3xAMKEqRF9mEC1awmddycJ/sz3gpwjJeG22rjzKCLRrRGbbK51PVQSucbybi6Y8qtdq4qM6OAwhdM4cSim7yRKJ+v76m/JyD1PNT4UMrTXe8VU588kpherM+E39YFLk2/Tt4olDFdNpr+g/t1MHCzJ2n5z+yswoIxpTuRlCe5DkOyB6lBZmdFpsS+eMMHveJffT7+mZQDCo+40P2Q2LA1pofWrz2LOnd3yZNra9cpUeRT6HX9qvMoaqPLHYga6GCVtVt97pY699NkANTOH2OpHhFIGQDRVKRV5tN50TYrDJ+eAhrDXYG607bOZsCyZztcrk1e6NFRIXlIpiDUmHdC3KPmVuYoLMcV1Ege5T/chcZUNUYQ0S3/uIKGHk38N+WxuV+WzeCnY+BmxcEJvVjiUE+E99QD8ELVNoNwNODSx84Ose12XKFggmIEYO67/JAPYhX6aGzR3TpbO9L3JDjr6hLPbdVW+g+kjout8VN/rlw8ch8PyhtUoJsfDlqkuxhmyfN1Rk5JllOJPy20fmjq+ts1KJQRNXFFC0Ka+66b8HfuUF058nETzdxvDFfXhyHllooEyZOx4iF8JmnJOLWERYaV/bK19R77TENU36EKFSYYqYk0OtkGAw+RyB3tFOBFhHiO/wgq+g+CZJFZmvH7d4wpF4xnTUCNQHRiZEfQrlzEMamUC9WIBc3tffI0nmsUpdbuvkiBPmI/lPIhiNoZifGdplOeEOZvyS2l3Eor0LERAzOv4tXX2DOaBSMNLGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_011Ap6wHBKu2G81Nc5aA1z8D",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "chart|accuracy"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_011Ap6wHBKu2G81Nc5aA1z8D",
+  "content": "9 matching lines\n30: Vision-language models (VLMs) such as Qwen3-VL \\citep{bai2025qwen3vl} are now widely used for image captioning, document and chart understanding, and multimodal conversation. Because responses in these tasks often span hundreds of tokens and are generated autoregressively, their generation latency grows in proportion to their length. Speculative decoding \\citep{leviathan2023speculativedecoding,chen2023speculativesampling} reduces this latency without altering the output: in each step, a lightweight drafter proposes several future tokens, and the target model evaluates all of them in a single forward pass and accepts the longest prefix that matches its own predictions. However, the speedup of speculative decoding diminishes as more requests are batched together \\citep{liu2026performanceillusion}. At small batch sizes, decoding is memory-bound, because each forward pass is dominated by loading the model weights from GPU memory; evaluating several draft tokens in one pass therefore takes about as long as generating a single token \\citep{leviathan2023speculativedecoding,liu2026performanceillusion}. At large batch sizes, decoding can become compute-bound, so the additional computation spent on drafting and on verifying tokens that are eventually rejected reduces the speedup provided by speculative decoding. In vLLM \\citep{kwon2023pagedattention} on an H100 GPU, for example, the speedup of EAGLE \\citep{li2024aeagle} for Llama-3.1-8B on GSM8K falls from 1.73\\ensuremath{\\times} at batch size 1 to 1.21\\ensuremath{\\times} at batch size 128 \\citep{liu2026performanceillusion}.\n38: Second, existing methods that reduce the cost of image tokens in speculative decoding either add computation of their own or lower the accuracy of the drafter. One line of work compresses or selects the visual input of the drafter: ViSpec \\citep{kang2025avispec} compresses the image into a few adaptor tokens plus a global feature, SpecVLM \\citep{huang2025specvlm} compresses or prunes visual tokens, and TIGER \\citep{vo2026tiger} and FOVEA \\citep{zhu2026fovea} select a small, state-dependent subset of visual information at each draft step. These methods shorten the visual input that the drafter attends to, but the compression or selection itself requires computation, performed once per image or at every draft step. The other line, represented by HiViS \\citep{xie2026hivis}, removes visual tokens from the drafter altogether and relies on the target's fused hidden states. This eliminates the cost of image tokens but lowers the accepted length (Section~\\ref{sec:source4-4}). Moreover, all of these methods are designed for autoregressive drafters and are evaluated mainly at batch size 1, whereas the cost of image tokens grows with the number of concurrent requests (Section~\\ref{sec:source3-1}).\n172: \\textbf{Benchmark tasks.} MMSpec's test split contains 600 prompts, with 100 examples in each of six task categories \\citep{shen2026mmspec}. General VQA uses GQA \\citep{hudson2019gqa}, and text VQA uses TextVQA \\citep{singh2019textvqa}. Image captioning, chart understanding, and complex reasoning use COCO Captions \\citep{chen2015cococaptions}, CharXiv \\citep{wang2024charxiv}, and MMMU-Pro with ten options \\citep{yue2024mmmupro}, respectively. Multi-turn conversation uses ConvBench and MM-MT-Bench \\citep{liu2024bconvbench,agrawal2024pixtral}, of which we serve the first turn. Each request contains one image and the MMSpec system prompt.\n247: \\raisebox{-1.0ex}{\\textbf{Method}} & \\multicolumn{2}{c}{\\textbf{\\shortstack{General\\\\VQA}}} & \\multicolumn{2}{c}{\\textbf{\\shortstack{Text\\\\VQA}}} & \\multicolumn{2}{c}{\\textbf{\\shortstack{Image\\\\captioning}}} & \\multicolumn{2}{c}{\\textbf{\\shortstack{Chart\\\\understanding}}} & \\multicolumn{2}{c}{\\textbf{\\shortstack{Complex\\\\reasoning}}} & \\multicolumn{2}{c}{\\textbf{\\shortstack{Multi-turn\\\\conversation}}} \\\\\n545: Chart understanding & +3.56 \\ensuremath{\\pm}0.21 & +5.86 \\ensuremath{\\pm}0.41 & +6.15 \\ensuremath{\\pm}0.64 & \\ensuremath{-}4.26 \\ensuremath{\\pm}0.09 & \\ensuremath{-}10.94 \\ensuremath{\\pm}0.24 & \\ensuremath{-}54.37 \\ensuremath{\\pm}0.08 \\\\\n566: Chart understanding & +1.55 \\ensuremath{\\pm}1.03 & +3.64 \\ensuremath{\\pm}0.71 & +3.42 \\ensuremath{\\pm}0.44 & \\ensuremath{-}4.16 \\ensuremath{\\pm}0.48 & \\ensuremath{-}15.89 \\ensuremath{\\pm}0.09 & \\ensuremath{-}49.87 \\ensuremath{\\pm}0.31 \\\\\n587: Chart understanding & \\ensuremath{-}1.04 \\ensuremath{\\pm}0.47 & +2.00 \\ensuremath{\\pm}1.13 & +2.17 \\ensuremath{\\pm}0.78 & \\ensuremath{-}5.00 \\ensuremath{\\pm}0.46 & \\ensuremath{-}16.03 \\ensuremath{\\pm}0.02 & \\ensuremath{-}42.56 \\ensuremath{\\pm}0.61 \\\\\n608: Chart understanding & \\ensuremath{-}2.41 \\ensuremath{\\pm}0.99 & +0.06 \\ensuremath{\\pm}0.53 & +0.56 \\ensuremath{\\pm}0.69 & \\ensuremath{-}5.42 \\ensuremath{\\pm}1.03 & \\ensuremath{-}13.90 \\ensuremath{\\pm}0.60 & \\ensuremath{-}25.86 \\ensuremath{\\pm}0.07 \\\\\n629: Chart understanding & \\ensuremath{-}2.98 \\ensuremath{\\pm}0.37 & \\ensuremath{-}1.62 \\ensuremath{\\pm}0.06 & \\ensuremath{-}1.28 \\ensuremath{\\pm}0.27 & \\ensuremath{-}4.87 \\ensuremath{\\pm}0.50 & \\ensuremath{-}17.63 \\ensuremath{\\pm}0.13 & \\ensuremath{-}0.80 \\ensuremath{\\pm}0.59 \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01BqxGDMqdABLv25N6nwhmiH",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": false, \"reason\": \"CharXiv is only used as the chart-understanding prompt source in MMSpec, and the paper reports speculative-decoding speedups and accepted lengths, not CharXiv accuracy.\", \"results\": []}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01BqxGDMqdABLv25N6nwhmiH",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": false,
+     "reason": "CharXiv is only used as the chart-understanding prompt source in MMSpec, and the paper reports speculative-decoding speedups and accepted lengths, not CharXiv accuracy.",
+     "results": []
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01BqxGDMqdABLv25N6nwhmiH",
+  "content": "Submitted."
+ }
+]

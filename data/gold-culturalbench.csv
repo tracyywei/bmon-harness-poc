@@ -1,0 +1,1161 @@
+benchmark,paper_id,location,printed_label,method,backbone,agent_type,setting,version,split,subset,metric,score,plus_minus,percent,origin,is_ablation
+culturalbench,arxiv:2610.17456,Text,,Embedding Heuristic,OpenAI text-embedding-3-small,,,CulturalBench-Easy,,Overall,accuracy,40.4,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Figure,Figure 2,Human Baseline,,,,CulturalBench-Hard,,Overall,accuracy,92.4,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Figure,Figure 2,Random Baseline,,,,CulturalBench-Hard,,Overall,accuracy,6.25,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Text,,Random Baseline,,,,CulturalBench-Easy,,Overall,accuracy,25,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Figure,Figure 7,Human Baseline,,,,CulturalBench-Easy,,Overall,accuracy,92.4,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,Overall,accuracy,80.07,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,80,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,81.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,88.24,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,North America,accuracy,80.7,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,South America,accuracy,76.19,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,81.07,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,81.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,85.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,72.51,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,76.81,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,84.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,84.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,77.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,81.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,Overall,accuracy,87.28,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,88,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,89.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,91.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,North America,accuracy,84.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,South America,accuracy,84.13,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,90.12,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,85.99,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,89.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,83.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,84.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,87.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,90.79,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,88.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,85.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,Overall,accuracy,82.65,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,78.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,85.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,91.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,North America,accuracy,85.96,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,South America,accuracy,78.84,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,81.07,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,85.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,83.82,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,78.36,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,83.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,83.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,90.79,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,82.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,82.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,Overall,accuracy,66.94,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,64,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,69.07,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,85.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,North America,accuracy,73.68,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,South America,accuracy,58.73,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,68.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,72.61,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,65.2,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,64.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,71.01,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,61.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,69.74,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,62.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,70,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,74.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,70.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,79.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,82.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,North America,accuracy,77.19,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,South America,accuracy,74.6,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,70.37,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,82.17,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,72.06,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,72.51,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,77.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,80,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,85.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,69.23,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,71.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,64.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,57.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,79.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,64.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,North America,accuracy,71.93,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,South America,accuracy,59.79,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,64.2,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,74.52,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,64.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,63.74,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,62.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,67.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,64.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,54.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,64.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,Overall,accuracy,84.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,81.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,91.75,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,85.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,North America,accuracy,82.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,South America,accuracy,81.48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,86.83,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,85.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,84.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,77.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,84.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,81.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,93.42,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,85.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,80,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,Overall,accuracy,86.93,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,85.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,88.66,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,88.24,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,North America,accuracy,82.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,South America,accuracy,87.83,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,89.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,87.26,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,85.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,83.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,84.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,86.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,92.11,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,88.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,85.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,78.25,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,76,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,87.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,88.24,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,North America,accuracy,80.7,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,South America,accuracy,74.6,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,75.72,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,84.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,79.41,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,70.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,79.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,83.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,81.58,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,76.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,75.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,75.73,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,72,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,82.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,85.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,North America,accuracy,77.19,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,South America,accuracy,72.49,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,73.66,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,78.98,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,75.98,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,71.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,80.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,80,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,84.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,69.23,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,72.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,Overall,accuracy,70.11,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,68,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,83.51,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,73.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,North America,accuracy,73.68,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,South America,accuracy,67.2,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,67.49,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,75.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,68.14,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,60.82,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,67.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,78.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,77.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,70.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,70,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,Overall,accuracy,88.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,90.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,89.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,97.06,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,North America,accuracy,85.96,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,South America,accuracy,85.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,89.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,88.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,87.25,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,86.55,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,89.13,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,90.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,93.42,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,90.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,88.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,Overall,accuracy,82.3,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,77.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,88.66,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,88.24,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,North America,accuracy,78.95,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,South America,accuracy,80.42,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,81.48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,87.9,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,83.82,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,76.61,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,81.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,84.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,92.11,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,80.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,75.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,Overall,accuracy,89.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,90.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,89.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,85.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,North America,accuracy,85.96,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,South America,accuracy,90.48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,90.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,88.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,89.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,87.72,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,89.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,93.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,92.11,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,92.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1,o1,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,82.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,Overall,accuracy,81.48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,82.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,83.51,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,82.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,North America,accuracy,84.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,South America,accuracy,77.25,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,82.3,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,82.17,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,83.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,74.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,83.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,78.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,86.84,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,85.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o1-mini,o1-mini,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,78.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,Overall,accuracy,83.41,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,81.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,82.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,85.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,North America,accuracy,85.96,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,South America,accuracy,83.07,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,84.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,86.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,82.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,77.19,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,83.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,86.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,90.79,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,85.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,o3-mini,o3-mini,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,77.14,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,Overall,accuracy,86.87,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,91.89,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,87.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,90.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,North America,accuracy,96.3,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,South America,accuracy,82,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,85.1,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,89.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,88.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,82.11,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,92.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,84.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,90.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,84.51,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Grok-2,Grok-2,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,92.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,81.36,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,80,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,84.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,88.24,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,North America,accuracy,80.7,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,South America,accuracy,79.89,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,82.72,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,82.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,84.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,75.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,81.88,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,81.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,88.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,76.92,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,75.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,85.17,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,81.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,89.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,91.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,North America,accuracy,85.96,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,South America,accuracy,78.84,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,88.89,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,86.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,87.75,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,81.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,83.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,90.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,86.84,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,82.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,84.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,83.24,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,77.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,85.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,91.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,North America,accuracy,84.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,South America,accuracy,80.95,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,82.72,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,89.17,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,85.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,78.36,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,84.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,83.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,85.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,80.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,81.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,70.22,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,61.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,83.51,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,76.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,North America,accuracy,77.19,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,South America,accuracy,66.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,67.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,82.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,71.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,61.4,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,74.64,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,73.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,73.68,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,60,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,67.14,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,82.36,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,76,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,84.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,85.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,North America,accuracy,75.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,South America,accuracy,78.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,85.19,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,87.9,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,83.82,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,77.19,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,86.23,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,83.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,85.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,80,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,80,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,65.01,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,65.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,81.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,79.41,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,North America,accuracy,73.68,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,South America,accuracy,61.9,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,61.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,71.34,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,64.22,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,60.23,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,64.49,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,64.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,71.05,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,55.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,61.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,Overall,accuracy,82.83,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,78.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,84.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,91.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,North America,accuracy,84.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,South America,accuracy,78.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,85.6,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,86.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,79.41,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,82.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,81.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,83.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,90.79,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,80,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,84.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,Overall,accuracy,71.92,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,69.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,81.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,76.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,North America,accuracy,77.19,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,South America,accuracy,69.84,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,70.37,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,84.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,69.12,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,64.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,73.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,72.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,75,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,66.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,67.14,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,Overall,accuracy,78.96,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,76,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,87.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,85.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,North America,accuracy,84.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,South America,accuracy,77.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,77.37,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,85.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,78.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,70.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,77.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,83.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,88.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,73.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mistral-Small,Mistral-Small,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,80,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,73.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,74.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,80.41,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,91.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,North America,accuracy,80.7,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,South America,accuracy,68.25,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,71.6,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,82.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,73.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,67.25,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,73.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,73.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,78.95,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,68.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,72.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,73.92,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,72,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,84.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,82.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,North America,accuracy,77.19,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,South America,accuracy,69.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,75.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,81.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,69.61,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,70.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,68.84,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,70.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,81.58,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,75.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,68.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,Overall,accuracy,83.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,North Africa,accuracy,78.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,South Africa,accuracy,85.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,West Africa,accuracy,91.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,North America,accuracy,82.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,South America,accuracy,84.66,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,East Asia,accuracy,85.6,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,South Asia,accuracy,86.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,Southeast Asia,accuracy,80.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,Middle East / West Asia,accuracy,74.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,East Europe,accuracy,84.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,North Europe,accuracy,86.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,South Europe,accuracy,89.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,West Europe,accuracy,82.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 10,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Easy,,Oceania,accuracy,78.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,Overall,accuracy,50.12,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,49.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,55.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,70.59,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,North America,accuracy,64.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,South America,accuracy,42.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,54.73,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,56.05,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,48.04,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,44.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,37.68,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,55.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,57.89,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,47.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Haiku,Claude-3.5-Haiku,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,48.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,Overall,accuracy,53.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,46.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,57.73,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,70.59,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,North America,accuracy,64.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,South America,accuracy,49.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,58.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,57.96,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,52.45,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,42.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,42.75,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,58.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,65.79,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,53.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3.5-Sonnet,Claude-3.5-Sonnet,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,52.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,Overall,accuracy,52.87,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,54.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,61.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,55.88,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,North America,accuracy,59.65,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,South America,accuracy,41.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,56.79,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,62.42,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,55.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,44.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,66.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,51.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,44.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Opus,Claude-3-Opus,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,Overall,accuracy,47.25,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,54.64,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,52.94,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,North America,accuracy,56.14,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,South America,accuracy,42.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,43.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,52.23,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,47.55,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,47.95,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,45.26,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,42.42,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,51.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,45.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Claude-3-Sonnet,Claude-3-Sonnet,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,51.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,31.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,25.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,35.05,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,38.24,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,North America,accuracy,54.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,South America,accuracy,34.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,28.4,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,35.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,30.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,18.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,36.96,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,29.23,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,26.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,30.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-32b,Cohere-Aya-32b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,30,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,28.66,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,25.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,29.9,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,35.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,North America,accuracy,40.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,South America,accuracy,32.28,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,29.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,33.12,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,30.73,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,25.73,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,26.28,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,26.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,13.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,23.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Cohere-Aya-8b,Cohere-Aya-8b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,28.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,Overall,accuracy,38.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,49.48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,41.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,North America,accuracy,50.88,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,South America,accuracy,40.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,44.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,37.58,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,38.73,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,23.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,34.06,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,47.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,47.37,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,34.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-V3,DeepSeek-V3,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,38.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,Overall,accuracy,57.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,46.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,56.7,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,61.76,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,North America,accuracy,57.89,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,South America,accuracy,56.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,61.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,59.87,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,53.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,51.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,61.59,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,60,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,71.05,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,54.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,DeepSeek-R1,DeepSeek-R1,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,55.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,42.56,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,29.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,54.64,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,61.76,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,North America,accuracy,61.4,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,South America,accuracy,40.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,46.09,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,51.59,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,35.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,35.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,34.06,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,60,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,39.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,40.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-27b,Gemma-2-27b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,34.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,41.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,25.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,52.58,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,64.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,North America,accuracy,59.65,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,South America,accuracy,37.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,44.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,53.5,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,38.73,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,33.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,34.06,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,50.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,39.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,35.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Gemma-2-9b,Gemma-2-9b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,37.14,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,Overall,accuracy,34.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,29.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,34.02,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,47.06,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,North America,accuracy,54.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,South America,accuracy,34.92,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,32.1,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,42.04,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,31.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,23.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,28.26,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,43.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,39.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,39.23,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-3.5-Turbo-0125,GPT-3.5-Turbo-0125,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,34.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,Overall,accuracy,60.49,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,54.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,68.04,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,73.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,North America,accuracy,71.93,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,South America,accuracy,57.14,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,64.61,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,68.79,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,59.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,49.12,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,52.17,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,66.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,69.74,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,56.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o,GPT-4o,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,57.14,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,Overall,accuracy,46.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,41.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,53.61,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,North America,accuracy,61.4,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,South America,accuracy,42.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,51.03,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,55.41,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,46.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,34.5,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,38.41,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,55.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,48.68,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,47.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,GPT-4o-mini,GPT-4o-mini,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,44.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,Overall,accuracy,61.37,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,54.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,62.89,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,52.94,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,North America,accuracy,57.89,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,South America,accuracy,51.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,70.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,61.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,63.24,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,58.48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,61.59,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,66.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,61.84,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,61.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1,o1,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,62.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,Overall,accuracy,49.59,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,41.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,54.64,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,North America,accuracy,59.65,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,South America,accuracy,47.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,53.09,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,58.6,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,48.04,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,40.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,43.48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,53.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,53.95,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,46.92,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o1-mini,o1-mini,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,51.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,Overall,accuracy,56.51,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,52,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,53.61,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,70.59,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,North America,accuracy,68.42,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,South America,accuracy,50.79,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,63.37,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,61.78,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,59.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,43.27,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,61.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,59.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,57.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,o3-mini,o3-mini,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,55.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,Overall,accuracy,54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,34.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,47.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,66.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,North America,accuracy,44.44,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,South America,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,59.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,61.11,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,59.09,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,49.49,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,56.94,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,56.82,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,50.88,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,50.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Grok-2,Grok-2,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,54.17,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,47.13,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,42.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,52.58,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,61.76,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,North America,accuracy,63.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,South America,accuracy,45.5,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,50.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,55.41,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,43.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,40.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,40.58,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,60,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,39.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,40.77,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3-70b,Llama-3-70b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,45.71,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,51.93,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,37.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,63.92,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,73.53,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,North America,accuracy,64.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,South America,accuracy,48.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,56.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,59.87,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,40.94,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,47.1,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,61.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,55.26,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,43.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-405b,Llama-3.1-405b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,51.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,54.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,46.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,63.92,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,North America,accuracy,64.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,South America,accuracy,49.21,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,62.96,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,58.6,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,51.47,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,47.95,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,48.55,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,60,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,63.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,48.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-70b,Llama-3.1-70b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,54.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,35.99,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,26.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,48.45,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,41.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,North America,accuracy,59.65,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,South America,accuracy,35.45,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,37.45,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,42.04,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,34.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,26.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,31.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,43.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,42.11,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,26.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.1-8b,Llama-3.1-8b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,32.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,54.4,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,69.07,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,58.82,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,North America,accuracy,66.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,South America,accuracy,50.26,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,62.55,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,57.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,47.06,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,48.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,46.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,61.54,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,61.84,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,48.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Llama-3.3-70b,Llama-3.3-70b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,52.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,33.94,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,20,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,44.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,47.06,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,North America,accuracy,49.12,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,South America,accuracy,33.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,34.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,43.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,31.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,25.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,31.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,43.08,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,27.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,30,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-7b,Mistral-7b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,32.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,Overall,accuracy,47.6,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,38.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,49.48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,35.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,North America,accuracy,59.65,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,South America,accuracy,41.27,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,52.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,45.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,53.92,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,40.94,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,49.28,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,53.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,52.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,44.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Large,Mistral-Large,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,42.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,Overall,accuracy,36.05,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,29.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,47.42,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,35.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,North America,accuracy,61.4,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,South America,accuracy,26.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,35.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,42.68,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,34.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,30.41,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,31.88,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,47.69,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,43.42,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,29.23,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Nemo,Mistral-Nemo,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,38.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,Overall,accuracy,41.97,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,38.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,46.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,32.35,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,North America,accuracy,59.65,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,South America,accuracy,26.46,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,46.91,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,45.86,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,40.2,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,35.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,45.65,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,53.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,53.95,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,39.23,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mistral-Small-3,Mistral-Small-3,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,40,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,44.72,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,40,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,45.36,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,52.94,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,North America,accuracy,59.65,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,South America,accuracy,42.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,40.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,51.59,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,46.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,39.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,40.15,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,44.62,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,42.11,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x22b,Mixtral-8x22b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,48.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,21.16,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,13.33,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,24.74,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,35.29,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,North America,accuracy,26.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,South America,accuracy,15.34,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,25.93,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,27.39,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,18.63,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,16.37,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,15.94,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,16.92,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,26.32,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,23.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Mixtral-8x7b,Mixtral-8x7b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,21.43,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,Overall,accuracy,46.72,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,North Africa,accuracy,38.67,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,South Africa,accuracy,49.48,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,West Africa,accuracy,44.12,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,North America,accuracy,56.14,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,South America,accuracy,38.1,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,58.85,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,South Asia,accuracy,53.5,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,Southeast Asia,accuracy,46.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,Middle East / West Asia,accuracy,39.18,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,East Europe,accuracy,41.3,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,North Europe,accuracy,55.38,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,South Europe,accuracy,48.68,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,West Europe,accuracy,42.31,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 11,Qwen-2.5-72b,Qwen-2.5-72b,standalone_model,,CulturalBench-Hard,,Oceania,accuracy,38.57,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Figure,Figure 3 (Left),Models' Average,,aggregrated_models,,CulturalBench-Hard,,Single-mode questions,accuracy,49.6,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Figure,Figure 3 (Left),Models' Average,,aggregrated_models,,CulturalBench-Hard,,Multi-mode,accuracy,20.9,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Text,,Qwen-2-72b,Qwen-2-72b,standalone_model,,CulturalBench-Hard,,East Asia,accuracy,58.8,,TRUE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 2,GPT-4o,GPT-4o,standalone_model,English subset,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Full,accuracy,90.6,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,GPT-4o,GPT-4o,standalone_model,English subset,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Single-Mode,accuracy,91.3,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,GPT-4o,GPT-4o,standalone_model,English subset,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Multi-Mode,accuracy,80,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,GPT-4o,GPT-4o,standalone_model,Chinese,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Full,accuracy,87.9,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,GPT-4o,GPT-4o,standalone_model,Chinese,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Single-Mode,accuracy,88.4,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,GPT-4o,GPT-4o,standalone_model,Chinese,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Multi-Mode,accuracy,80,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,English subset,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Full,accuracy,85.9,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,English subset,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Single-Mode,accuracy,85.5,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,English subset,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Multi-Mode,accuracy,90,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,Chinese,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Full,accuracy,79.9,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,Chinese,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Single-Mode,accuracy,79.7,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 2,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,Chinese,CulturalBench-Easy,China/Taiwan/Hong Kong questions,Multi-Mode,accuracy,80,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,GPT-4o,GPT-4o,standalone_model,English subset,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Full,accuracy,62.4,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,GPT-4o,GPT-4o,standalone_model,English subset,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Single-Mode,accuracy,63.3,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,GPT-4o,GPT-4o,standalone_model,English subset,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Multi-Mode,accuracy,50,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,GPT-4o,GPT-4o,standalone_model,Chinese,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Full,accuracy,57,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,GPT-4o,GPT-4o,standalone_model,Chinese,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Single-Mode,accuracy,57.6,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,GPT-4o,GPT-4o,standalone_model,Chinese,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Multi-Mode,accuracy,50,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,English subset,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Full,accuracy,55.7,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,English subset,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Single-Mode,accuracy,54.7,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,English subset,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Multi-Mode,accuracy,70,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,Chinese,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Full,accuracy,52.3,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,Chinese,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Single-Mode,accuracy,52.5,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 3,Qwen-2.5-72B,Qwen-2.5-72B,standalone_model,Chinese,CulturalBench-Hard,China/Taiwan/Hong Kong questions,Multi-Mode,accuracy,50,,TRUE,,TRUE
+culturalbench,arxiv:2610.17456,Table,Table 1,Base,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,Overall,accuracy,0.806,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,GRPO-indiv,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,Overall,accuracy,0.825,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,DAPO-indiv,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,Overall,accuracy,0.819,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,prompt-collab,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,Overall,accuracy,0.822,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,RAFT-collab,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,Overall,accuracy,0.827,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,C-RL (ours),Qwen 3.6 27B,aggregrated_models,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,Overall,accuracy,0.843,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,Base,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,Overall,accuracy,0.817,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,GRPO-indiv,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,Overall,accuracy,0.833,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,DAPO-indiv,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,Overall,accuracy,0.833,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,prompt-collab,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,Overall,accuracy,0.81,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,RAFT-collab,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,Overall,accuracy,0.822,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,C-RL (ours),Qwen 3.6 27B,aggregrated_models,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,Overall,accuracy,0.845,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,Base,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,Overall,accuracy,0.845,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,GRPO-indiv,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,Overall,accuracy,0.845,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,DAPO-indiv,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,Overall,accuracy,0.855,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,prompt-collab,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,Overall,accuracy,0.85,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,RAFT-collab,Qwen 3.6 27B,aggregrated_models,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,Overall,accuracy,0.848,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 1,C-RL (ours),Qwen 3.6 27B,aggregrated_models,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,Overall,accuracy,0.873,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 4,C-RL (ours),Qwen 3.6 27B,aggregrated_models,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,Overall,accuracy,0.843,"[.814,.873]",FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 4,C-RL (ours),Qwen 3.6 27B,aggregrated_models,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,Overall,accuracy,0.845,"[.816,.873]",FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 4,C-RL (ours),Qwen 3.6 27B,aggregrated_models,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,Overall,accuracy,0.873,"[.847,.899]",FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 3,Base,Qwen 3.6 27B,standalone_model,Individual mode,CulturalBench-Hard,,Overall,accuracy,0.783,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 3,GRPO-indiv,Qwen 3.6 27B,standalone_model,Individual mode,CulturalBench-Hard,,Overall,accuracy,0.832,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 3,DAPO-indiv,Qwen 3.6 27B,standalone_model,Individual mode,CulturalBench-Hard,,Overall,accuracy,0.819,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 3,prompt-collab,Qwen 3.6 27B,standalone_model,Individual mode,CulturalBench-Hard,,Overall,accuracy,0.818,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 3,RAFT-collab,Qwen 3.6 27B,standalone_model,Individual mode,CulturalBench-Hard,,Overall,accuracy,0.806,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 3,"C-RL, LLM-Blender",Qwen 3.6 27B,standalone_model,Individual mode (C-RL trained under LLM-Blender),CulturalBench-Hard,,Overall,accuracy,0.842,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 3,"C-RL, MA Debate",Qwen 3.6 27B,standalone_model,Individual mode (C-RL trained under MA Debate),CulturalBench-Hard,,Overall,accuracy,0.834,,FALSE,,FALSE
+culturalbench,arxiv:2610.17456,Table,Table 3,"C-RL, SLM-MUX",Qwen 3.6 27B,standalone_model,Individual mode (C-RL trained under SLM-MUX),CulturalBench-Hard,,Overall,accuracy,0.843,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,Pre-cooldown,8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,China,normalized accuracy,0.4915,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,Pre-cooldown,8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Japan,normalized accuracy,0.6792,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,Pre-cooldown,8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,France,normalized accuracy,0.6429,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,Pre-cooldown,8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Brazil,normalized accuracy,0.4,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,Pre-cooldown (Average),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Overall,normalized accuracy,0.5764,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,FWHQ+FW2HQ+,8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,China,normalized accuracy,0.5424,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,FWHQ+FW2HQ+,8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Japan,normalized accuracy,0.7925,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,FWHQ+FW2HQ+,8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,France,normalized accuracy,0.6429,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,FWHQ+FW2HQ+,8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Brazil,normalized accuracy,0.36,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,FWHQ+FW2HQ+ (Average),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Overall,normalized accuracy,0.6143,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-edu (Ours),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,China,normalized accuracy,0.5763,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-edu (Ours),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Japan,normalized accuracy,0.717,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-edu (Ours),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,France,normalized accuracy,0.5714,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-edu (Ours),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Brazil,normalized accuracy,0.4,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-edu (Ours) (Average),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Overall,normalized accuracy,0.6164,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-eduEng (Ours),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,China,normalized accuracy,0.5254,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-eduEng (Ours),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Japan,normalized accuracy,0.7358,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-eduEng (Ours),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,France,normalized accuracy,0.5714,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-eduEng (Ours),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Brazil,normalized accuracy,0.36,,FALSE,,FALSE
+culturalbench,arxiv:2610.11585,Table,Table 4,mFW-eduEng (Ours) (Average),8B multilingual LLM,standalone_model,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,Overall,normalized accuracy,0.5931,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Sparta Alignment,Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.656,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Majority Vote,Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.67,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,AggLM,Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.591,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Trained Router,Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.633,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Multiagent FT,Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.682,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Multiagent Debate,Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.732,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Het. Swarms,Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.746,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,MoA,Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.729,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Stackelberg (DPO),Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.747,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Stackelberg (GRPO),Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.724,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Sparta Alignment,Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.68,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Majority Vote,Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.657,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,AggLM,Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.582,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Trained Router,Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.654,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Multiagent FT,Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.683,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Multiagent Debate,Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.353,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Het. Swarms,Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.689,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,MoA,Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.686,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Stackelberg (DPO),Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.696,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Stackelberg (GRPO),Pool 2: LLMs from Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.68,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Sparta Alignment,Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.749,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,AggLM,Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.79,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Trained Router,Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.667,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Multiagent FT,Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.683,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Multiagent Debate,Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.83,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Het. Swarms,Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.803,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,MoA,Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.853,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Stackelberg (DPO),Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.81,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 1,Stackelberg (GRPO),Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.841,,FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 2,Stackelberg (GRPO),Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.724,"[0.687, 0.759]",FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 2,Stackelberg (DPO),Pool 1: Specialized Expert LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.747,"[0.711, 0.781]",FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 2,Stackelberg (GRPO),Pool 2: Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.68,"[0.643, 0.718]",FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 2,Stackelberg (DPO),Pool 2: Diverse Academic Research,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.696,"[0.659, 0.731]",FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 2,Stackelberg (GRPO),Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.841,"[0.811, 0.870]",FALSE,,FALSE
+culturalbench,arxiv:2609.39076,Table,Table 2,Stackelberg (DPO),Pool 3: General-Purpose LLMs,aggregrated_models,,CulturalBench-Hard,,Overall,accuracy,0.81,"[0.778, 0.842]",FALSE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Countries,Overall,accuracy,58.64,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Countries,Overall,accuracy,34.95,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Countries,Overall,accuracy,53.93,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Countries,Overall,accuracy,30.48,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zero-shot (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,All countries ,Overall,accuracy,55.91,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zero-shot (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,All countries,Overall,accuracy,32.36,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Countries,Overall,accuracy,64.27,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Countries,Overall,accuracy,32.81,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Countries,Overall,accuracy,63.9,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Countries,Overall,accuracy,29.63,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Role-play (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,All countries ,Overall,accuracy,64.06,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Role-play (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,All countries ,Overall,accuracy,30.97,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Countries,Overall,accuracy,64.06,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Countries,Overall,accuracy,34.07,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Countries,Overall,accuracy,62.92,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Countries,Overall,accuracy,31.46,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Prepending culture descriptions (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,All countries,Overall,accuracy,63.4,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,All countries,Overall,accuracy,32.56,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Countries,Overall,accuracy,66.21,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,Seen Countries,Overall,accuracy,28.34,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,Unseen Countries,Overall,accuracy,64.89,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,Unseen Countries,Overall,accuracy,29.07,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,"Multi-cultural (MTL, r = 16) (Average)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,All countries ,Overall,accuracy,65.44,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,"Multi-cultural (MTL, r = 16) (Average)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,All countries ,Overall,accuracy,28.77,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Countries,Overall,accuracy,65.92,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Countries,Overall,accuracy,34.35,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Countries,Overall,accuracy,63.58,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Countries,Overall,accuracy,32.12,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,T2L (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,All countries ,Overall,accuracy,64.56,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,T2L (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,All countries ,Overall,accuracy,33.05,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Countries,Overall,accuracy,67.57,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Countries,Overall,accuracy,31.84,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Countries,Overall,accuracy,70.29,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Countries,Overall,accuracy,40.58,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Countries,Overall,accuracy,70.15,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Countries,Overall,accuracy,40.39,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Countries,Overall,accuracy,67.79,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Countries,Overall,accuracy,36.27,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zhyper (Ours) (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,All countries ,Overall,accuracy,68.78,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 3,Zhyper (Ours) (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,All countries ,Overall,accuracy,38,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Latin America,accuracy,47.52,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Latin America,accuracy,20.79,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Europe,accuracy,56.1,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Europe,accuracy,31.01,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Africa,accuracy,69.4,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Africa,accuracy,39.55,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Middle East,accuracy,45.67,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Middle East,accuracy,21.26,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Asia,accuracy,54.41,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Asia,accuracy,35.08,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,North America,accuracy,67.11,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,N. America,accuracy,40.79,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,Oceania,accuracy,61.54,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,Oceania,accuracy,34.62,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,,Overall,accuracy,55.91,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zero-shot,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,,Avg.,accuracy,32.36,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Latin America,accuracy,57.43,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Latin America,accuracy,31.68,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Europe,accuracy,66.2,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Europe,accuracy,32.05,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Africa,accuracy,73.13,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Africa,accuracy,30.6,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Middle East,accuracy,59.84,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Middle East,accuracy,25.2,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Asia,accuracy,62.18,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Asia,accuracy,29.41,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,North America,accuracy,64.47,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,N. America,accuracy,50,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,Oceania,accuracy,73.08,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,Oceania,accuracy,19.23,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,,Overall,accuracy,64.06,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Role-play,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,,Avg.,accuracy,30.97,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Latin America,accuracy,59.98,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Latin America,accuracy,26.57,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Europe,accuracy,65.24,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Europe,accuracy,33.54,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Africa,accuracy,72.7,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Africa,accuracy,31.53,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Middle East,accuracy,57.35,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Middle East,accuracy,24.54,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Asia,accuracy,61.55,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Asia,accuracy,33.26,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,North America,accuracy,66.89,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,N. America,accuracy,48.46,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,Oceania,accuracy,70.83,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,Oceania,accuracy,27.24,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc. (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,,Overall,accuracy,63.6,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Prepending culture desc.,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,,Avg.,accuracy,32.5,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,Latin America,accuracy,61.39,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,Latin America,accuracy,32.67,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,Europe,accuracy,65.16,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,Europe,accuracy,36.24,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,Africa,accuracy,74.63,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,Africa,accuracy,35.07,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,Middle East,accuracy,56.69,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,Middle East,accuracy,27.56,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,Asia,accuracy,67.02,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,Asia,accuracy,34.24,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,Unseen Regions,North America,accuracy,68.42,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,Unseen Regions,N. America,accuracy,46.05,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,Unseen Regions,Oceania,accuracy,76.92,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,Unseen Regions,Oceania,accuracy,38.46,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16) (Average)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Easy,,Overall,accuracy,66.18,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 16,CulturalBench-Hard,,Avg.,accuracy,34.8,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Latin America,accuracy,60.48,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Latin America,accuracy,18.98,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Europe,accuracy,63.73,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Europe,accuracy,27.67,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Africa,accuracy,70.52,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Africa,accuracy,19.53,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Middle East,accuracy,57.22,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Middle East,accuracy,19.03,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Asia,accuracy,64.9,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Asia,accuracy,28.05,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,North America,accuracy,65.79,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,N. America,accuracy,29.82,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,Oceania,accuracy,65.38,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,Oceania,accuracy,25,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,,Overall,accuracy,64.15,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,T2L,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,,Avg.,accuracy,25.39,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Latin America,accuracy,62.38,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Latin America,accuracy,43.56,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Europe,accuracy,67.6,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Europe,accuracy,41.11,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Africa,accuracy,77.61,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Africa,accuracy,39.55,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Middle East,accuracy,61.42,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Middle East,accuracy,33.86,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Asia,accuracy,68.07,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Culture-specific,Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Asia,accuracy,38.03,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Latin America,accuracy,61.39,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Latin America,accuracy,41.58,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Europe,accuracy,68.64,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Europe,accuracy,40.77,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Africa,accuracy,75.37,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Africa,accuracy,41.04,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Middle East,accuracy,61.42,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Middle East,accuracy,33.07,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Asia,accuracy,69.33,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Asia,accuracy,37.18,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Latin America,accuracy,62.62,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Latin America,accuracy,35.97,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Europe,accuracy,68.23,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Europe,accuracy,38.78,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Africa,accuracy,78.05,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Africa,accuracy,38.93,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Middle East,accuracy,62.14,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Middle East,accuracy,29.99,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Seen Regions,Asia,accuracy,68.79,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Seen Regions,Asia,accuracy,36.4,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,North America,accuracy,71.82,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,N. America,accuracy,53.4,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,Unseen Regions,Oceania,accuracy,69.23,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,Unseen Regions,Oceania,accuracy,33.65,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours) (Average),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Easy,,Overall,accuracy,68.67,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 4,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,LoRA rank r = 8 ,CulturalBench-Hard,,Avg.,accuracy,37.52,,TRUE,,FALSE
+culturalbench,arxiv:2510.19733,Table,Table 10,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Command,CulturalBench-Easy,,Overall,accuracy,63.39,1.81,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Description,CulturalBench-Easy,,Overall,accuracy,63.83,0.87,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Hybrid,CulturalBench-Easy,,Overall,accuracy,63.57,0.45,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Command,CulturalBench-Hard,,Overall,accuracy,31.6,1.28,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Description,CulturalBench-Hard,,Overall,accuracy,33.05,1.38,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Hybrid,CulturalBench-Hard,,Overall,accuracy,32.84,0.29,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Text2LoRA,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Command,CulturalBench-Easy,,Overall,accuracy,64.04,0.35,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Text2LoRA,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Description,CulturalBench-Easy,,Overall,accuracy,64.22,0.28,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Text2LoRA,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Hybrid,CulturalBench-Easy,,Overall,accuracy,64.18,0.41,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Text2LoRA,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Command,CulturalBench-Hard,,Overall,accuracy,28.2,0.89,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Text2LoRA,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Description,CulturalBench-Hard,,Overall,accuracy,23.86,0.72,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Text2LoRA,Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Hybrid,CulturalBench-Hard,,Overall,accuracy,24.12,2.02,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Command,CulturalBench-Easy,,Overall,accuracy,69.62,0.73,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Description,CulturalBench-Easy,,Overall,accuracy,67.95,0.29,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Hybrid,CulturalBench-Easy,,Overall,accuracy,68.77,0.29,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Command,CulturalBench-Hard,,Overall,accuracy,38.47,0.57,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Description,CulturalBench-Hard,,Overall,accuracy,38.08,0.54,TRUE,,TRUE
+culturalbench,arxiv:2510.19733,Table,Table 10,Zhyper (Ours),Mistral-7B-Instruct-v0.2,standalone_model,Cultural condition: Hybrid,CulturalBench-Hard,,Overall,accuracy,37.45,0.79,TRUE,,TRUE

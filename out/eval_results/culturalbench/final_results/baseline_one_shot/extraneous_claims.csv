@@ -1,0 +1,1 @@
+paper_id,claim_id,status,decision,method,score_str,subset_raw,metric,table,excerpt,status_pipeline,verdict_status,verdict_errors,failed_checks,protocol,is_aggregate,review_decision

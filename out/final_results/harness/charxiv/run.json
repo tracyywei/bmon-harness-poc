@@ -1,0 +1,57 @@
+{
+  "benchmark": "charxiv",
+  "started_at": "2026-12-06T06:49:10+00:00",
+  "argv": [
+    "bmon",
+    "data/registry.json",
+    "charxiv",
+    "--same-papers-as",
+    "out/final_results/baseline_one_shot",
+    "--out",
+    "out/final_results/harness",
+    "--no-cache",
+    "--workers",
+    "4"
+  ],
+  "flags": {
+    "registry": "data/registry.json",
+    "benchmark": "charxiv",
+    "max_papers": 20,
+    "incremental": false,
+    "local": null,
+    "web": false,
+    "triage": false,
+    "provenance": false,
+    "no_verify": false,
+    "out": "out/final_results/harness",
+    "same_papers_as": "out/final_results/baseline_one_shot",
+    "workers": 4,
+    "no_cache": true,
+    "rerank": false
+  },
+  "models": {
+    "EXTRACTOR": "anthropic/claude-opus-5.5",
+    "IDENTIFIER": "anthropic/claude-sonnet-5.5",
+    "VERIFIER": "openai/gpt-6.2-sol",
+    "JUDGE": "anthropic/claude-haiku-5.5",
+    "SEARCHER": "anthropic/claude-haiku-5.5"
+  },
+  "prompts": {
+    "EXTRACT": "b970c15269a1d7b4",
+    "EXTRACT_MISSING": "bd113673a08290c0",
+    "IDENTIFY": "24a45849955c3aa2",
+    "IDENTIFY_FULL": "e4fdc4de30dfca58",
+    "PROVENANCE": "68d61e888ba64bb1",
+    "TRIAGE": "ca0dc619255a4398",
+    "VERIFY": "1c5232dde2fc0183",
+    "WEB_SEARCH": "ed0aa25154905118"
+  },
+  "registry_sha256": "adc5c4ecbce1bcb4",
+  "benchmark_sha256": "384df900e4e5a331",
+  "git": {
+    "commit": "1803026ae68ddfd80e720ae831560464940fe19a",
+    "dirty": true
+  },
+  "python": "3.12.8",
+  "finished_at": "2026-12-06T06:55:30+00:00"
+}

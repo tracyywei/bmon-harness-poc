@@ -1,0 +1,242 @@
+{
+  "benchmarks": [
+    {
+      "name": "CulturalBench",
+      "paper_url": "https://arxiv.org/pdf/2410.02677",
+      "metrics": [
+        "Accuracy"
+      ],
+      "subsets": [
+        {
+          "dimension": "Question-Type",
+          "values": [
+            "Single-Mode Questions",
+            "Multi-Mode Questions"
+          ]
+        },
+        {
+          "dimension": "Domain",
+          "values": [
+            "Daily life questions",
+            "Social Etiquette Questions",
+            "Wider Society Questions"
+          ]
+        },
+        {
+          "dimension": "Region",
+          "values": [
+            "North Africa",
+            "South Africa",
+            "West Africa",
+            "North America",
+            "South America",
+            "East Asia",
+            "South Asia",
+            "Southeast Asia",
+            "Middle East / West Asia",
+            "East Europe",
+            "North Europe",
+            "South Europe",
+            "West Europe",
+            "Oceania"
+          ]
+        },
+        {
+          "dimension": "Time",
+          "values": [
+            "Jan 2024-Jan 2025, every 3 months"
+          ]
+        }
+      ],
+      "versions": [
+        "CulturalBench-Easy",
+        "CulturalBench-Hard"
+      ],
+      "human_baseline": {
+        "CulturalBench-Easy": "92.4%",
+        "CulturalBench-Hard": "92.4%"
+      },
+      "random_baseline": {
+        "CulturalBench-Easy": "25%",
+        "CulturalBench-Hard": "6.25%"
+      },
+      "other_baselines": [
+        {
+          "version": "CulturalBench-Easy",
+          "method": "Embedding heuristic",
+          "score": "40%"
+        }
+      ],
+      "model_performance": {
+        "sources": {
+          "CulturalBench-Easy": "Table 10",
+          "CulturalBench-Hard": "Table 11"
+        },
+        "models": {
+          "GPT": [
+            "3.5-Turbo",
+            "4o-mini",
+            "4o",
+            "o1-mini",
+            "o1",
+            "o3-mini"
+          ],
+          "Claude": [
+            "3.5-Haiku",
+            "3.5-Sonnet",
+            "3 Opus"
+          ],
+          "Mistral": [
+            "Small",
+            "Large"
+          ],
+          "Cohere": [
+            "Aya-8b",
+            "Aya-22b"
+          ],
+          "Llama": [
+            "3.1-8b",
+            "3.1-70b",
+            "3.1-405b",
+            "3.3-70b"
+          ],
+          "Deepseek": [
+            "v3",
+            "R1"
+          ],
+          "Mixtral": [
+            "8x22b"
+          ],
+          "Gemma": [
+            "2-9b",
+            "2-27b"
+          ],
+          "Qwen": [
+            "2.5-72b"
+          ]
+        }
+      }
+    },
+    {
+      "name": "CharXiv",
+      "paper_url": "https://arxiv.org/pdf/2406.18521",
+      "metrics": [
+        "Binary correctness score assigned by GPT-4o"
+      ],
+      "subsets": [
+        {
+          "dimension": "Question-Type",
+          "values": [
+            "Descriptive Question",
+            "Reasoning Question"
+          ],
+          "notes": "Further question breakdown available"
+        },
+        {
+          "dimension": "Content Category",
+          "values": []
+        },
+        {
+          "dimension": "Ablations",
+          "values": [
+            "Questions vs Charts"
+          ]
+        },
+        {
+          "dimension": "Split",
+          "values": [
+            "Validation",
+            "Test"
+          ]
+        }
+      ],
+      "versions": [],
+      "human_baseline": {
+        "Validation Set": "80.50"
+      },
+      "random_baseline": {
+        "Validation Set": "10.80"
+      },
+      "other_baselines": [],
+      "model_performance": {
+        "sources": {
+          "Validation Set": [
+            "Table 3 (by question type)",
+            "Tables 5-6 (by subject and question type)",
+            "Tables 7-8 (by question type and year)",
+            "Tables 9-10 (by question number and type)"
+          ],
+          "Test Set": [
+            "Table 4"
+          ]
+        },
+        "models": {
+          "Open-Source": [
+            "InternVL Chat V1.5",
+            "IXC2 4KHD",
+            "IXC2",
+            "MiniCPM V2",
+            "MoAI",
+            "Sphinx V2",
+            "LLaVa 1.6 Yi 34B",
+            "IDEFICS 2 Chatty",
+            "MGM HD Yi 34B",
+            "LlaVa 1.6 Mistral"
+          ],
+          "Proprietary": [
+            "GPT-4V",
+            "Reka Core",
+            "Claude 3 Opus",
+            "GPT-4o"
+          ]
+        }
+      }
+    },
+    {
+      "name": "FLEX",
+      "paper_url": "https://arxiv.org/pdf/2107.07170",
+      "metrics": [
+        "Accuracy"
+      ],
+      "subsets": [
+        {
+          "dimension": "Question/Transfer Type",
+          "values": [
+            "Class",
+            "Domain",
+            "Task",
+            "Pretraining"
+          ]
+        }
+      ],
+      "versions": [
+        "Pre-training only",
+        "With meta-training (class, domain, task)"
+      ],
+      "human_baseline": {},
+      "random_baseline": {},
+      "other_baselines": [
+        {
+          "method": "LM-BFF"
+        },
+        {
+          "method": "Distributional Signatures"
+        },
+        {
+          "method": "SMLMT"
+        }
+      ],
+      "model_performance": {
+        "sources": {
+          "Leaderboard": "Public leaderboard linked in the paper; not really in the paper",
+          "UniFew": "Tables 3, 5, 6"
+        },
+        "models": {
+          "UniFew": [
+            "UniFew"
+          ]
+        }
+      }
+    }
+  ]
+}

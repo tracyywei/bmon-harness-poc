@@ -1,0 +1,576 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL\nThe LaTeX source has 1229 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01MDHWD88eav6RHVW1yqVJqh",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01MDHWD88eav6RHVW1yqVJqh",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01MDHWD88eav6RHVW1yqVJqh",
+  "content": "9 matching lines\n159: \n160: \\textbf{Evaluation.} We evaluate all checkpoints on a fixed 6,431-question suite consisting of V*Bench~\\citep{wu2023v} (191), ChartQA~\\citep{masry2022chartqa} (2,500), MathVista testmini~\\citep{lu2024mathvista} (1,000), WeMath~\\citep{qiao2025we} (1,740), and CharXiv~\\citep{wang2024charxiv} (1,000). We consider two evaluation settings: \\texttt{tool-on} evaluation provides both Zoom and Code with up to eight calls and an 8,192-token response budget, while \\texttt{tool-off} evaluation removes access to the tools while retaining the same evaluation protocol. The prompts are specified in Appendix~\\ref{app:eval_prompts}.\n161: \n--\n334:         Method\n335:         & V*Bench & ChartQA & MathVista & WeMath & CharXiv & \\underline{Overall} \\\\\n336:         \\midrule\n--\n421:         Initialization\n422:         & V*Bench & ChartQA & MathVista & WeMath & CharXiv & Overall \\\\\n423:         \\midrule\n--\n883:         & \\textbf{WeMath}\n884:         & \\textbf{CharXiv}\n885:         & \\textbf{Overall} \\\\\n--\n919:         & \\textbf{WeMath}\n920:         & \\textbf{CharXiv}\n921:         & \\textbf{Overall} \\\\\n--\n976: \\label{app:rebuttal_robustness}\n977: Each comparison uses the full \\textcolor{Mahogany}{\\texttt{High}}\\xspace SFT data for one initialization and LF25 for the other. We report post-RL tool-on final-answer accuracy on V*Bench, ChartQA, MathVista, WeMath, and CharXiv. Overall accuracy pools questions across benchmarks. We compare initializations within each setting.\n978: \n--\n991: \\toprule\n992: \\textbf{Initialization} & \\textbf{V*Bench} & \\textbf{ChartQA} & \\textbf{MathVista} & \\textbf{WeMath} & \\textbf{CharXiv} & \\textbf{Overall} \\\\\n993: \\midrule\n--\n1012: \\toprule\n1013: \\textbf{Initialization} & \\textbf{V*Bench} & \\textbf{ChartQA} & \\textbf{MathVista} & \\textbf{WeMath} & \\textbf{CharXiv} & \\textbf{Overall} \\\\\n1014: \\midrule\n--\n1050: \\toprule\n1051: \\textbf{Initialization} & \\textbf{V*Bench} & \\textbf{ChartQA} & \\textbf{MathVista} & \\textbf{WeMath} & \\textbf{CharXiv} & \\textbf{Overall} \\\\\n1052: \\midrule"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01HPVFzLUGY5ddYfwaZcam3L",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 315, \"end\": 460}"
+    }
+   },
+   {
+    "id": "toolu_01TtXtsfh23GjMfD4pBx5beS",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 860, \"end\": 1080}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01HPVFzLUGY5ddYfwaZcam3L",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 315,
+     "end": 460
+    },
+    "name": "read",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01TtXtsfh23GjMfD4pBx5beS",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 860,
+     "end": 1080
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01HPVFzLUGY5ddYfwaZcam3L",
+  "content": "315: \n316: \\subsection{Experimental Results}\n317: \\label{sec:filter_exp}\n318: \n319: \\paragraph{Length filtering improves final task performance.} Table~\\ref{tab:length_filtered_results} compares the final RL performance of the \\textcolor{Mahogany}{\\texttt{High}}\\xspace and length-filtered SFT initializations. The table also reports the ablations discussed in Section~\\ref{sec:ablations}. \\texttt{LF25} achieves the highest pooled accuracy and leads on four of the five benchmarks among all variants in Table~\\ref{tab:length_filtered_results}; \\texttt{LF50} outperforms Original \\textcolor{Mahogany}{\\texttt{High}}\\xspace on four of five benchmarks. Thus, concentrating the training budget in SFT on a small subset of the original data pool with longer pre-call reasoning yields better results. This result also resonates with the theoretical findings in Section~\\ref{sec:theory}, where we indicate that a stronger initialization can preserve this advantage in task-level success under the same outcome-only optimization.\n320: \n321: \\begin{table}[h]\n322:     \\centering\n323:     \\small\n324:     \\setlength{\\tabcolsep}{5pt}\n325:     \\caption{\n326:     Final \\texttt{tool-on} accuracy (\\%) after RL.\n327:     LF25 and LF50 select tool-using demonstrations by mean pre-call reasoning length. The numbers 25 and 50 denote the percentage of the original \\textcolor{Mahogany}{\\texttt{High}}\\xspace assistant-supervised token budget retained per epoch. The rows below the horizontal rule report the random-selection, total-reasoning-length, and pre-call truncation experiments discussed in Q1--Q3 of Section~\\ref{sec:ablations}.\n328:     \\underline{Overall}\\ is pooled accuracy across all five benchmarks.\n329:     Bold marks column bests. Shading~highlights~LF25.\n330:     }\n331:     \\label{tab:length_filtered_results}\n332:     \\begin{tabular}{l|ccccc|c}\n333:         \\toprule\n334:         Method\n335:         & V*Bench & ChartQA & MathVista & WeMath & CharXiv & \\underline{Overall} \\\\\n336:         \\midrule\n337:         \\textcolor{Mahogany}{\\texttt{High}}\\xspace\n338:         & 84.29 & 85.48 & 65.10 & 57.30 & 31.40 & \\underline{66.24} \\\\\n339:         LF50\n340:         & 84.82 & 85.36 & 67.70 & 58.79 & 37.20 & \\underline{67.92} \\\\\n341:         \\rowcolor{bestrow}\n342:         LF25\n343:         & \\textbf{86.91} & \\textbf{87.72} & \\textbf{68.90} & \\textbf{60.57} & 38.40 & \\underline{\\textbf{69.75}} \\\\\n344:         \\midrule\n345:         Random25\n346:         & 81.68 & 82.20 & 66.90 & 60.34 & 35.80 & \\underline{66.67} \\\\\n347:         Matched-Random25 & 85.34 & 87.16 & 67.40 & 57.14 & \\textbf{38.80} & 68.39 \\\\\n348:         Total-Reasoning25 & 76.44 & 83.56 & 66.20 & 54.57 & 34.30 & 65.15 \\\\\n349:         LF50-Truncated & 75.92 & 84.32 & 63.90 & 58.05 & 33.30 & 65.85 \\\\\n350:         \\bottomrule\n351:     \\end{tabular}\n352: \\end{table}\n353: \n354: \\begin{figure}[t]\n355:     \\centering\n356:     \\includegraphics[width=\\linewidth]{chartqa_qualitative.pdf}\n357:     \\caption{A qualitative ChartQA example illustrating how reasoning before a Code call can determine the computational target. In the original \\textcolor{Mahogany}{\\texttt{High}}\\xspace trace, the model incorrectly treats the 4G revenue (540) as the total 2024 revenue, leading the subsequent code to use the wrong denominator. In contrast, the Length-Filtered model correctly sums the revenues of all four generations to obtain 815, yielding the correct percentage of 92.02\\%.}\n358:     \\label{fig:qualitative_example}\n359: \\end{figure}\n360: \n361: \\paragraph{Higher conditional success among tool-using trajectories.} Figure~\\ref{fig:tool_acc} reports the final-answer accuracy conditional on trajectories that used tools, indicating that the trajectories on which the filtered policies choose to invoke tools are more likely to end in a correct answer. This improvement is distinct from simply increasing tool usage: it reflects higher success among the model's self-selected tool-involved decisions. Figure~\\ref{fig:qualitative_example} provides a qualitative illustration of this distinction: the two traces invoke the same Code tool, but differ in whether the pre-call reasoning identifies the computation that is actually needed to answer the question. This pattern mirrors the ordering of tool-conditioned accuracy in our analysis: a stronger initialization can maintain a higher ratio of successful tool-use trajectories under the same RL training.\n362: \n363: \\begin{figure}[t]\n364:     \\centering\n365:     \\begin{subfigure}[t]{0.48\\linewidth}\n366:         \\centering\n367:         \\includegraphics[width=\\linewidth]{tool_conditional_accuracy.pdf}\n368:         \\caption{The final accuracy of the tool-using trajectories}\n369:         \\label{fig:tool_acc}\n370:     \\end{subfigure}\n371:     \\hfill\n372:     \\begin{subfigure}[t]{0.48\\linewidth}\n373:         \\centering\n374:         \\includegraphics[width=\\linewidth]{tool_init_rate.pdf}\n375:         \\caption{Tool initiation rates after RL}\n376:         \\label{fig:tool_init}\n377:     \\end{subfigure}\n378:     \\caption{Tool-use behavior after RL. Length-filtered SFT yields higher final-answer success among self-selected tool-using trajectories, while tool initiation does not increase uniformly across benchmarks. Together, the two views show that the downstream benefit is better reflected by the effectiveness of retained tool-mediated decisions than by how frequently tools are invoked.}\n379:     \\label{fig:tool_acc_init}\n380: \\end{figure}\n381: \n382: \\paragraph{Successful completion and tool frequency are distinct.} Figure~\\ref{fig:tool_init} compares tool initiation rates across the three settings. Length filtering does not induce a uniform change in how often tools are invoked. On ChartQA, initiation decreases from 2.2\\% for Original \\textcolor{Mahogany}{\\texttt{High}}\\xspace to 2.0\\% for LF50 and 0.6\\% for LF25. In contrast, initiation increases on MathVista and WeMath. Thus, the downstream gains from length filtering cannot be attributed simply to encouraging more tool calls. This behavior follows the tool-initiation dynamics in Eq.~\\ref{eq:initiation_dynamics}: tool use is reinforced only when tool-using trajectories outperform the tool-free alternative.\n383: \n384: Taken together, these results show that the benefit of length-filtered SFT is not a uniform increase in tool use. Instead, it improves overall task accuracy and the success rate of self-selected tool-using trajectories, while tool initiation varies across benchmarks. This distinction is central to our findings: what matters after RL is not how many tool calls are retained, but whether the retained tool-use decisions are effective for reaching the correct answer.\n385: \n386: \\subsection{Ablations and Analysis}\n387: \\label{sec:ablations}\n388: \n389: \\paragraph{Q1: Can random selection recover the LF25 gain?}\n390: Random25 tests whether repeating a smaller training set is sufficient. From the same 2,000 \\textcolor{Mahogany}{\\texttt{High}}\\xspace demonstrations, we randomly select whole trajectories without using pre-call length. We match LF25's trajectory counts (120 Code, 120 Zoom, and 80 direct answers) and its assistant-supervised token total within each of the three groups. Together, the 320 trajectories contain approximately 25\\% of \\textcolor{Mahogany}{\\texttt{High}}\\xspace's supervised tokens per epoch, giving Random25 its name. Random25 and LF25 use the same four effective SFT epochs, batch size, 50 optimizer updates, and downstream RL procedure.\n391: \n392: Matched-Random25 asks whether LF25 benefits from the kinds of examples its ranking selects. At the same nominal token budget, we draw whole trajectories from \\textcolor{Mahogany}{\\texttt{High}}\\xspace so that the subset approximates LF25's distributions of source dataset, tool type, number of calls per trajectory, and total trajectory length. Selection among trajectories satisfying these composition constraints is random with respect to pre-call length. We then apply the same SFT and RL recipe.\n393: \n394: After RL, pooled accuracy is 66.67\\% for Random25, 68.39\\% for Matched-Random25, and 69.75\\% for LF25 (Table~\\ref{tab:length_filtered_results}). Random25 trails LF25 on every benchmark despite matching its repetition schedule, tool mix, and token exposure. Matching the broader composition recovers 1.72 percentage points, suggesting that the mix of training examples accounts for part of the observed gap. LF25 still leads by 1.36 points overall and on four of five benchmarks. Thus, pre-call length provides a useful selection signal beyond the measured composition in this comparison. \n395: \n396: \\paragraph{Q2: Would selecting the longest reasoning traces work as well?}\n397: Total-Reasoning25 ranks complete \\textcolor{Mahogany}{\\texttt{High}}\\xspace trajectories by the sum of reasoning tokens before all calls and in the final response. LF25 scores tool-using trajectories by mean reasoning length per call. Both subsets target 25\\% of the original assistant-supervised tokens per epoch and use the same downstream RL procedure.\n398: \n399: As shown in Table~\\ref{tab:length_filtered_results}, across all five benchmarks, LF25 scored 69.75\\%, compared with 65.15\\% for Total-Reasoning25. A trajectory can rank highly on total length simply by making many calls. For example, six calls with 20 reasoning tokens before each contribute more tokens in total than two calls with 50 tokens each. Yet if each of the six calls is only briefly motivated, the model sees the tool invoked repeatedly with little explanation of what information is missing or how the call will obtain it. Averaging over calls removes the advantage of making more calls. LF25's stronger results on all five benchmarks suggest that the reasoning a demonstration provides at each tool decision matters for learning to use tools, and that total length is a poor substitute for this signal.\n400: \n401: \\paragraph{Q3: What happens when we shorten pre-call reasoning on the same examples?}\n402: Starting with LF50, we edit each pre-call segment in place. We keep the last sentence before the call, then retain the earliest sentences in their original order until about half of the segment's original tokens remain. Only the intervening text is deleted. The questions, tool calls and arguments, observations, and final responses stay the same. We train LF50-Truncated for four SFT epochs and intact LF50 for two to approximately match cumulative exposure to pre-call reasoning tokens. Both models then undergo the same RL procedure.\n403: \n404: Shortening the pre-call reasoning reduced accuracy on all five benchmarks, from 67.92\\% to 65.85\\% overall (Table~\\ref{tab:length_filtered_results}). The middle sentences can supply the logical link between what the model already knows and what it needs a tool to find out. For example, a shortened trace may still instruct the model to zoom in on an axis while omitting why the units on that axis determine the answer. Another pass through the same trace repeats the instruction without restoring its rationale. The gap persists at a comparable pre-call token budget, suggesting that the reasoning connecting the evidence to the next action is part of what the demonstration teaches.\n405: \n406: \\paragraph{Q4: Does tool access help the trained model answer more questions correctly?}\n407: For each post-RL checkpoint (\\textcolor{Mahogany}{\\texttt{High}}\\xspace and LF25), we evaluate the same five benchmark question sets twice with the same decoding settings. With tools enabled, the model may use Zoom or Code or answer directly. With tools disabled, it must answer directly. We compute the difference in accuracy (enabled minus disabled) over all questions, including those on which the model never calls a tool.\n408: \n409: With tools disabled, the checkpoints have similar pooled accuracy (68.90\\% for \\textcolor{Mahogany}{\\texttt{High}}\\xspace, 68.57\\% for LF25). Enabling tools costs \\textcolor{Mahogany}{\\texttt{High}}\\xspace 2.66 percentage points and gives LF25 a 1.18-point gain. The sign of each change holds on all five benchmarks (Table~\\ref{tab:tool_availability_gain}). Thus, LF25's advantage emerges when the model can decide whether and how to use tools. This comparison measures the net effect of tool access across questions. To examine which decisions differ, we look next at the calls each policy actually made.\n410: \n411: \\begin{table}[t]\n412:     \\centering\n413:     \\small\n414:     \\setlength{\\tabcolsep}{4pt}\n415:     \\caption{\n416:         Tool-availability gain, measured as \\texttt{tool-on} minus \\texttt{tool-off} accuracy in percentage points. Positive values indicate higher accuracy with tools available.\n417:     }\n418:     \\label{tab:tool_availability_gain}\n419:     \\begin{tabular}{lrrrrrr}\n420:         \\toprule\n421:         Initialization\n422:         & V*Bench & ChartQA & MathVista & WeMath & CharXiv & Overall \\\\\n423:         \\midrule\n424:         Original \\textcolor{Mahogany}{\\texttt{High}}\\xspace\n425:         & -1.57 & -2.08 & -1.80 & -3.68 & -3.40 & -2.66 \\\\\n426:         \\rowcolor{bestrow}\n427:         LF25\n428:         & \\textbf{+5.23} & \\textbf{+1.00} & \\textbf{+1.30} & \\textbf{+1.37} & \\textbf{+0.40} & \\textbf{+1.18} \\\\\n429:         \\bottomrule\n430:     \\end{tabular}\n431: \\end{table}\n432: \n433: \\paragraph{Q5: Which parts of tool use improve with LF25?}\n434: We use GPT-6.1-Sol as the judge. On MathVista and WeMath, we randomly sample tool-using trajectories from the \\textcolor{Mahogany}{\\texttt{High}}\\xspace and LF25 models, both immediately after SFT and after RL. The judge assesses three decisions (Table~\\ref{tab:rebuttal_behavior}).\n435: \\begin{enumerate}\n436: \\setlength{\\itemsep}{2pt}\\setlength{\\parskip}{0pt}\n437: \\item \\textbf{First-call justification.} Given the question and what the model knew just before its first call, was there a reason to use a tool? For example, a call can be justified if the model still needs to read a small label in an image. Each trajectory contributes one decision.\n438: \\item \\textbf{Appropriate tool and arguments.} Given the evidence available before each call, did the model choose a suitable tool and supply arguments that carry out the intended operation? Both conditions must hold. A Zoom call aimed at the wrong region or a Code call that computes a ratio with the wrong denominator fails this criterion.\n439: \\item \\textbf{Correct use of a successful Code output.} When Code returned a result, did the model interpret it correctly and use it in the next steps or final answer? For example, quoting a computed ratio but applying it to the wrong quantity would fail. The denominator is all successful Code calls in the sample.\n440: \\end{enumerate}\n441: \n442: The clearest LF25 gain is in \\emph{using the result that Code returns}. After RL, correct use rises from 41.9\\% to 71.3\\% on MathVista and from 58.5\\% to 84.2\\% on WeMath. The share of calls with both an appropriate tool and appropriate arguments also rises, from 21.5\\% to 35.5\\% on MathVista and from 57.1\\% to 65.6\\% on WeMath. Both advantages are already visible after SFT. By comparison, the judge favors \\textcolor{Mahogany}{\\texttt{High}}\\xspace on MathVista and LF25 on WeMath for the decision to make the first call after RL. In these sampled interactions, filtering helps most consistently with constructing an appropriate call and using the evidence it returns. Appendix~\\ref{app:rebuttal_behavior_protocol} gives the sampling and judging protocol.\n443: \n444: \\begin{table}[htbp]\n445:     \\centering\n446:     \\small\n447:     \\setlength{\\tabcolsep}{4pt}\n448:     \\renewcommand{1.12}{1.32}\n449:     \\caption{GPT-6.1-Sol behavior assessments (\\%). We assess justification on first calls, joint tool and argument appropriateness on all observed calls, and correct output use on successful Code calls. Bold marks the higher rate within each benchmark and stage.}\n450:     \\label{tab:rebuttal_behavior}\n451:     \\begin{tabularx}{\\linewidth}{@{}lccC{1}C{1}C{1}@{}}\n452:     \\toprule\n453:     Benchmark & Stage & Init. & First-call justification & Appropriate tool and arguments & Correct use of successful Code outputs \\\\\n454:     \\midrule\n455:     \\multirow{4}{*}{MathVista}\n456:       & \\multirow{2}{*}{SFT} & \\textcolor{Mahogany}{\\texttt{High}}\\xspace & 31.2 & 33.3 & 7.7 \\\\\n457:       & & LF25 & \\textbf{34.4} & \\textbf{34.9} & \\textbf{16.0} \\\\\n458:     \\cmidrule(lr){2-6}\n459:       & \\multirow{2}{*}{RL} & \\textcolor{Mahogany}{\\texttt{High}}\\xspace & \\textbf{62.5} & 21.5 & 41.9 \\\\\n460:       & & LF25 & 46.9 & \\textbf{35.5} & \\textbf{71.3} \\\\"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01TtXtsfh23GjMfD4pBx5beS",
+  "content": "860: \n861: For tool-behavior analysis, we define a \\emph{tool-using trajectory} as one containing at least one actual execution attempt of a supported Zoom or Code call. The \\emph{tool initiation rate} is the fraction of evaluation examples satisfying this criterion. We further report \\emph{tool-conditioned accuracy}, defined as final-answer accuracy restricted to these tool-using trajectories. Because different policies may choose to invoke tools on different questions, this conditional metric is descriptive and should not be interpreted as a same-question causal estimate of the benefit of tool use. Malformed calls or unknown tool names that do not result in an execution are not counted as successful tool initiations.\n862: \n863: \\section{Additional Results}\n864: \n865: Tables~\\ref{tab:tool_on_full} and~\\ref{tab:tool_off_full} provide the benchmark-level breakdown of the aggregate results reported in Table~\\ref{tab:eval}. RL improves final accuracy broadly across benchmarks for all three SFT initializations, despite their substantially different tool-use dynamics discussed in Section~\\ref{sec:obs}. The detailed results also show that the aggregate trends are not driven by a single benchmark: after RL, the three initializations achieve broadly comparable \\texttt{tool-on} performance on several benchmarks, while \\texttt{tool-off} performance remains competitive.\n866: \n867: \\begin{table*}[h]\n868:     \\centering\n869:     \\caption{\n870:         Tool-on accuracy (\\%) of the \\textcolor{blue}{\\texttt{Low}}\\xspace, \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace, and \\textcolor{Mahogany}{\\texttt{High}}\\xspace SFT and RL\n871:         checkpoints. Overall reports pooled accuracy across all 6,431\n872:         evaluation examples.\n873:     }\n874:     \\label{tab:tool_on_full}\n875:     \\small\n876:     \\setlength{\\tabcolsep}{9pt}\n877:     \\begin{tabular}{lrrrrrr}\n878:         \\toprule\n879:         \\textbf{Checkpoint}\n880:         & \\textbf{V*}\n881:         & \\textbf{ChartQA}\n882:         & \\textbf{MathVista}\n883:         & \\textbf{WeMath}\n884:         & \\textbf{CharXiv}\n885:         & \\textbf{Overall} \\\\\n886:         \\midrule\n887:         \\textcolor{blue}{\\texttt{Low}}\\xspace SFT\n888:         & 79.06 & 71.80 & 57.90 & 54.89 & 33.60 & 59.34 \\\\\n889:         \\textcolor{blue}{\\texttt{Low}}\\xspace RL\n890:         & 83.25 & 84.72 & 65.60 & 58.10 & 40.80 & 67.67 \\\\\n891:         \\midrule\n892:         \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace SFT\n893:         & 54.97 & 53.96 & 48.80 & 53.05 & 18.50 & 47.43 \\\\\n894:         \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace RL\n895:         & 85.34 & 83.40 & 66.90 & 62.24 & 35.10 & 67.66 \\\\\n896:         \\midrule\n897:         \\textcolor{Mahogany}{\\texttt{High}}\\xspace SFT\n898:         & 26.70 & 48.00 & 47.30 & 55.57 & 10.30 & 43.45 \\\\\n899:         \\textcolor{Mahogany}{\\texttt{High}}\\xspace RL\n900:         & 84.29 & 85.48 & 65.10 & 57.30 & 31.40 & 66.24 \\\\\n901:         \\bottomrule\n902:     \\end{tabular}\n903: \\end{table*}\n904: \n905: \\begin{table*}[h]\n906:     \\centering\n907:     \\caption{\n908:         Tool-off accuracy (\\%) of the \\textcolor{blue}{\\texttt{Low}}\\xspace, \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace, and \\textcolor{Mahogany}{\\texttt{High}}\\xspace SFT and RL checkpoints. Overall reports pooled accuracy across all 6,431 evaluation examples.\n909:     }\n910:     \\label{tab:tool_off_full}\n911:     \\small\n912:     \\setlength{\\tabcolsep}{9pt}\n913:     \\begin{tabular}{lrrrrrr}\n914:         \\toprule\n915:         \\textbf{Checkpoint}\n916:         & \\textbf{V*}\n917:         & \\textbf{ChartQA}\n918:         & \\textbf{MathVista}\n919:         & \\textbf{WeMath}\n920:         & \\textbf{CharXiv}\n921:         & \\textbf{Overall} \\\\\n922:         \\midrule\n923:         \\textcolor{blue}{\\texttt{Low}}\\xspace SFT\n924:         & 75.39 & 74.04 & 61.20 & 55.17 & 26.90 & 59.65 \\\\\n925:         \\textcolor{blue}{\\texttt{Low}}\\xspace RL\n926:         & 83.77 & 86.16 & 69.00 & 56.72 & 36.00 & 67.66 \\\\\n927:         \\midrule\n928:         \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace SFT\n929:         & 80.63 & 76.44 & 62.60 & 55.80 & 33.40 & 62.14 \\\\\n930:         \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace RL\n931:         & 85.34 & 87.88 & 68.50 & 62.93 & 39.80 & 70.56 \\\\\n932:         \\midrule\n933:         \\textcolor{Mahogany}{\\texttt{High}}\\xspace SFT\n934:         & 79.58 & 78.20 & 65.10 & 55.46 & 36.20 & 63.52 \\\\\n935:         \\textcolor{Mahogany}{\\texttt{High}}\\xspace RL\n936:         & 85.86 & 87.56 & 66.90 & 60.98 & 34.80 & 68.90 \\\\\n937:         \\bottomrule\n938:     \\end{tabular}\n939: \\end{table*}\n940: \n941: \n942: \\begingroup\n943: \\section{Ablations of Data Selection and Tool Use}\n944: \\label{app:rebuttal}\\label{app:rebuttal_controls}\n945: Section~\\ref{sec:ablations} asks five questions about length-filtered SFT. Q1 uses two random-selection controls, each described below. Q2 changes the selection rule, Q3 edits fixed demonstrations, and Q4--Q5 examine the trained models at inference. All experiments in this section use Qwen2.5-VL-7B-Instruct. The RL stage uses 32 updates of outcome-only GRPO as described in Appendix~\\ref{app:rl_config}.\n946: \n947: \\subsection{Random Trajectory Selection (Q1)}\n948: \\label{app:random_selection}\n949: We construct Random25 from the same 2,000 \\textcolor{Mahogany}{\\texttt{High}}\\xspace demonstrations used for LF25. We select complete trajectories separately from the Code, Zoom, and direct-answer groups. Within each group, we assign each candidate a fixed-seed random weight and select a subset that matches LF25 exactly on three quantities. These are the number of trajectories, the sum of assistant-supervised tokens recorded in the dataset, and the sum of assistant tokens that receive loss after applying the chat template. This gives 120 Code, 120 Zoom, and 80 direct-answer trajectories, with approximately one quarter of the original \\textcolor{Mahogany}{\\texttt{High}}\\xspace supervision per pass. A trajectory's pre-call score plays no role in the draw. Both Random25 and LF25 use four effective passes, a global SFT batch size of 26, and 50 optimizer updates. Repeated examples used to fill the final batches are accounted for in the cumulative token match. Table~\\ref{tab:length_filtered_results} compares the resulting models after the same RL training.\n950: \n951: \\subsection{Composition-Matched Random Selection (Q1)}\n952: \\label{app:matched_selection}\n953: Matched-Random25 asks whether the LF25 selection rule favors a particular mix of demonstrations. We sample whole trajectories from \\textcolor{Mahogany}{\\texttt{High}}\\xspace at the nominal 25\\% supervised-token budget. The target is LF25's composition along four dimensions. We match the dataset each trajectory comes from, whether it uses Zoom or Code or answers directly, the number of calls in the trajectory, and its total length. These distributions are matched approximately. Within those constraints the draw does not rank candidates by pre-call length. We apply the same SFT and downstream RL recipe and compare pooled tool-on accuracy with both Random25 and LF25. The three-way comparison in Table~\\ref{tab:length_filtered_results} shows how much of the observed gap narrows when the measured composition is matched.\n954: \n955: \\subsection{Selection by Total Reasoning Length (Q2)}\n956: \\label{app:total_reasoning}\n957: For each candidate in \\textcolor{Mahogany}{\\texttt{High}}\\xspace, Total-Reasoning25 counts the natural-language reasoning tokens before all calls and in the final response. It ranks whole demonstrations by this sum. Tool instructions, their arguments, and returned observations do not enter the reasoning score. LF25 instead scores a tool-using demonstration by the mean number of reasoning tokens before a call (Section~\\ref{sec:selection_setup}). For example, two demonstrations with equally long pre-call segments can receive different total-length scores if one makes more calls or gives a longer final explanation. Both methods retain complete trajectories under the same nominal budget of 25\\% of \\textcolor{Mahogany}{\\texttt{High}}\\xspace's assistant-supervised tokens per epoch. We compare the post-RL checkpoints with tools enabled on the five benchmarks in Table~\\ref{tab:length_filtered_results}.\n958: \n959: \\subsection{Truncation of Pre-Call Reasoning (Q3)}\n960: \\label{app:precall_truncation}\n961: We begin with the 720 LF50 trajectories. Within each tool-using demonstration we edit each pre-call segment independently. We split it into sentences, reserve the final sentence immediately before the call, and keep the earliest sentences in order until the retained text is approximately half of the original segment's token count. The gap between the prefix and the final sentence is deleted without any generated replacement. The target is approximate because whole sentences are retained. Direct-answer trajectories have no such segment to edit. We preserve the questions, tool names and arguments, observations, and final reasoning and answers. Intact LF50 receives two effective SFT epochs and LF50-Truncated receives four. With about half the pre-call tokens retained on each pass, this schedule approximately matches cumulative pre-call reasoning tokens. The untouched parts of each demonstration appear twice as often in the truncated condition. We run the same RL procedure and evaluate both checkpoints with tools enabled. This design fixes which tasks and tool interactions are shown while changing the pre-call text and its repetition during SFT.\n962: \n963: \\subsection{Evaluation with and without Tool Access (Q4)}\n964: \\label{app:tool_access}\n965: We evaluate each post-RL checkpoint (\\textcolor{Mahogany}{\\texttt{High}}\\xspace and LF25) in both inference conditions on the same 6,431 questions. With tools enabled, Zoom and Code are available and the model may also answer directly. The interaction allows up to eight tool calls and 8,192 response tokens. With tools disabled, we remove the tool schemas. Questions, decoding settings, and benchmark scoring are held fixed. For each checkpoint and benchmark we subtract tool-off final-answer accuracy from tool-on accuracy. The pooled value uses all 6,431 questions, so a question on which the model answers directly still counts in both conditions. Table~\\ref{tab:tool_availability_gain} reports the differences in percentage points.\n966: \n967: \\subsection{Judging Tool-Use Decisions (Q5)}\n968: \\label{app:rebuttal_behavior_protocol}\n969: We draw from the tool-on MathVista testmini (1,000 questions) and WeMath (1,740 questions) runs. For each benchmark, we sample separately from \\textcolor{Mahogany}{\\texttt{High}}\\xspace and LF25 at SFT initialization and after 32 RL updates. A trajectory is eligible once it attempts a supported tool call. We sample without conditioning on whether execution succeeded or the final answer was correct. Each checkpoint can therefore contribute different questions.\n970: \n971: For first-call justification, GPT-6.1-Sol sees the question and the history up to the first call. It assesses whether the task and the evidence then available warranted using a tool. For joint tool and argument appropriateness, the judge sees the history up to each observed call, including earlier observations, the chosen tool, and its arguments. A call receives credit only if the tool suits the next step and its arguments specify the relevant operation on the intended inputs. For Zoom, the selected crop must include the relevant visual evidence. For Code, the supplied computation must use appropriate inputs for the quantity sought. For both decisions we withhold the current call's return, later turns, the ground-truth answer, and the checkpoint identity. For output use we show the successful Code return and the model's subsequent reasoning or answer. A positive judgment requires correct interpretation and use of that return. Failed executions provide no successful value to assess, and Zoom images are outside this last metric.\n972: \n973: In Table~\\ref{tab:rebuttal_behavior}, the denominator for each rate is, respectively, the number of sampled tool-using trajectories, the number of observed calls, or the number of successful Code calls. A trajectory with several calls contributes once to the first rate and multiple times to the second. These rates characterize observed decisions. They do not measure how often a model answered directly when a tool would have helped.\n974: \n975: \\section{Robustness across Seeds, Training Length, and Model Backbone}\n976: \\label{app:rebuttal_robustness}\n977: Each comparison uses the full \\textcolor{Mahogany}{\\texttt{High}}\\xspace SFT data for one initialization and LF25 for the other. We report post-RL tool-on final-answer accuracy on V*Bench, ChartQA, MathVista, WeMath, and CharXiv. Overall accuracy pools questions across benchmarks. We compare initializations within each setting.\n978: \n979: \\subsection{Three Independent Training Seeds}\n980: \\label{app:seed_robustness}\n981: For Qwen2.5-VL-7B-Instruct, we repeat each initialization under three independent training seeds, including the main run. Every run uses the 32-update GRPO configuration in Appendix~\\ref{app:rl_config}, with 512 questions per update, five rollouts per question, and a reward based on final-answer correctness. We score each final checkpoint on the fixed tool-on suite, then compute the mean and sample standard deviation of the three accuracies for each initialization. LF25 leads in pooled accuracy in each run. Its mean is 69.58\\% (SD 0.19 points), compared with 67.47\\% (SD 1.08 points) for \\textcolor{Mahogany}{\\texttt{High}}\\xspace (Table~\\ref{tab:rebuttal_seeds}).\n982: \n983: \\begin{table}[htbp]\n984: \\centering\n985: \\small\n986: \\setlength{\\tabcolsep}{4pt}\n987: \\renewcommand{1.12}{1.12}\n988: \\caption{Post-RL tool-on accuracy (\\%), mean $\\pm$ sample standard deviation across three seeds.}\n989: \\label{tab:rebuttal_seeds}\n990: \\begin{tabularx}{\\linewidth}{@{}L{1.120000}C{0.980000}C{0.980000}C{0.980000}C{0.980000}C{0.980000}C{0.980000}@{}}\n991: \\toprule\n992: \\textbf{Initialization} & \\textbf{V*Bench} & \\textbf{ChartQA} & \\textbf{MathVista} & \\textbf{WeMath} & \\textbf{CharXiv} & \\textbf{Overall} \\\\\n993: \\midrule\n994: \\textcolor{Mahogany}{\\texttt{High}}\\xspace & 83.42 \\ensuremath{\\pm} 1.51 & 86.15 \\ensuremath{\\pm} 0.75 & 66.10 \\ensuremath{\\pm} 1.05 & 58.22 \\ensuremath{\\pm} 1.13 & 35.20 \\ensuremath{\\pm} 3.36 & 67.47 \\ensuremath{\\pm} 1.08 \\\\\n995: LF25 & \\textbf{85.51 \\ensuremath{\\pm} 1.32} & \\textbf{87.56 \\ensuremath{\\pm} 0.24} & \\textbf{68.73 \\ensuremath{\\pm} 0.38} & \\textbf{59.54 \\ensuremath{\\pm} 1.01} & \\textbf{39.90 \\ensuremath{\\pm} 1.31} & \\textbf{69.58 \\ensuremath{\\pm} 0.19} \\\\\n996: \\bottomrule\n997: \\end{tabularx}\n998: \\end{table}\n999: \n1000: \\subsection{Extending RL from 32 to 64 Updates}\n1001: \\label{app:longer_rl}\n1002: We extend Qwen2.5-VL-7B training for both initializations to 64 GRPO updates under the same reward, rollout budget, and optimizer settings used in the 32-update experiment. We compare the step-64 checkpoints on the five benchmarks. LF25 retains a 3.22-point pooled lead (Table~\\ref{tab:rebuttal_64_accuracy}). Separately, we track the proportion of questions on which each checkpoint initiates a tool call at the start of training and at steps 8, 16, 24, 32, 48, and 64 (Table~\\ref{tab:rebuttal_64_initiation}). By step 64 initiation has fallen to 0.12\\% for \\textcolor{Mahogany}{\\texttt{High}}\\xspace. LF25 also drops early, then rises from 5.20\\% at step 32 to 19.10\\% at step 64.\n1003: \n1004: \\begin{table}[htbp]\n1005: \\centering\n1006: \\small\n1007: \\setlength{\\tabcolsep}{4pt}\n1008: \\renewcommand{1.12}{1.12}\n1009: \\caption{Post-RL tool-on accuracy (\\%) after 64 updates.}\n1010: \\label{tab:rebuttal_64_accuracy}\n1011: \\begin{tabularx}{\\linewidth}{@{}L{1.750000}C{0.875000}C{0.875000}C{0.875000}C{0.875000}C{0.875000}C{0.875000}@{}}\n1012: \\toprule\n1013: \\textbf{Initialization} & \\textbf{V*Bench} & \\textbf{ChartQA} & \\textbf{MathVista} & \\textbf{WeMath} & \\textbf{CharXiv} & \\textbf{Overall} \\\\\n1014: \\midrule\n1015: \\textcolor{Mahogany}{\\texttt{High}}\\xspace & 83.77 & 86.16 & 65.30 & 50.86 & \\textbf{40.10} & 66.13 \\\\\n1016: LF25 & \\textbf{84.29} & \\textbf{88.12} & \\textbf{68.90} & \\textbf{58.05} & 39.70 & \\textbf{69.35} \\\\\n1017: \\bottomrule\n1018: \\end{tabularx}\n1019: \\end{table}\n1020: \n1021: \\begin{table}[htbp]\n1022: \\centering\n1023: \\small\n1024: \\setlength{\\tabcolsep}{4pt}\n1025: \\renewcommand{1.12}{1.12}\n1026: \\caption{Checkpoint-level tool initiation rate (\\%) in the extended RL run.}\n1027: \\label{tab:rebuttal_64_initiation}\n1028: \\begin{tabularx}{\\linewidth}{@{}L{1.440000}C{0.937143}C{0.937143}C{0.937143}C{0.937143}C{0.937143}C{0.937143}C{0.937143}@{}}\n1029: \\toprule\n1030: \\textbf{Initialization} & \\textbf{Start} & \\textbf{Step 8} & \\textbf{Step 16} & \\textbf{Step 24} & \\textbf{Step 32} & \\textbf{Step 48} & \\textbf{Step 64} \\\\\n1031: \\midrule\n1032: \\textcolor{Mahogany}{\\texttt{High}}\\xspace & 59.80 & 12.34 & 6.29 & 4.92 & 2.11 & 0.20 & 0.12 \\\\\n1033: LF25 & 58.48 & 36.02 & 2.89 & 7.11 & 5.20 & 8.79 & 19.10 \\\\\n1034: \\bottomrule\n1035: \\end{tabularx}\n1036: \\end{table}\n1037: \n1038: \\subsection{Changing the Backbone to Qwen3.5-4B}\n1039: \\label{app:qwen35_backbone}\n1040: We train two Qwen3.5-4B models, one with the full \\textcolor{Mahogany}{\\texttt{High}}\\xspace SFT demonstrations and one with LF25, and evaluate both checkpoints after 32 RL updates. Both policies have access to Zoom and Code during evaluation. We compare their final-answer accuracies on the same five benchmarks, counting direct answers as well as tool-assisted answers. Table~\\ref{tab:rebuttal_backbone} reports this comparison within Qwen3.5-4B. LF25 improves accuracy on all five benchmarks and raises the pooled score from 72.67\\% to 74.35\\%, a gain of 1.68 percentage points.\n1041: \n1042: \\begin{table}[H]\n1043: \\centering\n1044: \\small\n1045: \\setlength{\\tabcolsep}{4pt}\n1046: \\renewcommand{1.12}{1.12}\n1047: \\caption{Qwen3.5-4B tool-on accuracy after 32 RL updates (\\%).}\n1048: \\label{tab:rebuttal_backbone}\n1049: \\begin{tabularx}{\\linewidth}{@{}L{1.750000}C{0.875000}C{0.875000}C{0.875000}C{0.875000}C{0.875000}C{0.875000}@{}}\n1050: \\toprule\n1051: \\textbf{Initialization} & \\textbf{V*Bench} & \\textbf{ChartQA} & \\textbf{MathVista} & \\textbf{WeMath} & \\textbf{CharXiv} & \\textbf{Overall} \\\\\n1052: \\midrule\n1053: \\textcolor{Mahogany}{\\texttt{High}}\\xspace & 79.06 & 86.28 & 71.70 & 65.71 & 50.50 & 72.67 \\\\\n1054: LF25 & \\textbf{81.68} & \\textbf{86.84} & \\textbf{73.70} & \\textbf{67.05} & \\textbf{55.10} & \\textbf{74.35} \\\\\n1055: \\bottomrule\n1056: \\end{tabularx}\n1057: \\end{table}\n1058: \n1059: \\section{SFT Data Composition and Tool-Specific Training Dynamics}\n1060: \\label{app:data_and_dynamics}\n1061: \n1062: \\subsection{Data Characterization}\n1063: \\label{app:rebuttal_data}\n1064: We report assistant-supervised trajectory lengths, full multimodal and text-only token allocation, and the source and call-depth compositions of the SFT data. Tool observations provide conditioning context and are masked from the SFT loss. The filtering score is average pre-call reasoning length per tool call rather than total trajectory length.\n1065: \\begin{table}[htbp]\n1066: \\centering\n1067: \\small\n1068: \\setlength{\\tabcolsep}{4pt}\n1069: \\renewcommand{1.12}{1.12}\n1070: \\caption{Distribution of assistant-supervised tokens per trajectory. P0/P100 are the minimum/maximum; P25, P50, and P75 are quantiles.}\n1071: \\label{tab:rebuttal_lengths}\n1072: \\begin{tabularx}{\\linewidth}{@{}L{1.750000}C{0.875000}C{0.875000}C{0.875000}C{0.875000}C{0.875000}C{0.875000}@{}}\n1073: \\toprule\n1074: \\textbf{Dataset} & \\textbf{Mean} & \\textbf{P0} & \\textbf{P25} & \\textbf{P50} & \\textbf{P75} & \\textbf{P100} \\\\\n1075: \\midrule\n1076: \\textcolor{blue}{\\texttt{Low}}\\xspace & 804.3 & 26 & 200 & 525 & 1,358.25 & 5,058 \\\\\n1077: \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace & 863.4 & 26 & 349.75 & 753.5 & 1,398 & 2,749 \\\\\n1078: \\textcolor{Mahogany}{\\texttt{High}}\\xspace & 930.8 & 26 & 496 & 921 & 1,319 & 3,867 \\\\\n1079: LF50 & 1,220.1 & 27 & 807 & 1,275 & 1,726.75 & 3,059 \\\\\n1080: LF25 & 1,353.3 & 28 & 929 & 1,354.5 & 1,945.25 & 3,059 \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01E7gUwGQ7GKkUcsPGQvBJoG",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"label\\\\{tab:eval\\\\}|Qwen2.5-VL-7B|judge|GPT-4o\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSsAcKEAgUGAI4AUIIdGhpbmtpbmcSDB7UB6YIkcr4zpCkJxoMsQY13F4lKvL+peaGIjDfzTN3a1wcmEGYDKjuU6OTco93Jk5Hcy8wHRjhnBjX2ZwqTjQ7LrL9/5wSLixtIygqzQYChRDutgY52BiOW/yd2uLSCXePo1Ql1UCzVMcb2cFeFHj5snKmK/ZAotZG5nN92xcULh7V2fy8/FAoWfGIa6TF0Mtju9vqJMWMoLAS/du9s+gYLa2iPadMDUSe8beKL0gk4RbG3dUhgPhYHRCHqjEdkcKP81ajzB9VVPyu8AAqvXwklkagpKLqltSZkEPgJ8nuI4uSMa3gyyj+yWdD9OVdrgX2zMnPJIq+Dt/P7be/4GANAjEv7EN8Ew81di3H8jFhX8MQThPdptsCMEH+F2ljStaiZ0yNLjLZrCk4viqnRJbARkaRpfYbBwW/g+IIfWHPOr+/1e8IkXy28Ff9tLrZIBixCh9Sqkb8Z6liQbdzaSc+32VzkPcNKpnRlkwxgf1HuZln7slwLWUbOBWGjIgvP+YHz3dsH8A4vE7/BpdTkHHl5VDOahmj8mNUjBrHpnnEs0upmwzdkDcymDDpECEVAXAVLWj7ta88e7U5wpBEfwIuk++NgwYGLpVhe1b5mj0iWKfuaoBFx5IzygKhmerXxhRwY+D0J45NLNfomUC0pL4D1RJIBiP/cvD7GoPMJ5W8YRTQwBQjjRcvfrFrUrZ4YzS9ip8KvqPEoKnsKnLWP9XKrKIT77FVu0Jl8wLu8Ph8PhzqTZsLBTkT1ovcsw4aUD+RxcVW9IkTHGQHvbQoKr16ffRCn8EA5CtUYV0FLU/CXk1N6rU0NIkPnup+j+P3rNCNxX2Bm3pTA6733ZukexHwg6B2OifkWORMlLol3ZMXpz7nM2fdxraomcpwR31QOeVbz42wPD7/Dx7BHBp3d7+8VXy5ahG2XZaaWXm0j7t8ndXt/y0zLzS9EmEkElXeMb3c3Y1XtfSa+U8jntRReG5QJ8tQ6XzfmgPNieiEZobyBe4mbleuN5BrJ7IsnmYcwDzK0nKXj1d7MJVgjgeE9YXvqiaNJ0cPCj+YJnGhsjduBwCKMYV7JNtszNoC3AVdLFMFO24PCr0w1QYP4iOdHICQf3rRiBoxVkmtHEbRnmHyeGu3S4UgF1MMXi6P1MJsE5jDAf89hR56GNjuNw1S2jznSPPqoKY+FkKaG0pUwlG0tSj1BvE9d0VSXwKVwpPYV4Y+W1qKqaj9EjoKlhgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01E7gUwGQ7GKkUcsPGQvBJoG",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "label\\{tab:eval\\}|Qwen2.5-VL-7B|judge|GPT-4o"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01E7gUwGQ7GKkUcsPGQvBJoG",
+  "content": "9 matching lines\n153: \\textbf{Model and Tools.} We use Qwen2.5-VL-7B-Instruct~\\citep{bai2025qwen25vl} as the base MLLM with two tools: \\textbf{Zoom}, which crops and enlarges an image region, and \\textbf{Code}, which executes model-generated Python. Models may invoke either tool multiple times. We ran all model training and evaluation experiments on two NVIDIA H200 GPUs per run.\n180:   \\label{tab:eval}\n434: We use GPT-6.1-Sol as the judge. On MathVista and WeMath, we randomly sample tool-using trajectories from the \\textcolor{Mahogany}{\\texttt{High}}\\xspace and LF25 models, both immediately after SFT and after RL. The judge assesses three decisions (Table~\\ref{tab:rebuttal_behavior}).\n442: The clearest LF25 gain is in \\emph{using the result that Code returns}. After RL, correct use rises from 41.9\\% to 71.3\\% on MathVista and from 58.5\\% to 84.2\\% on WeMath. The share of calls with both an appropriate tool and appropriate arguments also rises, from 21.5\\% to 35.5\\% on MathVista and from 57.1\\% to 65.6\\% on WeMath. Both advantages are already visible after SFT. By comparison, the judge favors \\textcolor{Mahogany}{\\texttt{High}}\\xspace on MathVista and LF25 on WeMath for the decision to make the first call after RL. In these sampled interactions, filtering helps most consistently with constructing an appropriate call and using the evidence it returns. Appendix~\\ref{app:rebuttal_behavior_protocol} gives the sampling and judging protocol.\n842: The main experiments initialize from Qwen2.5-VL-7B-Instruct. Appendix~\\ref{app:qwen35_backbone} describes the Qwen3.5-4B comparison. For the original \\textcolor{blue}{\\texttt{Low}}\\xspace, \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace, and \\textcolor{Mahogany}{\\texttt{High}}\\xspace settings, each training set contains 2,000 question--trajectory pairs containing 750 Zoom trajectories, 750 Code trajectories, and 500 shared tool-free ones. \\textcolor{blue}{\\texttt{Low}}\\xspace contains one-call tool trajectories, \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace contains two-to-three-call trajectories, and \\textcolor{Mahogany}{\\texttt{High}}\\xspace contains trajectories with at least four calls. The three datasets have approximately matched total token budgets to ensure a fair comparison on the SFT training stage.\n945: Section~\\ref{sec:ablations} asks five questions about length-filtered SFT. Q1 uses two random-selection controls, each described below. Q2 changes the selection rule, Q3 edits fixed demonstrations, and Q4--Q5 examine the trained models at inference. All experiments in this section use Qwen2.5-VL-7B-Instruct. The RL stage uses 32 updates of outcome-only GRPO as described in Appendix~\\ref{app:rl_config}.\n971: For first-call justification, GPT-6.1-Sol sees the question and the history up to the first call. It assesses whether the task and the evidence then available warranted using a tool. For joint tool and argument appropriateness, the judge sees the history up to each observed call, including earlier observations, the chosen tool, and its arguments. A call receives credit only if the tool suits the next step and its arguments specify the relevant operation on the intended inputs. For Zoom, the selected crop must include the relevant visual evidence. For Code, the supplied computation must use appropriate inputs for the quantity sought. For both decisions we withhold the current call's return, later turns, the ground-truth answer, and the checkpoint identity. For output use we show the successful Code return and the model's subsequent reasoning or answer. A positive judgment requires correct interpretation and use of that return. Failed executions provide no successful value to assess, and Zoom images are outside this last metric.\n981: For Qwen2.5-VL-7B-Instruct, we repeat each initialization under three independent training seeds, including the main run. Every run uses the 32-update GRPO configuration in Appendix~\\ref{app:rl_config}, with 512 questions per update, five rollouts per question, and a reward based on final-answer correctness. We score each final checkpoint on the fixed tool-on suite, then compute the mean and sample standard deviation of the three accuracies for each initialization. LF25 leads in pooled accuracy in each run. Its mean is 69.58\\% (SD 0.19 points), compared with 67.47\\% (SD 1.08 points) for \\textcolor{Mahogany}{\\texttt{High}}\\xspace (Table~\\ref{tab:rebuttal_seeds}).\n1002: We extend Qwen2.5-VL-7B training for both initializations to 64 GRPO updates under the same reward, rollout budget, and optimizer settings used in the 32-update experiment. We compare the step-64 checkpoints on the five benchmarks. LF25 retains a 3.22-point pooled lead (Table~\\ref{tab:rebuttal_64_accuracy}). Separately, we track the proportion of questions on which each checkpoint initiates a tool call at the start of training and at steps 8, 16, 24, 32, 48, and 64 (Table~\\ref{tab:rebuttal_64_initiation}). By step 64 initiation has fallen to 0.12\\% for \\textcolor{Mahogany}{\\texttt{High}}\\xspace. LF25 also drops early, then rises from 5.20\\% at step 32 to 19.10\\% at step 64."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01SNjF5mj4EctJQBxfmUw26A",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 160, \"end\": 215}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01SNjF5mj4EctJQBxfmUw26A",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 160,
+     "end": 215
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01SNjF5mj4EctJQBxfmUw26A",
+  "content": "160: \\textbf{Evaluation.} We evaluate all checkpoints on a fixed 6,431-question suite consisting of V*Bench~\\citep{wu2023v} (191), ChartQA~\\citep{masry2022chartqa} (2,500), MathVista testmini~\\citep{lu2024mathvista} (1,000), WeMath~\\citep{qiao2025we} (1,740), and CharXiv~\\citep{wang2024charxiv} (1,000). We consider two evaluation settings: \\texttt{tool-on} evaluation provides both Zoom and Code with up to eight calls and an 8,192-token response budget, while \\texttt{tool-off} evaluation removes access to the tools while retaining the same evaluation protocol. The prompts are specified in Appendix~\\ref{app:eval_prompts}.\n161: \n162: \\textbf{Training Configuration.} Each SFT model is trained for one epoch (50 optimizer updates) with assistant-only supervision. Starting from each SFT checkpoint, we run 32 updates of outcome-only GRPO~\\citep{shao2024deepseekmath}, sampling five rollouts for each of 512 questions per update. RL rewards only final-answer correctness and uses the same eight-call and 8,192-token interaction budget as evaluation. All optimization settings, RL data, sampling, and decoding configurations are shared across \\textcolor{blue}{\\texttt{Low}}\\xspace, \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace, and \\textcolor{Mahogany}{\\texttt{High}}\\xspace. More details are provided in Appendix~\\ref{app:exp_config}\n163: \n164: \\subsection{Divergent Tool-Use Dynamics under identical RL training}\n165: \\label{sec:phenomenon}\n166: \n167: Figure~\\ref{fig:rl_curve} compares the RL training dynamics of policy initialized from SFT on the \\textcolor{blue}{\\texttt{Low}}\\xspace, \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace, and \\textcolor{Mahogany}{\\texttt{High}}\\xspace dataset under the same RL recipe. Despite different initializations regarding the tool-call depth, all three runs finish at approximately the same training accuracy. Their tool calling behaviors, however, diverge substantially. We have three specific observations.\n168: \n169: \\paragraph{1. Tool initiation diverges across SFT initializations.} In Figure~\\ref{fig:rl_init_rate}, \\textcolor{blue}{\\texttt{Low}}\\xspace increases its tool initiation rate to approximately 75\\% by the end of training. In contrast, \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace exhibits an overall decline to approximately 20\\%, while \\textcolor{Mahogany}{\\texttt{High}}\\xspace drops rapidly in the early steps and remains below 10\\% near the end. Thus, greater tool-call depth in the SFT trajectories does not necessarily translate into more persistent tool initiation under the same RL recipe.\n170: \n171: \\paragraph{2. The ordering of conditional tool-call depth persists.} Figure \\ref{fig:rl_mean_tool_call} describes the mean number of tool-calls among tool-using rollouts, excluding tool-free rollouts. \\textcolor{blue}{\\texttt{Low}}\\xspace consistently remains close to 1.1 tool calls, while \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace gradually decreases its tool calls from approximately 2.4 to 1.6. After a slight decline from roughly four calls, \\textcolor{Mahogany}{\\texttt{High}}\\xspace continues to fluctuate in this panel between 2.3 and 3.5. Thus, in contrast to the tool initiation rate, the results show that the ordering of conditional tool-call depth persists during the RL training.\n172: \n173: \\begin{table*}[t]\n174:   \\centering\n175:   \\caption{\n176:   Evaluation results for the SFT and RL checkpoints of \\textcolor{blue}{\\texttt{Low}}\\xspace, \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace, and \\textcolor{Mahogany}{\\texttt{High}}\\xspace.\n177:   Accuracy is pooled over five evaluation benchmarks.\n178:   Gain denotes the difference between \\texttt{tool-on} and \\texttt{tool-off} accuracy. The three initializations exhibit \\underline{similar final \\texttt{tool-on} accuracy} but critically different tool-use behavior (Figure \\ref{fig:rl_init_rate}).\n179:   }\n180:   \\label{tab:eval}\n181:   \\small\n182:   \\setlength{\\tabcolsep}{6pt}\n183: \n184:   \\resizebox{\\textwidth}{!}{\n185:   \\begin{tabular}{lccc|c|c}\n186:   \\toprule\n187:   \\textbf{Checkpoint}\n188:   & \\textbf{\\texttt{Tool-on} Acc}\n189:   & \\textbf{\\texttt{Tool-off} Acc}\n190:   & \\textbf{Gain}\n191:   & \\textbf{Tool initiation rate}\n192:   & \\textbf{Conditional tool-call depth} \\\\\n193:   \\midrule\n194:   \\textcolor{blue}{\\texttt{Low}}\\xspace SFT    & 59.34 & 59.65 & -0.31  & 67.72 & 1.21 \\\\\n195:   \\textcolor{blue}{\\texttt{Low}}\\xspace RL     & \\underline{\\textbf{67.67}} & 67.66 & +0.02  & 75.04 & 1.32 \\\\\n196:   \\midrule\n197:   \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace SFT & 47.43 & 62.14 & -14.71 & 58.50 & 3.98 \\\\\n198:   \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace RL  & \\underline{\\textbf{67.66}} & 70.56 & -2.90  & 20.82 & 3.03 \\\\\n199:   \\midrule\n200:   \\textcolor{Mahogany}{\\texttt{High}}\\xspace SFT   & 43.45 & 63.52 & -20.07 & 50.60 & 5.59 \\\\\n201:   \\textcolor{Mahogany}{\\texttt{High}}\\xspace RL    & \\underline{\\textbf{66.24}} & 68.90 & -2.66  & 5.38  & 6.32 \\\\\n202:   \\bottomrule\n203:   \\end{tabular}\n204:   }\n205: \\end{table*}\n206: \n207: \\paragraph{3. Similar accuracy can mask differences in tool-use calibration.}\n208: Table~\\ref{tab:eval} shows that RL brings the three initializations to similar final \\texttt{tool-on} accuracy, despite their sharply different tool-use behaviors. \\textcolor{blue}{\\texttt{Low}}\\xspace continues to invoke tools frequently, whereas \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace and especially \\textcolor{Mahogany}{\\texttt{High}}\\xspace increasingly avoid them. These results show that final task accuracy alone does not reveal how tool use is being retained.\n209: Comparing \\texttt{tool-on} and \\texttt{tool-off} performance shows that after RL, \\texttt{tool-on} is approximately on par with \\texttt{tool-off} for \\textcolor{blue}{\\texttt{Low}}\\xspace, but remains worse for \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace and \\textcolor{Mahogany}{\\texttt{High}}\\xspace, which indicates that the tool use in \\textcolor{Dandelion!65!black}{\\texttt{Medium}}\\xspace and \\textcolor{Mahogany}{\\texttt{High}}\\xspace is not well-calibrated.\n210: Taken together, the results suggest that outcome-only RL does not simply preserve the tool-use patterns learned during SFT: tool behaviors that are poorly calibrated to task success are less likely to be retained. This motivates our central question: what property of the SFT trajectories determines the calibration of tool use, and consequently whether that\n211: behavior survives downstream RL?\n212: \n213: \\subsection{A Hypothesis: Pre-call Reasoning Matters}\n214: \\label{sec:hypothesis}\n215: "
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_016N4Ur2fUBn7V99fzapZ1A3",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"The paper prints CharXiv accuracy for several SFT/RL checkpoints, with tools on and off, in the main and appendix tables.\", \"results\": [{\"method\": \"High (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL (32 updates)\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 31.4, \"location\": \"Table 4 (length-filtered results)\", \"latex_label\": \"tab:length_filtered_results\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"LF50 (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL (32 updates)\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 37.2, \"location\": \"Table 4 (length-filtered results)\", \"latex_label\": \"tab:length_filtered_results\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"LF25 (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL (32 updates)\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 38.4, \"location\": \"Table 4 (length-filtered results)\", \"latex_label\": \"tab:length_filtered_results\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Random25 (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL (32 updates)\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 35.8, \"location\": \"Table 4 (length-filtered results)\", \"latex_label\": \"tab:length_filtered_results\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Matched-Random25 (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL (32 updates)\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 38.8, \"location\": \"Table 4 (length-filtered results)\", \"latex_label\": \"tab:length_filtered_results\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Total-Reasoning25 (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL (32 updates)\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 34.3, \"location\": \"Table 4 (length-filtered results)\", \"latex_label\": \"tab:length_filtered_results\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"LF50-Truncated (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL (32 updates)\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 33.3, \"location\": \"Table 4 (length-filtered results)\", \"latex_label\": \"tab:length_filtered_results\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Low SFT\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after SFT\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 33.6, \"location\": \"Table (tool-on full)\", \"latex_label\": \"tab:tool_on_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Low RL\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 40.8, \"location\": \"Table (tool-on full)\", \"latex_label\": \"tab:tool_on_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Medium SFT\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after SFT\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 18.5, \"location\": \"Table (tool-on full)\", \"latex_label\": \"tab:tool_on_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Medium RL\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 35.1, \"location\": \"Table (tool-on full)\", \"latex_label\": \"tab:tool_on_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"High SFT\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after SFT\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 10.3, \"location\": \"Table (tool-on full)\", \"latex_label\": \"tab:tool_on_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Low SFT\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"tool-off, after SFT\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 26.9, \"location\": \"Table (tool-off full)\", \"latex_label\": \"tab:tool_off_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Low RL\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"tool-off, after RL\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 36.0, \"location\": \"Table (tool-off full)\", \"latex_label\": \"tab:tool_off_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Medium SFT\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"tool-off, after SFT\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 33.4, \"location\": \"Table (tool-off full)\", \"latex_label\": \"tab:tool_off_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Medium RL\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"tool-off, after RL\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 39.8, \"location\": \"Table (tool-off full)\", \"latex_label\": \"tab:tool_off_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"High SFT\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"tool-off, after SFT\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 36.2, \"location\": \"Table (tool-off full)\", \"latex_label\": \"tab:tool_off_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"High RL\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"standalone_model\", \"setting\": \"tool-off, after RL\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 34.8, \"location\": \"Table (tool-off full)\", \"latex_label\": \"tab:tool_off_full\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"High (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL, mean over three seeds\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 35.2, \"location\": \"Table (seeds)\", \"latex_label\": \"tab:rebuttal_seeds\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"LF25 (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after RL, mean over three seeds\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 39.9, \"location\": \"Table (seeds)\", \"latex_label\": \"tab:rebuttal_seeds\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"High (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after 64 RL updates\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 40.1, \"location\": \"Table (64 updates)\", \"latex_label\": \"tab:rebuttal_64_accuracy\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"LF25 (SFT+RL)\", \"backbone\": \"Qwen2.5-VL-7B-Instruct\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after 64 RL updates\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 39.7, \"location\": \"Table (64 updates)\", \"latex_label\": \"tab:rebuttal_64_accuracy\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"High (SFT+RL)\", \"backbone\": \"Qwen3.5-4B\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after 32 RL updates\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 50.5, \"location\": \"Table (Qwen3.5-4B backbone)\", \"latex_label\": \"tab:rebuttal_backbone\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"LF25 (SFT+RL)\", \"backbone\": \"Qwen3.5-4B\", \"agent_type\": \"single_agent\", \"setting\": \"tool-on, after 32 RL updates\", \"version\": null, \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 55.1, \"location\": \"Table (Qwen3.5-4B backbone)\", \"latex_label\": \"tab:rebuttal_backbone\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS2AoKEAgUGAI4AUIIdGhpbmtpbmcSDLvAcMvgEuhDDJfF6xoMrQ01FtHf6L2rMdAKIjA7ZsVUeSKaYtnXox1KxxfF04LiN0udJuFqSpeuej/PJnAwV6a6WlFh9VTvAmqbU00q9Qml85VXXNUEgWJyXZpbEiulGkr+5yEgrXevBUhzpoqiHf/k5tctwGwyJw/x154t1+httTEnCC+7bq5FlFgOvgrzsar1TRAOaVZb+Vq7CFOeqYTypUX7VL5DtibA17sROAcrLcW9cjnYRfaBtHb/yJ/1Fqwit7mkZPczb9940USktmpIHAqG4zNXTCDJUCG7R8PRp7WtLKPSYzEY2z4irgpV/0v+xPYZFCDnVNMbzqShLR3qBvesAG6rI/T182HYu0COAIkZMSilJAokDwhlj39LQWhBfSw7/108lu5fL9guFXoIQV67kOJs5ob1B/6pKWYhmiYsD2jkfK5BS0xWT4W1DN7kW24GzaO51LWd76jNLk7iV9s/qBf7n7t59Tylk+mkovqrAPf6pZ5y53kb0i/KDmICyPmrlr5Lc6aSzal/dKCzvZQJtaoEMH8iwBKecwStarWD7io8GU24jPt6MHXZej4Y+fldcebgpO9D6zdS+cLCk9cCiUKNCHxAK2KpzXEilJByIydeeD8psySwImH6YYfDxic/cFUsmNcFr18UFzi2nlIUdHKiyU8iOezvqCIb4nSJvBHCr7mN8acw6FMgaDOINDj0VNvmR3zlADhzWgHgDdtR1TFbXYo1eWoTOIo+bM98xpmtg3ZRshI8W/m7gjLFpPh9wclQzxFCkpEkKOrlMtR32WxU/aTsdk72WyTCKy5amv0KaAH8yHomHlz4NBGAIznZZsBEMLQ8txctCxMfCymAWnzWDMFSiJwZ73uEK1LdLt0hWip+XcLyIeRT/6VBvcuFojKheUNwQVff6xJ9hbWfOXCHkXXdQ1HHzZqzCSIwYpwwXmi+LSo3X7iKKkNaxt/N2azgpiqK57H82bGJtaJ796ZmaI0U5VNo+WKGwXsKmp5rE5LtMxmhfF83dFc/tk0WCAKRYIR/plYzFD3TC8X4BGvXVU8z1y2C1bgGsaoGaXlQfmlwqcb+F0NPjuRYgGegrteLmWov4hHXev5wvdgZaAJpCM98GMlqrM6lHn8080O56zEYyTwwxvoqPDj7aIxNr62vNqW9HrPiuOOKLx5hAtcQJCipUqzsq79CGKD1PWRLecO9S4Amqwkj8Kt1aicdA80y6LDdjsguCHiD+Ee7xDn4DCpt4HQoGYCd0cWzTgMXdDUDdUXtL41yGGSCaMrFNlAdbRU9fD9quSB1MvfG87KvmVbT5S8onB5AG82En5GYnCuRUImGus7pmbPI9QgpCguopN6i/kONe43V4cPP981mjYwzN+Hbgc5y23SMU90hAl/ln2okeCGe65393p3W4Xb03lSZzZWvaZIoVO+FWQ8Mro1x+B1qrU5Buyi8LzXzrvFqo2ooDdXDmQs/y5y1GkRmKXvHO7Vfe8nxXFYGmGyhIMNT5KJamw+WxELHSUth9fncKv875UaV9OLsqffgTIj+ra9hes4UPY2O7Spcmjt860OJMKTJE+AAw/ySi+vFIhM/Gi6XUPrKcjL5/HsYyAiAnrpoPo0PAFEaNyrLBr9IswJecRopXcfufbzhl32+wBVO+ctgRoQTLY2P85TWhAsa0onufG8TI9dyb8VPeMPjYxrpIJnZAvItWAOE1718kN84p397/geis63X04B0n9oWQKqy2M4H5QPDMjbXUnRa3rzRfYakG9M+WOqQ/0q23f3sxnlwvlrYg8TFAT4YAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_016N4Ur2fUBn7V99fzapZ1A3",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "The paper prints CharXiv accuracy for several SFT/RL checkpoints, with tools on and off, in the main and appendix tables.",
+     "results": [
+      {
+       "method": "High (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL (32 updates)",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 31.4,
+       "location": "Table 4 (length-filtered results)",
+       "latex_label": "tab:length_filtered_results",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "LF50 (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL (32 updates)",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 37.2,
+       "location": "Table 4 (length-filtered results)",
+       "latex_label": "tab:length_filtered_results",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "LF25 (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL (32 updates)",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 38.4,
+       "location": "Table 4 (length-filtered results)",
+       "latex_label": "tab:length_filtered_results",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Random25 (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL (32 updates)",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 35.8,
+       "location": "Table 4 (length-filtered results)",
+       "latex_label": "tab:length_filtered_results",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Matched-Random25 (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL (32 updates)",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 38.8,
+       "location": "Table 4 (length-filtered results)",
+       "latex_label": "tab:length_filtered_results",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Total-Reasoning25 (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL (32 updates)",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 34.3,
+       "location": "Table 4 (length-filtered results)",
+       "latex_label": "tab:length_filtered_results",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "LF50-Truncated (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL (32 updates)",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 33.3,
+       "location": "Table 4 (length-filtered results)",
+       "latex_label": "tab:length_filtered_results",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Low SFT",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after SFT",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 33.6,
+       "location": "Table (tool-on full)",
+       "latex_label": "tab:tool_on_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Low RL",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 40.8,
+       "location": "Table (tool-on full)",
+       "latex_label": "tab:tool_on_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Medium SFT",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after SFT",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 18.5,
+       "location": "Table (tool-on full)",
+       "latex_label": "tab:tool_on_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Medium RL",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 35.1,
+       "location": "Table (tool-on full)",
+       "latex_label": "tab:tool_on_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "High SFT",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after SFT",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 10.3,
+       "location": "Table (tool-on full)",
+       "latex_label": "tab:tool_on_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Low SFT",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "tool-off, after SFT",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 26.9,
+       "location": "Table (tool-off full)",
+       "latex_label": "tab:tool_off_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Low RL",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "tool-off, after RL",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 36.0,
+       "location": "Table (tool-off full)",
+       "latex_label": "tab:tool_off_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Medium SFT",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "tool-off, after SFT",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 33.4,
+       "location": "Table (tool-off full)",
+       "latex_label": "tab:tool_off_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Medium RL",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "tool-off, after RL",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 39.8,
+       "location": "Table (tool-off full)",
+       "latex_label": "tab:tool_off_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "High SFT",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "tool-off, after SFT",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 36.2,
+       "location": "Table (tool-off full)",
+       "latex_label": "tab:tool_off_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "High RL",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "standalone_model",
+       "setting": "tool-off, after RL",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 34.8,
+       "location": "Table (tool-off full)",
+       "latex_label": "tab:tool_off_full",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "High (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL, mean over three seeds",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 35.2,
+       "location": "Table (seeds)",
+       "latex_label": "tab:rebuttal_seeds",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "LF25 (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after RL, mean over three seeds",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 39.9,
+       "location": "Table (seeds)",
+       "latex_label": "tab:rebuttal_seeds",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "High (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after 64 RL updates",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 40.1,
+       "location": "Table (64 updates)",
+       "latex_label": "tab:rebuttal_64_accuracy",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "LF25 (SFT+RL)",
+       "backbone": "Qwen2.5-VL-7B-Instruct",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after 64 RL updates",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 39.7,
+       "location": "Table (64 updates)",
+       "latex_label": "tab:rebuttal_64_accuracy",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "High (SFT+RL)",
+       "backbone": "Qwen3.5-4B",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after 32 RL updates",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 50.5,
+       "location": "Table (Qwen3.5-4B backbone)",
+       "latex_label": "tab:rebuttal_backbone",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "LF25 (SFT+RL)",
+       "backbone": "Qwen3.5-4B",
+       "agent_type": "single_agent",
+       "setting": "tool-on, after 32 RL updates",
+       "version": null,
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 55.1,
+       "location": "Table (Qwen3.5-4B backbone)",
+       "latex_label": "tab:rebuttal_backbone",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_016N4Ur2fUBn7V99fzapZ1A3",
+  "content": "Submitted."
+ }
+]

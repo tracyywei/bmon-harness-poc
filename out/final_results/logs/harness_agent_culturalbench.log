@@ -1,0 +1,34 @@
+culturalbench: started out/final_results/harness_agent/culturalbench from out/final_results/harness/culturalbench
+━━ CulturalBench ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  papers   26 seen     claims 261     ranked rows 245     boards 64     cost $0.31
+  review   15 rows: 14 accepted, 1 renamed
+    ✓ Zhyper                                   68.78  T3 r7 c5 'Avg. Easy' for Zhyper (Ours) is 68.78. This is the country-l
+    ✓ Zhyper                                   68.67  T4 r7 c8 shows Zhyper (Ours) with an Easy/Hard Avg. of 68.67/37.52, so
+    ✓ Mistral-7B-Instruct-v0.2 + Multi-cultu   66.18  T4 (region-level) row 'Multi-cultural (MTL, r=16)', Avg. column, gives
+    ✓ Mistral-7B-Instruct-v0.2 + Multi-cultu   65.44  T3 row 3, column "Avg. Easy" prints 65.44 for Multi-cultural (MTL, r=1
+    ✓ T2L                                      64.56  T3 r4 c5 (Avg. Easy) for T2L is 64.56, the average over seen and unsee
+    ✓ T2L                                      64.15  T4 r4 c8 is T2L's Easy average, 64.15, in the region-level partition. 
+    ✓ Mistral-7B-Instruct-v0.2 + Prepending     63.6  The 63.60 is the Avg. Easy cell in the region-level table (T4). The 63
+    ✓ Mistral-7B-Instruct-v0.2 + Prepending     63.4  T3 'Avg. Easy' for Prepending culture desc. is 63.40, which matches th
+    ✓ Mistral-7B-Instruct-v0.2 + Multi-cultu    34.8  T4 row 'Multi-cultural (MTL, r=16)' Avg. column gives 66.18/34.80 as E
+    ✓ T2L                                      33.05  T3 row T2L, column Avg. Hard, prints 33.05(3.66), and this is the main
+    ✓ Mistral-7B-Instruct-v0.2 + Prepending    32.56  T3 row 'Prepending culture desc.' gives Avg. Hard = 32.56, which match
+    ✓ Mistral-7B-Instruct-v0.2 + Prepending     32.5  T4 row 'Prepending culture desc.', Avg. column, reads 63.60/32.50 as E
+    … 3 more in report.json
+  registry suggestion: Add a granularity setting (country-level vs region-level partition) so these scores stop colliding on one board.
+  registry suggestion: Add a partition qualifier to the benchmark's subsets or settings (country-level vs region-level seen/unseen average), so these two overall averages don't land on the same board key.
+  registry suggestion: Add a setting or partition field (country-level vs region-level) to separate these Zhyper results. The "overall" subset currently merges both.
+  registry suggestion: Consider naming the method "Mistral-7B-Instruct-v0.2 + T2L" to match the other rows from this paper. The cultural-condition variants (Command/Description/Hybrid) should be recorded as a separate setting.
+  registry suggestion: Consider recording the partition (region-level vs country-level) as a setting so that these two Zhyper averages don't collide.
+  Easy · test · overall · Accuracy  (higher is better)
+    1  o1                   89.62  paper
+    2  gpt-4o                88.8  paper
+    3  claude-3.5-sonnet    87.28  paper
+    4  deepseek-r1          86.93  paper
+    5  grok2                86.87  paper
+    6  llama-3.1-405b       85.17  paper
+    7  deepseek-v3          84.29  paper
+    8  o3-mini              83.41  paper
+       … 23 more
+  eval     agent decisions 100.0% correct (15 scored vs gold); renames 0/1 (were 0); pipeline vs agent: out/final_results/evaluation/culturalbench/comparison.md
+  dashboard http://localhost:5174/#b=final_results/harness_agent/culturalbench&v=leaderboard  (not running: cd dashboard && npm run dev)

@@ -1,0 +1,672 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CulturalBench (aliases: Cultural Bench, Culturalbench, CULTURALBENCH, CulturalBench-Easy, CulturalBench-Hard)\nmetrics: Accuracy (higher is better)\nsplits: -\nsubsets: Question-Type: Single-Mode (also written Single-mode / Single-Mode Questions / single-mode / Single mode), Multi-Mode (also written Multi-mode / Multiple-mode / Multi-Mode Questions / multi-mode / Multi mode / multi-modes); Domain: Daily life (also written Daily Life), Social Etiquette (also written Social etiquette), Wider Society (also written Wider society); Region: North Africa (also written Northern Africa), South Africa (also written Southern Africa), West Africa (also written Western Africa), North America, South America, East Asia (also written Eastern Asia), South Asia (also written Southern Asia), Southeast Asia (also written South East Asia / South-East Asia / SE Asia), Middle East/West Asia (also written Middle East / West Asia / Middle East / West Asia / Middle East/ West Asia), East Europe (also written Eastern Europe), North Europe (also written Northern Europe), South Europe (also written Southern Europe), West Europe (also written Western Europe), Oceania\nversions: Easy (also written CulturalBench-Easy / CulturalBench Easy / Easy version / Multiple choice), Hard (also written CulturalBench-Hard / CulturalBench Hard / Hard version / True/False)\nDEFAULTS\n- a score whose split the paper does not state is ranked as test\n\nPAPER: Compositional RL: Evaluating and Training LLMs for Collaborative Reasoning\nThe LaTeX source has 1178 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01V36qYzULEaYj2iQggL4h4u",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"CulturalBench|Cultural Bench\", \"context\": 1}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01V36qYzULEaYj2iQggL4h4u",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "CulturalBench|Cultural Bench",
+     "context": 1
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01V36qYzULEaYj2iQggL4h4u",
+  "content": "6 matching lines\n610: \n611: \\paragraph{Datasets.} We evaluate on 12 datasets spanning five broad task categories: \\emph{QA} (ARC-Challenge \\citep{clark2018think}, MMLU-Redux \\citep{gema2025we}), \\emph{Reasoning} (GPQA-Diamond \\citep{rein2024gpqa}, BBH \\citep{suzgun2023challenging}, TheoremQA \\citep{chen2023theoremqa}), \\emph{Coding} (HumanEval \\citep{chen2021codex}, MBPP \\citep{austin2021program}), \\emph{Pluralism \\& Safety} (CulturalBench-Hard \\citep{chiu2024culturalbench}, CocoNot \\citep{brahman2024art}), and \\emph{Science} (SciRIFF \\citep{wadden2025sciriff}, KernelBench \\citep{ouyang2025kernelbench}, AssayBench \\citep{debrouwer2026assaybench}).\n612: \n--\n723: \n724: \\paragraph{Tasks.} We evaluate on eight tasks spanning QA, reasoning, and science: GPQA-Diamond \\citep{rein2024gpqa}, graduate-level science questions; TheoremQA \\citep{chen2023theoremqa}, theorem-driven mathematical reasoning; MMLU-ProX \\citep{xuan2025mmlu}, multilingual multiple-choice questions across 20 languages; CulturalBench-Hard \\citep{chiu2024culturalbench}, cultural reasoning and knowledge; ChemBench \\citep{Mirza2025}, chemistry questions across nine subfields; KernelBench \\citep{ouyang2025kernelbench}, rewriting PyTorch operators as faster custom CUDA kernels; SMDD-Bench \\citep{han2026smddbench}, small-molecule drug design scored by executed constraint checks; and AssayBench \\citep{debrouwer2026assaybench}, CRISPR genetic-screen gene ranking scored against real screen data. The first five are scored by matching the model's answer against a reference, either a multiple-choice option or an exact-match string; the next two are scored by executing the model's output in a scientific environment and measuring the result; and AssayBench is scored by ranking correlation against a precomputed relevance table, with no execution step. \\S\\ref{sec:train-analysis} explores generalization to held-out datasets.\n725: \n--\n787: \n788: \\paragraph{The gain concentrates on execution-verified and reasoning tasks.} The size of C-RL's improvement varies considerably by dataset. Relative to \\emph{Base} and averaged over the protocols where both are available, the largest relative gain by far is on KernelBench ($+5.6$~pts absolute, $+41\\%$ relative), followed by AssayBench ($+1.6$~pts absolute, $+33\\%$ relative) and TheoremQA ($+7.7$~pts absolute, $+13\\%$ relative). The smallest are MMLU-ProX ($+2.7$~pts absolute, $+3\\%$ relative) and CulturalBench-Hard ($+3.1$~pts absolute, $+4\\%$ relative). Grouping by how the reward is computed sharpens the pattern: on the three execution-verified and reference-ranking tasks the average relative gain is $+27.0\\%$, against $+7.4\\%$ on the five answer-matching tasks. Two properties of these tasks plausibly account for this. They ask for open-ended artifacts, a CUDA kernel, a molecule, a ranked gene list, which are scored on a graded scale rather than marked right or wrong, so the reward in \\eqref{eq:crl-reward} can register partial improvements that a binary match would discard; and they start from low absolute scores, leaving many problems the system still gets wrong, which is where a stronger policy has the most room to help.\n789: \n--\n902: \n903: Table~\\ref{tab:crl-ci} places the untrained policy beside C-RL under each protocol, with a $95\\%$ confidence interval on every C-RL score. The intervals are computed at each task's true test-set size, which ranges from $99$ items on GPQA-Diamond to $613$ on CulturalBench-Hard, so they capture how much of a gap is attributable to having scored a finite test set. A star marks the cells where the lower end of the interval still sits above the \\emph{Base} score, which holds for the aggregate column under all three protocols; the exceptions among individual datasets are concentrated on the two smallest and noisiest tasks. We report these for transparency about precision rather than as hypothesis tests: the claim in \\S\\ref{sec:train-results} rests on C-RL winning $21$ of $24$ cells and never falling below \\emph{Base}, a pattern across cells that no single interval speaks to.\n904: \n--\n1120:   MBPP \\citep{austin2021program} & Coding & 487 \\\\\n1121:   CulturalBench-Hard \\citep{chiu2024culturalbench} & Pluralism & 613 \\\\\n1122:   CocoNot \\citep{brahman2024art} & Pluralism & 1000 \\\\\n--\n1150:   MMLU-ProX \\citep{xuan2025mmlu} & Answer-matching & 500 & 500 \\\\\n1151:   CulturalBench-Hard \\citep{chiu2024culturalbench} & Answer-matching & 613 & 613 \\\\\n1152:   ChemBench \\citep{Mirza2025} & Answer-matching & 498 & 500 \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01MDW6vVLmU9aZQqDWFJZLtc",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"Cultural|\\\\\\\\label\\\\{tab\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01MDW6vVLmU9aZQqDWFJZLtc",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "Cultural|\\\\label\\{tab"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01MDW6vVLmU9aZQqDWFJZLtc",
+  "content": "17 matching lines\n611: \\paragraph{Datasets.} We evaluate on 12 datasets spanning five broad task categories: \\emph{QA} (ARC-Challenge \\citep{clark2018think}, MMLU-Redux \\citep{gema2025we}), \\emph{Reasoning} (GPQA-Diamond \\citep{rein2024gpqa}, BBH \\citep{suzgun2023challenging}, TheoremQA \\citep{chen2023theoremqa}), \\emph{Coding} (HumanEval \\citep{chen2021codex}, MBPP \\citep{austin2021program}), \\emph{Pluralism \\& Safety} (CulturalBench-Hard \\citep{chiu2024culturalbench}, CocoNot \\citep{brahman2024art}), and \\emph{Science} (SciRIFF \\citep{wadden2025sciriff}, KernelBench \\citep{ouyang2025kernelbench}, AssayBench \\citep{debrouwer2026assaybench}).\n724: \\paragraph{Tasks.} We evaluate on eight tasks spanning QA, reasoning, and science: GPQA-Diamond \\citep{rein2024gpqa}, graduate-level science questions; TheoremQA \\citep{chen2023theoremqa}, theorem-driven mathematical reasoning; MMLU-ProX \\citep{xuan2025mmlu}, multilingual multiple-choice questions across 20 languages; CulturalBench-Hard \\citep{chiu2024culturalbench}, cultural reasoning and knowledge; ChemBench \\citep{Mirza2025}, chemistry questions across nine subfields; KernelBench \\citep{ouyang2025kernelbench}, rewriting PyTorch operators as faster custom CUDA kernels; SMDD-Bench \\citep{han2026smddbench}, small-molecule drug design scored by executed constraint checks; and AssayBench \\citep{debrouwer2026assaybench}, CRISPR genetic-screen gene ranking scored against real screen data. The first five are scored by matching the model's answer against a reference, either a multiple-choice option or an exact-match string; the next two are scored by executing the model's output in a scientific environment and measuring the result; and AssayBench is scored by ranking correlation against a precomputed relevance table, with no execution step. \\S\\ref{sec:train-analysis} explores generalization to held-out datasets.\n772: \\label{tab:crl-collab}\n788: \\paragraph{The gain concentrates on execution-verified and reasoning tasks.} The size of C-RL's improvement varies considerably by dataset. Relative to \\emph{Base} and averaged over the protocols where both are available, the largest relative gain by far is on KernelBench ($+5.6$~pts absolute, $+41\\%$ relative), followed by AssayBench ($+1.6$~pts absolute, $+33\\%$ relative) and TheoremQA ($+7.7$~pts absolute, $+13\\%$ relative). The smallest are MMLU-ProX ($+2.7$~pts absolute, $+3\\%$ relative) and CulturalBench-Hard ($+3.1$~pts absolute, $+4\\%$ relative). Grouping by how the reward is computed sharpens the pattern: on the three execution-verified and reference-ranking tasks the average relative gain is $+27.0\\%$, against $+7.4\\%$ on the five answer-matching tasks. Two properties of these tasks plausibly account for this. They ask for open-ended artifacts, a CUDA kernel, a molecule, a ranked gene list, which are scored on a graded scale rather than marked right or wrong, so the reward in \\eqref{eq:crl-reward} can register partial improvements that a binary match would discard; and they start from low absolute scores, leaving many problems the system still gets wrong, which is where a stronger policy has the most room to help.\n828: \\label{tab:crl-sota}\n892: \\label{tab:crl-indiv}\n903: Table~\\ref{tab:crl-ci} places the untrained policy beside C-RL under each protocol, with a $95\\%$ confidence interval on every C-RL score. The intervals are computed at each task's true test-set size, which ranges from $99$ items on GPQA-Diamond to $613$ on CulturalBench-Hard, so they capture how much of a gap is attributable to having scored a finite test set. A star marks the cells where the lower end of the interval still sits above the \\emph{Base} score, which holds for the aggregate column under all three protocols; the exceptions among individual datasets are concentrated on the two smallest and noisiest tasks. We report these for transparency about precision rather than as hypothesis tests: the claim in \\S\\ref{sec:train-results} rests on C-RL winning $21$ of $24$ cells and never falling below \\emph{Base}, a pattern across cells that no single interval speaks to.\n930: \\label{tab:crl-ci}\n962: \\label{tab:rescue-drag}\n988: \\label{tab:qualitative}\n1009: \\label{tab:examples}\n1038: \\label{tab:collab-effective}\n1099: \\label{tab:pools}\n1121:   CulturalBench-Hard \\citep{chiu2024culturalbench} & Pluralism & 613 \\\\\n1129: \\label{tab:datasets}\n1151:   CulturalBench-Hard \\citep{chiu2024culturalbench} & Answer-matching & 613 & 613 \\\\\n1162: \\label{tab:datasets-crl}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01GG9eEK6Hs1rvjSTjZE5HHw",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 735, \"end\": 960}"
+    }
+   },
+   {
+    "id": "toolu_01BG5NNbhKQ8NUJb4dQuXFY3",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"CB|Cult\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSyQUKEAgUGAI4AUIIdGhpbmtpbmcSDGzD28Yeb3T77r+D6hoMm5cJDOWmFdyOHmtaIjA0JX8G+/GejPYaeKd8RyLQP04fK6dLnN/TzEQiAavcv3ddMctbGTCf75gyUJmFDHoq5gT3j+PrAx17SGR5TFurXS7RZkVD8ayEk3gwPVzvnRECu67yhY2MFLeyDODNjOcGRZ5RkFvnIi2U+5gwEYdwdHU3vDrNG7BOveJ+zZufWMOAN958P+SPqg+LnhQ+O6j8y6IGyJEfzs3s9Tt3lrwXQ07NtmsjsSPt/gKJD2+NBHwnxDQNR1iNCRT1uGzK156YVOmnaYchK4jho9kQhOEx3stxJPRmMaVKQEojWBO5Js/lktKCSS0VTe9M1RXlLJDhajjZ3y6gHrD/73pwNfUcK9tG0nAUmk0h9op10DVpGx30FUOIpc0qz7OLvC0vsJya1iIXOuuqhtGJYwTqKCvEwUNM3aUATrd8C14mrWl2TMt5DWxaarjq5kpBEEznJVFa2A8j2XhJCHR1ImIoZkY1K4uMfw/Cc4cPJ/CUinBjdUx9JYPFrSIyoR0+8vUjHPjJHNdsSSSKMvsxRfw6cPHiYQCBDUFAWZb0VPe/w/GoBGAZcrXzCGtzkbg0/eJoQqj6QK/4BoItO3o0r1gzjMw4iMuh4q0xL+glVS9pyeSh8FjSUsZxXaLCHv/oFNkwS25MaJy6WEDuK/cl1mZxeDJV+gMvjWGw121GzvgPDQ+S/NefeEpiI7mUnKWRH/jVcl1m7LMLFJKA3tXi+jsq6XCstLqwCMi7AF2tpg5XmtseYBBY/kzjdBTmwEUGYsbHrZRKh4TXXRDUCgfmwpvSkyy2u32jhb9m6kMX2HJKEchwIjhqmvlfLLaBeKgoQWVlExCrBQNzEwEM8JBRB4qb9rtUaQXTkNaqZLof3WYrot1clU2Q6EQ0VpUOkBgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01GG9eEK6Hs1rvjSTjZE5HHw",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 735,
+     "end": 960
+    },
+    "name": "read",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01BG5NNbhKQ8NUJb4dQuXFY3",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "CB|Cult"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01GG9eEK6Hs1rvjSTjZE5HHw",
+  "content": "735: \\footnotesize\n736: \\setlength{\\tabcolsep}{-0.5pt}\n737: \\vspace*{-20pt}\n738: \\resizebox{0.8\\textwidth}{!}{\n739: \\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}l cccccccc c@{}}\n740: \\toprule\n741: Method & GPQA-dia & Theorem & KernelB & SMDD & AssayB & ChemB & Culture-H & MMLU-PX & Avg. \\\\\n742: \\midrule\n743: \\multicolumn{10}{@{}l}{\\emph{Collaboration protocol: LLM-Blender}} \\\\\n744:   Base & .818 & .613 & .144 & .635 & .035 & .720 & .806 & .804 & .572 \\\\\n745:   GRPO-indiv & .849 & .647 & .157 & .635 & .033 & .732 & .825 & .822 & .587 \\\\\n746:   DAPO-indiv & \\underline{.859} & \\underline{.657} & .129 & .635 & \\underline{.041} & \\underline{.750} & .819 & .812 & \\underline{.588} \\\\\n747:   prompt-collab & .838 & .630 & \\underline{.159} & \\underline{.654} & .036 & .742 & .822 & \\underline{.827} & \\underline{.588} \\\\\n748:   RAFT-collab & .808 & .645 & .147 & .652 & .031 & .708 & \\underline{.827} & .796 & .577 \\\\\n749:   \\textbf{C-RL (ours)} & \\textbf{.879} & \\textbf{.708} & \\textbf{.183} & \\textbf{.686} & \\textbf{.046} & \\textbf{.776} & \\textbf{.843} & \\textbf{.840} & \\textbf{.620} \\\\\n750: \\midrule\n751: \\multicolumn{10}{@{}l}{\\emph{Collaboration protocol: Multiagent Debate}} \\\\\n752:   Base & .768 & .623 & .155 & .655 & .036 & .720 & .817 & .818 & .574 \\\\\n753:   GRPO-indiv & .869 & \\textbf{.670} & \\underline{.177} & \\underline{.686} & \\underline{.038} & .732 & \\underline{.833} & .822 & \\underline{.603} \\\\\n754:   DAPO-indiv & \\underline{.879} & .640 & .172 & \\textbf{.689} & \\underline{.038} & .740 & \\underline{.833} & .832 & \\underline{.603} \\\\\n755:   prompt-collab & \\underline{.879} & .645 & .139 & .670 & .037 & .744 & .810 & \\underline{.838} & .595 \\\\\n756:   RAFT-collab & .849 & \\underline{.655} & .155 & .629 & \\underline{.038} & \\underline{.748} & .822 & .814 & .589 \\\\\n757:   \\textbf{C-RL (ours)} & \\textbf{.899} & \\underline{.655} & \\textbf{.194} & .664 & \\textbf{.044} & \\textbf{.764} & \\textbf{.845} & \\textbf{.846} & \\textbf{.614} \\\\\n758: \\midrule\n759: \\multicolumn{10}{@{}l}{\\emph{Collaboration protocol: SLM-MUX}} \\\\\n760:   Base & .838 & .568 & .112 & .721 & .079 & .718 & .845 & .856 & .592 \\\\\n761:   GRPO-indiv & .859 & .588 & \\underline{.173} & .721 & .078 & .732 & .845 & .830 & .603 \\\\\n762:   DAPO-indiv & \\underline{.869} & \\underline{.650} & .112 & \\underline{.750} & .091 & .736 & \\underline{.855} & .820 & \\underline{.610} \\\\\n763:   prompt-collab & .828 & .615 & .128 & .714 & \\textbf{.109} & \\underline{.740} & .850 & \\underline{.866} & .606 \\\\\n764:   RAFT-collab & .838 & .542 & .148 & .661 & .095 & .720 & .848 & .800 & .582 \\\\\n765:   \\textbf{C-RL (ours)} & \\textbf{.879} & \\textbf{.672} & \\textbf{.201} & \\textbf{.793} & \\underline{.109} & \\textbf{.766} & \\textbf{.873} & \\textbf{.874} & \\textbf{.646} \\\\\n766: \\bottomrule\n767: \\end{tabular*}\n768: }\n769: \\vspace{-5pt}\n770: \\caption{\\textbf{Collaborative performance}: each policy is evaluated inside the full collaborative system. Best per column within each collaboration protocol in \\textbf{bold}, second-best \\underline{underlined}; tied values share the same mark. \\emph{Avg.} is the mean over all eight datasets. Confidence intervals are reported in Table~\\ref{tab:crl-ci}; individual-mode scores in Appendix~\\ref{app:crl-indiv}.}\n771: \\vspace{-15pt}\n772: \\label{tab:crl-collab}\n773: \\end{table}\n774: \n775: \n776: \\paragraph{C-RL produces the strongest collaborator under every protocol.} Table~\\ref{tab:crl-collab} reports collaborative performance for six methods across three collaboration protocols. C-RL achieves the best score in 21 of the 24 cells, and it is the only method that never degrades collaborative performance relative to the untrained policy: it improves on \\emph{Base} in all 24 cells, whereas each of the four alternative baselines regresses somewhere. Averaged over the eight datasets, C-RL adds $+4.8$~pts over \\emph{Base} under LLM-Blender, $+4.0$~pts under Multiagent Debate, and $+5.4$~pts under SLM-MUX, and it exceeds the best baseline in each block by $+3.2$~pts, $+1.1$~pts, and $+3.6$~pts respectively. The fact that margins hold across three protocols that compose models in quite different ways indicates that the policy is not exploiting one particular mechanism, but is picking up generalizable collaboration skills and compositional strength through C-RL training. We study generalization to held-out data and collaborations in \\S\\ref{sec:train-analysis}.\n777: \n778: \\paragraph{Individual-reward RL can improve a model while making it a worse collaborator.} Optimizing solo correctness does usually help for collaboration: across the 24 cells, GRPO-indiv improves on \\emph{Base} in 19 and DAPO-indiv in 21. However, the exceptions show that a policy could get individually \\emph{better} and collaboratively \\emph{worse} under existing RL pipelines, and the two effects can be badly out of proportion. Together with the individual performance in Appendix~\\ref{app:crl-indiv}, DAPO-indiv gains $+6.2$~pts alone on MMLU-ProX yet costs the system $3.6$~pts under SLM-MUX, and GRPO-indiv gains $+2.6$~pts alone on the same dataset while costing the system $2.6$~pts. C-RL never exhibits this: it improves on \\emph{Base} in all 24 cells. Optimizing the collaborative outcome directly therefore avoids a failure mode that optimizing solo correctness leaves open. Furthermore, C-RL also improves individual performance in most settings and by a wide margin in places, as a by-product rather than as the objective; Appendix~\\ref{app:crl-indiv} reports individual scores showing that it improves on \\emph{Base} in 21 of 24 cells, by $+5.3$~pts on average and by as much as $+20.2$~pts on GPQA-Diamond.\n779: \n780: \\begin{wrapfigure}[27]{r}{0.5\\linewidth}\n781: \\centering\n782: \\vspace{-\\baselineskip}\n783: \\includegraphics[width=\\linewidth]{figures/heldout_data.pdf}\n784: \\caption{Collaboration performance on two held-out datasets, APEX-Shortlist and BixBench. Prompt-collab is not applicable because it performs no training and produces no checkpoint, so it has nothing to transfer.}\n785: \\label{fig:heldout-data}\n786: \\end{wrapfigure}\n787: \n788: \\paragraph{The gain concentrates on execution-verified and reasoning tasks.} The size of C-RL's improvement varies considerably by dataset. Relative to \\emph{Base} and averaged over the protocols where both are available, the largest relative gain by far is on KernelBench ($+5.6$~pts absolute, $+41\\%$ relative), followed by AssayBench ($+1.6$~pts absolute, $+33\\%$ relative) and TheoremQA ($+7.7$~pts absolute, $+13\\%$ relative). The smallest are MMLU-ProX ($+2.7$~pts absolute, $+3\\%$ relative) and CulturalBench-Hard ($+3.1$~pts absolute, $+4\\%$ relative). Grouping by how the reward is computed sharpens the pattern: on the three execution-verified and reference-ranking tasks the average relative gain is $+27.0\\%$, against $+7.4\\%$ on the five answer-matching tasks. Two properties of these tasks plausibly account for this. They ask for open-ended artifacts, a CUDA kernel, a molecule, a ranked gene list, which are scored on a graded scale rather than marked right or wrong, so the reward in \\eqref{eq:crl-reward} can register partial improvements that a binary match would discard; and they start from low absolute scores, leaving many problems the system still gets wrong, which is where a stronger policy has the most room to help.\n789: \n790: \\subsection{Analysis}\n791: \\label{sec:train-analysis}\n792: \n793: \\paragraph{Compositional strength transfers to unseen datasets, while individual-reward RL struggles to.} Section~\\ref{sec:train-results} evaluates every policy on the dataset it was trained on, which leaves open whether C-RL teaches the policy something about collaborating or something about the task. To separate the two, we take the checkpoints trained on TheoremQA and SMDD-Bench and evaluate them, with no further training, on two held-out datasets: MathArena APEX-Shortlist \\citep{dekoninck2026matharena}, a set of olympiad problems, and BixBench \\citep{mitchener2025bixbenchcomprehensivebenchmarkllmbased}, questions in computational biology, using the LLM-Blender collaboration protocol. Figure~\\ref{fig:heldout-data} shows that optimizing solo correctness does not merely fail to carry over, it damages the system it is placed in: on APEX-Shortlist, GRPO-indiv falls $20.0$~pts below \\emph{Base} and DAPO-indiv $25.0$~pts, and collaborative RAFT falls $5.0$~pts below: these questions are too hard for the policy to tackle individually, and solo RL makes the model focusing more on individually working out problems and failing harder. C-RL is the only method that improves on the untrained policy, by $+7.5$~pts. The ordering repeats on BixBench, where collaborative RAFT again sits below \\emph{Base} ($-2.9$~pts), DAPO-indiv exactly matches it, and C-RL leads at $+4.8$~pts. Across both held-out datasets, C-RL is the only method that improves in each. This suggests that C-RL teaches generalizable collaboration skills that carry over to held-out tasks, rather than fitting the policy to the datasets it was trained on.\n794: \n795: \\begin{wrapfigure}[24]{r}{0.5\\linewidth}\n796: \\centering\n797: \\vspace{-\\baselineskip}\n798: \\includegraphics[width=\\linewidth]{figures/heldout_collab.pdf}\n799: \\vspace*{-20pt}\n800: \\caption{Change in collaborative performance relative to \\emph{Base} under two protocols never seen during training: Mixture-of-Agents (MoA) and Heterogeneous Swarms (H-Swarm). Bars are GRPO-indiv, DAPO-indiv, RAFT-collab and C-RL, using the KernelBench and AssayBench checkpoints trained under LLM-Blender. Orange marks a method that performs worse than the untrained policy. Prompt-collab is omitted because it trains nothing and has no checkpoint to transfer.}\n801: \\label{fig:heldout-collab}\n802: \\end{wrapfigure}\n803: \n804: \\paragraph{With C-RL, compositional strength also transfers to unseen collaboration protocols.} The same question can be asked of the collaboration protocol: does a policy trained inside one protocol remain helpful in another collaboration method? We take the KernelBench and AssayBench checkpoints trained under LLM-Blender and evaluate them, without further training, under two protocols held out from \\S\\ref{sec:train-setup}: Mixture-of-Agents \\citep{wang2025mixture}, which layers several rounds of proposers over an aggregator, and Heterogeneous Swarms \\citep{feng2025heterogeneous}, which searches over roles and weights in a graph of models. Figure~\\ref{fig:heldout-collab} reports the result. C-RL is the best method in three of the four cells, and it is again the only method that improves on \\emph{Base} everywhere: it adds $+9.6$~pts on KernelBench under Mixture-of-Agents, $+6.3$~pts on KernelBench under Heterogeneous Swarms, and $+2.1$~pts on AssayBench under Heterogeneous Swarms. The baselines are again erratic across the switch. DAPO-indiv falls $5.2$~pts below \\emph{Base} on KernelBench under Heterogeneous Swarms and GRPO-indiv $2.9$~pts below, and collaborative RAFT, the strongest baseline on that same cell, collapses to $0.011$ on AssayBench under the same protocol, $3.5$~pts below \\emph{Base}. The one cell C-RL does not win is AssayBench under Mixture-of-Agents, where GRPO-indiv reaches $0.076$ against C-RL's $0.068$, still close. Taken with Figure~\\ref{fig:heldout-data}, the policy carries its helpfulness in collaboration across both axes, the dataset and the protocol, indicating that C-RL teaches generalizable collaboration skills rather than overfitting to the training environment.\n805: \n806: \\begin{wraptable}[17]{r}{0.42\\linewidth}\n807: \\centering\n808: \\vspace{-\\baselineskip}\n809: \\footnotesize\n810: \\setlength{\\tabcolsep}{3pt}\n811: \\begin{tabular}{@{}l cc @{\\hspace{7pt}} cc@{}}\n812: \\toprule\n813: \\multirow{2}{*}{Method} & \\multicolumn{2}{c}{KernelBench} & \\multicolumn{2}{c}{AssayBench} \\\\\n814: \\cmidrule(lr){2-3} \\cmidrule(lr){4-5}\n815:  & score & $\\Delta$ & score & $\\Delta$ \\\\\n816: \\midrule\n817:   Base & .174 & -- & .044 & -- \\\\\n818:   GRPO-indiv & .185 & $+1.1$ & .033 & $-1.1$ \\\\\n819:   DAPO-indiv & .223 & $+4.9$ & .026 & $-1.9$ \\\\\n820:   prompt-collab & .171 & $-0.3$ & .043 & $-0.2$ \\\\\n821:   RAFT-collab & .215 & $+4.1$ & .032 & $-1.2$ \\\\\n822: \\midrule\n823:   \\textbf{C-RL (ours)} & \\textbf{.254} & $+8.0$ & \\textbf{.055} & $+1.1$ \\\\\n824: \\bottomrule\n825: \\end{tabular}\n826: \\caption{\\textbf{Frontier collaborators.} Collaborative performance with GPT-5.5, Gemini 3.5 Flash and Claude Opus 4.8 as the pool, under LLM-Blender. $\\Delta$ is the change in percentage points relative to the untrained \\emph{Base} policy in the same pool. Best per dataset in \\textbf{bold}.}\n827: \\vspace{-10pt}\n828: \\label{tab:crl-sota}\n829: \\end{wraptable}\n830: \n831: \n832: \\paragraph{C-RL empowers small policy to collaborate with state-of-the-art proprietary LLMs.} We replace the three collaborators with frontier proprietary systems, GPT-5.5, Gemini 3.5 Flash and Claude Opus 4.8, retrain under LLM-Blender, and evaluate on KernelBench and AssayBench. The stronger collaborator pool does raise the ceiling: the untrained policy's system scores $0.174$ and $0.044$, against $0.144$ and $0.035$ with the original open-model collaborators. Table~\\ref{tab:crl-sota} shows that C-RL still adds to it, and by more than any baseline, reaching $0.254$ on KernelBench ($+8.0$~pts over \\emph{Base}) and $0.055$ on AssayBench ($+1.1$~pts). AssayBench separates the methods most sharply: every baseline leaves the system worse than the untrained policy does, by $0.2$ to $1.9$~pts, so solo RL actually makes collaboration with state-of-the-art models worst on this dataset. Only C-RL improves on it: a policy small enough to be trained cheaply can therefore be useful to a system built from models far larger than itself, but only if it is trained for what it contributes rather than for what it can do alone.\n833: \n834: \\section{Related Work}\n835: \\label{sec:related}\n836: \n837: \\paragraph{Multi-LLM collaboration.} A growing body of work builds systems in which several language models solve a task together rather than one model solving it alone \\citep{du2024position, feng2026one}, a shift from models to compound systems \\citep{zaharia2024compound}. Approaches differ in what the models exchange. Routing and cascading methods dispatch each query to a single model, selecting by learned preference \\citep{ong2025routellm}, graph structure \\citep{fenggraphrouter}, generation-time switching \\citep{feng2025don}, prompted choice \\citep{frick2025prompt}, cost-aware cascades \\citep{chen2024frugalgpt, dingbest}, or inferred skill requirements \\citep{chen2025symbolic}. Agentic methods let models exchange text over several rounds, through debate \\citep{du2023improving}, feedback \\citep{feng2024don}, optimizable communication graphs \\citep{zhugegptswarm}, recruited expert teams \\citep{chen2024agentverse}, sequential context passing \\citep{zhang2024chain}, or swarm search over roles \\citep{feng2025heterogeneous}. A third family combines outputs or parameters directly, by ranking and fusing candidates \\citep{jiang2023llm}, layering mixtures of agents \\citep{wang2025mixture}, training aggregators \\citep{zhao2025majority}, fine-tuning within a society of models \\citep{subramaniammultiagent}, or aligning a pool collectively \\citep{jiang2025sparta}. Two distinctions separate our setting from much of this work. First, a large part of the multi-agent literature instantiates a \\emph{single} model repeatedly under different prompts, personas, or manually crafted roles, so the participants differ in their instructions rather than in their parameters. We study pools of genuinely distinct models, which is what makes contribution a property of a model rather than of a prompt. Second, alongside methods that compose frozen models at inference time, we also include collaboration methods that update model weights, i.e., training-time model collaboration, so the pool is not required to stay fixed. Across this entire literature, it is the collaboration strategy that gets optimized: making models better participants and collaborators, independent of which strategy it is placed into, is a separate research question that we address with C-RL.\n838: \n839: \\paragraph{Evaluating models alone and in systems.} Language models are predominantly evaluated on their own, against benchmarks and leaderboards \\citep{liang2023holistic, chiang2024chatbot}. Another line evaluates models as parts of systems, finding that measured capability depends on the interactive setting \\citep{lee2022evaluating}, the agent scaffold \\citep{kapoor2024ai, kapoor2026holistic}, and the surrounding harness \\citep{yao2026harness}. A third asks when collaboration is worthwhile: \\citet{pappu2026multiagent} report cases where a team falls short of its strongest member, \\citet{cemri2026multi} catalogue how multi-agent systems fail, \\citet{kim2026capable} study how the benefit of coordination varies with the capability of the models involved, and \\citet{zhang2026mixture} argue that a model's value lies in its complementarity with others. \\citet{sanchez2025llm} likewise estimate synergistic and antagonistic interaction between models in order to recommend which ensemble to deploy. While previous work focuses on one ensemble or task at a time, we make it general: we measure a model's contribution across many pools, tasks, and collaboration methods, and ask directly whether it can be predicted from the model's own benchmark score.\n840: \n841: \\paragraph{Attributing contribution.} Dividing a collective outcome among participants is the classical problem addressed by the Shapley value \\citep{shapley1953value} and the Banzhaf value \\citep{banzhaf1964weighted}, both of which are widely used in machine learning \\citep{lundberg2017unified, ijcai2022p778}. Most applications value training data \\citep{ghorbani2019data, pmlr-v151-kwon22a, wang2023data}, where exact computation is intractable and much of the effort goes into cheaper estimators \\citep{wang2024helpful, wang2025data}. The relation between leave-one-out marginals and full Shapley values has been studied directly: \\citet{pmlr-v151-kwon22a} place both within a single semivalue family, \\citet{wang2024helpful} find leave-one-out less robust than Shapley for attributing individual training instances, and \\citet{lu2026agents} find it sufficient for identifying weak agents in multi-agent LLM systems. Within language-model systems, attribution has been applied to prompt tokens \\citep{horovicz2024tokenshap}, workflow modules \\citep{yang2025understanding}, and agents \\citep{lu2026agents, hua2026shapley, zhang2025agent}, in each case to diagnose or improve one particular system. We instead treat a model's marginal contribution as a property of the model, measure it across many pools, tasks, and collaboration methods, and then optimize it directly.\n842: \n843: \\paragraph{Reinforcement learning for language models.} Post-training with RL is standard practice, from preference feedback \\citep{ouyang2022training, rafailov2023direct} to verifiable rewards \\citep{guo2025deepseek, lambert2024tulu}, commonly optimized with group-relative estimators \\citep{shao2024deepseekmath, yu2026dapo} built on clipped policy gradients \\citep{schulman2017proximal}. Extending these methods to multi-turn and agentic settings raises questions of credit assignment \\citep{zhou2024archer, feng2026group}, including whether group-relative baselines remain appropriate when prompts differ across roles and turns \\citep{zhao2025stronger}. Several lines of work apply reinforcement learning to multi-model systems. Some co-train every participant against the collaborative outcome \\citep{park2025maporl, liu2026llm, estornell2025acc, motwani2024malt}; some train a model against copies of itself in self-play \\citep{liu2026spiral, ma2024coevolving, zhao2026absolute}; some distill a multi-agent system into a single model \\citep{li2025chain}; and some train only the component that routes or aggregates while the rest of the pool stays frozen \\citep{estornell2025train, zhang2026router, fu2025rlae}. Unlike any of these, our collaborators are neither trained nor copies of the policy, and the per-sample reward is the system's raw outcome itself, with the policy's marginal contribution recovered only at the group-relative advantage, never as a per-sample reward transformation. As a result, C-RL can be flexibly applied to diverse model/task/protocol combinations, optimize compositional strength directly, and enhance the policy as better collaborators in general. The name \\emph{compositional reinforcement learning} has separately been used for composing training prompts into harder ones \\citep{xu2026composition} and for decomposing a single-agent control task via logical specifications \\citep{jothimurugan2021compositional}; both target a single policy acting alone, whereas our C-RL trains a policy against the outcome of a live multi-model collaboration.\n844: \n845: \\section{Conclusion}\n846: \\label{sec:conclusion}\n847: \n848: We propose to evaluate and train language models by their \\emph{compositional strength}, how much a model adds to the multi-model system it belongs to rather than how well it performs alone. We formalize it as a model's Shapley value in a cooperative game over coalitions of a model pool, and estimate it with a leave-one-out marginal. Extensive experiments show that compositional strength is largely uncorrelated with individual strength, so the benchmarks and leaderboards that guide model selection say little about how helpful they are in collaborative systems. We therefore optimize it directly with compositional reinforcement learning (C-RL), which rewards a policy with the outcome of the system it participates in. C-RL produces the strongest collaborator in 21 of 24 settings, never leaves a system worse off than the untrained policy, and carries over to held-out datasets, unseen protocols, and pools of far stronger proprietary models. We see compositional strength as a step toward system-level intelligence, where models are built, evaluated, and trained not for what they can do alone, but for what they make possible together.\n849: \n850: \\subsection*{AI use statement}\n851: \n852: We used generative AI tools to help with language polishing. The AI tools were used solely for language editing and did not contribute to the intellectual content of the work. We have reviewed all AI-assisted edits and take responsibility for the final content of this work.\n853: \n854: \\subsection*{Reproducibility statement}\n855: \n856: Model pools, collaboration methods, and datasets for the evaluation study are listed in \\S\\ref{sec:eval-setup}, with dataset splits and pool composition in Appendix~\\ref{app:eval-setup}; the policy, collaborators, protocols, tasks, and baselines for the training study are listed in \\S\\ref{sec:train-setup}, with hyperparameters, implementation, and checkpoint selection in Appendix~\\ref{app:crl-impl}. Confidence intervals are in Appendix~\\ref{app:crl-ci}. One caveat limits exact reproduction: several collaborators are proprietary models served behind APIs whose updates we do not control, so numbers involving them may shift as APIs change. We will release code for both the evaluation and training studies, together with the configurations needed to reproduce every reported run, upon acceptance.\n857: \n858: \\subsection*{Ethics Statement}\n859: \n860: C-RL's objective, rewarding a policy for its contribution to a collaborative system's outcome, is dual-use: the same training signal could let a malicious model more effectively inject harmful intent into a multi-model system while remaining individually inconspicuous, compounding the risks studied in adversarial collaboration settings \\citep{yang2026among}. Enhancing the safety of collaborative systems against such malicious contributions is an important direction for future work.\n861: \n862: \\bibliography{iclr2027_conference}\n863: \\bibliographystyle{iclr2027_conference}\n864: \n865: \\appendix\n866: \\section{Additional Results and Analysis}\n[output cut at line 866; read from 867 to continue]"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01BG5NNbhKQ8NUJb4dQuXFY3",
+  "content": "11 matching lines\n611: \\paragraph{Datasets.} We evaluate on 12 datasets spanning five broad task categories: \\emph{QA} (ARC-Challenge \\citep{clark2018think}, MMLU-Redux \\citep{gema2025we}), \\emph{Reasoning} (GPQA-Diamond \\citep{rein2024gpqa}, BBH \\citep{suzgun2023challenging}, TheoremQA \\citep{chen2023theoremqa}), \\emph{Coding} (HumanEval \\citep{chen2021codex}, MBPP \\citep{austin2021program}), \\emph{Pluralism \\& Safety} (CulturalBench-Hard \\citep{chiu2024culturalbench}, CocoNot \\citep{brahman2024art}), and \\emph{Science} (SciRIFF \\citep{wadden2025sciriff}, KernelBench \\citep{ouyang2025kernelbench}, AssayBench \\citep{debrouwer2026assaybench}).\n724: \\paragraph{Tasks.} We evaluate on eight tasks spanning QA, reasoning, and science: GPQA-Diamond \\citep{rein2024gpqa}, graduate-level science questions; TheoremQA \\citep{chen2023theoremqa}, theorem-driven mathematical reasoning; MMLU-ProX \\citep{xuan2025mmlu}, multilingual multiple-choice questions across 20 languages; CulturalBench-Hard \\citep{chiu2024culturalbench}, cultural reasoning and knowledge; ChemBench \\citep{Mirza2025}, chemistry questions across nine subfields; KernelBench \\citep{ouyang2025kernelbench}, rewriting PyTorch operators as faster custom CUDA kernels; SMDD-Bench \\citep{han2026smddbench}, small-molecule drug design scored by executed constraint checks; and AssayBench \\citep{debrouwer2026assaybench}, CRISPR genetic-screen gene ranking scored against real screen data. The first five are scored by matching the model's answer against a reference, either a multiple-choice option or an exact-match string; the next two are scored by executing the model's output in a scientific environment and measuring the result; and AssayBench is scored by ranking correlation against a precomputed relevance table, with no execution step. \\S\\ref{sec:train-analysis} explores generalization to held-out datasets.\n741: Method & GPQA-dia & Theorem & KernelB & SMDD & AssayB & ChemB & Culture-H & MMLU-PX & Avg. \\\\\n788: \\paragraph{The gain concentrates on execution-verified and reasoning tasks.} The size of C-RL's improvement varies considerably by dataset. Relative to \\emph{Base} and averaged over the protocols where both are available, the largest relative gain by far is on KernelBench ($+5.6$~pts absolute, $+41\\%$ relative), followed by AssayBench ($+1.6$~pts absolute, $+33\\%$ relative) and TheoremQA ($+7.7$~pts absolute, $+13\\%$ relative). The smallest are MMLU-ProX ($+2.7$~pts absolute, $+3\\%$ relative) and CulturalBench-Hard ($+3.1$~pts absolute, $+4\\%$ relative). Grouping by how the reward is computed sharpens the pattern: on the three execution-verified and reference-ranking tasks the average relative gain is $+27.0\\%$, against $+7.4\\%$ on the five answer-matching tasks. Two properties of these tasks plausibly account for this. They ask for open-ended artifacts, a CUDA kernel, a molecule, a ranked gene list, which are scored on a graded scale rather than marked right or wrong, so the reward in \\eqref{eq:crl-reward} can register partial improvements that a binary match would discard; and they start from low absolute scores, leaving many problems the system still gets wrong, which is where a stronger policy has the most room to help.\n878: Method & GPQA-dia & Theorem & KernelB & SMDD & AssayB & ChemB & Culture-H & MMLU-PX & Avg. \\\\\n903: Table~\\ref{tab:crl-ci} places the untrained policy beside C-RL under each protocol, with a $95\\%$ confidence interval on every C-RL score. The intervals are computed at each task's true test-set size, which ranges from $99$ items on GPQA-Diamond to $613$ on CulturalBench-Hard, so they capture how much of a gap is attributable to having scored a finite test set. A star marks the cells where the lower end of the interval still sits above the \\emph{Base} score, which holds for the aggregate column under all three protocols; the exceptions among individual datasets are concentrated on the two smallest and noisiest tasks. We report these for transparency about precision rather than as hypothesis tests: the claim in \\S\\ref{sec:train-results} rests on C-RL winning $21$ of $24$ cells and never falling below \\emph{Base}, a pattern across cells that no single interval speaks to.\n911: Method & GPQA-dia & Theorem & KernelB & SMDD & AssayB & ChemB & Culture-H & MMLU-PX & Avg. \\\\\n955:   Culture-H & .077$\\,$\\textcolor{gray}{$\\to$}$\\,$.034 & .054$\\,$\\textcolor{gray}{$\\to$}$\\,$.033 & .086$\\,$\\textcolor{gray}{$\\to$}$\\,$.034 & .052$\\,$\\textcolor{gray}{$\\to$}$\\,$.023 & .096$\\,$\\textcolor{gray}{$\\to$}$\\,$.054 & .034$\\,$\\textcolor{gray}{$\\to$}$\\,$.010 \\\\\n1121:   CulturalBench-Hard \\citep{chiu2024culturalbench} & Pluralism & 613 \\\\\n1138: \\paragraph{Datasets.} Table~\\ref{tab:datasets-crl} lists the ten datasets used in \\S\\ref{sec:train}. The eight training datasets are sized by their MoCo development split, which we further divide $8{:}2$ into training and validation for C-RL; the two datasets used only for the held-out generalization evaluation of \\S\\ref{sec:train-analysis} are sized by their test split instead. Two of these, KernelBench and SMDD-Bench, score the system's answer by execution rather than reference-matching. For KernelBench, the submitted CUDA kernel is compiled and benchmarked against the reference implementation on one H100 GPU: correctness is checked over randomized-input trials, and the reward is $0.25$ for a correct-but-not-faster kernel, jumping to $0.5$ for any measured speedup, with the remaining $0.5$ scaled linearly by speedup magnitude up to a difficulty-dependent cap ($10\\times$/$5\\times$/$2\\times$ for Level 1/2/3 problems in KernelBench). For SMDD-Bench, the submitted molecule is checked with RDKit against a set of hard constraints (molecular weight, LogP, TPSA, hydrogen-bond counts, rotatable bonds, PAINS/Brenk filter matches, and Tanimoto similarity to a reference) for lead-optimization items, or scored by the recall and specificity of a submitted pharmacophore rule against held-out active and decoy molecules for pharmacophore items, depending on problem type. AssayBench, by contrast, requires no execution: the model submits a ranked list of genes, which is scored by Adjusted nDCG@100 against a precomputed relevance table from a real CRISPR genetic screen, with unmatched or hallucinated genes scored as zero relevance rather than dropped from the ranking. Whether the collaboration protocol is single-step (routing dispatches each query to one model for one generation) or multi-step (agentic and training-based methods exchange several rounds before a final answer), the execution tool is invoked as many times as the protocol's own structure requires; \\eqref{eq:turn-credit}  [... 90 more chars; read line 1138 for all of it]\n1151:   CulturalBench-Hard \\citep{chiu2024culturalbench} & Answer-matching & 613 & 613 \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01G384zoVUmz5yJRMfe9uq99",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 866, \"end\": 960}"
+    }
+   },
+   {
+    "id": "toolu_01KvDfmxu247GNYugxUYyrgB",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"Culture\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS4gYKEAgUGAI4AUIIdGhpbmtpbmcSDI6M+iw1kMxnQTnJuxoMF/g7p9805dobutEDIjD2H49XoJwjQS9FGNZ5Jh5b+v420R79R9nX0TsD0xl1QXFMu9jIAgqa4WlEvn9jLF0q/wWvkCp9pR8KK0C5BCYdpRvKCAGBlWLEbPTar8HKDD92R58aKwVnfzEETZG5Z6r2YH5wb5uX+0GpCBfO7m8bVlHC8LJx6TdduuwP+bD21jJCuTCK32R0564/8skp/eByWjaUBme/KxRQSYuAtpFhZMFSgkeh0zbp9U7r3pbw2lUsTCVjTItdJ/8d4xeChOwkh3FvNauRBURMUGS0lCb35iSoYJMECJFD68EdCs1YK82OLr2S9jTdJIugeU/u5gWKkM1GfDSRzFGKfvB/vNNwDL9r/6nVcr6pqTIEDu8UXpZ1SW7tCM30WxzEdNfyPEXjmwXq5rP5RDTBURp6ap6c+cqqrM3QOGrTbIkbqgB3y+vcmJ307VvDxaTzHaHMDb+25cfDo8JnQxutxoGEaRYNMWfiff8WU7Fg5S4+x7dlXZ12ct+Gy7CZJz30nuqlVNxkVA5hiKBYnJIdNhV1aIONzKkPPstEQ5N6vy3cUvCVPa9gVubdL6VvsMRcfQ+FD0LKGPOmc6POMnh6AWgx7SlYUuZEqzn34eoDbYdDV/n7kOThLk0nsDrvHY/iafa+u33J48YeeC/ZdJMX/iOZZL+xb0jRoJzvSTQd2eOevUIdijE9X0i/cuGiSk+MvThyMqVoc69h+q+xgFjnUAnG8cymfM/LhDHH88upRcaKM5mZTRlg2oKaz/klkBxPr5j2KnaHLb7Q+nrnyNMCG2F6Oh5vtpw4uNrILEDoyLMBYNmqI0J3ym77gVZuWX6I7JRxfqA819jyC3cmNrNDYd938wj9vVvru3AckgRFgd0mFEquHzqsWylTwmK9OxUtAz7AOSV/LYtaRCkmfJxjI4CJ6ppfkNO1hK/oMlPIqYX8hMSMiFDfBvjtBEWWmf7h/7lS53UrQE2fGvRDx+CJXyHIIB2UEb7F9uLOj4K7U3hToTQry9USmwU7x7EOTZjvDx8JT/qCsXq0+H8I8UFJaMx0a1sn8IHYcHKIYON62QdVXLAw+VqNUkzZFa2RSQDPGyIyOx/EGRgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01G384zoVUmz5yJRMfe9uq99",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 866,
+     "end": 960
+    },
+    "name": "read",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01KvDfmxu247GNYugxUYyrgB",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "Culture"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01G384zoVUmz5yJRMfe9uq99",
+  "content": "866: \\section{Additional Results and Analysis}\n867: \\label{app:results}\n868: \n869: \\subsection{Individual Performance}\n870: \\label{app:crl-indiv}\n871: \n872: \\begin{table}[t]\n873: \\centering\n874: \\footnotesize\n875: \\setlength{\\tabcolsep}{0.6pt}\n876: \\begin{tabular}{@{}l cccccccc @{\\hspace{6pt}}c@{}}\n877: \\toprule\n878: Method & GPQA-dia & Theorem & KernelB & SMDD & AssayB & ChemB & Culture-H & MMLU-PX & Avg. \\\\\n879: \\midrule\n880:   Base & .687 & .547 & .103 & .279 & .023 & .694 & .783 & .758 & .484 \\\\\n881:   GRPO-indiv & .808 & .608 & .111 & .322 & .026 & .714 & .832 & .784 & .526 \\\\\n882:   DAPO-indiv & .758 & .640 & .114 & .261 & .024 & .724 & .819 & .820 & .520 \\\\\n883:   prompt-collab & .697 & .580 & .110 & .260 & .026 & .700 & .818 & .796 & .498 \\\\\n884:   RAFT-collab & .768 & .637 & .108 & \\textbf{.410} & .017 & .684 & .806 & .764 & .524 \\\\\n885: \\midrule\n886:   \\textbf{C-RL}, LLM-Blender & \\textbf{.889} & \\textbf{.690} & .097 & .297 & .024 & .710 & .842 & \\textbf{.826} & \\textbf{.547} \\\\\n887:   \\textbf{C-RL}, MA Debate & .818 & .640 & \\textbf{.115} & .340 & \\textbf{.029} & .750 & .834 & \\textbf{.826} & .544 \\\\\n888:   \\textbf{C-RL}, SLM-MUX & .748 & .552 & .094 & .358 & .023 & \\textbf{.752} & \\textbf{.843} & .810 & .523 \\\\\n889: \\bottomrule\n890: \\end{tabular}\n891: \\caption{\\textbf{Individual performance}: the trained policy answers alone, outside any collaborative system. The five baselines do not depend on the collaboration protocol and are reported once; C-RL is reported per training protocol. Best per column in \\textbf{bold}. \\emph{Avg.} is the mean over all eight datasets.}\n892: \\label{tab:crl-indiv}\n893: \\end{table}\n894: \n895: \n896: Table~\\ref{tab:crl-indiv} scores every method with the policy answering alone, outside any collaborative system. Because a policy's solo score does not depend on the protocol it was later evaluated in, the five baselines are reported once; only C-RL is trained separately per protocol.\n897: \n898: Read against Table~\\ref{tab:crl-collab}, these numbers make the decoupling of \\S\\ref{sec:eval} visible within the training experiment rather than across a pool of frozen models. Ranking the five baselines by individual performance does not reproduce their ranking as collaborators. Collaborative RAFT is among the strongest baselines in individual mode (average $0.524$, essentially tied with GRPO-indiv at $0.526$), yet it is the weakest collaborator overall, improving on \\emph{Base} in only 14 of 24 cells and finishing last or second to last under all three protocols. Prompt nudge is the mirror image: it changes no weights and sits near the bottom individually ($0.498$, against $0.484$ for \\emph{Base}), yet it is the best baseline under LLM-Blender and the second best under SLM-MUX. The same gap holds for C-RL itself, which leads in individual mode in 13 of the 24 cells against 21 of 24 in collaborative mode. A method's individual standing is thus a poor guide to its collaborative standing in either direction, which is why \\S\\ref{sec:train-results} reads C-RL's individual gains as a by-product rather than as the mechanism behind its collaborative ones.\n899: \n900: \\subsection{Confidence Intervals}\n901: \\label{app:crl-ci}\n902: \n903: Table~\\ref{tab:crl-ci} places the untrained policy beside C-RL under each protocol, with a $95\\%$ confidence interval on every C-RL score. The intervals are computed at each task's true test-set size, which ranges from $99$ items on GPQA-Diamond to $613$ on CulturalBench-Hard, so they capture how much of a gap is attributable to having scored a finite test set. A star marks the cells where the lower end of the interval still sits above the \\emph{Base} score, which holds for the aggregate column under all three protocols; the exceptions among individual datasets are concentrated on the two smallest and noisiest tasks. We report these for transparency about precision rather than as hypothesis tests: the claim in \\S\\ref{sec:train-results} rests on C-RL winning $21$ of $24$ cells and never falling below \\emph{Base}, a pattern across cells that no single interval speaks to.\n904: \n905: \\begin{table}[t]\n906: \\centering\n907: \\footnotesize\n908: \\setlength{\\tabcolsep}{0pt}\n909: \\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}l cccccccc c@{}}\n910: \\toprule\n911: Method & GPQA-dia & Theorem & KernelB & SMDD & AssayB & ChemB & Culture-H & MMLU-PX & Avg. \\\\\n912: \\midrule\n913: \\multicolumn{10}{@{}l}{\\emph{Collaboration protocol: LLM-Blender}} \\\\\n914:   Base & .818 & .613 & .144 & .635 & .035 & .720 & .806 & .804 & .572 \\\\\n915:   \\multirow{2}{*}{\\textbf{C-RL (ours)}} & \\textbf{.879} & \\textbf{.708}$^{*}$ & \\textbf{.183} & \\textbf{.686} & \\textbf{.046} & \\textbf{.776}$^{*}$ & \\textbf{.843}$^{*}$ & \\textbf{.840}$^{*}$ & \\textbf{.620}$^{*}$ \\\\\n916:    & {\\tiny[.808,.939]} & {\\tiny[.662,.752]} & {\\tiny[.120,.256]} & {\\tiny[.606,.759]} & {\\tiny[.024,.069]} & {\\tiny[.738,.812]} & {\\tiny[.814,.873]} & {\\tiny[.808,.872]} & {\\tiny[.602,.638]} \\\\[2pt]\n917: \\midrule\n918: \\multicolumn{10}{@{}l}{\\emph{Collaboration protocol: Multiagent Debate}} \\\\\n919:   Base & .768 & .623 & .155 & .655 & .036 & .720 & .817 & .818 & .574 \\\\\n920:   \\multirow{2}{*}{\\textbf{C-RL (ours)}} & \\textbf{.899}$^{*}$ & \\textbf{.655} & \\textbf{.194} & \\textbf{.664} & \\textbf{.044} & \\textbf{.764}$^{*}$ & \\textbf{.845} & \\textbf{.846} & \\textbf{.614}$^{*}$ \\\\\n921:    & {\\tiny[.838,.949]} & {\\tiny[.608,.703]} & {\\tiny[.128,.264]} & {\\tiny[.584,.745]} & {\\tiny[.024,.069]} & {\\tiny[.726,.800]} & {\\tiny[.816,.873]} & {\\tiny[.814,.876]} & {\\tiny[.596,.632]} \\\\[2pt]\n922: \\midrule\n923: \\multicolumn{10}{@{}l}{\\emph{Collaboration protocol: SLM-MUX}} \\\\\n924:   Base & .838 & .568 & .112 & .721 & .079 & .718 & .845 & .856 & .592 \\\\\n925:   \\multirow{2}{*}{\\textbf{C-RL (ours)}} & \\textbf{.879} & \\textbf{.672}$^{*}$ & \\textbf{.201}$^{*}$ & \\textbf{.793}$^{*}$ & \\textbf{.109} & \\textbf{.766}$^{*}$ & \\textbf{.873}$^{*}$ & \\textbf{.874} & \\textbf{.646}$^{*}$ \\\\\n926:    & {\\tiny[.808,.939]} & {\\tiny[.625,.718]} & {\\tiny[.136,.272]} & {\\tiny[.723,.861]} & {\\tiny[.078,.144]} & {\\tiny[.728,.802]} & {\\tiny[.847,.899]} & {\\tiny[.844,.902]} & {\\tiny[.628,.663]} \\\\[2pt]\n927: \\bottomrule\n928: \\end{tabular*}\n929: \\caption{\\textbf{Confidence intervals for C-RL.} For each collaboration protocol we report the untrained \\emph{Base} policy alongside \\emph{C-RL}, with 95\\% confidence intervals for C-RL in brackets. $^{*}$ marks cells where the lower bound of the C-RL interval still exceeds the Base score.}\n930: \\label{tab:crl-ci}\n931: \\end{table}\n932: \n933: \n934: \\subsection{Response-Level Analysis}\n935: \\label{app:response-analysis}\n936: \n937: The results in \\S\\ref{sec:train-results} are aggregate scores. To see what changes inside a rollout, we examine the per-item logs of every (protocol, task) pair for the untrained policy and for C-RL.\n938: \n939: \\begin{table}[t]\n940: \\centering\n941: \\footnotesize\n942: \\setlength{\\tabcolsep}{2.5pt}\n943: \\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}l cc cc cc@{}}\n944: \\toprule\n945: & \\multicolumn{2}{c}{LLM-Blender} & \\multicolumn{2}{c}{Multiagent Debate} & \\multicolumn{2}{c}{SLM-MUX} \\\\\n946: \\cmidrule(lr){2-3} \\cmidrule(lr){4-5} \\cmidrule(lr){6-7}\n947: Task & rescue & drag & rescue & drag & rescue & drag \\\\\n948: \\midrule\n949:   GPQA-dia & .162$\\,$\\textcolor{gray}{$\\to$}$\\,$.040 & .030$\\,$\\textcolor{gray}{$\\to$}$\\,$.051 & .152$\\,$\\textcolor{gray}{$\\to$}$\\,$.111 & .071$\\,$\\textcolor{gray}{$\\to$}$\\,$.030 & .172$\\,$\\textcolor{gray}{$\\to$}$\\,$.172 & .020$\\,$\\textcolor{gray}{$\\to$}$\\,$.040 \\\\\n950:   Theorem & .098$\\,$\\textcolor{gray}{$\\to$}$\\,$.048 & .033$\\,$\\textcolor{gray}{$\\to$}$\\,$.030 & .100$\\,$\\textcolor{gray}{$\\to$}$\\,$.052 & .025$\\,$\\textcolor{gray}{$\\to$}$\\,$.037 & .085$\\,$\\textcolor{gray}{$\\to$}$\\,$.152 & .065$\\,$\\textcolor{gray}{$\\to$}$\\,$.033 \\\\\n951:   KernelB & .136$\\,$\\textcolor{gray}{$\\to$}$\\,$.168 & .064$\\,$\\textcolor{gray}{$\\to$}$\\,$.032 & .144$\\,$\\textcolor{gray}{$\\to$}$\\,$.160 & .056$\\,$\\textcolor{gray}{$\\to$}$\\,$.024 & .140$\\,$\\textcolor{gray}{$\\to$}$\\,$.220 & .120$\\,$\\textcolor{gray}{$\\to$}$\\,$.020 \\\\\n952:   SMDD & .438$\\,$\\textcolor{gray}{$\\to$}$\\,$.438 & .080$\\,$\\textcolor{gray}{$\\to$}$\\,$.088 & .474$\\,$\\textcolor{gray}{$\\to$}$\\,$.423 & .095$\\,$\\textcolor{gray}{$\\to$}$\\,$.095 & .504$\\,$\\textcolor{gray}{$\\to$}$\\,$.526 & .051$\\,$\\textcolor{gray}{$\\to$}$\\,$.073 \\\\\n953:   AssayB & .006$\\,$\\textcolor{gray}{$\\to$}$\\,$.009 & .000$\\,$\\textcolor{gray}{$\\to$}$\\,$.000 & .000$\\,$\\textcolor{gray}{$\\to$}$\\,$.000 & .000$\\,$\\textcolor{gray}{$\\to$}$\\,$.003 & -- & -- \\\\\n954:   ChemB & .098$\\,$\\textcolor{gray}{$\\to$}$\\,$.120 & .072$\\,$\\textcolor{gray}{$\\to$}$\\,$.054 & .104$\\,$\\textcolor{gray}{$\\to$}$\\,$.064 & .078$\\,$\\textcolor{gray}{$\\to$}$\\,$.050 & .112$\\,$\\textcolor{gray}{$\\to$}$\\,$.058 & .038$\\,$\\textcolor{gray}{$\\to$}$\\,$.044 \\\\\n955:   Culture-H & .077$\\,$\\textcolor{gray}{$\\to$}$\\,$.034 & .054$\\,$\\textcolor{gray}{$\\to$}$\\,$.033 & .086$\\,$\\textcolor{gray}{$\\to$}$\\,$.034 & .052$\\,$\\textcolor{gray}{$\\to$}$\\,$.023 & .096$\\,$\\textcolor{gray}{$\\to$}$\\,$.054 & .034$\\,$\\textcolor{gray}{$\\to$}$\\,$.010 \\\\\n956:   MMLU-PX & .086$\\,$\\textcolor{gray}{$\\to$}$\\,$.048 & .040$\\,$\\textcolor{gray}{$\\to$}$\\,$.034 & .092$\\,$\\textcolor{gray}{$\\to$}$\\,$.044 & .032$\\,$\\textcolor{gray}{$\\to$}$\\,$.024 & .112$\\,$\\textcolor{gray}{$\\to$}$\\,$.102 & .014$\\,$\\textcolor{gray}{$\\to$}$\\,$.038 \\\\\n957: \\midrule\n958:   \\emph{Mean} & .137$\\,$\\textcolor{gray}{$\\to$}$\\,$.113 & .047$\\,$\\textcolor{gray}{$\\to$}$\\,$.040 & .144$\\,$\\textcolor{gray}{$\\to$}$\\,$.111 & .051$\\,$\\textcolor{gray}{$\\to$}$\\,$.036 & .174$\\,$\\textcolor{gray}{$\\to$}$\\,$.183 & .049$\\,$\\textcolor{gray}{$\\to$}$\\,$.037 \\\\\n959: \\bottomrule\n960: \\end{tabular*}"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01KvDfmxu247GNYugxUYyrgB",
+  "content": "4 matching lines\n741: Method & GPQA-dia & Theorem & KernelB & SMDD & AssayB & ChemB & Culture-H & MMLU-PX & Avg. \\\\\n878: Method & GPQA-dia & Theorem & KernelB & SMDD & AssayB & ChemB & Culture-H & MMLU-PX & Avg. \\\\\n911: Method & GPQA-dia & Theorem & KernelB & SMDD & AssayB & ChemB & Culture-H & MMLU-PX & Avg. \\\\\n955:   Culture-H & .077$\\,$\\textcolor{gray}{$\\to$}$\\,$.034 & .054$\\,$\\textcolor{gray}{$\\to$}$\\,$.033 & .086$\\,$\\textcolor{gray}{$\\to$}$\\,$.034 & .052$\\,$\\textcolor{gray}{$\\to$}$\\,$.023 & .096$\\,$\\textcolor{gray}{$\\to$}$\\,$.054 & .034$\\,$\\textcolor{gray}{$\\to$}$\\,$.010 \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_015ixYpVMKFwGQLZcthsCD22",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"Qwen|policy model|Llama|Gemma\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS1AYKEAgUGAI4AUIIdGhpbmtpbmcSDAJrRoWR1TYqTdbq4xoMZyvRmq6X18H+TbrtIjCjEdpv+V1gdq2JN7ynKFQx+a0EhoXJBkY80t1kdlDvGOBZhTGhXoMIwODi8b6FH2kq8QXBE/CjtZtWYDuvKLK1I1gOYZSJhbMJj6Y5VvRAMTANwRVHGfueRJKfRiJmDiPIxj1kDOWxi/1DcWTFdQdoxt0f1T7XBc3M+Qr//0SeFWbJ8cGMaXOeUCuGvwvb9Ew+6wU1FoZb5FR9C+tOlzJLgJmWpSlJK/QF5LpvX5mNnrj014nRMlDwYUt5PO4gHTvuVX6g65n4hwqhswrX1cxW1q8AidH4QGWFWuvo2FayRZNpsrBi/orC6DJrXEK5Bo+FCWtQyv2c/gWPI/H8g5ZTgI3k/HsH+Lzn51d3uW2M66fdWcUgcNwhfPAVIM7AB9Vv8iU7o2fM1tK2fJKUTy1u9s7XV72T3INTfIoGLAmppkLVVLK16DvU18uQJYeQOqWp92pNm5L429VQj7RgzQlPTJkh3RFwOVXutF/xbKXv/bCBKB/yiOJ1mrSW267zSeZ3fF9Rv0/hMaFzhXf4p/JLExSs7z5jBD/ZhpgkAgLOWPk7ZCPPJ9972ho2EkBzrWPlon8dom6TZqYZHuURT2+y8490v8deHmfYIXWI5uen8WT7vDV33RFh5Tlnnrv6+BcZLnGQspr8AEOLlWw+f3XFzJ6LmoPG3hjoek2u2UOl1ZnR9iooRGJnZeFbz0WS6DnxbCiG97COvF8xim0YxbnDThBCsQVFPg2bMs10fn/j8VSDy3yJA9A+4yZgB3qIeE144PSgNRS2fdO1EyfqX/jgAuKkRziH7MFajxHNF29E/1mDj1tIe1fCeBb40ZzXrflyGrJOUgIkiM6Lc0x5JZhBPIxosx1YBr2gOF10uzQYMT1Og6S91pvvbAFuUjTQs0ptTVmPDeJFMebPeR/bnTOI52KZbIwKLOgruSKNzd+5B+spaGIpsGyTkghtRhna024jGIgUq7FTuvQpgBZ8D+NN7eJfbfmH7b0G/CDhX24t3dUvUuQUPks9YTbEHry2FRHYfZDswQu7On17wX6Efx2Zm9Wgi6WDSazUx2REdBVR8Py3YtQYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_015ixYpVMKFwGQLZcthsCD22",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "Qwen|policy model|Llama|Gemma"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_015ixYpVMKFwGQLZcthsCD22",
+  "content": "7 matching lines\n557: \\paragraph{C-RL reliably improves compositional strength.} We train Qwen~3.6 27B inside a pool of three frozen collaborators that are larger than the policy (gpt-oss-120b, kimi-k3, and nemotron-3.5-lightning), under three collaboration protocols and eight tasks spanning reasoning, scientific, multilingual, and pluralism. Across the 24 settings, C-RL\\footnote{We will release data and code for both the evaluation and training studies upon acceptance.} yields the strongest collaborator in 21 and is the only method compared to five baselines that never leaves the system worse off than the untrained policy does. C-RL lifts collaborative performance by $+4.0$ to $+5.4$ points on average under each protocol, close to three times the gain of the strongest baseline, and by as much as $+13.1$ points on a single task, and RL with solo reward can sometimes make the policy individually better but the system measurably worse. The gains persist against a pool of frontier proprietary models (GPT-5.5, Gemini 3.5 Flash, Claude Opus 4.8) and transfer to datasets and collaboration protocols the policy never trained on, indicating C-RL teaches generalizable collaboration skills rather than fitting one setup. Together, these results chart a promising route toward preparing language models for system-level intelligence, a modular and collaborative AI future where what a model is worth is what it adds to the whole.\n713: this is the mean-subtraction that produced the cancellation in \\eqref{eq:baseline-cancels}. The one difference from standard GRPO is that the group is formed \\emph{per question}, over the pooled generations of the policy model from that question's $K$ rollouts, rather than over a fixed number of samples per prompt. Because $L$, how many times the policy is called in a rollout, varies from one rollout to the next, $|\\mathcal{T}_q|$ is not a fixed multiple of $K$, so the group size won't be fixed. Both $\\mu_q$ and $\\sigma_q$ are treated as fixed statistics of the sampled group, with no gradient flowing through them: dividing by $\\sigma_q$ rescales every term in the group by the same positive constant, so it does not reintroduce $b_q$ or disturb the cancellation of \\eqref{eq:baseline-cancels}, only the scale of the learning signal for that question. Because the loss averages uniformly over every policy-generation token in the batch rather than first normalizing by question, a question whose rollouts call the policy more often (larger $|\\mathcal{T}_q|$) contributes proportionally more gradient signal in that step. The policy is then updated with the usual clipped policy-gradient objective \\citep{schulman2017proximal} using $A(\\tau)$, with the loss applied over the response tokens of each generation of the policy model.\n720: \\paragraph{Policy and collaborators.} The trainable policy is Qwen~3.6 27B, full fine-tuning. Its collaborators are three fixed models, all larger than the policy model: gpt-oss-120b, kimi-k3, and nemotron-3.5-lightning, none of which is updated during training. Holding them frozen is what makes the baseline cancellation in \\eqref{eq:baseline-cancels} apply. We vary the model settings in \\S\\ref{sec:train-analysis}.\n728: \\paragraph{Evaluation.} Every method is scored in two modes on the test set: \\emph{individually}, with the trained policy model answering alone, and \\emph{collaboratively}, with the trained policy inside the full collaborative environment. Checkpoints are selected on a held-out development split scored during training.\n1091:   Specialized Expert & 4 & Qwen2.5-7B-Instruct, Qwen2.5-Math-7B, Qwen2.5-Coder-7B-Instruct, Qwen2.5-7B-Instruct-1M \\\\\n1092:   8--30B Open & 7 & Qwen3-14B, Nemotron-3-Nano-30B-A3B, gpt-oss-20b, Llama-3.1-8B-Instruct, gemma-3-12b-it, phi-4, DeepSeek-R1-Distill-Qwen-14B \\\\\n1133: \\paragraph{Collaboration methods.} All twelve methods are run through MoCo \\citep{feng2026moco} with the configurations below; unless stated otherwise generation uses temperature $0.7$ and top-$p$ $0.9$. \\emph{Prompt Routing} and \\emph{Graph Router} consume one natural-language description per pool member, the latter also training a small GNN router over MiniLM embeddings of the query ($8$ hidden features, $3$ in-edges, learning rate $10^{-4}$, $500$ epochs). \\emph{Trained Router} LoRA-trains a Qwen2.5-7B router ($r{=}64$, $\\alpha{=}16$, five epochs, learning rate $10^{-5}$) against a Skywork-Reward-Llama-3.1-8B reward model. \\emph{Switch Generation} uses a fixed Qwen2.5-7B selector with a patch size of $50$ tokens. \\emph{Multiagent Debate} runs three rounds; \\emph{Multiagent Feedback} runs one feedback-and-refine cycle with one critic per answer; \\emph{Heterogeneous Swarms} searches with a population of five for five iterations. \\emph{SLM-MUX} draws three samples per model per question and breaks ties on the development split. \\emph{LLM-Blender} ranks candidates listwise and fuses the top three, with both ranker and fuser fixed to an off-the-shelf Qwen2.5-7B; fixing the fuser matters for validity, since letting it default to the first pool member would silently change the fuser whenever that member is the one being left out. \\emph{AggLM} GRPO-trains a 1.5B aggregator per coalition, \\emph{Multiagent Finetuning} LoRA-trains generator and critic copies of every pool member, and \\emph{Sparta Alignment} DPO-trains the pool over three iterations."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01XkUXkKgcaK9zykeJH5qrQG",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Tables 1 and 4 print CulturalBench-Hard accuracy (\\\"Culture-H\\\") for Base, baselines and C-RL, in collaborative and individual modes.\", \"results\": [{\"method\": \"Base\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, LLM-Blender protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.806, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO-indiv\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, LLM-Blender protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.825, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"DAPO-indiv\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, LLM-Blender protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.819, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"prompt-collab\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, LLM-Blender protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.822, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"RAFT-collab\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, LLM-Blender protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.827, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"C-RL\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, LLM-Blender protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.843, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Base\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, Multiagent Debate protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.817, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO-indiv\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, Multiagent Debate protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.833, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"DAPO-indiv\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, Multiagent Debate protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.833, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"prompt-collab\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, Multiagent Debate protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.81, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"RAFT-collab\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, Multiagent Debate protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.822, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"C-RL\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, Multiagent Debate protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.845, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Base\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, SLM-MUX protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.845, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO-indiv\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, SLM-MUX protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.845, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"DAPO-indiv\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, SLM-MUX protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.855, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"prompt-collab\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, SLM-MUX protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.85, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"RAFT-collab\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, SLM-MUX protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.848, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"C-RL\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"multi_agent\", \"setting\": \"collaborative, SLM-MUX protocol\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.873, \"location\": \"Table 1\", \"latex_label\": \"tab:crl-collab\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"Base\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"standalone_model\", \"setting\": \"individual (policy answers alone)\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.783, \"location\": \"Table 4 (Individual performance)\", \"latex_label\": \"tab:crl-indiv\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO-indiv\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"standalone_model\", \"setting\": \"individual (policy answers alone)\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.832, \"location\": \"Table 4 (Individual performance)\", \"latex_label\": \"tab:crl-indiv\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"DAPO-indiv\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"standalone_model\", \"setting\": \"individual (policy answers alone)\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.819, \"location\": \"Table 4 (Individual performance)\", \"latex_label\": \"tab:crl-indiv\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"prompt-collab\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"standalone_model\", \"setting\": \"individual (policy answers alone)\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.818, \"location\": \"Table 4 (Individual performance)\", \"latex_label\": \"tab:crl-indiv\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"RAFT-collab\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"standalone_model\", \"setting\": \"individual (policy answers alone)\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.806, \"location\": \"Table 4 (Individual performance)\", \"latex_label\": \"tab:crl-indiv\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"C-RL (trained with LLM-Blender)\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"standalone_model\", \"setting\": \"individual (policy answers alone)\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.842, \"location\": \"Table 4 (Individual performance)\", \"latex_label\": \"tab:crl-indiv\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"C-RL (trained with MA Debate)\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"standalone_model\", \"setting\": \"individual (policy answers alone)\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.834, \"location\": \"Table 4 (Individual performance)\", \"latex_label\": \"tab:crl-indiv\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"C-RL (trained with SLM-MUX)\", \"backbone\": \"Qwen 3.6 27B\", \"agent_type\": \"standalone_model\", \"setting\": \"individual (policy answers alone)\", \"version\": \"Hard\", \"split\": null, \"subset\": null, \"metric\": \"Accuracy\", \"score\": 0.843, \"location\": \"Table 4 (Individual performance)\", \"latex_label\": \"tab:crl-indiv\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSuAoKEAgUGAI4AUIIdGhpbmtpbmcSDEYIfHipdxepwtX1VxoMtlOf96i+kcnqG8KqIjAhMgtgg8GCDYU/ZMGj3bkVTEOBZ5FRKTnsZArd40HnHo4qOvlsNfHSlPkUNEEgsS4q1QkB7Zppmmyoz8GDWTq4iIgxv1S6UwU6NQ1/qCRjZ/sfEYKnDjsBZIMi1VfRG7ucEx5TA7souSkzmRPmwCYFZbYEXHLDqt2jCICzWtYzBgYodgfyzm4Hz8/G1GCq+agG/n7aXldtx8l8W0tCjQ5kzPyVhofCG1cVq5rQcmlb49jB4r2HtEsPOWhlkUWWyrwLq6FLRlAdHgDryaIg/nKMKebukGnxuyjQFq5q5nSFPbJghNZFz+At5ja4Yo/QfpbXjN5rVcic+mXwOhluaecMa+axqJUdLNyrsNxVDr9tkaIajsn1SfRoRYyaYUKX6/boc3va9E/kIJL5d/ek6SmTObEpoMcW8Ip3Vwu3EeYZGnSfUPGS7oowPZ3weEmRfjfGr+aZJ/WYRuKfr8jQODgSQcd94NUKzFxiyX47ZkcMt/zrCE6VMarYGZNGwjIgcU6lIxHNjpVlwa3vvHksv/wkr7ns5AaPV8szvOaUnjHKoZjxdokFypNfL39iRdvxAfrIxBw4e7RMx/Bo+pEhcwS8gSDr4H2ZF1BKg6D0+7eRrfxcFYTS/+m79xj+1E632uTGUof6MinS9tTX0uPxwugP00JzEU4mIQgCbyv8Xtq57s+Nk0xkAhCakzxztYb5LkaYvX3QinPSJggEF+C9pF4E6WioFSG/n83fwcppf0PX7j3uvdED4qXE0NVtCzfn09WxtaSZKKHjV+jGaipsJnk9ruWb4K2g2WirYxHAvEnK3qp9zzOvsxEkTYt8l5LCUjmnqrqTrfO1PoCcfKOt54t3HGtCYDQ5W8ODOGqiWKUP4sGwTKTOiGZ/TIHLstPJIIxZw0EO3H8jpGj08r92oExEHYDqjd/uROo5ah1T+QpMgGvIQlo8HybPOECK1XXUR+vQx+SZQXrVU4MK2+TJ47NDLb2GJX6drBx5gQQBUo9SS7mtLaeSBg6e76Cz9GC27BFRqgT8HcvGyWvip8743zVeRf5+HJa4W8OfuKGEF23Af87KUxcidnERYshTIrDg/18bmTg0jFkD1Heng0BsvNKhHcT4DdwMLHaugk3UXiD7Wro2H8Q+GOe4I+oZdIceL9PWBJASbBRHQlPPhYF5ggyumf7qEVBuyAIse5uVxlFF4ucxwCFf0SzYWr9yhHjtPqgdz9Q+5vv9WPDCFeGx9EWjnMmyC4f55rwp/bqTt6aQ6Wa5+yaBvTjUo1ygcqWYZz6RhWJ8Xyc9zpIrGqOmcQlFwMtAFp4aD7eD2PHqj1W3pXjJE+OVPpdtlgLGbX9w8ZpXo24T6X/4fR1O3IUNGpijT6bFijhjNXMcA3QsLjzY7k/wF9wpNd93Y8Ha9AVEs0Pde+8i9HqMcLaS4NZinPjjPJIGQJ8oXFwZhL79bOU5hLEOyjxrnHldqYas4BgkWwpNwHgQ0dOPs/0IXwPmkHzzPvilnPFdRjTV1W6GufLLOLyvZRiTGbmAJFGBEInivhLpQrHij2ZhL4idVS7pwKN+iqB5ahN2xvLkfvFcc9Dd+bDuVw2vlw60iV26CvHrZGbgOHwwMzrEW5Rb/nmnWuKUCkPL8T2KuSXeriKrSvbhXD8OVd5oB6dNsBfIO+1LWqVQ0L1BuclLQeLafRrYgA2AcARN5K40lps+bmBQxXRjG2myNAKgEaYnGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01XkUXkKgcaK9zykeJH5qrQG",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Tables 1 and 4 print CulturalBench-Hard accuracy (\"Culture-H\") for Base, baselines and C-RL, in collaborative and individual modes.",
+     "results": [
+      {
+       "method": "Base",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, LLM-Blender protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.806,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO-indiv",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, LLM-Blender protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.825,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "DAPO-indiv",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, LLM-Blender protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.819,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "prompt-collab",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, LLM-Blender protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.822,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "RAFT-collab",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, LLM-Blender protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.827,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "C-RL",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, LLM-Blender protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.843,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Base",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, Multiagent Debate protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.817,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO-indiv",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, Multiagent Debate protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.833,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "DAPO-indiv",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, Multiagent Debate protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.833,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "prompt-collab",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, Multiagent Debate protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.81,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "RAFT-collab",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, Multiagent Debate protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.822,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "C-RL",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, Multiagent Debate protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.845,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Base",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, SLM-MUX protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.845,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO-indiv",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, SLM-MUX protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.845,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "DAPO-indiv",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, SLM-MUX protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.855,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "prompt-collab",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, SLM-MUX protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.85,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "RAFT-collab",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, SLM-MUX protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.848,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "C-RL",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "multi_agent",
+       "setting": "collaborative, SLM-MUX protocol",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.873,
+       "location": "Table 1",
+       "latex_label": "tab:crl-collab",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "Base",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "standalone_model",
+       "setting": "individual (policy answers alone)",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.783,
+       "location": "Table 4 (Individual performance)",
+       "latex_label": "tab:crl-indiv",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO-indiv",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "standalone_model",
+       "setting": "individual (policy answers alone)",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.832,
+       "location": "Table 4 (Individual performance)",
+       "latex_label": "tab:crl-indiv",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "DAPO-indiv",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "standalone_model",
+       "setting": "individual (policy answers alone)",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.819,
+       "location": "Table 4 (Individual performance)",
+       "latex_label": "tab:crl-indiv",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "prompt-collab",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "standalone_model",
+       "setting": "individual (policy answers alone)",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.818,
+       "location": "Table 4 (Individual performance)",
+       "latex_label": "tab:crl-indiv",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "RAFT-collab",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "standalone_model",
+       "setting": "individual (policy answers alone)",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.806,
+       "location": "Table 4 (Individual performance)",
+       "latex_label": "tab:crl-indiv",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "C-RL (trained with LLM-Blender)",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "standalone_model",
+       "setting": "individual (policy answers alone)",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.842,
+       "location": "Table 4 (Individual performance)",
+       "latex_label": "tab:crl-indiv",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "C-RL (trained with MA Debate)",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "standalone_model",
+       "setting": "individual (policy answers alone)",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.834,
+       "location": "Table 4 (Individual performance)",
+       "latex_label": "tab:crl-indiv",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "C-RL (trained with SLM-MUX)",
+       "backbone": "Qwen 3.6 27B",
+       "agent_type": "standalone_model",
+       "setting": "individual (policy answers alone)",
+       "version": "Hard",
+       "split": null,
+       "subset": null,
+       "metric": "Accuracy",
+       "score": 0.843,
+       "location": "Table 4 (Individual performance)",
+       "latex_label": "tab:crl-indiv",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01XkUXkKgcaK9zykeJH5qrQG",
+  "content": "Submitted."
+ }
+]

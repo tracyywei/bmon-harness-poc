@@ -1,0 +1,34 @@
+culturalbench: started out/final_results/harness_agent/culturalbench from out/final_results/harness_agent_pre_review/culturalbench
+━━ CulturalBench ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  papers   26 seen     claims 235     ranked rows 223     boards 63     cost $1.14
+  review   46 rows: 45 accepted, 1 renamed
+    ✓ Zhyper                                   68.78  T3 row 7 "Zhyper (Ours)", Avg. Easy = 68.78, is the country-level Zhyp
+    ✓ Zhyper                                   68.67  T4 r7 c8 is Zhyper's Easy average (68.67) in the region-level partitio
+    ✓ Multi-cultural MTL LoRA (r=16)           66.18  T4 r3 c8 shows 66.18 as the Easy average for Multi-cultural (MTL, r=16
+    ✓ Multi-cultural MTL LoRA (r=16)           65.44  T3 row 3 (Multi-cultural MTL, r=16), column "Avg. Easy" prints 65.44 o
+    ✓ T2L                                      64.56  T3 row 'T2L', column 'Avg. Easy' is 64.56. It is a Mistral-7B-Instruct
+    ✓ T2L                                      64.15  T4 (region-level partition) prints T2L Easy Avg. as 64.15, matching th
+    ✓ Prepending culture desc.                  63.6  T4 row 2 'Prepending culture desc.' Avg. is 63.60 (Easy/Hard = 63.60/3
+    ✓ Prepending culture desc.                  63.4  T3 r2 c5 'Avg. Easy' is 63.40 for Prepending culture desc. with the Mi
+    ✓ Multi-cultural MTL LoRA (r=16)            34.8  T4 row 3 'Multi-cultural (MTL, r=16)', Avg. column, gives Hard = 34.80
+    ✓ T2L                                      33.05  T3 row 'T2L', column 'Avg. Hard' is 33.05. That is the overall Hard ac
+    ✓ Prepending culture desc.                 32.56  T3 row 'Prepending culture desc.', column 'Avg. Hard' reads 32.56(4.27
+    ✓ Prepending culture desc.                  32.5  T4 (region-level partition) gives Prepending culture desc. an Avg. Har
+    … 34 more in report.json
+  registry suggestion: Add a granularity setting (country-level vs region-level) so these two Avg. scores don't collide on the same board.
+  registry suggestion: Add a setting or partition field to separate the regional-level evaluation (Table 4) from the country-level one. Both currently collapse into the same overall Hard board.
+  registry suggestion: Add separate setting/subset aliases for the region-level and country-level partitions in this paper. Also add the alias "Text2LoRA" = "T2L".
+  registry suggestion: Record the partition (region-level vs country-level) as a setting so these two Avg. scores don't collide.
+  registry suggestion: Record the partition (region-level vs country-level) as a setting. Both partitions currently map to subset=overall and so collide.
+  Easy · test · overall · Accuracy  (higher is better)
+    1  o1                   89.62  paper
+    2  gpt-4o                88.8  paper
+    3  claude-3.5-sonnet    87.28  paper
+    4  deepseek-r1          86.93  paper
+    5  grok2                86.87  paper
+    6  llama-3.1-405b       85.17  paper
+    7  deepseek-v3          84.29  paper
+    8  o3-mini              83.41  paper
+       … 23 more
+  eval     agent decisions 100.0% correct (46 scored vs gold); renames 0/1 (were 0); pipeline vs agent: out/final_results/evaluation/culturalbench/comparison.md
+  dashboard http://localhost:5174/#b=final_results/harness_agent/culturalbench&v=leaderboard  (not running: cd dashboard && npm run dev)

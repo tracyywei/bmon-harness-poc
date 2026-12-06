@@ -1,0 +1,4 @@
+charxiv: 462 claims (143 accepted), 59 leaderboards, 280 ranked rows flagged needs_review, 17 flagged conflict -> out/final_results/harness/charxiv/
+  LLM: 67 calls (0 cached), 693858 prompt + 107823 completion tokens, $2.53, $0.0177 per accepted claim
+  by stage: extract $1.22, identify $0.95, verify $0.36
+  dashboard http://localhost:5174/#b=final_results/harness/charxiv&v=leaderboard  (not running: cd dashboard && npm run dev)

@@ -1,0 +1,573 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: Policy Improvement-Guided Replay for Continual Reinforcement Learning\nThe LaTeX source has 1706 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_018F2p2WFP7QDx9Qc2a4tuyp",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_018F2p2WFP7QDx9Qc2a4tuyp",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_018F2p2WFP7QDx9Qc2a4tuyp",
+  "content": "2 matching lines\n393: & CharXiv$_{\\mathrm{DQ}}$~\\cite{charxiv} & 71.86 & 42.41 & 43.98 & \\textbf{73.00} & 49.10 & \\underline{54.93} & 53.62 \\\\\n394: & CharXiv$_{\\mathrm{RQ}}$~\\cite{charxiv} & 33.90 & 24.90 & 28.00 & 25.80 & 30.10 & \\textbf{33.30} & \\underline{31.30} \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01Af8FJDHYFcMQnQvRVEtTSt",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 360, \"end\": 420}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01Af8FJDHYFcMQnQvRVEtTSt",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 360,
+     "end": 420
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Af8FJDHYFcMQnQvRVEtTSt",
+  "content": "360: \\end{CoLiRBackgroundTable}\n361: \\endgroup\n362: \n363: \\end{minipage}\n364: }\n365: \\newcommand{\\CoLiROODTable}{\n366: \\begin{table*}[t]\n367: \\centering\n368: \\caption{Performance comparison on out-of-distribution benchmarks after sequential training. The best results among trained models are shown in \\textbf{bold}. The second-best results are \\underline{underlined}.}\n369: \\label{tab:ood-4b}\n370: \\begingroup\n371: \\small\n372: \\setlength{\\tabcolsep}{2.0pt}\n373: \\renewcommand{1.02}{1.15}\n374: \\makebox[\\textwidth][c]{\n375: \\begin{CoLiRBackgroundTable}{3}\n376: \\begin{tabular}{>{\\centering\\arraybackslash}p{\\dimexpr.14\\textwidth-2\\tabcolsep\\relax}>{\\centering\\arraybackslash}p{\\dimexpr.24\\textwidth-2\\tabcolsep\\relax}*{6}{>{\\centering\\arraybackslash}p{\\dimexpr.08\\textwidth-2\\tabcolsep\\relax}}>{\\centering\\arraybackslash}p{\\dimexpr.08\\textwidth-2\\tabcolsep\\relax}}\n377: \\toprule\n378: \\multirow{2}{*}{\\textbf{Dimension}} & \\multirow{2}{*}{\\textbf{Benchmark}} & \\multicolumn{7}{c}{\\textbf{Qwen3-VL-4B}} \\\\\n379: \\cmidrule(l){3-9}\n380:  &  & \\textbf{Base} & \\textbf{FullSFT} & \\textbf{GRPO} & \\textbf{GRPO$^{*}$} & \\textbf{GSPO} & \\textbf{CPO} & \\textbf{CoLiR} \\\\\n381: \\midrule\n382: \\multirow{4}{*}{STEM} & MMMU-Pro$_{\\mathrm{full}}$~\\cite{mmmupro} & 46.09 & 23.41 & 35.10 & \\textbf{41.95} & 33.51 & 37.13 & \\underline{41.50} \\\\\n383: & MathVista$_{\\mathrm{mini}}$~\\cite{mathvista} & 55.80 & 48.40 & 58.50 & 64.20 & 61.50 & \\underline{66.50} & \\textbf{67.00} \\\\\n384: & MathVision$_{\\mathrm{TEST}}$~\\cite{mathvision} & 21.22 & 16.78 & 26.28 & 23.88 & 23.55 & \\underline{28.55} & \\textbf{29.70} \\\\\n385: & MathVerse$_{\\mathrm{mini}}$~\\cite{mathverse} & 36.90 & 27.13 & 40.46 & 40.56 & 42.94 & \\textbf{48.15} & \\underline{45.13} \\\\\n386: \\cmidrule(r){1-2}\n387: \\multirow{2}{*}{General VQA} & RealWorldQA~\\cite{realworldqa} & 68.24 & 50.33 & \\textbf{65.23} & 56.47 & \\underline{61.83} & 60.39 & 57.52 \\\\\n388: & MMStar~\\cite{mmstar} & 59.13 & 53.00 & 58.80 & 57.13 & 60.53 & \\underline{62.27} & \\textbf{62.40} \\\\\n389: \\cmidrule(r){1-2}\n390: Hallucination & POPE~\\cite{pope} & 87.26 & 84.03 & 82.88 & \\textbf{85.46} & \\underline{85.09} & 84.71 & 83.89 \\\\\n391: \\cmidrule(r){1-2}\n392: \\multirow{3}{*}{\\shortstack[c]{Chart/Doc\\\\Understanding}} & DocVQA$_{\\mathrm{VAL}}$~\\cite{docvqa} & 65.34 & 62.46 & 55.77 & \\textbf{69.71} & 57.84 & \\underline{69.13} & 60.01 \\\\\n393: & CharXiv$_{\\mathrm{DQ}}$~\\cite{charxiv} & 71.86 & 42.41 & 43.98 & \\textbf{73.00} & 49.10 & \\underline{54.93} & 53.62 \\\\\n394: & CharXiv$_{\\mathrm{RQ}}$~\\cite{charxiv} & 33.90 & 24.90 & 28.00 & 25.80 & 30.10 & \\textbf{33.30} & \\underline{31.30} \\\\\n395: \\cmidrule(r){1-2}\n396: Counting & CountBenchQA~\\cite{countbench,paligemma} & 84.32 & 69.25 & 60.69 & \\underline{71.08} & 67.62 & 58.66 & \\textbf{78.62} \\\\\n397: \\midrule\n398: \\multicolumn{2}{c}{\\textbf{Average}} & 57.28 & 45.65 & 50.52 & \\underline{55.39} & 52.15 & 54.88 & \\textbf{55.52} \\\\\n399: \\bottomrule\n400: \\end{tabular}\n401: \\end{CoLiRBackgroundTable}\n402: }\n403: \\endgroup\n404: \n405: \\end{table*}\n406: }\n407: \\newcommand{\n408: \\begin{figure*}[t]\n409: \\centering\n410: \\includegraphics[width=0.94\\textwidth]{figures/07A_components.pdf}\n411: \\caption{Joint distributions of correct-response log-likelihood increase and incorrect-response log-likelihood decrease across T2--T5.}\n412: \\label{fig:likelihood-components}\n413: \\end{figure*}\n414: }{\n415: \\begin{figure*}[t]\n416: \\centering\n417: \\includegraphics[width=0.94\\textwidth]{figures/07A_components.pdf}\n418: \\caption{Joint distributions of correct-response log-likelihood increase and incorrect-response log-likelihood decrease across T2--T5.}\n419: \\label{fig:likelihood-components}\n420: \\end{figure*}"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01SftLuM96xhQksB8xTuDzs8",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reason\": \"Table (tab:ood-4b) prints CharXiv DQ and RQ scores for Qwen3-VL-4B base and several trained variants.\", \"results\": [{\"method\": \"Qwen3-VL-4B Base\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 71.86, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3-VL-4B Base\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 33.9, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FullSFT\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 42.41, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FullSFT\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 24.9, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 43.98, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 28.0, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO*\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 73.0, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO*\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 25.8, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GSPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 49.1, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GSPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 30.1, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"CPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 54.93, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"CPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 33.3, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"CoLiR\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 53.62, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"CoLiR\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 31.3, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQS7AYKEAgUGAI4AUIIdGhpbmtpbmcSDOL1EgxYx5Sp4nwl8xoM+6nH88B9XzckpxChIjCaD2iOrvkdsKHjvGBJnqyueRXqNGkwe51JE3WwUqiniRkZRkUmw4hbWFNPHuPeygwqiQaYcLs5bbvugORiTbUa9Jq2O3ywW+dtPNCiaEgRF1oCgwim4U8AlVsFf1MA38OpUuyREwUXVSPuZKWgSh6dhjFimAoF6T4c6Wlm2ag4RGmwqQOz1uN1glE7/rHMoFp4fQ1hge9epubtPcGhBTPG35+J5cPc5Ooht6r58eU2mUrvThgDbt0DMQf3dQKLQkR2Iu1NT7pCQUCuCZnDtEonj1yO8uKIodaBEim0hvIpyEwY/+Y/8dgDGMs134DPGqYysACqxsjMOdEWB2Ski4d0JYzePmPIxzrLRNFZ7QErVShF7xXUeumQOEw6vpAKi7SFps+nVnNgF209xh5ex2VmxijSzFmJ46vp/G72iggNhhzR+7VUtk3n4oKNCBMS+sLR4FlLmTqeYp64YV0/gwiC3PB+218qqxPsBYdRSBW4O1jyXlajnH0Q/xvTZpZX8NPk1rTr0DeKYMpRqWHB7fiVxa3Jzf1HuqI+L1YY6th5QptOA5v+R6LntCMzYt7/D261VE1qQ7We7V5AYDwCr/khZxPTgnjv6rRQMtkldLr/HKADDfl+fuj2wq6Z1NcoCokW62snwIViDI9X7987eRLYUPFY5d25V3gZE79zvUA+TmhL5s+wFiyXnku00+smGGA6Qu6FXBtZZu8+4kTX3yelmr6e5Ql2YvDzP00csQYRPLyYkWiPu7GhONtit78wBt84wm0fzjiVB1amVDaGS3EiLYOVvFFLw/ks0we07Q0Dj2AcAEsPQJ3h7llnzVYTVMIh8xtVQzTfKiPwjnb6Z+dFeR2egYdkLGPwN+Xn/FoLrgIpQyZSxA3z7dCezIbHIw1JAVHzXIdVXgl2KvTZc/TPyhhz+TuZHmFArbGVphdBphYMADsXjAY8OUnsN4DVnwhutZRzHz3d7Iq8WJRLmvcyfNJuUM2y6GkQqJjOlZiYhyBzifZNqffzllj2xRUSEfkQ5Vdmsf0S3s9RUemw58hqQ6XuiAaW+nYM2MDJo4mGsYy3X++nN4WWlKHJPUo3Yq6X/DHoXj32FB7mDo4YAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01SftLuM96xhQksB8xTuDzs8",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reason": "Table (tab:ood-4b) prints CharXiv DQ and RQ scores for Qwen3-VL-4B base and several trained variants.",
+     "results": [
+      {
+       "method": "Qwen3-VL-4B Base",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 71.86,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3-VL-4B Base",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 33.9,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FullSFT",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 42.41,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FullSFT",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 24.9,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 43.98,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 28.0,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO*",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 73.0,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO*",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 25.8,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GSPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 49.1,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GSPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 30.1,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "CPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 54.93,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "CPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 33.3,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "CoLiR",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 53.62,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "CoLiR",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 31.3,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01SftLuM96xhQksB8xTuDzs8",
+  "content": "submit rejected, fix and call submit again:\n1 validation error for Answer\nreports_results\n  Field required [type=missing, input_value={'reason': 'Table (tab:oo...lt', 'protocol': None}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_016d2GczyBBr5DTTiM6Tvgw8",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Table (tab:ood-4b) prints CharXiv DQ and RQ scores for Qwen3-VL-4B base and several trained variants.\", \"results\": [{\"method\": \"Qwen3-VL-4B Base\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 71.86, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"Qwen3-VL-4B Base\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": null, \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 33.9, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FullSFT\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 42.41, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"FullSFT\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 24.9, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 43.98, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 28.0, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO*\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 73.0, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GRPO*\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 25.8, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GSPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 49.1, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"GSPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 30.1, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"CPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 54.93, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"CPO\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 33.3, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"rerun\", \"protocol\": null}, {\"method\": \"CoLiR\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Descriptive\", \"metric\": \"Accuracy\", \"score\": 53.62, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"new_result\", \"protocol\": null}, {\"method\": \"CoLiR\", \"backbone\": \"Qwen3-VL-4B\", \"agent_type\": \"standalone_model\", \"setting\": \"sequential training\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 31.3, \"location\": \"Table (OOD benchmarks)\", \"latex_label\": \"tab:ood-4b\", \"origin\": \"new_result\", \"protocol\": null}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_016d2GczyBBr5DTTiM6Tvgw8",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Table (tab:ood-4b) prints CharXiv DQ and RQ scores for Qwen3-VL-4B base and several trained variants.",
+     "results": [
+      {
+       "method": "Qwen3-VL-4B Base",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 71.86,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "Qwen3-VL-4B Base",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": null,
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 33.9,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FullSFT",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 42.41,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "FullSFT",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 24.9,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 43.98,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 28.0,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO*",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 73.0,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GRPO*",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 25.8,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GSPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 49.1,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "GSPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 30.1,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "CPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 54.93,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "CPO",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 33.3,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "rerun",
+       "protocol": null
+      },
+      {
+       "method": "CoLiR",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Descriptive",
+       "metric": "Accuracy",
+       "score": 53.62,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "new_result",
+       "protocol": null
+      },
+      {
+       "method": "CoLiR",
+       "backbone": "Qwen3-VL-4B",
+       "agent_type": "standalone_model",
+       "setting": "sequential training",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 31.3,
+       "location": "Table (OOD benchmarks)",
+       "latex_label": "tab:ood-4b",
+       "origin": "new_result",
+       "protocol": null
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_016d2GczyBBr5DTTiM6Tvgw8",
+  "content": "Submitted."
+ }
+]

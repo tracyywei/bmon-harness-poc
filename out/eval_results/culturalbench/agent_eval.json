@@ -1,0 +1,41 @@
+{
+  "decisions": 15,
+  "accuracy": 1.0,
+  "decisions_official": 15,
+  "accuracy_official": 1.0,
+  "confusion": {
+    "accept/keep": 15
+  },
+  "renames": 1,
+  "renames_correct": 0,
+  "renames_correct_before": 0,
+  "comparison": "out/final_results/evaluation/culturalbench/comparison.md",
+  "before": "final_results/harness",
+  "after": "final_results/harness_agent",
+  "accepted_f1": {
+    "before": {
+      "cell": {
+        "P": 0.9884169884169884,
+        "R": 0.9922480620155039,
+        "F1": 0.9903288201160542
+      },
+      "cell+all fields (combined)": {
+        "P": 0.803088803088803,
+        "R": 0.8062015503875969,
+        "F1": 0.804642166344294
+      }
+    },
+    "after": {
+      "cell": {
+        "P": 0.9884615384615385,
+        "R": 0.9961240310077519,
+        "F1": 0.9922779922779923
+      },
+      "cell+all fields (combined)": {
+        "P": 0.8038461538461539,
+        "R": 0.810077519379845,
+        "F1": 0.806949806949807
+      }
+    }
+  }
+}

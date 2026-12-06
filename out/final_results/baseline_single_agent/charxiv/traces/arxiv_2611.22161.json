@@ -1,0 +1,228 @@
+[
+ {
+  "role": "system",
+  "content": "You extract benchmark results from an ML paper for a leaderboard. The user message gives the target benchmark (its registry card) and the paper. You cannot see the paper directly: use the tools to read its LaTeX source, which is one file with numbered lines (\\input files flattened in, comments removed).\n\n- search(pattern): lines matching a case-insensitive regex, with line numbers.\n- read(start, end): lines start..end (at most 250 per call).\n- submit(...): your final, complete answer. It ends the task, so call it once, when you have found every score.\n\nWork however you see fit: find where the benchmark is mentioned, read the tables, figures and text that report it, and read whatever else you need to name methods and settings correctly. Then submit. Your answer has two parts.\n\n1. reports_results: true if the paper prints at least one score of its own on the target benchmark. false if it only\ncites or describes the benchmark, uses it as training data, or reports only other measurements (speed, accepted\nlength, counts, deltas). reason: one sentence. If false, results is empty.\n\n2. results: every score the paper prints on the target benchmark, in tables, figures with printed numbers, or the\ntext. A result is one numeric score, for one method, on the target benchmark, under one setting.\n- Only scores on the target benchmark (or its subsets/splits). Ignore other benchmarks in the same table.\n- score is the number exactly as printed. Never rescale, round or compute. Skip deltas, std devs, ranks, costs,\n  latency and counts. A cell that prints several scores (\"76.8 70.4\", \"70.9/45.2\") gives one result per score; say\n  in setting or subset what each position means.\n- metric/split/subset/version: use the registry vocabulary when it clearly matches, otherwise the paper's term, or\n  null if unstated. Never guess.\n- split: null unless the paper names the split for this number. A null split is ranked as the benchmark's default\n  split (DEFAULTS, if given), so never fill in a split from the benchmark's usual practice.\n- subset: null unless the score is for a specific subcategory, a per-metric breakdown or a finer granularity than the\n  whole benchmark. A null subset is ranked as the whole benchmark (overall), or as the benchmark's default subset\n  when it has no overall (DEFAULTS); a column labelled only with the benchmark's name is null, not a subset.\n  subset=\"overall\" only for an explicit average or overall column.\n- method: the system the score belongs to, named so it is unambiguous outside its table. \"Ours\" / \"Proposed\" -> the\n  paper's name for its method; \"Base\" / \"Baseline\" / \"Vanilla\" -> the model it refers to. Ablation rows (\"w/o X\")\n  are separate methods named after the full method (\"FooNet w/o X\"); variant rows are \"<method> - <variant>\". A row\n  that only names a configuration of a known model keeps the model in the name (\"Qwen3-VL-30B + SFT\").\n- backbone: the underlying model the method is built on, fine-tuned from or prompts (e.g. \"GPT-4o\"); for a public\n  model evaluated as-is, the model itself; null if the paper does not say. Never guess.\n- agent_type: standalone_model (answers directly, CoT included), single_agent (one model with tools/retrieval in a\n  loop), multi_agent, human, unknown.\n- setting: e.g. \"zero-shot\" or \"5-shot CoT\", or null.\n- location: where it is printed, as in the PDF: \"Table 3\", \"Figure 2\", or the section title for text.\n  latex_label: the \\label of that table or figure, or null.\n- origin: new_result (produced in this paper by a method it proposes), rerun (an existing method the authors ran\n  themselves), copied (taken from another paper: a \\cite on the row, a marker explained in the caption, or \"reported\n  in\" / \"taken from\"), unknown (the paper doesn't say).\n- protocol: null when the number uses the benchmark's official evaluation (its full question set, scored the official\n  way), which is the usual case. Otherwise {question_set, scorer, note}: question_set \"subsample\" (only part of the\n  official questions), \"modified\" (changed, added or follow-up questions, another input format) or \"official\";\n  scorer \"other\" (e.g. rule-based matching instead of the official judge, another judge model or prompt) or\n  \"official\"; note says what differs, in the paper's words. Set it only when the paper says so.\nList every qualifying score."
+ },
+ {
+  "role": "user",
+  "content": "TARGET BENCHMARK: CharXiv (aliases: Charxiv, CHARXIV)\nmetrics: Accuracy (higher is better, binary correctness score assigned by GPT-4o)\nsplits: validation (also written val / Val / Validation / validation set / dev), test (also written Test / test set)\nsubsets: Question-Type: Reasoning (also written Reasoning Questions / reasoning / RQ / Reas. / CharXiv-R), Descriptive (also written Descriptive Questions / descriptive / DQ / Desc. / CharXiv-D); Question Sub-Type: Text-in-Chart (also written Text in Chart / text-in-chart / TC), Text-in-General (also written Text in General / text-in-general / TG), Number-in-Chart (also written Num. in Chart / Number in Chart / number-in-chart / NC), Number-in-General (also written Num. in General / Number in General / number-in-general / NG), Information Extraction (also written Info. Extr. / information extraction / Info Extraction), Enumeration (also written Enum. / enumeration), Pattern Recognition (also written Patt. Rec. / pattern recognition), Counting (also written Cntg. / counting), Compositionality (also written Comp. / compositionality); Content Category: Physics (also written physics), Math (also written Mathematics / math), Statistics (also written Stats / statistics), Quantitative Biology (also written Quant. Bio. / q-bio), Computer Science (also written CS / cs), Quantitative Finance (also written Quant. Fin. / q-fin), Economy (also written Economics / econ), Electrical Engineering and Systems Science (also written Elec. Eng. & Sys. Sci. / Elec. Eng. \\& Sys. Sci. / EESS / eess)\nversions: -\nDEFAULTS\n- a score whose split the paper does not state is ranked as validation\n- CharXiv has no overall score: a score labelled only \"CharXiv\" (null subset) is ranked as Reasoning\n\nPAPER: What RL on Expert-Built Tasks Teaches Nemotron 3.5 Super\nThe LaTeX source has 1147 lines."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01VBchYjoTwGKB7k5EkVacuJ",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"charxiv\", \"context\": 2}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01VBchYjoTwGKB7k5EkVacuJ",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "charxiv",
+     "context": 2
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01VBchYjoTwGKB7k5EkVacuJ",
+  "content": "4 matching lines\n846:     Chartography\\tnote{a} & No tools & 15.9 & 16.1 & \\ensuremath{+0.2}~\\ensuremath{[-2.6, +2.8]} \\\\\n847:     ChartMuseum & No tools & 70.50 & 72.25 & \\ensuremath{+1.75}~\\ensuremath{[+0.30, +3.20]} \\\\\n848:     CharXiv-RQ & Another benchmark, training tools & 84.05 & 85.45 & \\ensuremath{+1.40}~\\ensuremath{[-0.05, +2.85]} \\\\\n849:     CharXiv-RQ & Another benchmark, no tools & 77.05 & 78.25 & \\ensuremath{+1.20}~\\ensuremath{[-0.25, +2.70]} \\\\\n850:     ChartQAPro & Another benchmark, no tools & 68.79 & 68.89 & \\ensuremath{+0.10}~\\ensuremath{[-0.69, +0.92]} \\\\\n851:     OCR-Reasoning & Another benchmark, no tools & 66.18 & 65.90 & \\ensuremath{-0.28}~\\ensuremath{[-1.68, +1.12]} \\\\\n--\n864: \\end{table}\n865: \n866: Table~\\ref{tab:other} lists every other evaluation of the five checkpoints, among them Terminal-Bench~2.1 in Terminus~2~\\citep{harbor}, SWE-bench Verified~\\citep{swebenchverified}, CharXiv-RQ~\\citep{charxiv}, ChartQAPro~\\citep{chartqapro}, OCR-Reasoning~\\citep{ocrreasoning} and OCRBench~v2~\\citep{ocrbenchv2}. The three second runs reproduce their headline gains. On data from the training distribution, RL-SWE gains \\ensuremath{+8.6} points on the held-out SWE tasks at the training effort (medium), and RL-Constraints gains \\ensuremath{+11.6} on the Complex Constraints dev split at the training token cap. Without its tools, RL-Charts gains \\ensuremath{+1.75} points on ChartMuseum. RL-Docs gains \\ensuremath{+3.4} to \\ensuremath{+5.0} points on GDP.pdf without tools and \\ensuremath{+9.4} at temperature 0.6.\n867: \n868: \\subsection{The document adapter on AutomationBench}\n--\n1032: \\paragraph{Tasks scored.} SWE-bench Pro V2 is scored on 635 of its 642 tasks, because the reference patches of the others fail V2's own tests; DeepSWE on 112 of 113, because one reference solution fails validation; and AdvancedIF on 1,643 of 1,645 items, because the judge could not grade two. On SWE-bench Verified, 15 of its 500 tasks are left out for both models: 9 need the internet at test time, 2 pass with an empty patch, 3 have a reference patch that fails validation and 1 was lost to an infrastructure failure.\n1033: \n1034: \\paragraph{Graders.} The three judged instruction-following benchmarks use Claude Opus~5.5 with each benchmark's own judge prompt; the ComplexConstraints harness grades one criterion per call. The chart benchmarks are graded by GPT-6.1 Sol through their official scoring code, which for ChartMuseum and CharXiv-RQ replaces the official judge model; ChartMuseum's reported scores are format-lenient (Table~\\ref{tab:headline}, note~a). HANDBOOK.md is graded by an agent judge on GPT-6.1 Sol; regrading the same trials with the benchmark's release judge, GPT-5.6 Sol, gives a gain of \\ensuremath{+13.1}~\\ensuremath{[+9.9, +16.6]}. GDP.pdf is graded at high effort with its own per-criterion prompt.\n1035: \n1036: \\paragraph{Statistics.} Each interval is a paired task bootstrap: per task, we average each model's attempts and take trained minus base, then resample tasks with replacement 10,000 times with a fixed seed (numpy's default generator, seed~0) and read the 2.5th and 97.5th percentiles. AutomationBench intervals are resampled within its six departments, and the means over AdvancedIF subsets and MultiChallenge axes within subset or axis. Every number is rounded once, half away from zero."
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_012YQ7KdLNkFBMmargXDYZFj",
+    "type": "function",
+    "function": {
+     "name": "read",
+     "arguments": "{\"start\": 825, \"end\": 865}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_012YQ7KdLNkFBMmargXDYZFj",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "start": 825,
+     "end": 865
+    },
+    "name": "read",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_012YQ7KdLNkFBMmargXDYZFj",
+  "content": "825:   \\begin{threeparttable}\n826:   \\caption{Every other evaluation of the five checkpoints. ``Setting'' says what differs from the adapter's headline evaluation. Base and trained scores are in percent; gains are in percentage points with 95\\% paired task-bootstrap intervals.}\n827:   \\label{tab:other}\n828:   \\footnotesize\n829:   \\setlength{\\tabcolsep}{3pt}\n830:   \\begin{tabularx}{\\linewidth}{@{}l Y r r r@{}}\n831:     \\toprule\n832:     Evaluation & Setting & Base & Trained & Gain [95\\% CI] \\\\\n833:     \\midrule\n834:     \\multicolumn{5}{@{}l}{\\textit{RL-SWE}} \\\\\n835:     SWE-bench Pro V2 & Second run, same settings & 86.6 & 91.8 & \\ensuremath{+5.2}~\\ensuremath{[+3.3, +7.1]} \\\\\n836:     Terminal-Bench 2.1 & Second run, same settings & 63.8 & 69.4 & \\ensuremath{+5.6}~\\ensuremath{[+2.0, +9.4]} \\\\\n837:     Terminal-Bench 2.1 & Another harness, Terminus~2 & 65.8 & 67.4 & \\ensuremath{+1.6}~\\ensuremath{[-2.2, +5.4]} \\\\\n838:     SWE-bench Verified & Another benchmark, same harness as SWE-bench Pro V2 & 73.3 & 72.8 & \\ensuremath{-0.5}~\\ensuremath{[-2.7, +1.8]} \\\\\n839:     Held-out SWE tasks & Repositories kept out of training; training harnesses and grader & 35.4 & 37.8 & \\ensuremath{+2.4}~\\ensuremath{[-0.2, +5.1]} \\\\\n840:     Held-out SWE tasks & As above, at the training effort (medium) & 31.1 & 39.7 & \\ensuremath{+8.6}~\\ensuremath{[+6.4, +10.8]} \\\\\n841:     DeepSWE & Five other harness, effort and limit settings; no base run & -- & 10.7--27.5 & -- \\\\\n842:     \\multicolumn{5}{@{}l}{\\textit{RL-Constraints}} \\\\\n843:     Complex Constraints dev split & Held-out split of the training data; training judge and token cap & 40.2 & 51.8 & \\ensuremath{+11.6}~\\ensuremath{[+8.1, +15.3]} \\\\\n844:     \\multicolumn{5}{@{}l}{\\textit{RL-Charts}} \\\\\n845:     Chartography & Second run, 3 attempts per task & 36.0 & 47.3 & \\ensuremath{+11.3}~\\ensuremath{[+5.0, +17.7]} \\\\\n846:     Chartography\\tnote{a} & No tools & 15.9 & 16.1 & \\ensuremath{+0.2}~\\ensuremath{[-2.6, +2.8]} \\\\\n847:     ChartMuseum & No tools & 70.50 & 72.25 & \\ensuremath{+1.75}~\\ensuremath{[+0.30, +3.20]} \\\\\n848:     CharXiv-RQ & Another benchmark, training tools & 84.05 & 85.45 & \\ensuremath{+1.40}~\\ensuremath{[-0.05, +2.85]} \\\\\n849:     CharXiv-RQ & Another benchmark, no tools & 77.05 & 78.25 & \\ensuremath{+1.20}~\\ensuremath{[-0.25, +2.70]} \\\\\n850:     ChartQAPro & Another benchmark, no tools & 68.79 & 68.89 & \\ensuremath{+0.10}~\\ensuremath{[-0.69, +0.92]} \\\\\n851:     OCR-Reasoning & Another benchmark, no tools & 66.18 & 65.90 & \\ensuremath{-0.28}~\\ensuremath{[-1.68, +1.12]} \\\\\n852:     OCRBench v2 (English) & Another benchmark, no tools & 68.32 & 68.57 & \\ensuremath{+0.25}~\\ensuremath{[-0.29, +0.79]} \\\\\n853:     \\multicolumn{5}{@{}l}{\\textit{RL-Docs}} \\\\\n854:     GDP.pdf & Temperature 0.6 & 10.2 & 19.6 & \\ensuremath{+9.4}~\\ensuremath{[+4.0, +15.0]} \\\\\n855:     GDP.pdf\\tnote{b} & No tools; four context and prompt settings & 7.0--10.4 & 10.4--14.2 & \\ensuremath{+3.4} to \\ensuremath{+5.0} \\\\\n856:     AutomationBench & A domain RL-Docs never trained on & 13.5 & 21.5 & \\ensuremath{+8.0}~\\ensuremath{[+5.2, +11.0]} \\\\\n857:     \\bottomrule\n858:   \\end{tabularx}\n859:   \\begin{tablenotes}[flushleft]\\footnotesize\n860:     \\item[a] Charts upscaled as in training; at native size the gain is \\ensuremath{+0.5}~\\ensuremath{[-1.8, +2.7]}.\n861:     \\item[b] All four in the benchmark's no-tools layout: with a smaller budget for the document and the output, \\ensuremath{+3.4}~\\ensuremath{[-0.2, +7.6]}; with a larger budget, \\ensuremath{+3.6}~\\ensuremath{[+0.6, +6.8]}; adding a training-style system prompt, \\ensuremath{+5.0}~\\ensuremath{[+1.4, +9.0]}; adding a self-check turn as well, \\ensuremath{+3.8}~\\ensuremath{[-0.4, +7.8]}.\n862:   \\end{tablenotes}\n863:   \\end{threeparttable}\n864: \\end{table}\n865: "
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01Sh2WVQb9ETxNiNhjMYBuLM",
+    "type": "function",
+    "function": {
+     "name": "search",
+     "arguments": "{\"pattern\": \"RL-Charts\"}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "signature": "CAQSggcKEAgUGAI4AUIIdGhpbmtpbmcSDDfu7sXOB8LGJmEfmRoMKsF9N7vLTx/z/EssIjCMQp+OtVyWLEL9f5vKI3vc044eKV3d8YLUUS+GPcAZ1nlZmExmt277R3QEDK/66mQqnwajV7U8JQpTQ7nIPOlHBq+nntsyAQeQCvU1KR7RaJcEnDpeO4Mz3RudK96cX8EQXOpVsAzWERgvxcrC49cSdfhZbNPtFt9y0PMNC7AEJiInWSy2JGgCvZa30pi2LOc39SN6qDns0FusB0nB7FJ16+ip3jhZSotkyjn6KFb7MPXPkKwaqerg3ORckAvY7m+tx5Jy0m1of0k3kQa3o3g96/GCA6EvDYRwLYQ9GWaAdpOBtE1TXI6vbZYG9x5BYGJRy8RYIruSaegGYpghOrxfwu8Fe2je0wcCmRWvvGHbWjYH0g0F39Bbswu7/DwqjaADnfAkPlIS1a5qJQYjcSv2yKntaPLTyaNqiofUjwVIiMD1EvOtsJFWHHJu661rqila8OZnL1MifN+485gM2hqoopjVW86Qgy3c42NsQn6fcxSJqdqIkhZbZHziVg7dGnV+y4i2oj6f7S0pKIiYJ7B5vm/751aabSIC9XHfRyzSvL6m8riKVKqV0wPIWX0epmPJtNodYdayfUHsgWuyHfmHweiwrBC9gE8v46I8knfJ+zegKYBvoXKp62f7qK7jNN7SDhiwLrQWLN6ZMQn2VwF6HLtInRgk7DKFzIXUh/qhOiBhREF19MpSsp0UGouupjZhFQVhHru08pIHFX5FqDRPQfB32UQo3Pd/JqJ202sqY7LaeSSm2MxO5itJtUkNP5gXgJQwxpslwWGiL6vAKIvsr1G92Qr+2zazoDVr7r8XeXddygys8aFnofrbtDhdS2tKLwEvcY4l794eM020a/s2uO9+a7X8O3IXh7GIkX3Y6EeYkaBK7mtuN2m9QSswxdOqEMpA+qP0q5JSxGgwUO6naTcwYKVvkvpCe7yHBmwqpoWjZJHwQua2sJnJz338y8tnS0bxl/0Shva+lN/oer8VPgUBm4r0Y4MBpwM2fLDTkpUBAUbC/+hVFbvqu/3L6NjxHvcRkpe/G3okGUYqHQcm/2wOiANZfbF4BBTToXt42HfTp6c3hNmGdhEVl4fNgXLc9wJIQOLnLyafCQZojWXPE210TQQ8hfviBimFAEqxy5AEGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01Sh2WVQb9ETxNiNhjMYBuLM",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "pattern": "RL-Charts"
+    },
+    "name": "search",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01Sh2WVQb9ETxNiNhjMYBuLM",
+  "content": "18 matching lines\n654: We answer these questions for NVIDIA's Nemotron~3.5 Super~\\citep{nemotron35,nemotron35card}, a hybrid Mamba-Transformer mixture-of-experts model with 120B total and 12B active parameters. We train it with RL on five of Surge AI's expert-built task datasets, one at a time: Real-World SWE, Complex Constraints, Long-Horizon Tool Use, Professional Chart Understanding and Enterprise Document Reasoning (\\S\\ref{sec:training}). Each run trains a fresh rank-32 LoRA adapter~\\citep{lora} with CISPO~\\citep{minimaxm1} on Tinker~\\citep{tinker}, with no supervised stage and no KL penalty. We call the five adapters RL-SWE, RL-Constraints, RL-ToolUse, RL-Charts and RL-Docs. Each is compared with the base model on the same tasks, in the same harness and with the same settings, and every gain carries a paired 95\\% task-bootstrap interval (\\S\\ref{sec:eval}).\n665: To see what changed, we read base and trained attempts side by side on public-benchmark tasks each adapter newly solves, grouped base's failures into modes and measured matching behaviors over all attempts (\\S\\ref{sec:behavior}). On AutomationBench, base often acted without finding the task's data or the rule governing it; RL-ToolUse looks first: the share of tasks where it never opens the inbox or Slack falls from 74.3\\% to 41.2\\%. On the coding benchmarks, base often dropped a requirement or ran checks that missed its error; on SWE-bench Pro~V2, RL-SWE writes its own test or scratch files more often. On MultiChallenge, base answered the latest turn but dropped what an earlier turn set, which RL-Constraints carries into its answers; on ChartMuseum, base judged close calls by eye; RL-Charts measures the marks in code. RL-Docs reads AutomationBench's spreadsheets more~often.\n705:     Professional Chart Understanding (RL-Charts) & Chart reading & A professional chart, a value-reading question and an expert answer & Pass only if judged correct; GPT-6.1 Sol judge & Python kernel and crop tool \\\\\n751:     ChartMuseum & RL-Charts & 1,000 $\\times$ 2 & Accuracy, format-lenient & GPT-6.1 Sol & Python and crop tools\\textsuperscript{T} \\\\\n756:     Chartography & RL-Charts & 100 $\\times$ 10 & Accuracy & GPT-6.1 Sol, official scorer & Python and crop tools\\textsuperscript{T} \\\\\n796:     Chartography & RL-Charts & 39.4 & 50.6 & \\ensuremath{+11.2}~\\ensuremath{[+7.5, +15.0]} \\\\\n797:     ChartMuseum\\tnote{a} & RL-Charts & 79.35 & 85.80 & \\ensuremath{+6.45}~\\ensuremath{[+4.80, +8.10]} \\\\\n818: \\paragraph{Charts and documents.} With its Python and crop tools, RL-Charts gains \\ensuremath{+11.2} points on Chartography and \\ensuremath{+6.45} on ChartMuseum (\\ensuremath{+7.35} with the official scorer). RL-Docs gains \\ensuremath{+13.8} on GDP.pdf with the published rubrics and \\ensuremath{+18.6} with the corrected rubrics; with the published rubrics, it gains \\ensuremath{+18.9}~\\ensuremath{[+14.4, +23.7]} points on the criteria that require specific content.\n844:     \\multicolumn{5}{@{}l}{\\textit{RL-Charts}} \\\\\n866: Table~\\ref{tab:other} lists every other evaluation of the five checkpoints, among them Terminal-Bench~2.1 in Terminus~2~\\citep{harbor}, SWE-bench Verified~\\citep{swebenchverified}, CharXiv-RQ~\\citep{charxiv}, ChartQAPro~\\citep{chartqapro}, OCR-Reasoning~\\citep{ocrreasoning} and OCRBench~v2~\\citep{ocrbenchv2}. The three second runs reproduce their headline gains. On data from the training distribution, RL-SWE gains \\ensuremath{+8.6} points on the held-out SWE tasks at the training effort (medium), and RL-Constraints gains \\ensuremath{+11.6} on the Complex Constraints dev split at the training token cap. Without its tools, RL-Charts gains \\ensuremath{+1.75} points on ChartMuseum. RL-Docs gains \\ensuremath{+3.4} to \\ensuremath{+5.0} points on GDP.pdf without tools and \\ensuremath{+9.4} at temperature 0.6.\n875: We paired base and trained attempts on the same tasks and read them side by side: tool calls, code, messages, final answers and, where saved, reasoning. The pairs come from public-benchmark tasks the trained model newly solves: AutomationBench tasks that RL-ToolUse or RL-Docs passed and base failed; DeepSWE, SWE-bench Pro~V2 and Terminal-Bench~2.1 tasks on which every base attempt failed and RL-SWE passed at least once; IFBench and MultiChallenge items that base failed in every attempt and RL-Constraints passed in at least half; and ChartMuseum questions that base failed in both attempts and RL-Charts passed in both. Where a pool held more than 30 tasks, we read a random sample of 30; otherwise we read every pair. Claude Opus~5.5 agents described each base failure in a phrase and grouped the phrases into modes (Table~\\ref{tab:modes}). Other Claude Opus~5.5 agents, given the first reading's codebook but not each pair's mode, read every pair again and gave the same mode as before to 29 of the 30 RL-ToolUse pairs, 23 of the 30 RL-SWE pairs and all other pairs; a third agent re-read the data to settle each disagreement. Figure~\\ref{fig:behavior} gives the rates of Table~\\ref{tab:modes} over all~attempts.\n899:     \\multicolumn{4}{@{}l}{\\textit{RL-Charts on ChartMuseum, 24 pairs}} \\\\\n951: \\subsection{RL-Charts measures the marks and settles what they encode}\n954: In 10 of the 24 pairs, the answer turned on a difference too fine to settle by eye; in 7 base read the right marks with the wrong meaning, such as an inverted color key; in 6 it answered from printed labels or outside knowledge instead of the marks, and in 1 it misread the question. Base ran measurement code in 13 of its 48 attempts on these questions and RL-Charts in 37. Over all ChartMuseum questions other than text reasoning, the attempts without measurement code fall from 67.9\\% to 44.4\\%, and in Chartography's second run (Table~\\ref{tab:other}) from 38.7\\% to 12.0\\% (\\ensuremath{-26.7}~\\ensuremath{[-34.0, -19.7]}).\n958: \\textbf{After.} RL-Charts found the gridlines in code, detected the bubbles and converted nearby centers to data, putting South Korea inside the band and Israel below it; it answered South Korea both times.\n976: In most pairs, base acted before establishing what the task required: it missed the data or the rule (RL-ToolUse, RL-Docs); checked its work, but not against what was asked (RL-SWE); dropped what an earlier turn set (RL-Constraints); or judged by eye what it could measure (RL-Charts). Every reward grades the final answer or state against the requirements, so rollouts that find, measure or test what a requirement depends on score higher; each adapter takes that step more often. The habit carries over to new tools: RL-Docs, trained without API tools, reads AutomationBench's spreadsheets more often.\n1001:     & RL-SWE & RL-Constraints & RL-ToolUse & RL-Charts & RL-Docs \\\\\n1102:     \\multicolumn{5}{@{}l}{\\textit{Chartography (RL-Charts), accuracy, by professional field}} \\\\"
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "toolu_01VE2TEcvwrK7dTBDEV8pVCF",
+    "type": "function",
+    "function": {
+     "name": "submit",
+     "arguments": "{\"reports_results\": true, \"reason\": \"Table 'other' prints base and RL-Charts-trained Nemotron 3.5 Super accuracy on CharXiv-RQ, with and without tools.\", \"results\": [{\"method\": \"Nemotron 3.5 Super (base)\", \"backbone\": \"Nemotron 3.5 Super\", \"agent_type\": \"single_agent\", \"setting\": \"with training tools (Python and crop tools)\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 84.05, \"location\": \"Table 4 (Every other evaluation)\", \"latex_label\": \"tab:other\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"official\", \"scorer\": \"other\", \"note\": \"Graded by GPT-6.1 Sol through official scoring code, replacing the official judge model\"}}, {\"method\": \"RL-Charts (Nemotron 3.5 Super)\", \"backbone\": \"Nemotron 3.5 Super\", \"agent_type\": \"single_agent\", \"setting\": \"with training tools (Python and crop tools)\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 85.45, \"location\": \"Table 4 (Every other evaluation)\", \"latex_label\": \"tab:other\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"official\", \"scorer\": \"other\", \"note\": \"Graded by GPT-6.1 Sol through official scoring code, replacing the official judge model\"}}, {\"method\": \"Nemotron 3.5 Super (base)\", \"backbone\": \"Nemotron 3.5 Super\", \"agent_type\": \"standalone_model\", \"setting\": \"no tools\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 77.05, \"location\": \"Table 4 (Every other evaluation)\", \"latex_label\": \"tab:other\", \"origin\": \"rerun\", \"protocol\": {\"question_set\": \"official\", \"scorer\": \"other\", \"note\": \"Graded by GPT-6.1 Sol through official scoring code, replacing the official judge model\"}}, {\"method\": \"RL-Charts (Nemotron 3.5 Super)\", \"backbone\": \"Nemotron 3.5 Super\", \"agent_type\": \"standalone_model\", \"setting\": \"no tools\", \"version\": null, \"split\": null, \"subset\": \"Reasoning\", \"metric\": \"Accuracy\", \"score\": 78.25, \"location\": \"Table 4 (Every other evaluation)\", \"latex_label\": \"tab:other\", \"origin\": \"new_result\", \"protocol\": {\"question_set\": \"official\", \"scorer\": \"other\", \"note\": \"Graded by GPT-6.1 Sol through official scoring code, replacing the official judge model\"}}]}"
+    }
+   }
+  ],
+  "_blocks": [
+   {
+    "id": "toolu_01VE2TEcvwrK7dTBDEV8pVCF",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "reports_results": true,
+     "reason": "Table 'other' prints base and RL-Charts-trained Nemotron 3.5 Super accuracy on CharXiv-RQ, with and without tools.",
+     "results": [
+      {
+       "method": "Nemotron 3.5 Super (base)",
+       "backbone": "Nemotron 3.5 Super",
+       "agent_type": "single_agent",
+       "setting": "with training tools (Python and crop tools)",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 84.05,
+       "location": "Table 4 (Every other evaluation)",
+       "latex_label": "tab:other",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "official",
+        "scorer": "other",
+        "note": "Graded by GPT-6.1 Sol through official scoring code, replacing the official judge model"
+       }
+      },
+      {
+       "method": "RL-Charts (Nemotron 3.5 Super)",
+       "backbone": "Nemotron 3.5 Super",
+       "agent_type": "single_agent",
+       "setting": "with training tools (Python and crop tools)",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 85.45,
+       "location": "Table 4 (Every other evaluation)",
+       "latex_label": "tab:other",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "official",
+        "scorer": "other",
+        "note": "Graded by GPT-6.1 Sol through official scoring code, replacing the official judge model"
+       }
+      },
+      {
+       "method": "Nemotron 3.5 Super (base)",
+       "backbone": "Nemotron 3.5 Super",
+       "agent_type": "standalone_model",
+       "setting": "no tools",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 77.05,
+       "location": "Table 4 (Every other evaluation)",
+       "latex_label": "tab:other",
+       "origin": "rerun",
+       "protocol": {
+        "question_set": "official",
+        "scorer": "other",
+        "note": "Graded by GPT-6.1 Sol through official scoring code, replacing the official judge model"
+       }
+      },
+      {
+       "method": "RL-Charts (Nemotron 3.5 Super)",
+       "backbone": "Nemotron 3.5 Super",
+       "agent_type": "standalone_model",
+       "setting": "no tools",
+       "version": null,
+       "split": null,
+       "subset": "Reasoning",
+       "metric": "Accuracy",
+       "score": 78.25,
+       "location": "Table 4 (Every other evaluation)",
+       "latex_label": "tab:other",
+       "origin": "new_result",
+       "protocol": {
+        "question_set": "official",
+        "scorer": "other",
+        "note": "Graded by GPT-6.1 Sol through official scoring code, replacing the official judge model"
+       }
+      }
+     ]
+    },
+    "name": "submit",
+    "type": "tool_use"
+   }
+  ],
+  "truncated": false
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "toolu_01VE2TEcvwrK7dTBDEV8pVCF",
+  "content": "Submitted."
+ }
+]

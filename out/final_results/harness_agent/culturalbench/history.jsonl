@@ -1,0 +1,1 @@
+{"at": "2026-12-06T06:53:36Z", "steps": ["review", "rank", "eval"], "papers": {"before": 26, "after": 26, "new": []}, "claims": {"before": 261, "after": 261, "new": 0}, "cost_usd": {"agent": 0.3136}, "review": {"items": 15, "accept": 14, "rename": 1, "reject": 0, "defer": 0}, "leader_changes": 0}

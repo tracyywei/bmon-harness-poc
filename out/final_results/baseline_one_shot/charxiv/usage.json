@@ -1,0 +1,57 @@
+{
+  "models": {
+    "anthropic/claude-sonnet-5.5": {
+      "calls": 25,
+      "cache_hits": 0,
+      "prompt_tokens": 1449783,
+      "completion_tokens": 58028,
+      "reasoning_tokens": 0,
+      "cached_prompt_tokens": 0,
+      "cost_usd": 3.4798459999999998,
+      "seconds": 293.3895961198723,
+      "http_errors": 0,
+      "parse_errors": 0
+    }
+  },
+  "stages": {
+    "unattributed": {
+      "calls": 25,
+      "cache_hits": 0,
+      "prompt_tokens": 1449783,
+      "completion_tokens": 58028,
+      "reasoning_tokens": 0,
+      "cached_prompt_tokens": 0,
+      "cost_usd": 3.4798459999999998,
+      "seconds": 293.3895961198723,
+      "http_errors": 0,
+      "parse_errors": 0,
+      "models": {
+        "anthropic/claude-sonnet-5.5": {
+          "calls": 25,
+          "cache_hits": 0,
+          "prompt_tokens": 1449783,
+          "completion_tokens": 58028,
+          "reasoning_tokens": 0,
+          "cached_prompt_tokens": 0,
+          "cost_usd": 3.4798459999999998,
+          "seconds": 293.3895961198723,
+          "http_errors": 0,
+          "parse_errors": 0
+        }
+      }
+    }
+  },
+  "papers": {},
+  "total": {
+    "calls": 25,
+    "cache_hits": 0,
+    "prompt_tokens": 1449783,
+    "completion_tokens": 58028,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "cost_usd": 3.4798459999999998,
+    "seconds": 293.3895961198723,
+    "http_errors": 0,
+    "parse_errors": 0
+  }
+}
