@@ -1,0 +1,26 @@
+paper_id,gold_keep,n_gold,n_claims,n_accepted,tp_cell_accepted,tp_joint_norm_accepted,tp_joint_comb_accepted,acc:method (normalized),acc:method (combined),acc:backbone (normalized),acc:location (table),acc:location (cell),acc:subset (strict),acc:subset (convention),acc:joint (normalized),acc:joint (combined)
+arxiv:2610.41629,True,28,8,8,2,0,0,0.0,0.0,0.0,1.0,,1.0,1.0,0.0,0.0
+arxiv:2611.01617,False,0,5,5,0,0,0,,,,,,,,,
+arxiv:2611.02026,True,4,7,7,0,0,0,,,,,,,,,
+arxiv:2611.06272,False,0,1,1,0,0,0,,,,,,,,,
+arxiv:2611.11371,False,0,5,5,0,0,0,,,,,,,,,
+arxiv:2611.12426,True,18,0,0,0,0,0,,,,,,,,,
+arxiv:2611.18482,False,0,0,0,0,0,0,,,,,,,,,
+arxiv:2611.21839,False,0,8,8,0,0,0,,,,,,,,,
+arxiv:2611.22161,True,4,13,13,0,0,0,,,,,,,,,
+arxiv:2611.22837,True,84,8,8,2,0,0,0.0,0.0,0.0,1.0,,0.0,0.0,0.0,0.0
+arxiv:2611.23769,True,6,4,4,2,0,0,0.0,0.0,0.0,1.0,,0.0,0.0,0.0,0.0
+arxiv:2611.24353,False,0,4,4,0,0,0,,,,,,,,,
+arxiv:2611.24422,False,0,6,6,0,0,0,,,,,,,,,
+arxiv:2611.24578,True,80,12,12,2,0,0,0.0,0.0,0.0,1.0,,0.0,0.5,0.0,0.0
+arxiv:2611.25228,False,0,3,3,0,0,0,,,,,,,,,
+arxiv:2611.25989,True,14,3,3,0,0,0,,,,,,,,,
+arxiv:2611.26409,True,7,0,0,0,0,0,,,,,,,,,
+arxiv:2611.27365,True,10,6,6,0,0,0,,,,,,,,,
+arxiv:2611.28641,False,0,5,5,0,0,0,,,,,,,,,
+arxiv:2611.29773,False,0,6,6,0,0,0,,,,,,,,,
+arxiv:2611.30096,False,0,11,11,0,0,0,,,,,,,,,
+arxiv:2611.30662,True,22,3,3,0,0,0,,,,,,,,,
+arxiv:2611.32463,True,14,9,9,0,0,0,,,,,,,,,
+arxiv:2611.33648,True,25,6,6,1,0,0,0.0,0.0,0.0,1.0,,0.0,1.0,0.0,0.0
+arxiv:2611.34397,True,10,7,7,0,0,0,,,,,,,,,

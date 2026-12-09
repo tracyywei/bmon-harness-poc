@@ -1,0 +1,247 @@
+board,entry,gid,claim_id,paper_id,method,backbone,score,gold_rank,system_rank,named
+easy / africa,gold,G0128,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,69.4,8,,False
+easy / africa,gold,G0144,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,73.13,5,,False
+easy / africa,gold,G0160,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,72.7,6,,False
+easy / africa,gold,G0176,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,74.63,4,,False
+easy / africa,gold,G0192,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,70.52,7,,False
+easy / africa,gold,G0208,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,77.61,2,,False
+easy / africa,gold,G0218,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,75.37,3,,False
+easy / africa,gold,G0228,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,78.05,1,,False
+easy / asia,gold,G0132,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,54.41,8,,False
+easy / asia,gold,G0148,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,62.18,6,,False
+easy / asia,gold,G0164,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,61.55,7,,False
+easy / asia,gold,G0180,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,67.02,4,,False
+easy / asia,gold,G0196,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,64.9,5,,False
+easy / asia,gold,G0212,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,68.07,3,,False
+easy / asia,gold,G0222,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,69.33,1,,False
+easy / asia,gold,G0232,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,68.79,2,,False
+easy / brazil,gold,G0032,,arxiv:2610.11585,Pre-cooldown,8B multilingual LLM,0.4,1,,False
+easy / brazil,gold,G0037,,arxiv:2610.11585,FWHQ+FW2HQ+,8B multilingual LLM,0.36,3,,False
+easy / brazil,gold,G0042,,arxiv:2610.11585,mFW-edu (Ours),8B multilingual LLM,0.4,1,,False
+easy / brazil,gold,G0047,,arxiv:2610.11585,mFW-eduEng (Ours),8B multilingual LLM,0.36,3,,False
+easy / china,gold,G0029,,arxiv:2610.11585,Pre-cooldown,8B multilingual LLM,0.4915,4,,False
+easy / china,gold,G0034,,arxiv:2610.11585,FWHQ+FW2HQ+,8B multilingual LLM,0.5424,2,,False
+easy / china,gold,G0039,,arxiv:2610.11585,mFW-edu (Ours),8B multilingual LLM,0.5763,1,,False
+easy / china,gold,G0044,,arxiv:2610.11585,mFW-eduEng (Ours),8B multilingual LLM,0.5254,3,,False
+easy / europe,gold,G0126,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,56.1,8,,False
+easy / europe,gold,G0142,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,66.2,4,,False
+easy / europe,gold,G0158,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,65.24,5,,False
+easy / europe,gold,G0174,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,65.16,6,,False
+easy / europe,gold,G0190,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,63.73,7,,False
+easy / europe,gold,G0206,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,67.6,3,,False
+easy / europe,gold,G0216,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,68.64,1,,False
+easy / europe,gold,G0226,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,68.23,2,,False
+easy / france,gold,G0031,,arxiv:2610.11585,Pre-cooldown,8B multilingual LLM,0.6429,1,,False
+easy / france,gold,G0036,,arxiv:2610.11585,FWHQ+FW2HQ+,8B multilingual LLM,0.6429,1,,False
+easy / france,gold,G0041,,arxiv:2610.11585,mFW-edu (Ours),8B multilingual LLM,0.5714,3,,False
+easy / france,gold,G0046,,arxiv:2610.11585,mFW-eduEng (Ours),8B multilingual LLM,0.5714,3,,False
+easy / japan,gold,G0030,,arxiv:2610.11585,Pre-cooldown,8B multilingual LLM,0.6792,4,,False
+easy / japan,gold,G0035,,arxiv:2610.11585,FWHQ+FW2HQ+,8B multilingual LLM,0.7925,1,,False
+easy / japan,gold,G0040,,arxiv:2610.11585,mFW-edu (Ours),8B multilingual LLM,0.717,3,,False
+easy / japan,gold,G0045,,arxiv:2610.11585,mFW-eduEng (Ours),8B multilingual LLM,0.7358,2,,False
+easy / latinamerica,gold,G0124,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,47.52,8,,False
+easy / latinamerica,gold,G0140,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,57.43,7,,False
+easy / latinamerica,gold,G0156,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,59.98,6,,False
+easy / latinamerica,gold,G0172,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,61.39,3,,False
+easy / latinamerica,gold,G0188,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,60.48,5,,False
+easy / latinamerica,gold,G0204,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,62.38,2,,False
+easy / latinamerica,gold,G0214,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,61.39,3,,False
+easy / latinamerica,gold,G0224,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,62.62,1,,False
+easy / middleeast,gold,G0130,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,45.67,8,,False
+easy / middleeast,gold,G0146,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,59.84,4,,False
+easy / middleeast,gold,G0162,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,57.35,5,,False
+easy / middleeast,gold,G0178,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,56.69,7,,False
+easy / middleeast,gold,G0194,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,57.22,6,,False
+easy / middleeast,gold,G0210,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,61.42,2,,False
+easy / middleeast,gold,G0220,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,61.42,2,,False
+easy / middleeast,gold,G0230,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,62.14,1,,False
+easy / northamerica,gold,G0134,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,67.11,3,,False
+easy / northamerica,gold,G0150,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,64.47,6,,False
+easy / northamerica,gold,G0166,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,66.89,4,,False
+easy / northamerica,gold,G0182,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,68.42,2,,False
+easy / northamerica,gold,G0198,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,65.79,5,,False
+easy / northamerica,gold,G0234,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,71.82,1,,False
+easy / oceania,gold,G0136,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,61.54,6,,False
+easy / oceania,gold,G0152,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,73.08,2,,False
+easy / oceania,gold,G0168,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,70.83,3,,False
+easy / oceania,gold,G0184,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,76.92,1,,False
+easy / oceania,gold,G0200,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,65.38,5,,False
+easy / oceania,gold,G0236,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,69.23,4,,False
+easy / overall,gold,G0033,,arxiv:2610.11585,Pre-cooldown (Average),8B multilingual LLM,0.5764,23,,False
+easy / overall,gold,G0038,,arxiv:2610.11585,FWHQ+FW2HQ+ (Average),8B multilingual LLM,0.6143,21,,False
+easy / overall,gold,G0043,,arxiv:2610.11585,mFW-edu (Ours) (Average),8B multilingual LLM,0.6164,20,,False
+easy / overall,gold,G0048,,arxiv:2610.11585,mFW-eduEng (Ours) (Average),8B multilingual LLM,0.5931,22,,False
+easy / overall,gold,G0088,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,55.91,19,,False
+easy / overall,gold,G0094,,arxiv:2510.19733,Role-play (Average),Mistral-7B-Instruct-v0.2,64.06,12,,False
+easy / overall,gold,G0100,,arxiv:2510.19733,Prepending culture descriptions (Average),Mistral-7B-Instruct-v0.2,63.4,17,,False
+easy / overall,gold,G0106,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16) (Average)",Mistral-7B-Instruct-v0.2,65.44,7,,False
+easy / overall,gold,G0112,,arxiv:2510.19733,T2L (Average),Mistral-7B-Instruct-v0.2,64.56,8,,False
+easy / overall,gold,G0122,,arxiv:2510.19733,Zhyper (Ours) (Average),Mistral-7B-Instruct-v0.2,68.78,2,,False
+easy / overall,gold,G0170,,arxiv:2510.19733,Prepending culture desc. (Average),Mistral-7B-Instruct-v0.2,63.6,15,,False
+easy / overall,gold,G0186,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16) (Average)",Mistral-7B-Instruct-v0.2,66.18,6,,False
+easy / overall,gold,G0202,,arxiv:2510.19733,T2L (Average),Mistral-7B-Instruct-v0.2,64.15,11,,False
+easy / overall,gold,G0238,,arxiv:2510.19733,Zhyper (Ours) (Average),Mistral-7B-Instruct-v0.2,68.67,4,,False
+easy / overall,gold,G0240,,arxiv:2510.19733,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,63.39,18,,False
+easy / overall,gold,G0241,,arxiv:2510.19733,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,63.83,14,,False
+easy / overall,gold,G0242,,arxiv:2510.19733,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,63.57,16,,False
+easy / overall,gold,G0246,,arxiv:2510.19733,Text2LoRA,Mistral-7B-Instruct-v0.2,64.04,13,,False
+easy / overall,gold,G0247,,arxiv:2510.19733,Text2LoRA,Mistral-7B-Instruct-v0.2,64.22,9,,False
+easy / overall,gold,G0248,,arxiv:2510.19733,Text2LoRA,Mistral-7B-Instruct-v0.2,64.18,10,,False
+easy / overall,gold,G0252,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,69.62,1,,False
+easy / overall,gold,G0253,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,67.95,5,,False
+easy / overall,gold,G0254,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,68.77,3,,False
+easy / seencountries,gold,G0084,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,58.64,8,,False
+easy / seencountries,gold,G0090,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,64.27,6,,False
+easy / seencountries,gold,G0096,,arxiv:2510.19733,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,64.06,7,,False
+easy / seencountries,gold,G0102,,arxiv:2510.19733,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,66.21,4,,False
+easy / seencountries,gold,G0108,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,65.92,5,,False
+easy / seencountries,gold,G0114,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,67.57,3,,False
+easy / seencountries,gold,G0116,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,70.29,1,,False
+easy / seencountries,gold,G0118,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,70.15,2,,False
+easy / unseencountries,gold,G0086,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,53.93,6,,False
+easy / unseencountries,gold,G0092,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,63.9,3,,False
+easy / unseencountries,gold,G0098,,arxiv:2510.19733,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,62.92,5,,False
+easy / unseencountries,gold,G0104,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,64.89,2,,False
+easy / unseencountries,gold,G0110,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,63.58,4,,False
+easy / unseencountries,gold,G0120,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,67.79,1,,False
+hard / africa,gold,G0129,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,39.55,2,,False
+hard / africa,gold,G0145,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,30.6,7,,False
+hard / africa,gold,G0161,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,31.53,6,,False
+hard / africa,gold,G0177,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,35.07,5,,False
+hard / africa,gold,G0193,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,19.53,8,,False
+hard / africa,gold,G0209,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,39.55,2,,False
+hard / africa,gold,G0219,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,41.04,1,,False
+hard / africa,gold,G0229,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,38.93,4,,False
+hard / asia,gold,G0133,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,35.08,4,,False
+hard / asia,gold,G0149,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,29.41,7,,False
+hard / asia,gold,G0165,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,33.26,6,,False
+hard / asia,gold,G0181,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,34.24,5,,False
+hard / asia,gold,G0197,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,28.05,8,,False
+hard / asia,gold,G0213,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,38.03,1,,False
+hard / asia,gold,G0223,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,37.18,2,,False
+hard / asia,gold,G0233,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,36.4,3,,False
+hard / europe,gold,G0127,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,31.01,7,,False
+hard / europe,gold,G0143,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,32.05,6,,False
+hard / europe,gold,G0159,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,33.54,5,,False
+hard / europe,gold,G0175,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,36.24,4,,False
+hard / europe,gold,G0191,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,27.67,8,,False
+hard / europe,gold,G0207,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,41.11,1,,False
+hard / europe,gold,G0217,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,40.77,2,,False
+hard / europe,gold,G0227,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,38.78,3,,False
+hard / latinamerica,gold,G0125,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,20.79,7,,False
+hard / latinamerica,gold,G0141,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,31.68,5,,False
+hard / latinamerica,gold,G0157,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,26.57,6,,False
+hard / latinamerica,gold,G0173,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,32.67,4,,False
+hard / latinamerica,gold,G0189,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,18.98,8,,False
+hard / latinamerica,gold,G0205,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,43.56,1,,False
+hard / latinamerica,gold,G0215,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,41.58,2,,False
+hard / latinamerica,gold,G0225,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,35.97,3,,False
+hard / middleeast,gold,G0131,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,21.26,7,,False
+hard / middleeast,gold,G0147,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,25.2,5,,False
+hard / middleeast,gold,G0163,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,24.54,6,,False
+hard / middleeast,gold,G0179,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,27.56,4,,False
+hard / middleeast,gold,G0195,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,19.03,8,,False
+hard / middleeast,gold,G0211,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,33.86,1,,False
+hard / middleeast,gold,G0221,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,33.07,2,,False
+hard / middleeast,gold,G0231,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,29.99,3,,False
+hard / northamerica,gold,G0135,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,40.79,5,,False
+hard / northamerica,gold,G0151,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,50.0,2,,False
+hard / northamerica,gold,G0167,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,48.46,3,,False
+hard / northamerica,gold,G0183,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,46.05,4,,False
+hard / northamerica,gold,G0199,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,29.82,6,,False
+hard / northamerica,gold,G0235,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,53.4,1,,False
+hard / oceania,gold,G0137,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,34.62,2,,False
+hard / oceania,gold,G0153,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,19.23,6,,False
+hard / oceania,gold,G0169,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,27.24,4,,False
+hard / oceania,gold,G0185,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,38.46,1,,False
+hard / oceania,gold,G0201,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,25.0,5,,False
+hard / oceania,gold,G0237,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,33.65,3,,False
+hard / overall,gold,G0000,,arxiv:2610.17456,Qwen 3.6 27B,Qwen 3.6 27B,0.806,46,,False
+hard / overall,gold,G0001,,arxiv:2610.17456,GRPO-indiv,Qwen 3.6 27B,0.825,38,,False
+hard / overall,gold,G0002,,arxiv:2610.17456,DAPO-indiv,Qwen 3.6 27B,0.819,41,,False
+hard / overall,gold,G0003,,arxiv:2610.17456,prompt-collab,Qwen 3.6 27B,0.822,39,,False
+hard / overall,gold,G0004,,arxiv:2610.17456,RAFT-collab,Qwen 3.6 27B,0.827,37,,False
+hard / overall,gold,G0005,,arxiv:2610.17456,C-RL (ours),Qwen 3.6 27B,0.843,28,,False
+hard / overall,gold,G0006,,arxiv:2610.17456,Qwen 3.6 27B,Qwen 3.6 27B,0.817,43,,False
+hard / overall,gold,G0007,,arxiv:2610.17456,GRPO-indiv,Qwen 3.6 27B,0.833,33,,False
+hard / overall,gold,G0008,,arxiv:2610.17456,DAPO-indiv,Qwen 3.6 27B,0.833,33,,False
+hard / overall,gold,G0009,,arxiv:2610.17456,prompt-collab,Qwen 3.6 27B,0.81,44,,False
+hard / overall,gold,G0010,,arxiv:2610.17456,RAFT-collab,Qwen 3.6 27B,0.822,39,,False
+hard / overall,gold,G0011,,arxiv:2610.17456,C-RL (ours),Qwen 3.6 27B,0.845,25,,False
+hard / overall,gold,G0012,,arxiv:2610.17456,Qwen 3.6 27B,Qwen 3.6 27B,0.845,25,,False
+hard / overall,gold,G0013,,arxiv:2610.17456,GRPO-indiv,Qwen 3.6 27B,0.845,25,,False
+hard / overall,gold,G0014,,arxiv:2610.17456,DAPO-indiv,Qwen 3.6 27B,0.855,21,,False
+hard / overall,gold,G0015,,arxiv:2610.17456,prompt-collab,Qwen 3.6 27B,0.85,23,,False
+hard / overall,gold,G0016,,arxiv:2610.17456,RAFT-collab,Qwen 3.6 27B,0.848,24,,False
+hard / overall,gold,G0017,,arxiv:2610.17456,C-RL (ours),Qwen 3.6 27B,0.873,20,,False
+hard / overall,gold,G0021,,arxiv:2610.17456,Qwen 3.6 27B,Qwen 3.6 27B,0.783,50,,False
+hard / overall,gold,G0022,,arxiv:2610.17456,GRPO-indiv,Qwen 3.6 27B,0.832,35,,False
+hard / overall,gold,G0024,,arxiv:2610.17456,prompt-collab,Qwen 3.6 27B,0.818,42,,False
+hard / overall,gold,G0025,,arxiv:2610.17456,RAFT-collab,Qwen 3.6 27B,0.806,46,,False
+hard / overall,gold,G0026,,arxiv:2610.17456,"C-RL, LLM-Blender",Qwen 3.6 27B,0.842,30,,False
+hard / overall,gold,G0027,,arxiv:2610.17456,"C-RL, MA Debate",Qwen 3.6 27B,0.834,32,,False
+hard / overall,gold,G0028,,arxiv:2610.17456,"C-RL, SLM-MUX",Qwen 3.6 27B,0.843,28,,False
+hard / overall,gold,G0049,,arxiv:2609.39076,Sparta Alignment,Pool 1: Specialized Expert LLMs,0.656,70,,False
+hard / overall,gold,G0050,,arxiv:2609.39076,Majority Vote,Pool 1: Specialized Expert LLMs,0.67,67,,False
+hard / overall,gold,G0051,,arxiv:2609.39076,AggLM,Pool 1: Specialized Expert LLMs,0.591,73,,False
+hard / overall,gold,G0052,,arxiv:2609.39076,Trained Router,Pool 1: Specialized Expert LLMs,0.633,72,,False
+hard / overall,gold,G0053,,arxiv:2609.39076,Multiagent FT,Pool 1: Specialized Expert LLMs,0.682,63,,False
+hard / overall,gold,G0054,,arxiv:2609.39076,Multiagent Debate,Pool 1: Specialized Expert LLMs,0.732,54,,False
+hard / overall,gold,G0055,,arxiv:2609.39076,Het. Swarms,Pool 1: Specialized Expert LLMs,0.746,53,,False
+hard / overall,gold,G0056,,arxiv:2609.39076,MoA,Pool 1: Specialized Expert LLMs,0.729,55,,False
+hard / overall,gold,G0057,,arxiv:2609.39076,Stackelberg (DPO),Pool 1: Specialized Expert LLMs,0.747,52,,False
+hard / overall,gold,G0058,,arxiv:2609.39076,Stackelberg (GRPO),Pool 1: Specialized Expert LLMs,0.724,56,,False
+hard / overall,gold,G0059,,arxiv:2609.39076,Sparta Alignment,Pool 2: LLMs from Diverse Academic Research,0.68,64,,False
+hard / overall,gold,G0060,,arxiv:2609.39076,Majority Vote,Pool 2: LLMs from Diverse Academic Research,0.657,69,,False
+hard / overall,gold,G0061,,arxiv:2609.39076,AggLM,Pool 2: LLMs from Diverse Academic Research,0.582,74,,False
+hard / overall,gold,G0062,,arxiv:2609.39076,Trained Router,Pool 2: LLMs from Diverse Academic Research,0.654,71,,False
+hard / overall,gold,G0063,,arxiv:2609.39076,Multiagent FT,Pool 2: LLMs from Diverse Academic Research,0.683,61,,False
+hard / overall,gold,G0064,,arxiv:2609.39076,Multiagent Debate,Pool 2: LLMs from Diverse Academic Research,0.353,75,,False
+hard / overall,gold,G0065,,arxiv:2609.39076,Het. Swarms,Pool 2: LLMs from Diverse Academic Research,0.689,59,,False
+hard / overall,gold,G0066,,arxiv:2609.39076,MoA,Pool 2: LLMs from Diverse Academic Research,0.686,60,,False
+hard / overall,gold,G0067,,arxiv:2609.39076,Stackelberg (DPO),Pool 2: LLMs from Diverse Academic Research,0.696,57,,False
+hard / overall,gold,G0068,,arxiv:2609.39076,Stackelberg (GRPO),Pool 2: LLMs from Diverse Academic Research,0.68,64,,False
+hard / overall,gold,G0069,,arxiv:2609.39076,Sparta Alignment,Pool 3: General-Purpose LLMs,0.749,51,,False
+hard / overall,gold,G0070,,arxiv:2609.39076,AggLM,Pool 3: General-Purpose LLMs,0.79,49,,False
+hard / overall,gold,G0071,,arxiv:2609.39076,Trained Router,Pool 3: General-Purpose LLMs,0.667,68,,False
+hard / overall,gold,G0072,,arxiv:2609.39076,Multiagent FT,Pool 3: General-Purpose LLMs,0.683,61,,False
+hard / overall,gold,G0073,,arxiv:2609.39076,Multiagent Debate,Pool 3: General-Purpose LLMs,0.83,36,,False
+hard / overall,gold,G0074,,arxiv:2609.39076,Het. Swarms,Pool 3: General-Purpose LLMs,0.803,48,,False
+hard / overall,gold,G0075,,arxiv:2609.39076,MoA,Pool 3: General-Purpose LLMs,0.853,22,,False
+hard / overall,gold,G0076,,arxiv:2609.39076,Stackelberg (DPO),Pool 3: General-Purpose LLMs,0.81,44,,False
+hard / overall,gold,G0077,,arxiv:2609.39076,Stackelberg (GRPO),Pool 3: General-Purpose LLMs,0.841,31,,False
+hard / overall,gold,G0080,,arxiv:2609.39076,Stackelberg (GRPO),Pool 2: Diverse Academic Research,0.68,64,,False
+hard / overall,gold,G0081,,arxiv:2609.39076,Stackelberg (DPO),Pool 2: Diverse Academic Research,0.696,57,,False
+hard / overall,gold,G0089,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,32.36,12,,False
+hard / overall,gold,G0095,,arxiv:2510.19733,Role-play (Average),Mistral-7B-Instruct-v0.2,30.97,14,,False
+hard / overall,gold,G0101,,arxiv:2510.19733,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,32.56,10,,False
+hard / overall,gold,G0107,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16) (Average)",Mistral-7B-Instruct-v0.2,28.77,15,,False
+hard / overall,gold,G0113,,arxiv:2510.19733,T2L (Average),Mistral-7B-Instruct-v0.2,33.05,7,,False
+hard / overall,gold,G0123,,arxiv:2510.19733,Zhyper (Ours) (Average),Mistral-7B-Instruct-v0.2,38.0,3,,False
+hard / overall,gold,G0171,,arxiv:2510.19733,Prepending culture desc.,Mistral-7B-Instruct-v0.2,32.5,11,,False
+hard / overall,gold,G0187,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,34.8,6,,False
+hard / overall,gold,G0203,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,25.39,17,,False
+hard / overall,gold,G0239,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,37.52,4,,False
+hard / overall,gold,G0243,,arxiv:2510.19733,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,31.6,13,,False
+hard / overall,gold,G0244,,arxiv:2510.19733,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,33.05,7,,False
+hard / overall,gold,G0245,,arxiv:2510.19733,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,32.84,9,,False
+hard / overall,gold,G0249,,arxiv:2510.19733,Text2LoRA,Mistral-7B-Instruct-v0.2,28.2,16,,False
+hard / overall,gold,G0250,,arxiv:2510.19733,Text2LoRA,Mistral-7B-Instruct-v0.2,23.86,19,,False
+hard / overall,gold,G0251,,arxiv:2510.19733,Text2LoRA,Mistral-7B-Instruct-v0.2,24.12,18,,False
+hard / overall,gold,G0255,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,38.47,1,,False
+hard / overall,gold,G0256,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,38.08,2,,False
+hard / overall,gold,G0257,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,37.45,5,,False
+hard / seencountries,gold,G0085,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,34.95,3,,False
+hard / seencountries,gold,G0091,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,32.81,6,,False
+hard / seencountries,gold,G0097,,arxiv:2510.19733,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,34.07,5,,False
+hard / seencountries,gold,G0103,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,28.34,8,,False
+hard / seencountries,gold,G0109,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,34.35,4,,False
+hard / seencountries,gold,G0115,,arxiv:2510.19733,Culture-specific,Mistral-7B-Instruct-v0.2,31.84,7,,False
+hard / seencountries,gold,G0117,,arxiv:2510.19733,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,40.58,1,,False
+hard / seencountries,gold,G0119,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,40.39,2,,False
+hard / unseencountries,gold,G0087,,arxiv:2510.19733,Mistral-7B-Instruct-v0.2 zero-shot,Mistral-7B-Instruct-v0.2,30.48,4,,False
+hard / unseencountries,gold,G0093,,arxiv:2510.19733,Role-play,Mistral-7B-Instruct-v0.2,29.63,5,,False
+hard / unseencountries,gold,G0099,,arxiv:2510.19733,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,31.46,3,,False
+hard / unseencountries,gold,G0105,,arxiv:2510.19733,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,29.07,6,,False
+hard / unseencountries,gold,G0111,,arxiv:2510.19733,T2L,Mistral-7B-Instruct-v0.2,32.12,2,,False
+hard / unseencountries,gold,G0121,,arxiv:2510.19733,Zhyper (Ours),Mistral-7B-Instruct-v0.2,36.27,1,,False

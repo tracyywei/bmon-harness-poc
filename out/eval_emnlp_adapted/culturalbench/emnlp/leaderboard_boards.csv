@@ -1,0 +1,25 @@
+board,n_gold,n_system,n_correct,n_intruders,at_rank,leader_correct,led_by_intruder
+easy / africa,8,0,0,0,0.0,False,False
+easy / asia,8,0,0,0,0.0,False,False
+easy / brazil,4,0,0,0,0.0,False,False
+easy / china,4,0,0,0,0.0,False,False
+easy / europe,8,0,0,0,0.0,False,False
+easy / france,4,0,0,0,0.0,False,False
+easy / japan,4,0,0,0,0.0,False,False
+easy / latinamerica,8,0,0,0,0.0,False,False
+easy / middleeast,8,0,0,0,0.0,False,False
+easy / northamerica,6,0,0,0,0.0,False,False
+easy / oceania,6,0,0,0,0.0,False,False
+easy / overall,23,0,0,0,0.0,False,False
+easy / seencountries,8,0,0,0,0.0,False,False
+easy / unseencountries,6,0,0,0,0.0,False,False
+hard / africa,8,0,0,0,0.0,False,False
+hard / asia,8,0,0,0,0.0,False,False
+hard / europe,8,0,0,0,0.0,False,False
+hard / latinamerica,8,0,0,0,0.0,False,False
+hard / middleeast,8,0,0,0,0.0,False,False
+hard / northamerica,6,0,0,0,0.0,False,False
+hard / oceania,6,0,0,0,0.0,False,False
+hard / overall,75,0,0,0,0.0,False,False
+hard / seencountries,8,0,0,0,0.0,False,False
+hard / unseencountries,6,0,0,0,0.0,False,False

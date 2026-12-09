@@ -1,0 +1,312 @@
+board,entry,gid,claim_id,paper_id,method,backbone,score,gold_rank,system_rank,named
+Descriptive,gold,G0035,arxiv:2611.32463#b0,arxiv:2611.32463,Qwen3.5-9B,Qwen3.5-9B,91.22,3,3.0,True
+Descriptive,gold,G0037,arxiv:2611.32463#b2,arxiv:2611.32463,S2VOPD,Qwen3.5-9B,91.55,2,2.0,True
+Descriptive,gold,G0039,arxiv:2611.32463#b4,arxiv:2611.32463,Vision-OPD,Qwen3.5-9B,87.92,5,5.0,True
+Descriptive,gold,G0041,arxiv:2611.32463#b6,arxiv:2611.32463,OPD-V,Qwen3.5-9B,82.23,9,9.0,True
+Descriptive,gold,G0043,arxiv:2611.32463#b8,arxiv:2611.32463,VA-OPD,Qwen3.5-9B,86.92,6,6.0,True
+Descriptive,gold,G0045,arxiv:2611.32463#b10,arxiv:2611.32463,VAD,Qwen3.5-9B,91.6,1,1.0,True
+Descriptive,gold,G0047,arxiv:2611.32463#b12,arxiv:2611.32463,Caption-OPD,Qwen3.5-9B,90.72,4,4.0,True
+Descriptive,gold,G0088,arxiv:2611.25989#b0,arxiv:2611.25989,Qwen3-VL-4B,Qwen3-4B,71.86,29,29.0,False
+Descriptive,gold,G0090,arxiv:2611.25989#b1,arxiv:2611.25989,"Qwen3-VL-4B, FullSFT",Qwen3-4B,42.41,78,78.0,False
+Descriptive,gold,G0092,arxiv:2611.25989#b2,arxiv:2611.25989,"Qwen3-VL-4B, GRPO",Qwen3-4B,43.98,77,77.0,False
+Descriptive,gold,G0094,arxiv:2611.25989#b3,arxiv:2611.25989,"Qwen3-VL-4B, GRPO*",Qwen3-4B,73.0,24,24.0,False
+Descriptive,gold,G0096,arxiv:2611.25989#b4,arxiv:2611.25989,"Qwen3-VL-4B, GSPO",Qwen3-4B,49.1,76,76.0,False
+Descriptive,gold,G0098,arxiv:2611.25989#b5,arxiv:2611.25989,"Qwen3-VL-4B, CPO",Qwen3-4B,54.93,74,74.0,False
+Descriptive,gold,G0100,arxiv:2611.25989#b6,arxiv:2611.25989,"Qwen3-VL-4B, CoLiR",Qwen3-4B,53.62,75,75.0,False
+Descriptive,gold,G0196,arxiv:2611.22837#b0,arxiv:2611.22837,Qwen2.5-VL-7B,Qwen2.5-7B,65.0,60,60.0,False
+Descriptive,gold,G0197,arxiv:2611.22837#b2,arxiv:2611.22837,Qwen3-VL-8B-Instruct,Qwen3-8B,74.2,18,18.0,False
+Descriptive,gold,G0198,arxiv:2611.22837#b4,arxiv:2611.22837,Keye-VL-1.5-8B,Qwen3-8B,65.8,53,53.0,False
+Descriptive,gold,G0199,arxiv:2611.22837#b6,arxiv:2611.22837,LLaVA-OneVision-1.5-8B,Qwen3-8B,66.3,51,51.0,False
+Descriptive,gold,G0200,arxiv:2611.22837#b8,arxiv:2611.22837,InternVL3-8B,Qwen2.5-7B,66.7,49,49.0,False
+Descriptive,gold,G0201,arxiv:2611.22837#b10,arxiv:2611.22837,InternVL3.5-8B,Qwen3-8B,70.6,36,36.0,False
+Descriptive,gold,G0202,arxiv:2611.22837#b12,arxiv:2611.22837,Eagle2.5-8B,Qwen2.5-7B-Instruct,27.3,80,80.0,False
+Descriptive,gold,G0203,arxiv:2611.22837#b14,arxiv:2611.22837,Penguin-VL-8B,Qwen3-8B,74.7,17,17.0,False
+Descriptive,gold,G0204,arxiv:2611.22837#b16,arxiv:2611.22837,Molmo2-8B,Qwen3-8B,73.4,23,23.0,False
+Descriptive,gold,G0205,arxiv:2611.22837#b18,arxiv:2611.22837,Perception-LM-8B,Llama-3.1-8B-Instruct,69.4,40,40.0,False
+Descriptive,gold,G0206,arxiv:2611.22837#b20,arxiv:2611.22837,Ovis2.5-9B,Qwen3-8B,77.2,12,12.0,False
+Descriptive,gold,G0207,arxiv:2611.22837#b22,arxiv:2611.22837,MiniCPM-V-4.5,Qwen3-8B,73.8,21,21.0,False
+Descriptive,gold,G0208,arxiv:2611.22837#b24,arxiv:2611.22837,GLM-4.6V-Flash,GLM-4V text decoder (base checkpoint undisclosed),63.4,64,64.0,False
+Descriptive,gold,G0209,arxiv:2611.22837#b26,arxiv:2611.22837,Llama-3.2-11B-Vision,Llama-3.1-8B,60.8,70,70.0,False
+Descriptive,gold,G0210,arxiv:2611.22837#b28,arxiv:2611.22837,Long-VITA-14B (128K),Qwen2.5-14B-Instruct,57.3,73,73.0,False
+Descriptive,gold,G0211,arxiv:2611.22837#b30,arxiv:2611.22837,Kimi-VL-A3B-Instruct,Moonlight (intermediate pretraining checkpoint),62.5,67,67.0,False
+Descriptive,gold,G0212,arxiv:2611.22837#b32,arxiv:2611.22837,Vision-R1-7B,Qwen2.5-VL-7B,60.1,72,72.0,False
+Descriptive,gold,G0213,arxiv:2611.22837#b34,arxiv:2611.22837,PRCO-7B,Qwen2.5-VL-7B-Instruct,69.9,38,38.0,False
+Descriptive,gold,G0214,arxiv:2611.22837#b36,arxiv:2611.22837,Phi-4-reasoning-vision-15B,Phi-4-Reasoning,72.5,25,25.0,False
+Descriptive,gold,G0215,arxiv:2611.22837#b38,arxiv:2611.22837,SciMDR-7B,Qwen2.5-VL-7B,75.6,14,14.0,False
+Descriptive,gold,G0216,arxiv:2611.22837#b40,arxiv:2611.22837,DocSeeker-7B,Qwen2.5-VL-7B-Instruct,74.0,19,19.0,False
+Descriptive,gold,G0217,arxiv:2611.22837#b42,arxiv:2611.22837,Vision-R1-7B + SFT,Vision-R1-7B,66.2,52,52.0,True
+Descriptive,gold,G0218,arxiv:2611.22837#b44,arxiv:2611.22837,Vision-R1-7B + SFT + GRPO,Vision-R1-7B,68.5,42,42.0,True
+Descriptive,gold,G0219,arxiv:2611.22837#b46,arxiv:2611.22837,Qwen3-VL-8B-Instruct + SFT,Qwen3-VL-8B-Instruct,75.4,15,15.0,True
+Descriptive,gold,G0220,arxiv:2611.22837#b48,arxiv:2611.22837,Qwen3-VL-8B-Instruct + SFT + GRPO,Qwen3-VL-8B-Instruct,77.8,11,11.0,True
+Descriptive,gold,G0221,arxiv:2611.22837#b50,arxiv:2611.22837,Vision-R1-7B,Vision-R1-7B,74.9,16,16.0,True
+Descriptive,gold,G0222,arxiv:2611.22837#b52,arxiv:2611.22837,Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,79.5,10,10.0,True
+Descriptive,gold,G0250,arxiv:2611.22837#b54,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o Perceiver,Vision-R1-7B,65.2,58,58.0,False
+Descriptive,gold,G0251,arxiv:2611.22837#b56,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o Retriever initialization,Vision-R1-7B,62.0,69,69.0,False
+Descriptive,gold,G0252,arxiv:2611.22837#b58,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/ Reranker-only Top-K,Vision-R1-7B,60.3,71,71.0,False
+Descriptive,gold,G0253,arxiv:2611.22837#b60,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o co-evolution,Vision-R1-7B,64.6,61,61.0,False
+Descriptive,gold,G0254,arxiv:2611.22837#b62,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Freeze Perceiver and Retriever,Vision-R1-7B,63.2,66,66.0,False
+Descriptive,gold,G0255,arxiv:2611.22837#b64,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Freeze Perceiver,Vision-R1-7B,67.3,47,47.0,False
+Descriptive,gold,G0256,arxiv:2611.22837#b66,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Freeze Retriever,Vision-R1-7B,66.8,48,48.0,False
+Descriptive,gold,G0257,arxiv:2611.22837#b68,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Joint updates (no alternation),Vision-R1-7B,65.4,55,55.0,False
+Descriptive,gold,G0258,arxiv:2611.22837#b70,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o RPF,Vision-R1-7B,69.1,41,41.0,False
+Descriptive,gold,G0259,arxiv:2611.22837#b72,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o LEF,Vision-R1-7B,68.2,45,45.0,False
+Descriptive,gold,G0260,arxiv:2611.22837#b74,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o RPF and LEF,Vision-R1-7B,66.4,50,50.0,False
+Descriptive,gold,G0261,arxiv:2611.22837#b76,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/ Random Resampling,Vision-R1-7B,62.1,68,68.0,False
+Descriptive,gold,G0262,arxiv:2611.22837#b78,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o QueryBuilder,Vision-R1-7B,64.3,63,63.0,False
+Descriptive,gold,G0263,arxiv:2611.22837#b80,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Question-only QueryBuilder,Vision-R1-7B,67.8,46,46.0,False
+Descriptive,gold,G0264,arxiv:2611.22837#b82,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Evidence-only QueryBuilder,Vision-R1-7B,68.5,42,42.0,False
+Descriptive,gold,G0280,arxiv:2611.12426#b2,arxiv:2611.12426,LLaVA-OV-1.5-8B,Qwen3-8B,70.9,35,35.0,False
+Descriptive,gold,G0281,arxiv:2611.12426#b3,arxiv:2611.12426,InternVL3-8B,Qwen2.5-7B,73.6,22,22.0,False
+Descriptive,gold,G0283,arxiv:2611.12426#b5,arxiv:2611.12426,InternVL3.5-8B,Qwen3-8B,72.2,26,26.0,False
+Descriptive,gold,G0285,arxiv:2611.12426#b7,arxiv:2611.12426,Nemotron-VL-12B,Nemotron-Nano-12B-v2-Base,76.5,13,13.0,False
+Descriptive,gold,G0287,arxiv:2611.12426#b9,arxiv:2611.12426,Qwen2.5-VL-7B,Qwen2.5-7B,73.9,20,20.0,False
+Descriptive,gold,G0289,arxiv:2611.12426#b11,arxiv:2611.12426,Qwen3-VL-8B,Qwen3-8B,83.0,8,8.0,False
+Descriptive,gold,G0291,arxiv:2611.12426#b13,arxiv:2611.12426,Emu3-Chat-8B,Emu3-8B (pretrained from scratch),36.8,79,79.0,False
+Descriptive,gold,G0293,arxiv:2611.12426#b15,arxiv:2611.12426,UniAR-8B,Qwen3-8B,63.3,65,65.0,False
+Descriptive,gold,G0295,arxiv:2611.12426#b17,arxiv:2611.12426,LLaDA2.0-Uni,LLaDA-2.0-mini,68.4,44,44.0,False
+Descriptive,gold,G0296,arxiv:2611.12426#b0,arxiv:2611.12426,dNaViT-8B,Qwen3-8B,86.5,7,7.0,True
+Descriptive,gold,G0299,arxiv:2610.41629#b1,arxiv:2610.41629,Qwen2.5-VL-3B,Qwen2.5-VL-3B,65.3,56,56.0,True
+Descriptive,gold,G0301,arxiv:2610.41629#b3,arxiv:2610.41629,GRPO-3B,Qwen2.5-VL-3B,65.3,56,56.0,True
+Descriptive,gold,G0303,arxiv:2610.41629#b5,arxiv:2610.41629,DAPO-3B,Qwen2.5-VL-3B,65.2,58,58.0,True
+Descriptive,gold,G0305,arxiv:2610.41629#b7,arxiv:2610.41629,GRIT-3B,Qwen2.5-VL-3B,65.5,54,54.0,True
+Descriptive,gold,G0307,arxiv:2610.41629#b9,arxiv:2610.41629,Qwen2.5-VL-7B,Qwen2.5-VL-7B,71.2,32,32.0,True
+Descriptive,gold,G0309,arxiv:2610.41629#b11,arxiv:2610.41629,GRPO-7B,Qwen2.5-VL-7B,71.4,30,30.0,True
+Descriptive,gold,G0311,arxiv:2610.41629#b13,arxiv:2610.41629,DAPO-7B,Qwen2.5-VL-7B,71.2,32,32.0,True
+Descriptive,gold,G0313,arxiv:2610.41629#b15,arxiv:2610.41629,Vision-R1b-7B,Qwen2.5-VL-7B,71.0,34,34.0,True
+Descriptive,gold,G0315,arxiv:2610.41629#b17,arxiv:2610.41629,VLAA-Thinker-7B,Qwen2.5-VL-7B,70.6,36,36.0,True
+Descriptive,gold,G0317,arxiv:2610.41629#b19,arxiv:2610.41629,MM-Eureka-7B,Qwen2.5-VL-7B,71.3,31,31.0,True
+Descriptive,gold,G0319,arxiv:2610.41629#b21,arxiv:2610.41629,VL-Rethinker-7B,Qwen2.5-VL-7B,69.9,38,38.0,True
+Descriptive,gold,G0321,arxiv:2610.41629#b23,arxiv:2610.41629,Vision-R1a-7B,Qwen2.5-VL-7B,64.5,62,62.0,True
+Descriptive,gold,G0323,arxiv:2610.41629#b25,arxiv:2610.41629,Vision-SR1-7B,Qwen2.5-VL-7B,72.2,26,26.0,True
+Descriptive,gold,G0325,arxiv:2610.41629#b27,arxiv:2610.41629,GRIT-7B,Qwen2.5-VL-7B,72.0,28,28.0,True
+Reasoning,gold,G0000,arxiv:2611.34397#b9,arxiv:2611.34397,Uni-MOPD,Qwen3-VL-30B-A3B-Instruct,64.2,100,73.0,True
+Reasoning,gold,G0001,arxiv:2611.34397#b0,arxiv:2611.34397,Qwen3-VL-30B-A3B-Instruct,Qwen3-VL-30B-A3B-Instruct,42.6,144,116.0,True
+Reasoning,gold,G0002,arxiv:2611.34397#b1,arxiv:2611.34397,Qwen3-VL-30B-A3B-Instruct + SFT,Qwen3-VL-30B-A3B-Instruct,55.9,115,88.0,False
+Reasoning,gold,G0003,arxiv:2611.34397#b2,arxiv:2611.34397,Qwen3-VL-30B-A3B-Instruct + Tuned,Qwen3-VL-30B-A3B-Instruct,60.6,110,83.0,False
+Reasoning,gold,G0004,arxiv:2611.34397#b3,arxiv:2611.34397,Qwen3-VL-30B-A3B-Instruct + Uniform,Qwen3-VL-30B-A3B-Instruct,57.2,113,86.0,False
+Reasoning,gold,G0005,arxiv:2611.34397#b4,arxiv:2611.34397,Qwen3-VL-30B-A3B-Instruct + STEM,Qwen3-VL-30B-A3B-Instruct,62.3,105,78.0,False
+Reasoning,gold,G0006,arxiv:2611.34397#b5,arxiv:2611.34397,Qwen3-VL-30B-A3B-Instruct + VQA,Qwen3-VL-30B-A3B-Instruct,60.5,111,84.0,False
+Reasoning,gold,G0007,arxiv:2611.34397#b6,arxiv:2611.34397,Qwen3-VL-30B-A3B-Instruct + OCR,Qwen3-VL-30B-A3B-Instruct,65.8,97,70.0,False
+Reasoning,gold,G0008,arxiv:2611.34397#b7,arxiv:2611.34397,Qwen3-VL-30B-A3B-Instruct + GUI,Qwen3-VL-30B-A3B-Instruct,56.0,114,87.0,False
+Reasoning,gold,G0009,arxiv:2611.34397#b8,arxiv:2611.34397,Qwen3-VL-30B-A3B-Instruct + Embodied,Qwen3-VL-30B-A3B-Instruct,45.2,127,100.0,False
+Reasoning,gold,G0010,,arxiv:2611.33648,"PRIOR - High, tool-on",Qwen2.5-VL-7B-Instruct,31.4,210,,False
+Reasoning,gold,G0011,arxiv:2611.33648#b12,arxiv:2611.33648,"PRIOR - LF50, tool-on",Qwen2.5-VL-7B-Instruct,37.2,186,157.0,False
+Reasoning,gold,G0012,arxiv:2611.33648#b13,arxiv:2611.33648,"PRIOR - LF25, tool-on",Qwen2.5-VL-7B-Instruct,38.4,174,145.0,False
+Reasoning,gold,G0013,arxiv:2611.33648#b14,arxiv:2611.33648,"PRIOR - Random25, tool-on",Qwen2.5-VL-7B-Instruct,35.8,195,166.0,False
+Reasoning,gold,G0014,arxiv:2611.33648#b15,arxiv:2611.33648,"PRIOR - Matched-Random25, tool-on",Qwen2.5-VL-7B-Instruct,38.8,172,143.0,False
+Reasoning,gold,G0015,arxiv:2611.33648#b16,arxiv:2611.33648,"PRIOR - Total-Reasoning25, tool-on",Qwen2.5-VL-7B-Instruct,34.3,202,173.0,False
+Reasoning,gold,G0016,arxiv:2611.33648#b17,arxiv:2611.33648,PRIOR - LF50-Truncated,Qwen2.5-VL-7B-Instruct,33.3,207,178.0,False
+Reasoning,gold,G0017,arxiv:2611.33648#b0,arxiv:2611.33648,"PRIOR - Low SFT, tool-on",Qwen2.5-VL-7B-Instruct,33.6,205,176.0,False
+Reasoning,gold,G0018,arxiv:2611.33648#b1,arxiv:2611.33648,"PRIOR - Low RL, tool-on",Qwen2.5-VL-7B-Instruct,40.8,155,126.0,False
+Reasoning,gold,G0019,arxiv:2611.33648#b2,arxiv:2611.33648,"PRIOR - Medium SFT, tool-on",Qwen2.5-VL-7B-Instruct,18.5,227,195.0,False
+Reasoning,gold,G0020,arxiv:2611.33648#b3,arxiv:2611.33648,"PRIOR - Medium RL, tool-on",Qwen2.5-VL-7B-Instruct,35.1,199,170.0,False
+Reasoning,gold,G0021,arxiv:2611.33648#b4,arxiv:2611.33648,"PRIOR - High SFT, tool-on",Qwen2.5-VL-7B-Instruct,10.3,229,197.0,False
+Reasoning,gold,G0022,arxiv:2611.33648#b5,arxiv:2611.33648,"PRIOR - High RL, tool-on",Qwen2.5-VL-7B-Instruct,31.4,210,181.0,False
+Reasoning,gold,G0023,arxiv:2611.33648#b6,arxiv:2611.33648,"PRIOR - Low SFT, tool-off",Qwen2.5-VL-7B-Instruct,26.9,221,191.0,False
+Reasoning,gold,G0024,arxiv:2611.33648#b7,arxiv:2611.33648,"PRIOR - Low RL, tool-off",Qwen2.5-VL-7B-Instruct,36.0,193,164.0,False
+Reasoning,gold,G0025,arxiv:2611.33648#b8,arxiv:2611.33648,"PRIOR - Medium SFT, tool-off",Qwen2.5-VL-7B-Instruct,33.4,206,177.0,False
+Reasoning,gold,G0026,arxiv:2611.33648#b9,arxiv:2611.33648,"PRIOR - Medium RL, tool-off",Qwen2.5-VL-7B-Instruct,39.8,163,134.0,False
+Reasoning,gold,G0027,arxiv:2611.33648#b10,arxiv:2611.33648,"PRIOR - High SFT, tool-off",Qwen2.5-VL-7B-Instruct,36.2,192,163.0,False
+Reasoning,gold,G0028,arxiv:2611.33648#b11,arxiv:2611.33648,"PRIOR - High RL, tool-off",Qwen2.5-VL-7B-Instruct,34.8,200,171.0,False
+Reasoning,gold,G0029,arxiv:2611.33648#b18,arxiv:2611.33648,"PRIOR - High, tool-on, mean over three seeds",Qwen2.5-VL-7B-Instruct,35.2,198,169.0,False
+Reasoning,gold,G0030,arxiv:2611.33648#b19,arxiv:2611.33648,"PRIOR - LF25, tool-on, mean over three seeds",Qwen2.5-VL-7B-Instruct,39.9,162,133.0,False
+Reasoning,gold,G0031,arxiv:2611.33648#b20,arxiv:2611.33648,"PRIOR - High, tool-on, 64 updates",Qwen2.5-VL-7B-Instruct,40.1,159,130.0,False
+Reasoning,gold,G0032,arxiv:2611.33648#b21,arxiv:2611.33648,"PRIOR - LF25, tool-on, 64 updates",Qwen2.5-VL-7B-Instruct,39.7,165,136.0,False
+Reasoning,gold,G0033,arxiv:2611.33648#b22,arxiv:2611.33648,"PRIOR - High, tool-on, 32 updates",Qwen3.5-4B,50.5,121,94.0,False
+Reasoning,gold,G0034,arxiv:2611.33648#b23,arxiv:2611.33648,"PRIOR - LF25, tool-on, 32 updates",Qwen3.5-4B,55.1,116,89.0,False
+Reasoning,gold,G0036,arxiv:2611.32463#b1,arxiv:2611.32463,Qwen3.5-9B,Qwen3.5-9B,66.3,96,69.0,True
+Reasoning,gold,G0038,arxiv:2611.32463#b3,arxiv:2611.32463,S2VOPD,Qwen3.5-9B,66.4,95,68.0,True
+Reasoning,gold,G0040,arxiv:2611.32463#b5,arxiv:2611.32463,Vision-OPD,Qwen3.5-9B,63.4,103,76.0,True
+Reasoning,gold,G0042,arxiv:2611.32463#b7,arxiv:2611.32463,OPD-V,Qwen3.5-9B,60.8,108,81.0,True
+Reasoning,gold,G0044,arxiv:2611.32463#b9,arxiv:2611.32463,VA-OPD,Qwen3.5-9B,64.2,100,73.0,True
+Reasoning,gold,G0046,arxiv:2611.32463#b11,arxiv:2611.32463,VAD,Qwen3.5-9B,67.1,94,67.0,True
+Reasoning,gold,G0048,arxiv:2611.32463#b13,arxiv:2611.32463,Caption-OPD,Qwen3.5-9B,68.3,90,63.0,True
+Reasoning,gold,G0049,arxiv:2611.30662#b0,arxiv:2611.30662,WeMM-Ecom-35B-A3B-Thinking,Qwen3.5-35B-A3B,76.8,68,41.0,True
+Reasoning,gold,G0050,arxiv:2611.30662#b2,arxiv:2611.30662,Qwen3.5-35B-A3B-Thinking,Qwen3.5-35B-A3B,77.8,65,38.0,True
+Reasoning,gold,G0051,arxiv:2611.30662#b4,arxiv:2611.30662,Qwen3.6-35B-A3B-Thinking,Qwen3.6-35B-A3B,75.0,74,47.0,True
+Reasoning,gold,G0052,arxiv:2611.30662#b6,arxiv:2611.30662,MiniCPM-V-4.7-35B-A3B-Thinking,MiniCPM-V-4.7,67.9,92,65.0,False
+Reasoning,gold,G0053,arxiv:2611.30662#b8,arxiv:2611.30662,Gemma4-26B-A4B-Thinking,Gemma4-26B-A4B,63.6,102,75.0,True
+Reasoning,gold,G0054,arxiv:2611.30662#b1,arxiv:2611.30662,WeMM-Ecom-35B-A3B,Qwen3.5-35B-A3B,70.4,82,55.0,True
+Reasoning,gold,G0055,arxiv:2611.30662#b3,arxiv:2611.30662,Qwen3.5-35B-A3B,Qwen3.5-35B-A3B,69.9,85,58.0,True
+Reasoning,gold,G0056,arxiv:2611.30662#b5,arxiv:2611.30662,Qwen3.6-35B-A3B,Qwen3.6-35B-A3B,69.6,87,60.0,True
+Reasoning,gold,G0057,arxiv:2611.30662#b7,arxiv:2611.30662,MiniCPM-V-4.7-35B-A3B,MiniCPM-V-4.7,68.3,90,63.0,False
+Reasoning,gold,G0058,arxiv:2611.30662#b9,arxiv:2611.30662,Gemma4-26B-A4B,Gemma4-26B-A4B,62.8,104,77.0,True
+Reasoning,gold,G0059,arxiv:2611.30662#b11,arxiv:2611.30662,WeMM-Ecom-0.8B,Qwen3.5-35B-A3B,45.3,125,98.0,False
+Reasoning,gold,G0060,arxiv:2611.30662#b13,arxiv:2611.30662,WeMM-Ecom-2B,Qwen3.5-35B-A3B,59.5,112,85.0,False
+Reasoning,gold,G0061,arxiv:2611.30662#b15,arxiv:2611.30662,WeMM-Ecom-4B,Qwen3.5-35B-A3B,64.4,98,71.0,False
+Reasoning,gold,G0062,arxiv:2611.30662#b17,arxiv:2611.30662,WeMM-Ecom-9B,Qwen3.5-35B-A3B,68.6,89,62.0,False
+Reasoning,gold,G0063,arxiv:2611.30662#b19,arxiv:2611.30662,Qwen3.5-9B,Qwen3.5-9B,67.9,92,65.0,True
+Reasoning,gold,G0064,arxiv:2611.30662#b21,arxiv:2611.30662,GLM-4.6V-Flash,GLM-4.6V-Flash-9B,50.3,122,95.0,False
+Reasoning,gold,G0065,arxiv:2611.30662#b10,arxiv:2611.30662,WeMM-Ecom-0.8B-Thinking,Qwen3.5-35B-A3B,50.7,120,93.0,False
+Reasoning,gold,G0066,arxiv:2611.30662#b12,arxiv:2611.30662,WeMM-Ecom-2B-Thinking,Qwen3.5-35B-A3B,60.9,107,80.0,False
+Reasoning,gold,G0067,arxiv:2611.30662#b14,arxiv:2611.30662,WeMM-Ecom-4B-Thinking,Qwen3.5-35B-A3B,70.3,83,56.0,False
+Reasoning,gold,G0068,arxiv:2611.30662#b16,arxiv:2611.30662,WeMM-Ecom-9B-Thinking,Qwen3.5-35B-A3B,73.1,80,53.0,False
+Reasoning,gold,G0069,arxiv:2611.30662#b18,arxiv:2611.30662,Qwen3.5-9B-Thinking,Qwen3.5-9B,74.3,77,50.0,True
+Reasoning,gold,G0070,arxiv:2611.30662#b20,arxiv:2611.30662,GLM-4.6V-Flash-Thinking,GLM-4.6V-Flash-9B,60.7,109,82.0,False
+Reasoning,gold,G0071,arxiv:2611.27365#b0,arxiv:2611.27365,SmolVLM2 2B,SmolVLM2 2B,27.52,220,190.0,True
+Reasoning,gold,G0072,arxiv:2611.27365#b1,arxiv:2611.27365,Gemma-4 E2B-it,Gemma-4 E2B-it,34.2,203,174.0,True
+Reasoning,gold,G0073,arxiv:2611.27365#b2,arxiv:2611.27365,Phi-3.5V 4B,Phi-3.5V 4B,46.74,123,96.0,False
+Reasoning,gold,G0074,arxiv:2611.27365#b3,arxiv:2611.27365,Gemma-4 E4B-it,Gemma-4 E4B-it,38.2,177,148.0,True
+Reasoning,gold,G0075,arxiv:2611.27365#b4,arxiv:2611.27365,MiniCPM-V 4.0,MiniCPM-V 4.0,45.26,126,99.0,True
+Reasoning,gold,G0076,arxiv:2611.27365#b5,arxiv:2611.27365,InternVL3 8B,InternVL3 8B,44.6,130,103.0,True
+Reasoning,gold,G0077,arxiv:2611.27365#b6,arxiv:2611.27365,MiniCPM-o 4.5,MiniCPM-o 4.5,45.04,129,102.0,True
+Reasoning,gold,G0078,arxiv:2611.27365#b7,arxiv:2611.27365,Qwen3.5 4B,Qwen3.5 4B,52.2,117,90.0,True
+Reasoning,gold,G0079,arxiv:2611.27365#b8,arxiv:2611.27365,WePM 2B,Qwen3.5-2B,41.02,154,125.0,True
+Reasoning,gold,G0080,arxiv:2611.27365#b9,arxiv:2611.27365,WePM 4B,Qwen3.5-4B,42.56,145,117.0,True
+Reasoning,gold,G0081,arxiv:2611.26409#b4,arxiv:2611.26409,Qwen3.5-Omni-Flash,Qwen3.5-Omni-Flash,64.4,98,71.0,True
+Reasoning,gold,G0082,arxiv:2611.26409#b5,arxiv:2611.26409,Qwen3.6-35B-A3B,Qwen3.6-35B-A3B,78.0,64,37.0,True
+Reasoning,gold,G0083,arxiv:2611.26409#b6,arxiv:2611.26409,Qwen3.5-9B,Qwen3.5-9B,73.0,81,54.0,True
+Reasoning,gold,G0084,arxiv:2611.26409#b0,arxiv:2611.26409,WeMM-Video-2B-Thinking,Qwen3.5-2B,62.0,106,79.0,True
+Reasoning,gold,G0085,arxiv:2611.26409#b1,arxiv:2611.26409,WeMM-Video-4B-Thinking,Qwen3.5-4B,70.3,83,56.0,True
+Reasoning,gold,G0086,arxiv:2611.26409#b2,arxiv:2611.26409,WeMM-Video-9B-Thinking,Qwen3.5-9B,73.6,79,52.0,True
+Reasoning,gold,G0087,arxiv:2611.26409#b3,arxiv:2611.26409,WeMM-Video-35B-A3B-Thinking,Qwen3.6-35B-A3B,75.7,72,45.0,True
+Reasoning,gold,G0089,arxiv:2611.25989#b7,arxiv:2611.25989,Qwen3-VL-4B,Qwen3-4B,33.9,204,175.0,False
+Reasoning,gold,G0091,arxiv:2611.25989#b8,arxiv:2611.25989,"Qwen3-VL-4B, FullSFT",Qwen3-4B,24.9,225,194.0,False
+Reasoning,gold,G0093,arxiv:2611.25989#b9,arxiv:2611.25989,"Qwen3-VL-4B, GRPO",Qwen3-4B,28.0,219,189.0,False
+Reasoning,gold,G0095,arxiv:2611.25989#b10,arxiv:2611.25989,"Qwen3-VL-4B, GRPO*",Qwen3-4B,25.8,223,193.0,False
+Reasoning,gold,G0097,arxiv:2611.25989#b11,arxiv:2611.25989,"Qwen3-VL-4B, GSPO",Qwen3-4B,30.1,214,184.0,False
+Reasoning,gold,G0099,arxiv:2611.25989#b12,arxiv:2611.25989,"Qwen3-VL-4B, CPO",Qwen3-4B,33.3,207,178.0,False
+Reasoning,gold,G0101,arxiv:2611.25989#b13,arxiv:2611.25989,"Qwen3-VL-4B, CoLiR",Qwen3-4B,31.3,212,182.0,False
+Reasoning,gold,G0102,,arxiv:2611.23769,"ShelfKV - R-KV host, follow-ups",Qwen3-VL-8B,42.7,143,,False
+Reasoning,gold,G0103,,arxiv:2611.23769,"ShelfKV - R-KV host, conversations",Qwen3-VL-8B,41.9,149,,False
+Reasoning,gold,G0104,,arxiv:2611.23769,"ShelfKV - DBTrimKV host, follow-ups",Qwen3-VL-8B,84.0,37,,False
+Reasoning,gold,G0105,,arxiv:2611.23769,"ShelfKV - DBTrimKV host, conversations",Qwen3-VL-8B,85.0,19,,False
+Reasoning,gold,G0106,,arxiv:2611.23769,"ShelfKV - R-KV host, follow-ups",Qwen3-VL-4B,24.1,226,,False
+Reasoning,gold,G0107,,arxiv:2611.23769,"ShelfKV - R-KV host, conversations",Qwen3-VL-4B,25.6,224,,False
+Reasoning,gold,G0108,arxiv:2611.02026#b0,arxiv:2611.02026,Qwen3.6-35B-A3B,Qwen3.6-35B-A3B,74.7,75,48.0,True
+Reasoning,gold,G0109,arxiv:2611.02026#b1,arxiv:2611.02026,Qwen3.6-35B-A3B - SFT 10k,Qwen3.6-35B-A3B,76.3,70,43.0,True
+Reasoning,gold,G0110,arxiv:2611.02026#b2,arxiv:2611.02026,Qwen3.6-35B-A3B - SFT 20k,Qwen3.6-35B-A3B,78.1,63,36.0,True
+Reasoning,gold,G0111,arxiv:2611.02026#b3,arxiv:2611.02026,Qwen3.6-35B-A3B - SFT 50k,Qwen3.6-35B-A3B,77.0,67,40.0,True
+Reasoning,gold,G0112,arxiv:2611.24578#b0,arxiv:2611.24578,Claude Haiku 5.5,Undisclosed,78.6,61,34.0,False
+Reasoning,gold,G0113,arxiv:2611.24578#b1,arxiv:2611.24578,GPT-6 Luna,Undisclosed,74.7,75,48.0,False
+Reasoning,gold,G0114,arxiv:2611.24578#b2,arxiv:2611.24578,Qwen3.8-27B (base),Qwen3.8-27B,79.9,58,31.0,True
+Reasoning,gold,G0115,arxiv:2611.24578#b3,arxiv:2611.24578,Qwen3.8-27B + CoT,Qwen3.8-27B,81.0,55,28.0,True
+Reasoning,gold,G0116,arxiv:2611.24578#b4,arxiv:2611.24578,Qwen3.8-27B + 4-shot examples,Qwen3.8-27B,76.0,71,44.0,True
+Reasoning,gold,G0117,arxiv:2611.24578#b5,arxiv:2611.24578,Qwen3.8-27B + Self-consistency,Qwen3.8-27B,84.4,27,10.0,True
+Reasoning,gold,G0118,arxiv:2611.24578#b6,arxiv:2611.24578,Qwen3.8-27B + Self-Refine,Qwen3.8-27B,82.3,44,19.0,True
+Reasoning,gold,G0119,arxiv:2611.24578#b7,arxiv:2611.24578,Qwen3.8-27B + ZoomEye,Qwen3.8-27B,76.8,68,41.0,False
+Reasoning,gold,G0120,arxiv:2611.24578#b8,arxiv:2611.24578,Qwen3.8-27B + Two-stage zoom-in,Qwen3.8-27B,84.9,20,8.0,False
+Reasoning,gold,G0121,arxiv:2611.24578#b9,arxiv:2611.24578,Qwen3.8-27B + GEPA,Qwen3.8-27B,81.8,48,21.0,False
+Reasoning,gold,G0122,arxiv:2611.24578#b10,arxiv:2611.24578,Qwen3.8-27B + ACE,Qwen3.8-27B,81.3,52,25.0,False
+Reasoning,gold,G0123,arxiv:2611.24578#b11,arxiv:2611.24578,Qwen3.8-27B + Meta-Harness,Qwen3.8-27B,84.1,31,12.0,False
+Reasoning,gold,G0124,arxiv:2611.24578#b12,arxiv:2611.24578,Qwen3.8-27B + SkillOpt,Qwen3.8-27B,81.8,48,21.0,False
+Reasoning,gold,G0125,arxiv:2611.24578#b13,arxiv:2611.24578,Qwen3.8-27B + VideoHarness-RSI,Qwen3.8-27B,80.7,56,29.0,False
+Reasoning,gold,G0126,arxiv:2611.24578#b14,arxiv:2611.24578,Qwen3.8-27B + RRSI,Qwen3.8-27B,81.3,52,25.0,False
+Reasoning,gold,G0127,arxiv:2611.24578#b15,arxiv:2611.24578,Qwen3.8-27B + SFT,Qwen3.8-27B,79.7,59,32.0,True
+Reasoning,gold,G0128,arxiv:2611.24578#b16,arxiv:2611.24578,Qwen3.8-27B + GRPO,Qwen3.8-27B,79.2,60,33.0,True
+Reasoning,gold,G0129,arxiv:2611.24578#b17,arxiv:2611.24578,Qwen3.8-27B + PixelProof,Qwen3.8-27B,81.8,48,21.0,False
+Reasoning,gold,G0130,arxiv:2611.24578#b18,arxiv:2611.24578,LBS-27B (fine-tuned from Qwen3.8-27B),Qwen3.8-27B,80.5,57,30.0,False
+Reasoning,gold,G0131,arxiv:2611.24578#b19,arxiv:2611.24578,BaseRSI,Qwen3.8-27B,87.5,1,1.0,True
+Reasoning,gold,G0132,,arxiv:2611.24578,BaseRSI - Δ over base model,Qwen3.8-27B,7.6,231,,False
+Reasoning,gold,G0134,arxiv:2611.24578#b20,arxiv:2611.24578,BaseRSI - view edit only,Qwen3.8-27B,84.1,31,12.0,True
+Reasoning,gold,G0135,arxiv:2611.24578#b21,arxiv:2611.24578,BaseRSI - harness kept in the request,Qwen3.8-27B,85.4,13,6.0,True
+Reasoning,gold,G0136,arxiv:2611.24578#b22,arxiv:2611.24578,BaseRSI - one round,Qwen3.8-27B,85.9,5,3.0,True
+Reasoning,gold,G0137,arxiv:2611.24578#b23,arxiv:2611.24578,BaseRSI - teacher’s responses only,Qwen3.8-27B,85.9,5,3.0,True
+Reasoning,gold,G0138,arxiv:2611.24578#b24,arxiv:2611.24578,BaseRSI - output only (distillation),Qwen3.8-27B,83.3,41,17.0,True
+Reasoning,gold,G0139,arxiv:2611.24578#b25,arxiv:2611.24578,BaseRSI - last block only,Qwen3.8-27B,84.6,23,9.0,True
+Reasoning,gold,G0140,arxiv:2611.24578#b26,arxiv:2611.24578,BaseRSI - direct difference as signal,Qwen3.8-27B,82.3,44,19.0,True
+Reasoning,gold,G0141,,arxiv:2611.24578,"BaseRSI - mean gap, no regression",Qwen3.8-27B,84.4,27,,False
+Reasoning,gold,G0142,arxiv:2611.24578#b28,arxiv:2611.24578,BaseRSI - site preset (view in MLP),Qwen3.8-27B,81.3,52,25.0,True
+Reasoning,gold,G0143,,arxiv:2611.24578,BaseRSI - strength preset (1.0),Qwen3.8-27B,84.1,31,,False
+Reasoning,gold,G0144,arxiv:2611.24578#b30,arxiv:2611.24578,BaseRSI - constant key,Qwen3.8-27B,85.4,13,6.0,True
+Reasoning,gold,G0145,arxiv:2611.24578#b31,arxiv:2611.24578,BaseRSI - random readouts,Qwen3.8-27B,86.7,2,2.0,True
+Reasoning,gold,G0146,arxiv:2611.24578#b32,arxiv:2611.24578,BaseRSI - random values,Qwen3.8-27B,84.1,31,12.0,True
+Reasoning,gold,G0148,arxiv:2611.24578#b33,arxiv:2611.24578,Gemma-4-31B,Gemma-4-31B,69.0,88,61.0,True
+Reasoning,gold,G0149,arxiv:2611.24578#b34,arxiv:2611.24578,BaseRSI - Gemma-4-31B,Gemma-4-31B,83.1,43,18.0,True
+Reasoning,gold,G0150,arxiv:2611.24578#b35,arxiv:2611.24578,Qwen3.6-27B,Qwen3.6-27B,74.2,78,51.0,True
+Reasoning,gold,G0151,arxiv:2611.24578#b36,arxiv:2611.24578,BaseRSI - Qwen3.6-27B,Qwen3.6-27B,81.8,48,21.0,True
+Reasoning,gold,G0152,arxiv:2611.24578#b37,arxiv:2611.24578,Qwen3.5-9B,Qwen3.5-9B,69.8,86,59.0,True
+Reasoning,gold,G0153,arxiv:2611.24578#b38,arxiv:2611.24578,BaseRSI - Qwen3.5-9B,Qwen3.5-9B,75.5,73,46.0,True
+Reasoning,gold,G0157,,arxiv:2611.24578,BaseRSI - procedure edit only,Qwen3.8-27B,82.0,47,,False
+Reasoning,gold,G0160,,arxiv:2611.24578,BaseRSI - two rounds,Qwen3.8-27B,85.2,16,,False
+Reasoning,gold,G0162,,arxiv:2611.24578,BaseRSI - base model’s responses only,Qwen3.8-27B,86.5,3,,False
+Reasoning,gold,G0163,,arxiv:2611.24578,BaseRSI - macro average only,Qwen3.8-27B,85.9,5,,False
+Reasoning,gold,G0166,,arxiv:2611.24578,BaseRSI - last 16 blocks,Qwen3.8-27B,85.9,5,,False
+Reasoning,gold,G0167,,arxiv:2611.24578,BaseRSI - first 32 blocks,Qwen3.8-27B,84.9,20,,False
+Reasoning,gold,G0168,,arxiv:2611.24578,BaseRSI - 48 linear-attention blocks,Qwen3.8-27B,84.6,23,,False
+Reasoning,gold,G0169,,arxiv:2611.24578,BaseRSI - 16 full-attention blocks,Qwen3.8-27B,84.6,23,,False
+Reasoning,gold,G0171,,arxiv:2611.24578,BaseRSI - last-block state,Qwen3.8-27B,86.2,4,,False
+Reasoning,gold,G0172,,arxiv:2611.24578,BaseRSI - tail + 64 positions,Qwen3.8-27B,85.2,16,,False
+Reasoning,gold,G0173,,arxiv:2611.24578,BaseRSI - 16 responses,Qwen3.8-27B,84.6,23,,False
+Reasoning,gold,G0174,,arxiv:2611.24578,BaseRSI - 64 responses,Qwen3.8-27B,85.9,5,,False
+Reasoning,gold,G0177,arxiv:2611.24578#b27,arxiv:2611.24578,BaseRSI - mean gap only (rank 0),Qwen3.8-27B,84.4,27,10.0,False
+Reasoning,gold,G0178,,arxiv:2611.24578,BaseRSI - rank 1,Qwen3.8-27B,83.6,38,,False
+Reasoning,gold,G0179,,arxiv:2611.24578,BaseRSI - rank 4,Qwen3.8-27B,83.6,38,,False
+Reasoning,gold,G0180,,arxiv:2611.24578,BaseRSI - rank 8,Qwen3.8-27B,84.4,27,,False
+Reasoning,gold,G0181,,arxiv:2611.24578,BaseRSI - regression-matrix directions,Qwen3.8-27B,83.3,41,,False
+Reasoning,gold,G0182,,arxiv:2611.24578,BaseRSI - random directions,Qwen3.8-27B,83.6,38,,False
+Reasoning,gold,G0183,,arxiv:2611.24578,BaseRSI - random neurons,Qwen3.8-27B,85.4,13,,False
+Reasoning,gold,G0184,,arxiv:2611.24578,BaseRSI - most active neurons,Qwen3.8-27B,82.3,44,,False
+Reasoning,gold,G0187,,arxiv:2611.24578,BaseRSI - step 0.5,Qwen3.8-27B,85.7,11,,False
+Reasoning,gold,G0188,arxiv:2611.24578#b29,arxiv:2611.24578,BaseRSI - strength preset (step 1.0),Qwen3.8-27B,84.1,31,12.0,False
+Reasoning,gold,G0189,,arxiv:2611.24578,BaseRSI - step 1.5,Qwen3.8-27B,85.9,5,,False
+Reasoning,gold,G0190,,arxiv:2611.24578,BaseRSI - step 2.0,Qwen3.8-27B,84.9,20,,False
+Reasoning,gold,G0191,,arxiv:2611.24578,BaseRSI - step 2.6,Qwen3.8-27B,85.2,16,,False
+Reasoning,gold,G0192,arxiv:2611.22161#b0,arxiv:2611.22161,Nemotron 3.5 Super VL,Nemotron 3.5 Super VL,84.05,36,16.0,False
+Reasoning,gold,G0193,arxiv:2611.22161#b1,arxiv:2611.22161,Nemotron 3.5 Super VL - Trained,Nemotron 3.5 Super VL,85.45,12,5.0,False
+Reasoning,gold,G0194,arxiv:2611.22161#b2,arxiv:2611.22161,Nemotron 3.5 Super VL,Nemotron 3.5 Super VL,77.05,66,39.0,False
+Reasoning,gold,G0195,arxiv:2611.22161#b3,arxiv:2611.22161,Nemotron 3.5 Super VL - Trained,Nemotron 3.5 Super VL,78.25,62,35.0,False
+Reasoning,gold,G0223,arxiv:2611.22837#b1,arxiv:2611.22837,Qwen2.5-VL-7B,Qwen2.5-7B,37.7,180,151.0,False
+Reasoning,gold,G0224,arxiv:2611.22837#b3,arxiv:2611.22837,Qwen3-VL-8B-Instruct,Qwen3-8B,40.1,159,130.0,False
+Reasoning,gold,G0225,arxiv:2611.22837#b5,arxiv:2611.22837,Keye-VL-1.5-8B,Qwen3-8B,39.4,167,138.0,False
+Reasoning,gold,G0226,arxiv:2611.22837#b7,arxiv:2611.22837,LLaVA-OneVision-1.5-8B,Qwen3-8B,32.9,209,180.0,False
+Reasoning,gold,G0227,arxiv:2611.22837#b9,arxiv:2611.22837,InternVL3-8B,Qwen2.5-7B,34.6,201,172.0,False
+Reasoning,gold,G0228,arxiv:2611.22837#b11,arxiv:2611.22837,InternVL3.5-8B,Qwen3-8B,40.5,157,128.0,False
+Reasoning,gold,G0229,arxiv:2611.22837#b13,arxiv:2611.22837,Eagle2.5-8B,Qwen2.5-7B-Instruct,10.1,230,198.0,False
+Reasoning,gold,G0230,arxiv:2611.22837#b15,arxiv:2611.22837,Penguin-VL-8B,Qwen3-8B,41.8,150,121.0,False
+Reasoning,gold,G0231,arxiv:2611.22837#b17,arxiv:2611.22837,Molmo2-8B,Qwen3-8B,41.6,153,124.0,False
+Reasoning,gold,G0232,arxiv:2611.22837#b19,arxiv:2611.22837,Perception-LM-8B,Llama-3.1-8B-Instruct,37.2,186,157.0,False
+Reasoning,gold,G0233,arxiv:2611.22837#b21,arxiv:2611.22837,Ovis2.5-9B,Qwen3-8B,44.3,132,105.0,False
+Reasoning,gold,G0234,arxiv:2611.22837#b23,arxiv:2611.22837,MiniCPM-V-4.5,Qwen3-8B,43.5,137,110.0,False
+Reasoning,gold,G0235,arxiv:2611.22837#b25,arxiv:2611.22837,GLM-4.6V-Flash,GLM-4V text decoder (base checkpoint undisclosed),42.2,148,120.0,False
+Reasoning,gold,G0236,arxiv:2611.22837#b27,arxiv:2611.22837,Llama-3.2-11B-Vision,Llama-3.1-8B,30.3,213,183.0,False
+Reasoning,gold,G0237,arxiv:2611.22837#b29,arxiv:2611.22837,Long-VITA-14B (128K),Qwen2.5-14B-Instruct,35.4,197,168.0,False
+Reasoning,gold,G0238,arxiv:2611.22837#b31,arxiv:2611.22837,Kimi-VL-A3B-Instruct,Moonlight (intermediate pretraining checkpoint),38.4,174,145.0,False
+Reasoning,gold,G0239,arxiv:2611.22837#b33,arxiv:2611.22837,Vision-R1-7B,Qwen2.5-VL-7B,39.2,170,141.0,False
+Reasoning,gold,G0240,arxiv:2611.22837#b35,arxiv:2611.22837,PRCO-7B,Qwen2.5-VL-7B-Instruct,40.3,158,129.0,False
+Reasoning,gold,G0241,arxiv:2611.22837#b37,arxiv:2611.22837,Phi-4-reasoning-vision-15B,Phi-4-Reasoning,43.1,139,112.0,False
+Reasoning,gold,G0242,arxiv:2611.22837#b39,arxiv:2611.22837,SciMDR-7B,Qwen2.5-VL-7B,37.9,179,150.0,False
+Reasoning,gold,G0243,arxiv:2611.22837#b41,arxiv:2611.22837,DocSeeker-7B,Qwen2.5-VL-7B-Instruct,38.4,174,145.0,False
+Reasoning,gold,G0244,arxiv:2611.22837#b43,arxiv:2611.22837,Vision-R1-7B + SFT,Vision-R1-7B,43.1,139,112.0,True
+Reasoning,gold,G0245,arxiv:2611.22837#b45,arxiv:2611.22837,Vision-R1-7B + SFT + GRPO,Vision-R1-7B,43.7,136,109.0,True
+Reasoning,gold,G0246,arxiv:2611.22837#b47,arxiv:2611.22837,Qwen3-VL-8B-Instruct + SFT,Qwen3-VL-8B-Instruct,42.9,141,114.0,True
+Reasoning,gold,G0247,arxiv:2611.22837#b49,arxiv:2611.22837,Qwen3-VL-8B-Instruct + SFT + GRPO,Qwen3-VL-8B-Instruct,43.9,134,107.0,True
+Reasoning,gold,G0248,arxiv:2611.22837#b51,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B),Vision-R1-7B,45.2,127,100.0,False
+Reasoning,gold,G0249,arxiv:2611.22837#b53,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Qwen3-VL-8B-Instruct),Qwen3-VL-8B-Instruct,51.5,118,91.0,False
+Reasoning,gold,G0265,arxiv:2611.22837#b55,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o Perceiver,Vision-R1-7B,36.0,193,164.0,False
+Reasoning,gold,G0266,arxiv:2611.22837#b57,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o Retriever initialization,Vision-R1-7B,35.8,195,166.0,False
+Reasoning,gold,G0267,arxiv:2611.22837#b59,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/ Reranker-only Top-K,Vision-R1-7B,37.2,186,157.0,False
+Reasoning,gold,G0268,arxiv:2611.22837#b61,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o co-evolution,Vision-R1-7B,37.2,186,157.0,False
+Reasoning,gold,G0269,arxiv:2611.22837#b63,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Freeze Perceiver and Retriever,Vision-R1-7B,40.7,156,127.0,False
+Reasoning,gold,G0270,arxiv:2611.22837#b65,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Freeze Perceiver,Vision-R1-7B,38.8,172,143.0,False
+Reasoning,gold,G0271,arxiv:2611.22837#b67,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Freeze Retriever,Vision-R1-7B,39.6,166,137.0,False
+Reasoning,gold,G0272,arxiv:2611.22837#b69,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Joint updates (no alternation),Vision-R1-7B,40.1,159,130.0,False
+Reasoning,gold,G0273,arxiv:2611.22837#b71,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o RPF,Vision-R1-7B,42.9,141,114.0,False
+Reasoning,gold,G0274,arxiv:2611.22837#b73,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o LEF,Vision-R1-7B,43.3,138,111.0,False
+Reasoning,gold,G0275,arxiv:2611.22837#b75,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o RPF and LEF,Vision-R1-7B,43.8,135,108.0,False
+Reasoning,gold,G0276,arxiv:2611.22837#b77,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/ Random Resampling,Vision-R1-7B,44.3,132,105.0,False
+Reasoning,gold,G0277,arxiv:2611.22837#b79,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - w/o QueryBuilder,Vision-R1-7B,39.8,163,134.0,False
+Reasoning,gold,G0278,arxiv:2611.22837#b81,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Question-only QueryBuilder,Vision-R1-7B,41.7,151,122.0,False
+Reasoning,gold,G0279,arxiv:2611.22837#b83,arxiv:2611.22837,Retriever–Perceiver–Reasoner (Vision-R1-7B) - Evidence-only QueryBuilder,Vision-R1-7B,42.3,147,119.0,False
+Reasoning,gold,G0282,arxiv:2611.12426#b4,arxiv:2611.12426,InternVL3-8B,Qwen2.5-7B,37.6,182,153.0,False
+Reasoning,gold,G0284,arxiv:2611.12426#b6,arxiv:2611.12426,InternVL3.5-8B,Qwen3-8B,44.4,131,104.0,False
+Reasoning,gold,G0286,arxiv:2611.12426#b8,arxiv:2611.12426,Nemotron-VL-12B,Nemotron-Nano-12B-v2-Base,41.7,151,122.0,False
+Reasoning,gold,G0288,arxiv:2611.12426#b10,arxiv:2611.12426,Qwen2.5-VL-7B,Qwen2.5-7B,42.5,146,118.0,False
+Reasoning,gold,G0290,arxiv:2611.12426#b12,arxiv:2611.12426,Qwen3-VL-8B,Qwen3-8B,46.4,124,97.0,False
+Reasoning,gold,G0292,arxiv:2611.12426#b14,arxiv:2611.12426,Emu3-Chat-8B,Emu3-8B (pretrained from scratch),14.1,228,196.0,False
+Reasoning,gold,G0294,arxiv:2611.12426#b16,arxiv:2611.12426,UniAR-8B,Qwen3-8B,26.8,222,192.0,False
+Reasoning,gold,G0297,arxiv:2611.12426#b1,arxiv:2611.12426,dNaViT-8B,Qwen3-8B,51.0,119,92.0,True
+Reasoning,gold,G0298,arxiv:2610.41629#b0,arxiv:2610.41629,Qwen2.5-VL-3B,Qwen2.5-VL-3B,29.7,217,187.0,True
+Reasoning,gold,G0300,arxiv:2610.41629#b2,arxiv:2610.41629,GRPO-3B,Qwen2.5-VL-3B,29.8,216,186.0,True
+Reasoning,gold,G0302,arxiv:2610.41629#b4,arxiv:2610.41629,DAPO-3B,Qwen2.5-VL-3B,29.4,218,188.0,True
+Reasoning,gold,G0304,arxiv:2610.41629#b6,arxiv:2610.41629,GRIT-3B,Qwen2.5-VL-3B,30.0,215,185.0,True
+Reasoning,gold,G0306,arxiv:2610.41629#b8,arxiv:2610.41629,Qwen2.5-VL-7B,Qwen2.5-VL-7B,38.1,178,149.0,True
+Reasoning,gold,G0308,arxiv:2610.41629#b10,arxiv:2610.41629,GRPO-7B,Qwen2.5-VL-7B,37.6,182,153.0,True
+Reasoning,gold,G0310,arxiv:2610.41629#b12,arxiv:2610.41629,DAPO-7B,Qwen2.5-VL-7B,37.4,184,155.0,True
+Reasoning,gold,G0312,arxiv:2610.41629#b14,arxiv:2610.41629,Vision-R1b-7B,Qwen2.5-VL-7B,36.5,191,162.0,True
+Reasoning,gold,G0314,arxiv:2610.41629#b16,arxiv:2610.41629,VLAA-Thinker-7B,Qwen2.5-VL-7B,37.3,185,156.0,True
+Reasoning,gold,G0316,arxiv:2610.41629#b18,arxiv:2610.41629,MM-Eureka-7B,Qwen2.5-VL-7B,39.3,169,140.0,True
+Reasoning,gold,G0318,arxiv:2610.41629#b20,arxiv:2610.41629,VL-Rethinker-7B,Qwen2.5-VL-7B,37.7,180,151.0,True
+Reasoning,gold,G0320,arxiv:2610.41629#b22,arxiv:2610.41629,Vision-R1a-7B,Qwen2.5-VL-7B,37.1,190,161.0,True
+Reasoning,gold,G0322,arxiv:2610.41629#b24,arxiv:2610.41629,Vision-SR1-7B,Qwen2.5-VL-7B,39.0,171,142.0,True
+Reasoning,gold,G0324,arxiv:2610.41629#b26,arxiv:2610.41629,GRIT-7B,Qwen2.5-VL-7B,39.4,167,138.0,True

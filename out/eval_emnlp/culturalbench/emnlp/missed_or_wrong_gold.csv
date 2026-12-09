@@ -1,0 +1,259 @@
+paper_id,printed_label,row,col,method,backbone,setting,version,split,score,subset,origin,is_ablation,fate
+arxiv:2610.17456,Table 1,,,Base,Qwen 3.6 27B,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,0.806,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,GRPO-indiv,Qwen 3.6 27B,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,0.825,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,DAPO-indiv,Qwen 3.6 27B,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,0.819,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,prompt-collab,Qwen 3.6 27B,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,0.822,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,RAFT-collab,Qwen 3.6 27B,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,0.827,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,C-RL (ours),Qwen 3.6 27B,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,0.843,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,Base,Qwen 3.6 27B,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,0.817,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,GRPO-indiv,Qwen 3.6 27B,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,0.833,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,DAPO-indiv,Qwen 3.6 27B,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,0.833,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,prompt-collab,Qwen 3.6 27B,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,0.81,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,RAFT-collab,Qwen 3.6 27B,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,0.822,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,C-RL (ours),Qwen 3.6 27B,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,0.845,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,Base,Qwen 3.6 27B,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,0.845,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,GRPO-indiv,Qwen 3.6 27B,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,0.845,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,DAPO-indiv,Qwen 3.6 27B,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,0.855,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,prompt-collab,Qwen 3.6 27B,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,0.85,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,RAFT-collab,Qwen 3.6 27B,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,0.848,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 1,,,C-RL (ours),Qwen 3.6 27B,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,0.873,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 4,,,C-RL (ours),Qwen 3.6 27B,Collaboration protocol: LLM-Blender,CulturalBench-Hard,,0.843,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 4,,,C-RL (ours),Qwen 3.6 27B,Collaboration protocol: Multiagent Debate,CulturalBench-Hard,,0.845,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 4,,,C-RL (ours),Qwen 3.6 27B,Collaboration protocol: SLM-MUX,CulturalBench-Hard,,0.873,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 3,,,Base,Qwen 3.6 27B,Individual mode,CulturalBench-Hard,,0.783,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 3,,,GRPO-indiv,Qwen 3.6 27B,Individual mode,CulturalBench-Hard,,0.832,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 3,,,DAPO-indiv,Qwen 3.6 27B,Individual mode,CulturalBench-Hard,,0.819,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 3,,,prompt-collab,Qwen 3.6 27B,Individual mode,CulturalBench-Hard,,0.818,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 3,,,RAFT-collab,Qwen 3.6 27B,Individual mode,CulturalBench-Hard,,0.806,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 3,,,"C-RL, LLM-Blender",Qwen 3.6 27B,Individual mode (C-RL trained under LLM-Blender),CulturalBench-Hard,,0.842,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 3,,,"C-RL, MA Debate",Qwen 3.6 27B,Individual mode (C-RL trained under MA Debate),CulturalBench-Hard,,0.834,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.17456,Table 3,,,"C-RL, SLM-MUX",Qwen 3.6 27B,Individual mode (C-RL trained under SLM-MUX),CulturalBench-Hard,,0.843,Overall,,False,not extracted (paper has 0 claims)
+arxiv:2610.11585,Table 4,,,Pre-cooldown,8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.4915,China,,False,not extracted
+arxiv:2610.11585,Table 4,,,Pre-cooldown,8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.6792,Japan,,False,not extracted
+arxiv:2610.11585,Table 4,,,Pre-cooldown,8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.6429,France,,False,not extracted
+arxiv:2610.11585,Table 4,,,Pre-cooldown,8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.4,Brazil,,False,"accepted, some field wrong"
+arxiv:2610.11585,Table 4,,,Pre-cooldown (Average),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.5764,Overall,,False,not extracted
+arxiv:2610.11585,Table 4,,,FWHQ+FW2HQ+,8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.5424,China,,False,not extracted
+arxiv:2610.11585,Table 4,,,FWHQ+FW2HQ+,8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.7925,Japan,,False,not extracted
+arxiv:2610.11585,Table 4,,,FWHQ+FW2HQ+,8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.6429,France,,False,not extracted
+arxiv:2610.11585,Table 4,,,FWHQ+FW2HQ+,8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.36,Brazil,,False,"accepted, some field wrong"
+arxiv:2610.11585,Table 4,,,FWHQ+FW2HQ+ (Average),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.6143,Overall,,False,not extracted
+arxiv:2610.11585,Table 4,,,mFW-edu (Ours),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.5763,China,,False,not extracted
+arxiv:2610.11585,Table 4,,,mFW-edu (Ours),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.717,Japan,,False,not extracted
+arxiv:2610.11585,Table 4,,,mFW-edu (Ours),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.5714,France,,False,not extracted
+arxiv:2610.11585,Table 4,,,mFW-edu (Ours),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.4,Brazil,,False,not extracted
+arxiv:2610.11585,Table 4,,,mFW-edu (Ours) (Average),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.6164,Overall,,False,"accepted, some field wrong"
+arxiv:2610.11585,Table 4,,,mFW-eduEng (Ours),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.5254,China,,False,not extracted
+arxiv:2610.11585,Table 4,,,mFW-eduEng (Ours),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.7358,Japan,,False,not extracted
+arxiv:2610.11585,Table 4,,,mFW-eduEng (Ours),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.5714,France,,False,not extracted
+arxiv:2610.11585,Table 4,,,mFW-eduEng (Ours),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.36,Brazil,,False,not extracted
+arxiv:2610.11585,Table 4,,,mFW-eduEng (Ours) (Average),8B multilingual LLM,"8B Model, 63B Token Cooldown from 9.5T Token Checkpoint, Training and Evaluation on All Available Languages",CulturalBench-Easy,,0.5931,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Sparta Alignment,Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.656,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Majority Vote,Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.67,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,AggLM,Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.591,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Trained Router,Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.633,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Multiagent FT,Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.682,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Multiagent Debate,Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.732,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Het. Swarms,Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.746,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,MoA,Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.729,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Stackelberg (DPO),Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.747,Overall,,False,"accepted, some field wrong"
+arxiv:2609.39076,Table 1,,,Stackelberg (GRPO),Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.724,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Sparta Alignment,Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.68,Overall,,False,"accepted, some field wrong"
+arxiv:2609.39076,Table 1,,,Majority Vote,Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.657,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,AggLM,Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.582,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Trained Router,Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.654,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Multiagent FT,Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.683,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Multiagent Debate,Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.353,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Het. Swarms,Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.689,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,MoA,Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.686,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Stackelberg (DPO),Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.696,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Stackelberg (GRPO),Pool 2: LLMs from Diverse Academic Research,,CulturalBench-Hard,,0.68,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Sparta Alignment,Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.749,Overall,,False,"accepted, some field wrong"
+arxiv:2609.39076,Table 1,,,AggLM,Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.79,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Trained Router,Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.667,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Multiagent FT,Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.683,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Multiagent Debate,Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.83,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Het. Swarms,Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.803,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,MoA,Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.853,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Stackelberg (DPO),Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.81,Overall,,False,not extracted
+arxiv:2609.39076,Table 1,,,Stackelberg (GRPO),Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.841,Overall,,False,not extracted
+arxiv:2609.39076,Table 2,,,Stackelberg (GRPO),Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.724,Overall,,False,not extracted
+arxiv:2609.39076,Table 2,,,Stackelberg (DPO),Pool 1: Specialized Expert LLMs,,CulturalBench-Hard,,0.747,Overall,,False,not extracted
+arxiv:2609.39076,Table 2,,,Stackelberg (GRPO),Pool 2: Diverse Academic Research,,CulturalBench-Hard,,0.68,Overall,,False,not extracted
+arxiv:2609.39076,Table 2,,,Stackelberg (DPO),Pool 2: Diverse Academic Research,,CulturalBench-Hard,,0.696,Overall,,False,not extracted
+arxiv:2609.39076,Table 2,,,Stackelberg (GRPO),Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.841,Overall,,False,not extracted
+arxiv:2609.39076,Table 2,,,Stackelberg (DPO),Pool 3: General-Purpose LLMs,,CulturalBench-Hard,,0.81,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Countries,58.64,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Countries,34.95,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Countries,53.93,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Countries,30.48,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Zero-shot (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,All countries,55.91,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Zero-shot (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,All countries,32.36,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Countries,64.27,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Countries,32.81,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Countries,63.9,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Countries,29.63,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Role-play (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,All countries,64.06,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Role-play (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,All countries,30.97,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Countries,64.06,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Countries,34.07,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Countries,62.92,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Countries,31.46,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Prepending culture descriptions (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,All countries,63.4,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,All countries,32.56,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Prepending culture descriptions,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Countries,66.21,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,Seen Countries,28.34,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,Unseen Countries,64.89,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,Unseen Countries,29.07,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,"Multi-cultural (MTL, r = 16) (Average)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,All countries,65.44,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,"Multi-cultural (MTL, r = 16) (Average)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,All countries,28.77,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Countries,65.92,Overall,,False,"accepted, some field wrong"
+arxiv:2510.19733,Table 3,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Countries,34.35,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Countries,63.58,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Countries,32.12,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,T2L (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,All countries,64.56,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,T2L (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,All countries,33.05,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Countries,67.57,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Countries,31.84,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Countries,70.29,Overall,,False,"accepted, some field wrong"
+arxiv:2510.19733,Table 3,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Countries,40.58,Overall,,False,"accepted, some field wrong"
+arxiv:2510.19733,Table 3,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Countries,70.15,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Countries,40.39,Overall,,False,not extracted
+arxiv:2510.19733,Table 3,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Countries,67.79,Overall,,False,"accepted, some field wrong"
+arxiv:2510.19733,Table 3,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Countries,36.27,Overall,,False,"accepted, some field wrong"
+arxiv:2510.19733,Table 3,,,Zhyper (Ours) (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,All countries,68.78,Overall,,False,"accepted, some field wrong"
+arxiv:2510.19733,Table 3,,,Zhyper (Ours) (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,All countries,38,Overall,,False,"accepted, some field wrong"
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,47.52,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,20.79,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,56.1,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,31.01,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,69.4,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,39.55,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,45.67,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,21.26,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,54.41,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,35.08,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,67.11,North America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,40.79,N. America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,61.54,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,34.62,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,,55.91,Overall,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zero-shot,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,,32.36,Avg.,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,57.43,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,31.68,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,66.2,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,32.05,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,73.13,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,30.6,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,59.84,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,25.2,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,62.18,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,29.41,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,64.47,North America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,50,N. America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,73.08,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,19.23,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,,64.06,Overall,,False,not extracted
+arxiv:2510.19733,Table 4,,,Role-play,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,,30.97,Avg.,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,59.98,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,26.57,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,65.24,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,33.54,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,72.7,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,31.53,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,57.35,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,24.54,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,61.55,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,33.26,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,66.89,North America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,48.46,N. America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,70.83,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,27.24,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc. (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,,63.6,Overall,,False,not extracted
+arxiv:2510.19733,Table 4,,,Prepending culture desc.,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,,32.5,Avg.,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,61.39,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,32.67,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,65.16,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,36.24,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,74.63,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,35.07,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,56.69,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,27.56,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,Seen Regions,67.02,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,Seen Regions,34.24,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,Unseen Regions,68.42,North America,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,Unseen Regions,46.05,N. America,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,Unseen Regions,76.92,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,Unseen Regions,38.46,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16) (Average)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Easy,,66.18,Overall,,False,not extracted
+arxiv:2510.19733,Table 4,,,"Multi-cultural (MTL, r = 16)",Mistral-7B-Instruct-v0.2,LoRA rank r = 16,CulturalBench-Hard,,34.8,Avg.,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,60.48,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,18.98,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,63.73,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,27.67,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,70.52,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,19.53,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,57.22,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,19.03,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,64.9,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,28.05,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,65.79,North America,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,29.82,N. America,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,65.38,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,25,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,,64.15,Overall,,False,not extracted
+arxiv:2510.19733,Table 4,,,T2L,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,,25.39,Avg.,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,62.38,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,43.56,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,67.6,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,41.11,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,77.61,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,39.55,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,61.42,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,33.86,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,68.07,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Culture-specific,Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,38.03,Asia,,False,"accepted, some field wrong"
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,61.39,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,41.58,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,68.64,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,40.77,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,75.37,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,41.04,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,61.42,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,33.07,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,69.33,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper-OHE (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,37.18,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,62.62,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,35.97,Latin America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,68.23,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,38.78,Europe,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,78.05,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,38.93,Africa,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,62.14,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,29.99,Middle East,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Seen Regions,68.79,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Seen Regions,36.4,Asia,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,71.82,North America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,53.4,N. America,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,Unseen Regions,69.23,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,Unseen Regions,33.65,Oceania,,False,not extracted
+arxiv:2510.19733,Table 4,,,Zhyper (Ours) (Average),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Easy,,68.67,Overall,,False,"accepted, some field wrong"
+arxiv:2510.19733,Table 4,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,LoRA rank r = 8,CulturalBench-Hard,,37.52,Avg.,,False,not extracted
+arxiv:2510.19733,Table 10,,,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,Cultural condition: Command,CulturalBench-Easy,,63.39,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,Cultural condition: Description,CulturalBench-Easy,,63.83,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,Cultural condition: Hybrid,CulturalBench-Easy,,63.57,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,Cultural condition: Command,CulturalBench-Hard,,31.6,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,Cultural condition: Description,CulturalBench-Hard,,33.05,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Prepending cultural desc.,Mistral-7B-Instruct-v0.2,Cultural condition: Hybrid,CulturalBench-Hard,,32.84,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Text2LoRA,Mistral-7B-Instruct-v0.2,Cultural condition: Command,CulturalBench-Easy,,64.04,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Text2LoRA,Mistral-7B-Instruct-v0.2,Cultural condition: Description,CulturalBench-Easy,,64.22,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Text2LoRA,Mistral-7B-Instruct-v0.2,Cultural condition: Hybrid,CulturalBench-Easy,,64.18,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Text2LoRA,Mistral-7B-Instruct-v0.2,Cultural condition: Command,CulturalBench-Hard,,28.2,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Text2LoRA,Mistral-7B-Instruct-v0.2,Cultural condition: Description,CulturalBench-Hard,,23.86,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Text2LoRA,Mistral-7B-Instruct-v0.2,Cultural condition: Hybrid,CulturalBench-Hard,,24.12,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,Cultural condition: Command,CulturalBench-Easy,,69.62,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,Cultural condition: Description,CulturalBench-Easy,,67.95,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,Cultural condition: Hybrid,CulturalBench-Easy,,68.77,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,Cultural condition: Command,CulturalBench-Hard,,38.47,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,Cultural condition: Description,CulturalBench-Hard,,38.08,Overall,,True,not extracted
+arxiv:2510.19733,Table 10,,,Zhyper (Ours),Mistral-7B-Instruct-v0.2,Cultural condition: Hybrid,CulturalBench-Hard,,37.45,Overall,,True,not extracted

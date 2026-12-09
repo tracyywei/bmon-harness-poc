@@ -1,0 +1,20 @@
+paper,board,target,hit
+arxiv:2610.41629,"('validation', 'Descriptive', 'Accuracy')",['72.0'],True
+arxiv:2610.41629,"('validation', 'Reasoning', 'Accuracy')",['39.4'],True
+arxiv:2611.02026,"('validation', 'Reasoning', 'Accuracy')",['78.10'],False
+arxiv:2611.12426,"('validation', 'Descriptive', 'Accuracy')",['86.5'],False
+arxiv:2611.12426,"('validation', 'Reasoning', 'Accuracy')",['51.0'],False
+arxiv:2611.22161,"('validation', 'Reasoning', 'Accuracy')",['85.45'],False
+arxiv:2611.22837,"('validation', 'Reasoning', 'Accuracy')",['51.5'],True
+arxiv:2611.23769,"('validation', 'Reasoning', 'Accuracy')",['85.0'],True
+arxiv:2611.24578,"('test', 'Reasoning', 'Accuracy')",['87.5'],True
+arxiv:2611.24578,"('test', 'Reasoning', 'Accuracy gain (pp)')",['7.6'],False
+arxiv:2611.25989,"('validation', 'Descriptive', 'Accuracy')",['73.00'],False
+arxiv:2611.25989,"('validation', 'Reasoning', 'Accuracy')",['33.90'],False
+arxiv:2611.26409,"('validation', 'Reasoning', 'Accuracy')",['75.7'],False
+arxiv:2611.27365,"('validation', 'Reasoning', 'Accuracy')",['42.56'],False
+arxiv:2611.30662,"('validation', 'Reasoning', 'Accuracy')",['76.8'],False
+arxiv:2611.32463,"('validation', 'Descriptive', 'Accuracy')",['90.72'],False
+arxiv:2611.32463,"('validation', 'Reasoning', 'Accuracy')",['68.30'],False
+arxiv:2611.33648,"('validation', 'Reasoning', 'Accuracy')",['55.10'],False
+arxiv:2611.34397,"('validation', 'Reasoning', 'Accuracy')",['65.8'],False

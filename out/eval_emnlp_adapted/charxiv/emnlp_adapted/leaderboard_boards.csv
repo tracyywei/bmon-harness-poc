@@ -1,0 +1,3 @@
+board,n_gold,n_system,n_correct,n_intruders,at_rank,leader_correct,led_by_intruder
+Descriptive,80,134,79,55,0.0625,True,False
+Reasoning,231,383,189,194,0.047619047619047616,True,False

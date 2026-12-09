@@ -1,0 +1,28 @@
+paper,board,target,hit
+arxiv:2510.19733,"('easy', 'africa', 'accuracy')",['78.05'],False
+arxiv:2510.19733,"('easy', 'asia', 'accuracy')",['69.33'],False
+arxiv:2510.19733,"('easy', 'europe', 'accuracy')",['68.64'],False
+arxiv:2510.19733,"('easy', 'latinamerica', 'accuracy')",['62.62'],False
+arxiv:2510.19733,"('easy', 'middleeast', 'accuracy')",['62.14'],False
+arxiv:2510.19733,"('easy', 'northamerica', 'accuracy')",['71.82'],False
+arxiv:2510.19733,"('easy', 'oceania', 'accuracy')",['76.92'],False
+arxiv:2510.19733,"('easy', 'overall', 'accuracy')",['68.78'],True
+arxiv:2510.19733,"('easy', 'seencountries', 'accuracy')",['70.29'],True
+arxiv:2510.19733,"('easy', 'unseencountries', 'accuracy')",['67.79'],True
+arxiv:2510.19733,"('hard', 'africa', 'accuracy')",['41.04'],False
+arxiv:2510.19733,"('hard', 'asia', 'accuracy')",['38.03'],True
+arxiv:2510.19733,"('hard', 'europe', 'accuracy')",['41.11'],False
+arxiv:2510.19733,"('hard', 'latinamerica', 'accuracy')",['43.56'],False
+arxiv:2510.19733,"('hard', 'middleeast', 'accuracy')",['33.86'],False
+arxiv:2510.19733,"('hard', 'northamerica', 'accuracy')",['53.4'],False
+arxiv:2510.19733,"('hard', 'oceania', 'accuracy')",['38.46'],False
+arxiv:2510.19733,"('hard', 'overall', 'accuracy')",['38'],True
+arxiv:2510.19733,"('hard', 'seencountries', 'accuracy')",['40.58'],True
+arxiv:2510.19733,"('hard', 'unseencountries', 'accuracy')",['36.27'],True
+arxiv:2609.39076,"('hard', 'overall', 'accuracy')",['0.853'],False
+arxiv:2610.11585,"('easy', 'brazil', 'normalized accuracy')",['0.4'],True
+arxiv:2610.11585,"('easy', 'china', 'normalized accuracy')",['0.5763'],False
+arxiv:2610.11585,"('easy', 'france', 'normalized accuracy')",['0.6429'],False
+arxiv:2610.11585,"('easy', 'japan', 'normalized accuracy')",['0.7925'],False
+arxiv:2610.11585,"('easy', 'overall', 'normalized accuracy')",['0.6164'],True
+arxiv:2610.17456,"('hard', 'overall', 'accuracy')",['0.873'],False

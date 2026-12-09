@@ -1,0 +1,4 @@
+variant,run,targets,target_hits,target_recall,papers,papers_hit,paper_recall,benchmark_tuples,precision_benchmark_tuples
+"best proposed (new_result, non-ablation)",emnlp,19,5,26.3,14,4,28.6,11.0,45.5
+"best proposed (new_result, non-ablation)",emnlp (tuple names benchmark),19,5,26.3,14,4,28.6,11.0,45.5
+"best proposed (new_result, non-ablation)",baseline_one_shot,19,18,94.7,14,14,100.0,,

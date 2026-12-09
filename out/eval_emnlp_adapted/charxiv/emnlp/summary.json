@@ -1,0 +1,4373 @@
+{
+  "run": "emnlp",
+  "run_dir": "out/emnlp/charxiv",
+  "kind": "harness",
+  "n_papers": 25,
+  "n_gold_cells": 326,
+  "n_claims": 140,
+  "n_accepted": 140,
+  "n_published": 140,
+  "status_counts": {
+    "accepted": 140
+  },
+  "status_counts_pipeline": {
+    "accepted": 140
+  },
+  "verifier": "ran",
+  "reviews": {},
+  "manifest": null,
+  "dim1_paper_relevance": {
+    ">=1 claim": {
+      "tp": 12,
+      "fp": 10,
+      "fn": 2,
+      "tn": 1,
+      "P": 0.5454545454545454,
+      "R": 0.8571428571428571,
+      "keep_acc": 0.8571428571428571,
+      "keep_ci": [
+        0.600580922361363,
+        0.9599069262620787
+      ],
+      "n_keep": 14,
+      "drop_acc": 0.09090909090909091,
+      "drop_ci": [
+        0.01623175226282597,
+        0.3773646254862038
+      ],
+      "n_drop": 11,
+      "acc_ci": [
+        0.334982179531473,
+        0.6996899607103998
+      ],
+      "drop_P": 0.3333333333333333,
+      "drop_R": 0.09090909090909091,
+      "drop_F1": 0.14285714285714285,
+      "macro_F1": 0.40476190476190477,
+      "balanced_acc": 0.474025974025974,
+      "F1": 0.6666666666666666,
+      "acc": 0.52,
+      "false_keep": [
+        "arxiv:2611.01617",
+        "arxiv:2611.06272",
+        "arxiv:2611.11371",
+        "arxiv:2611.21839",
+        "arxiv:2611.24353",
+        "arxiv:2611.24422",
+        "arxiv:2611.25228",
+        "arxiv:2611.28641",
+        "arxiv:2611.29773",
+        "arxiv:2611.30096"
+      ],
+      "false_drop": [
+        "arxiv:2611.12426",
+        "arxiv:2611.26409"
+      ]
+    },
+    ">=1 accepted claim": {
+      "tp": 12,
+      "fp": 10,
+      "fn": 2,
+      "tn": 1,
+      "P": 0.5454545454545454,
+      "R": 0.8571428571428571,
+      "keep_acc": 0.8571428571428571,
+      "keep_ci": [
+        0.600580922361363,
+        0.9599069262620787
+      ],
+      "n_keep": 14,
+      "drop_acc": 0.09090909090909091,
+      "drop_ci": [
+        0.01623175226282597,
+        0.3773646254862038
+      ],
+      "n_drop": 11,
+      "acc_ci": [
+        0.334982179531473,
+        0.6996899607103998
+      ],
+      "drop_P": 0.3333333333333333,
+      "drop_R": 0.09090909090909091,
+      "drop_F1": 0.14285714285714285,
+      "macro_F1": 0.40476190476190477,
+      "balanced_acc": 0.474025974025974,
+      "F1": 0.6666666666666666,
+      "acc": 0.52,
+      "false_keep": [
+        "arxiv:2611.01617",
+        "arxiv:2611.06272",
+        "arxiv:2611.11371",
+        "arxiv:2611.21839",
+        "arxiv:2611.24353",
+        "arxiv:2611.24422",
+        "arxiv:2611.25228",
+        "arxiv:2611.28641",
+        "arxiv:2611.29773",
+        "arxiv:2611.30096"
+      ],
+      "false_drop": [
+        "arxiv:2611.12426",
+        "arxiv:2611.26409"
+      ]
+    },
+    ">=1 published claim": {
+      "tp": 12,
+      "fp": 10,
+      "fn": 2,
+      "tn": 1,
+      "P": 0.5454545454545454,
+      "R": 0.8571428571428571,
+      "keep_acc": 0.8571428571428571,
+      "keep_ci": [
+        0.600580922361363,
+        0.9599069262620787
+      ],
+      "n_keep": 14,
+      "drop_acc": 0.09090909090909091,
+      "drop_ci": [
+        0.01623175226282597,
+        0.3773646254862038
+      ],
+      "n_drop": 11,
+      "acc_ci": [
+        0.334982179531473,
+        0.6996899607103998
+      ],
+      "drop_P": 0.3333333333333333,
+      "drop_R": 0.09090909090909091,
+      "drop_F1": 0.14285714285714285,
+      "macro_F1": 0.40476190476190477,
+      "balanced_acc": 0.474025974025974,
+      "F1": 0.6666666666666666,
+      "acc": 0.52,
+      "false_keep": [
+        "arxiv:2611.01617",
+        "arxiv:2611.06272",
+        "arxiv:2611.11371",
+        "arxiv:2611.21839",
+        "arxiv:2611.24353",
+        "arxiv:2611.24422",
+        "arxiv:2611.25228",
+        "arxiv:2611.28641",
+        "arxiv:2611.29773",
+        "arxiv:2611.30096"
+      ],
+      "false_drop": [
+        "arxiv:2611.12426",
+        "arxiv:2611.26409"
+      ]
+    }
+  },
+  "dim1_keep_papers": [
+    "arxiv:2610.41629",
+    "arxiv:2611.02026",
+    "arxiv:2611.12426",
+    "arxiv:2611.22161",
+    "arxiv:2611.22837",
+    "arxiv:2611.23769",
+    "arxiv:2611.24578",
+    "arxiv:2611.25989",
+    "arxiv:2611.26409",
+    "arxiv:2611.27365",
+    "arxiv:2611.30662",
+    "arxiv:2611.32463",
+    "arxiv:2611.33648",
+    "arxiv:2611.34397"
+  ],
+  "systems": {
+    "all claims": {
+      "n": 140,
+      "same_as": null
+    },
+    "passed checks": {
+      "n": 140,
+      "same_as": "all claims"
+    },
+    "verifier published": {
+      "n": 140,
+      "same_as": "all claims"
+    },
+    "verifier accepted": {
+      "n": 140,
+      "same_as": "all claims"
+    },
+    "published claims": {
+      "n": 140,
+      "same_as": "all claims"
+    },
+    "accepted claims": {
+      "n": 140,
+      "same_as": "all claims"
+    },
+    "accepted, non-official extras out": {
+      "n": 140,
+      "same_as": "all claims"
+    }
+  },
+  "dim2_detection": [
+    {
+      "system": "all claims",
+      "level": "cell",
+      "n_pred": 140,
+      "tp": 9,
+      "n_gold": 326,
+      "P": 0.06428571428571428,
+      "P_ci": [
+        0.017094017094017096,
+        0.11666666666666667
+      ],
+      "R": 0.027607361963190184,
+      "R_ci": [
+        0.012345679012345678,
+        0.048484848484848485
+      ],
+      "F1": 0.03862660944206009,
+      "F1_ci": [
+        0.014758790970262647,
+        0.06237816764132554
+      ],
+      "macro_F1": 0.047327411563035694,
+      "lopo_F1_range": [
+        0.03070175438596491,
+        0.04081632653061224
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "all claims",
+      "level": "cell+method (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "all claims",
+      "level": "cell+method (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "all claims",
+      "level": "cell+backbone (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "all claims",
+      "level": "cell+location (cell)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "all claims",
+      "level": "cell+subset (strict)",
+      "n_pred": 140,
+      "tp": 2,
+      "n_gold": 326,
+      "P": 0.014285714285714285,
+      "P_ci": [
+        0.0,
+        0.047619047619047616
+      ],
+      "R": 0.006134969325153374,
+      "R_ci": [
+        0.0,
+        0.023255813953488372
+      ],
+      "F1": 0.008583690987124463,
+      "F1_ci": [
+        0.0,
+        0.029556650246305417
+      ],
+      "macro_F1": 0.007936507936507938,
+      "lopo_F1_range": [
+        0.0,
+        0.0106951871657754
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "all claims",
+      "level": "cell+subset (convention)",
+      "n_pred": 140,
+      "tp": 4,
+      "n_gold": 326,
+      "P": 0.02857142857142857,
+      "P_ci": [
+        0.0,
+        0.06369765550887649
+      ],
+      "R": 0.012269938650306749,
+      "R_ci": [
+        0.0,
+        0.028708133971291867
+      ],
+      "F1": 0.017167381974248927,
+      "F1_ci": [
+        0.0,
+        0.037175105225967
+      ],
+      "macro_F1": 0.014097597898439413,
+      "lopo_F1_range": [
+        0.009302325581395349,
+        0.0213903743315508
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "all claims",
+      "level": "cell+all fields (strict)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "all claims",
+      "level": "cell+all fields (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "all claims",
+      "level": "cell+all fields (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell",
+      "n_pred": 140,
+      "tp": 9,
+      "n_gold": 326,
+      "P": 0.06428571428571428,
+      "P_ci": [
+        0.017094017094017096,
+        0.11666666666666667
+      ],
+      "R": 0.027607361963190184,
+      "R_ci": [
+        0.012345679012345678,
+        0.048484848484848485
+      ],
+      "F1": 0.03862660944206009,
+      "F1_ci": [
+        0.014758790970262647,
+        0.06237816764132554
+      ],
+      "macro_F1": 0.047327411563035694,
+      "lopo_F1_range": [
+        0.03070175438596491,
+        0.04081632653061224
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell+method (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell+method (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell+backbone (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell+location (cell)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell+subset (strict)",
+      "n_pred": 140,
+      "tp": 2,
+      "n_gold": 326,
+      "P": 0.014285714285714285,
+      "P_ci": [
+        0.0,
+        0.047619047619047616
+      ],
+      "R": 0.006134969325153374,
+      "R_ci": [
+        0.0,
+        0.023255813953488372
+      ],
+      "F1": 0.008583690987124463,
+      "F1_ci": [
+        0.0,
+        0.029556650246305417
+      ],
+      "macro_F1": 0.007936507936507938,
+      "lopo_F1_range": [
+        0.0,
+        0.0106951871657754
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell+subset (convention)",
+      "n_pred": 140,
+      "tp": 4,
+      "n_gold": 326,
+      "P": 0.02857142857142857,
+      "P_ci": [
+        0.0,
+        0.06369765550887649
+      ],
+      "R": 0.012269938650306749,
+      "R_ci": [
+        0.0,
+        0.028708133971291867
+      ],
+      "F1": 0.017167381974248927,
+      "F1_ci": [
+        0.0,
+        0.037175105225967
+      ],
+      "macro_F1": 0.014097597898439413,
+      "lopo_F1_range": [
+        0.009302325581395349,
+        0.0213903743315508
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell+all fields (strict)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell+all fields (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "passed checks",
+      "level": "cell+all fields (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell",
+      "n_pred": 140,
+      "tp": 9,
+      "n_gold": 326,
+      "P": 0.06428571428571428,
+      "P_ci": [
+        0.017094017094017096,
+        0.11666666666666667
+      ],
+      "R": 0.027607361963190184,
+      "R_ci": [
+        0.012345679012345678,
+        0.048484848484848485
+      ],
+      "F1": 0.03862660944206009,
+      "F1_ci": [
+        0.014758790970262647,
+        0.06237816764132554
+      ],
+      "macro_F1": 0.047327411563035694,
+      "lopo_F1_range": [
+        0.03070175438596491,
+        0.04081632653061224
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell+method (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell+method (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell+backbone (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell+location (cell)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell+subset (strict)",
+      "n_pred": 140,
+      "tp": 2,
+      "n_gold": 326,
+      "P": 0.014285714285714285,
+      "P_ci": [
+        0.0,
+        0.047619047619047616
+      ],
+      "R": 0.006134969325153374,
+      "R_ci": [
+        0.0,
+        0.023255813953488372
+      ],
+      "F1": 0.008583690987124463,
+      "F1_ci": [
+        0.0,
+        0.029556650246305417
+      ],
+      "macro_F1": 0.007936507936507938,
+      "lopo_F1_range": [
+        0.0,
+        0.0106951871657754
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell+subset (convention)",
+      "n_pred": 140,
+      "tp": 4,
+      "n_gold": 326,
+      "P": 0.02857142857142857,
+      "P_ci": [
+        0.0,
+        0.06369765550887649
+      ],
+      "R": 0.012269938650306749,
+      "R_ci": [
+        0.0,
+        0.028708133971291867
+      ],
+      "F1": 0.017167381974248927,
+      "F1_ci": [
+        0.0,
+        0.037175105225967
+      ],
+      "macro_F1": 0.014097597898439413,
+      "lopo_F1_range": [
+        0.009302325581395349,
+        0.0213903743315508
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell+all fields (strict)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell+all fields (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier published",
+      "level": "cell+all fields (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell",
+      "n_pred": 140,
+      "tp": 9,
+      "n_gold": 326,
+      "P": 0.06428571428571428,
+      "P_ci": [
+        0.017094017094017096,
+        0.11666666666666667
+      ],
+      "R": 0.027607361963190184,
+      "R_ci": [
+        0.012345679012345678,
+        0.048484848484848485
+      ],
+      "F1": 0.03862660944206009,
+      "F1_ci": [
+        0.014758790970262647,
+        0.06237816764132554
+      ],
+      "macro_F1": 0.047327411563035694,
+      "lopo_F1_range": [
+        0.03070175438596491,
+        0.04081632653061224
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell+method (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell+method (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell+backbone (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell+location (cell)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell+subset (strict)",
+      "n_pred": 140,
+      "tp": 2,
+      "n_gold": 326,
+      "P": 0.014285714285714285,
+      "P_ci": [
+        0.0,
+        0.047619047619047616
+      ],
+      "R": 0.006134969325153374,
+      "R_ci": [
+        0.0,
+        0.023255813953488372
+      ],
+      "F1": 0.008583690987124463,
+      "F1_ci": [
+        0.0,
+        0.029556650246305417
+      ],
+      "macro_F1": 0.007936507936507938,
+      "lopo_F1_range": [
+        0.0,
+        0.0106951871657754
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell+subset (convention)",
+      "n_pred": 140,
+      "tp": 4,
+      "n_gold": 326,
+      "P": 0.02857142857142857,
+      "P_ci": [
+        0.0,
+        0.06369765550887649
+      ],
+      "R": 0.012269938650306749,
+      "R_ci": [
+        0.0,
+        0.028708133971291867
+      ],
+      "F1": 0.017167381974248927,
+      "F1_ci": [
+        0.0,
+        0.037175105225967
+      ],
+      "macro_F1": 0.014097597898439413,
+      "lopo_F1_range": [
+        0.009302325581395349,
+        0.0213903743315508
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell+all fields (strict)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell+all fields (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "verifier accepted",
+      "level": "cell+all fields (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell",
+      "n_pred": 140,
+      "tp": 9,
+      "n_gold": 326,
+      "P": 0.06428571428571428,
+      "P_ci": [
+        0.017094017094017096,
+        0.11666666666666667
+      ],
+      "R": 0.027607361963190184,
+      "R_ci": [
+        0.012345679012345678,
+        0.048484848484848485
+      ],
+      "F1": 0.03862660944206009,
+      "F1_ci": [
+        0.014758790970262647,
+        0.06237816764132554
+      ],
+      "macro_F1": 0.047327411563035694,
+      "lopo_F1_range": [
+        0.03070175438596491,
+        0.04081632653061224
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell+method (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell+method (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell+backbone (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell+location (cell)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell+subset (strict)",
+      "n_pred": 140,
+      "tp": 2,
+      "n_gold": 326,
+      "P": 0.014285714285714285,
+      "P_ci": [
+        0.0,
+        0.047619047619047616
+      ],
+      "R": 0.006134969325153374,
+      "R_ci": [
+        0.0,
+        0.023255813953488372
+      ],
+      "F1": 0.008583690987124463,
+      "F1_ci": [
+        0.0,
+        0.029556650246305417
+      ],
+      "macro_F1": 0.007936507936507938,
+      "lopo_F1_range": [
+        0.0,
+        0.0106951871657754
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell+subset (convention)",
+      "n_pred": 140,
+      "tp": 4,
+      "n_gold": 326,
+      "P": 0.02857142857142857,
+      "P_ci": [
+        0.0,
+        0.06369765550887649
+      ],
+      "R": 0.012269938650306749,
+      "R_ci": [
+        0.0,
+        0.028708133971291867
+      ],
+      "F1": 0.017167381974248927,
+      "F1_ci": [
+        0.0,
+        0.037175105225967
+      ],
+      "macro_F1": 0.014097597898439413,
+      "lopo_F1_range": [
+        0.009302325581395349,
+        0.0213903743315508
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell+all fields (strict)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell+all fields (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "published claims",
+      "level": "cell+all fields (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell",
+      "n_pred": 140,
+      "tp": 9,
+      "n_gold": 326,
+      "P": 0.06428571428571428,
+      "P_ci": [
+        0.017094017094017096,
+        0.11666666666666667
+      ],
+      "R": 0.027607361963190184,
+      "R_ci": [
+        0.012345679012345678,
+        0.048484848484848485
+      ],
+      "F1": 0.03862660944206009,
+      "F1_ci": [
+        0.014758790970262647,
+        0.06237816764132554
+      ],
+      "macro_F1": 0.047327411563035694,
+      "lopo_F1_range": [
+        0.03070175438596491,
+        0.04081632653061224
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell+method (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell+method (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell+backbone (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell+location (cell)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell+subset (strict)",
+      "n_pred": 140,
+      "tp": 2,
+      "n_gold": 326,
+      "P": 0.014285714285714285,
+      "P_ci": [
+        0.0,
+        0.047619047619047616
+      ],
+      "R": 0.006134969325153374,
+      "R_ci": [
+        0.0,
+        0.023255813953488372
+      ],
+      "F1": 0.008583690987124463,
+      "F1_ci": [
+        0.0,
+        0.029556650246305417
+      ],
+      "macro_F1": 0.007936507936507938,
+      "lopo_F1_range": [
+        0.0,
+        0.0106951871657754
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell+subset (convention)",
+      "n_pred": 140,
+      "tp": 4,
+      "n_gold": 326,
+      "P": 0.02857142857142857,
+      "P_ci": [
+        0.0,
+        0.06369765550887649
+      ],
+      "R": 0.012269938650306749,
+      "R_ci": [
+        0.0,
+        0.028708133971291867
+      ],
+      "F1": 0.017167381974248927,
+      "F1_ci": [
+        0.0,
+        0.037175105225967
+      ],
+      "macro_F1": 0.014097597898439413,
+      "lopo_F1_range": [
+        0.009302325581395349,
+        0.0213903743315508
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell+all fields (strict)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell+all fields (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted claims",
+      "level": "cell+all fields (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell",
+      "n_pred": 140,
+      "tp": 9,
+      "n_gold": 326,
+      "P": 0.06428571428571428,
+      "P_ci": [
+        0.017094017094017096,
+        0.11666666666666667
+      ],
+      "R": 0.027607361963190184,
+      "R_ci": [
+        0.012345679012345678,
+        0.048484848484848485
+      ],
+      "F1": 0.03862660944206009,
+      "F1_ci": [
+        0.014758790970262647,
+        0.06237816764132554
+      ],
+      "macro_F1": 0.047327411563035694,
+      "lopo_F1_range": [
+        0.03070175438596491,
+        0.04081632653061224
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell+method (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell+method (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell+backbone (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell+location (cell)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell+subset (strict)",
+      "n_pred": 140,
+      "tp": 2,
+      "n_gold": 326,
+      "P": 0.014285714285714285,
+      "P_ci": [
+        0.0,
+        0.047619047619047616
+      ],
+      "R": 0.006134969325153374,
+      "R_ci": [
+        0.0,
+        0.023255813953488372
+      ],
+      "F1": 0.008583690987124463,
+      "F1_ci": [
+        0.0,
+        0.029556650246305417
+      ],
+      "macro_F1": 0.007936507936507938,
+      "lopo_F1_range": [
+        0.0,
+        0.0106951871657754
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell+subset (convention)",
+      "n_pred": 140,
+      "tp": 4,
+      "n_gold": 326,
+      "P": 0.02857142857142857,
+      "P_ci": [
+        0.0,
+        0.06369765550887649
+      ],
+      "R": 0.012269938650306749,
+      "R_ci": [
+        0.0,
+        0.028708133971291867
+      ],
+      "F1": 0.017167381974248927,
+      "F1_ci": [
+        0.0,
+        0.037175105225967
+      ],
+      "macro_F1": 0.014097597898439413,
+      "lopo_F1_range": [
+        0.009302325581395349,
+        0.0213903743315508
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell+all fields (strict)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell+all fields (normalized)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "level": "cell+all fields (combined)",
+      "n_pred": 140,
+      "tp": 0,
+      "n_gold": 326,
+      "P": 0.0,
+      "P_ci": [
+        0.0,
+        0.0
+      ],
+      "R": 0.0,
+      "R_ci": [
+        0.0,
+        0.0
+      ],
+      "F1": 0.0,
+      "F1_ci": [
+        0.0,
+        0.0
+      ],
+      "macro_F1": 0.0,
+      "lopo_F1_range": [
+        0.0,
+        0.0
+      ],
+      "influential_papers": {},
+      "na": false
+    }
+  ],
+  "pipeline_ladder": [
+    {
+      "system": "all claims",
+      "compared_with": null,
+      "step": "extract (harness: + identify)",
+      "n": 140,
+      "no_change": false,
+      "cell": {
+        "P": 0.06428571428571428,
+        "R": 0.027607361963190184,
+        "F1": 0.03862660944206009
+      },
+      "cell+all fields (combined)": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0
+      }
+    },
+    {
+      "system": "passed checks",
+      "compared_with": "all claims",
+      "step": "rule checks",
+      "n": 140,
+      "no_change": true,
+      "cell": {
+        "P": 0.06428571428571428,
+        "R": 0.027607361963190184,
+        "F1": 0.03862660944206009
+      },
+      "cell+all fields (combined)": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0
+      }
+    },
+    {
+      "system": "verifier published",
+      "compared_with": "passed checks",
+      "step": "verifier (ablation: off \u2192 on)",
+      "n": 140,
+      "no_change": true,
+      "cell": {
+        "P": 0.06428571428571428,
+        "R": 0.027607361963190184,
+        "F1": 0.03862660944206009
+      },
+      "cell+all fields (combined)": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0
+      }
+    },
+    {
+      "system": "verifier accepted",
+      "compared_with": "verifier published",
+      "step": "drop needs_review rows",
+      "n": 140,
+      "no_change": true,
+      "cell": {
+        "P": 0.06428571428571428,
+        "R": 0.027607361963190184,
+        "F1": 0.03862660944206009
+      },
+      "cell+all fields (combined)": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0
+      }
+    },
+    {
+      "system": "published claims",
+      "compared_with": "verifier published",
+      "step": "review (published rows)",
+      "n": 140,
+      "no_change": true,
+      "cell": {
+        "P": 0.06428571428571428,
+        "R": 0.027607361963190184,
+        "F1": 0.03862660944206009
+      },
+      "cell+all fields (combined)": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0
+      }
+    },
+    {
+      "system": "accepted claims",
+      "compared_with": "verifier accepted",
+      "step": "review (accepted rows)",
+      "n": 140,
+      "no_change": true,
+      "cell": {
+        "P": 0.06428571428571428,
+        "R": 0.027607361963190184,
+        "F1": 0.03862660944206009
+      },
+      "cell+all fields (combined)": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0
+      }
+    }
+  ],
+  "dim2_fields": [
+    {
+      "system": "all claims",
+      "field": "score",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "method (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "method (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "method (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "backbone (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "backbone (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "location (table)",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "location (cell)",
+      "n": 0,
+      "acc": null,
+      "ci": [
+        null,
+        null
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "subset (strict)",
+      "n": 9,
+      "acc": 0.2222222222222222,
+      "ci": [
+        0.0,
+        0.6666666666666666
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "subset (convention)",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "joint (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "joint (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "joint (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "all claims",
+      "field": "metric",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "all claims",
+      "field": "agent_type",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "all claims",
+      "field": "origin",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "all claims",
+      "field": "method (fuzzy>=0.8)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "passed checks",
+      "field": "score",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "method (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "method (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "method (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "backbone (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "backbone (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "location (table)",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "location (cell)",
+      "n": 0,
+      "acc": null,
+      "ci": [
+        null,
+        null
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "subset (strict)",
+      "n": 9,
+      "acc": 0.2222222222222222,
+      "ci": [
+        0.0,
+        0.6666666666666666
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "subset (convention)",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "joint (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "joint (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "joint (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "passed checks",
+      "field": "metric",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "passed checks",
+      "field": "agent_type",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "passed checks",
+      "field": "origin",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "passed checks",
+      "field": "method (fuzzy>=0.8)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "verifier published",
+      "field": "score",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "method (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "method (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "method (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "backbone (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "backbone (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "location (table)",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "location (cell)",
+      "n": 0,
+      "acc": null,
+      "ci": [
+        null,
+        null
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "subset (strict)",
+      "n": 9,
+      "acc": 0.2222222222222222,
+      "ci": [
+        0.0,
+        0.6666666666666666
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "subset (convention)",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "joint (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "joint (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "joint (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier published",
+      "field": "metric",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "verifier published",
+      "field": "agent_type",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "verifier published",
+      "field": "origin",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "verifier published",
+      "field": "method (fuzzy>=0.8)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "verifier accepted",
+      "field": "score",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "method (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "method (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "method (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "backbone (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "backbone (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "location (table)",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "location (cell)",
+      "n": 0,
+      "acc": null,
+      "ci": [
+        null,
+        null
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "subset (strict)",
+      "n": 9,
+      "acc": 0.2222222222222222,
+      "ci": [
+        0.0,
+        0.6666666666666666
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "subset (convention)",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "joint (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "joint (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "joint (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "verifier accepted",
+      "field": "metric",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "verifier accepted",
+      "field": "agent_type",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "verifier accepted",
+      "field": "origin",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "verifier accepted",
+      "field": "method (fuzzy>=0.8)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "published claims",
+      "field": "score",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "method (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "method (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "method (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "backbone (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "backbone (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "location (table)",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "location (cell)",
+      "n": 0,
+      "acc": null,
+      "ci": [
+        null,
+        null
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "subset (strict)",
+      "n": 9,
+      "acc": 0.2222222222222222,
+      "ci": [
+        0.0,
+        0.6666666666666666
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "subset (convention)",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "joint (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "joint (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "joint (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "published claims",
+      "field": "metric",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "published claims",
+      "field": "agent_type",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "published claims",
+      "field": "origin",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "published claims",
+      "field": "method (fuzzy>=0.8)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "accepted claims",
+      "field": "score",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "method (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "method (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "method (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "backbone (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "backbone (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "location (table)",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "location (cell)",
+      "n": 0,
+      "acc": null,
+      "ci": [
+        null,
+        null
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "subset (strict)",
+      "n": 9,
+      "acc": 0.2222222222222222,
+      "ci": [
+        0.0,
+        0.6666666666666666
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "subset (convention)",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "joint (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "joint (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "joint (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted claims",
+      "field": "metric",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "accepted claims",
+      "field": "agent_type",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "accepted claims",
+      "field": "origin",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "accepted claims",
+      "field": "method (fuzzy>=0.8)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "score",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "method (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "method (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "method (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "backbone (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "backbone (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "location (table)",
+      "n": 9,
+      "acc": 1.0,
+      "ci": [
+        1.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "location (cell)",
+      "n": 0,
+      "acc": null,
+      "ci": [
+        null,
+        null
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "subset (strict)",
+      "n": 9,
+      "acc": 0.2222222222222222,
+      "ci": [
+        0.0,
+        0.6666666666666666
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "subset (convention)",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "joint (strict)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "joint (normalized)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "joint (combined)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": false
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "metric",
+      "n": 9,
+      "acc": 0.4444444444444444,
+      "ci": [
+        0.0,
+        1.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "agent_type",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "origin",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    },
+    {
+      "system": "accepted, non-official extras out",
+      "field": "method (fuzzy>=0.8)",
+      "n": 9,
+      "acc": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "diagnostic": true
+    }
+  ],
+  "match_diagnostics": {
+    "n_pairs": 9,
+    "ambiguous": 2,
+    "alias_table": null
+  },
+  "subset_confusion_accepted": {
+    "CharXiv": {
+      "Descriptive": 0,
+      "Reasoning": 2
+    },
+    "CharXiv (Descriptive)": {
+      "Descriptive": 1,
+      "Reasoning": 0
+    },
+    "CharXiv (Reasoning)": {
+      "Descriptive": 0,
+      "Reasoning": 1
+    },
+    "CharXiv conversations (turns 2-4)": {
+      "Descriptive": 0,
+      "Reasoning": 1
+    },
+    "CharXiv follow-ups": {
+      "Descriptive": 0,
+      "Reasoning": 1
+    },
+    "CharXiv-D": {
+      "Descriptive": 1,
+      "Reasoning": 0
+    },
+    "CharXiv-R": {
+      "Descriptive": 0,
+      "Reasoning": 1
+    },
+    "HallusionBench": {
+      "Descriptive": 0,
+      "Reasoning": 1
+    }
+  },
+  "dim2_stratified_recall_accepted": {
+    "is_ablation": [
+      {
+        "is_ablation": "False",
+        "n": 238,
+        "recall_cell": 0.037815126050420166,
+        "recall_joint": 0.0
+      },
+      {
+        "is_ablation": "True",
+        "n": 88,
+        "recall_cell": 0.0,
+        "recall_joint": 0.0
+      }
+    ],
+    "origin": [
+      {
+        "origin": "copied",
+        "n": 16,
+        "recall_cell": 0.0,
+        "recall_joint": 0.0
+      },
+      {
+        "origin": "new_result",
+        "n": 194,
+        "recall_cell": 0.041237113402061855,
+        "recall_joint": 0.0
+      },
+      {
+        "origin": "rerun",
+        "n": 116,
+        "recall_cell": 0.008620689655172414,
+        "recall_joint": 0.0
+      }
+    ],
+    "appendix": [
+      {
+        "appendix": "False",
+        "n": 272,
+        "recall_cell": 0.03308823529411765,
+        "recall_joint": 0.0
+      },
+      {
+        "appendix": "True",
+        "n": 54,
+        "recall_cell": 0.0,
+        "recall_joint": 0.0
+      }
+    ],
+    "subset": [
+      {
+        "subset": "Descriptive",
+        "n": 80,
+        "recall_cell": 0.025,
+        "recall_joint": 0.0
+      },
+      {
+        "subset": "Reasoning",
+        "n": 246,
+        "recall_cell": 0.028455284552845527,
+        "recall_joint": 0.0
+      }
+    ],
+    "agent_type": [
+      {
+        "agent_type": "single_agent",
+        "n": 71,
+        "recall_cell": 0.056338028169014086,
+        "recall_joint": 0.0
+      },
+      {
+        "agent_type": "standalone_model",
+        "n": 255,
+        "recall_cell": 0.0196078431372549,
+        "recall_joint": 0.0
+      }
+    ]
+  },
+  "gold_fate": {
+    "not extracted": 292,
+    "not extracted (paper has 0 claims)": 25,
+    "accepted, some field wrong": 9
+  },
+  "dim2_field_breakdown": {
+    "method": {
+      "n": 9,
+      "categories": {
+        "missing in harness": 9
+      },
+      "examples": {
+        "missing in harness": [
+          [
+            "None",
+            "GRIT-7B"
+          ],
+          [
+            "None",
+            "Qwen3-VL-8B-Instruct"
+          ],
+          [
+            "None",
+            "Retriever\u2013Perceiver\u2013Reasoner (Qwen3-VL-8B-Instruct)"
+          ]
+        ]
+      }
+    },
+    "backbone": {
+      "n": 9,
+      "categories": {
+        "missing in harness": 9
+      },
+      "examples": {
+        "missing in harness": [
+          [
+            "None",
+            "Qwen2.5-VL-7B"
+          ],
+          [
+            "None",
+            "Qwen3-VL-8B-Instruct"
+          ],
+          [
+            "None",
+            "Qwen3-VL-8B"
+          ]
+        ]
+      }
+    },
+    "subset": {
+      "n": 9,
+      "categories": {
+        "non-standard subset/protocol": 5,
+        "correct": 2,
+        "unlabeled 'CharXiv' (convention \u2192 Reasoning)": 2
+      },
+      "examples": {
+        "non-standard subset/protocol": [
+          [
+            "CharXiv-D",
+            "Descriptive"
+          ],
+          [
+            "CharXiv-R",
+            "Reasoning"
+          ],
+          [
+            "CharXiv follow-ups",
+            "Reasoning"
+          ]
+        ],
+        "unlabeled 'CharXiv' (convention \u2192 Reasoning)": [
+          [
+            "CharXiv",
+            "Reasoning"
+          ]
+        ]
+      }
+    },
+    "location": {
+      "n": 9,
+      "categories": {
+        "correct table (no cell position to check)": 9
+      },
+      "examples": {}
+    }
+  },
+  "dim2_field_by_paper": [
+    {
+      "paper_id": "arxiv:2610.41629",
+      "n": 2,
+      "method (normalized)": 0.0,
+      "method (combined)": 0.0,
+      "backbone (normalized)": 0.0,
+      "location (table)": 1.0,
+      "location (cell)": null,
+      "subset (strict)": 1.0,
+      "subset (convention)": 1.0,
+      "joint (normalized)": 0.0,
+      "joint (combined)": 0.0
+    },
+    {
+      "paper_id": "arxiv:2611.22837",
+      "n": 2,
+      "method (normalized)": 0.0,
+      "method (combined)": 0.0,
+      "backbone (normalized)": 0.0,
+      "location (table)": 1.0,
+      "location (cell)": null,
+      "subset (strict)": 0.0,
+      "subset (convention)": 0.0,
+      "joint (normalized)": 0.0,
+      "joint (combined)": 0.0
+    },
+    {
+      "paper_id": "arxiv:2611.23769",
+      "n": 2,
+      "method (normalized)": 0.0,
+      "method (combined)": 0.0,
+      "backbone (normalized)": 0.0,
+      "location (table)": 1.0,
+      "location (cell)": null,
+      "subset (strict)": 0.0,
+      "subset (convention)": 0.0,
+      "joint (normalized)": 0.0,
+      "joint (combined)": 0.0
+    },
+    {
+      "paper_id": "arxiv:2611.24578",
+      "n": 2,
+      "method (normalized)": 0.0,
+      "method (combined)": 0.0,
+      "backbone (normalized)": 0.0,
+      "location (table)": 1.0,
+      "location (cell)": null,
+      "subset (strict)": 0.0,
+      "subset (convention)": 0.5,
+      "joint (normalized)": 0.0,
+      "joint (combined)": 0.0
+    },
+    {
+      "paper_id": "arxiv:2611.33648",
+      "n": 1,
+      "method (normalized)": 0.0,
+      "method (combined)": 0.0,
+      "backbone (normalized)": 0.0,
+      "location (table)": 1.0,
+      "location (cell)": null,
+      "subset (strict)": 0.0,
+      "subset (convention)": 1.0,
+      "joint (normalized)": 0.0,
+      "joint (combined)": 0.0
+    }
+  ],
+  "dim3_leaderboard": {
+    "n_boards": 2,
+    "n_gold_entries": 311,
+    "n_gold_cells": 326,
+    "n_accepted": 140,
+    "n_duplicate_rows": 0,
+    "n_non_official": 0,
+    "n_non_official_scored": 0,
+    "n_on_gold_boards": 5,
+    "n_correct": 4,
+    "intruders_on_gold_boards": {
+      "no gold cell": 1
+    },
+    "board_precision": {
+      "k": 4,
+      "n": 5,
+      "rate": 0.8,
+      "ci": [
+        0.3755282641185388,
+        0.9637768390302125
+      ]
+    },
+    "n_on_boards_gold_lacks": 135,
+    "n_boards_gold_lacks": 102,
+    "at_rank": {
+      "rate": 0.003215434083601286,
+      "ci": [
+        0.0,
+        0.008620689655172414
+      ]
+    },
+    "at_rank_named": {
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "top_k": {
+      "rate": 0.06666666666666667,
+      "ci": [
+        0.0,
+        0.2727272727272727
+      ]
+    },
+    "found": {
+      "rate": 0.012861736334405145,
+      "ci": [
+        0.0,
+        0.02952029520295203
+      ]
+    },
+    "mean_rank_shift": 90.75,
+    "leaders": {
+      "k": 1,
+      "n": 2,
+      "rate": 0.5,
+      "ci": [
+        0.09452865480086614,
+        0.9054713451991339
+      ]
+    },
+    "boards_led_by_intruder": 0,
+    "boards_without_entries": 0
+  },
+  "dim4_difficulty": {
+    "features": [
+      "gold result cells",
+      "result tables (gold)",
+      "tables in the paper",
+      "paper length (source lines)"
+    ],
+    "per_paper": [
+      {
+        "paper_id": "arxiv:2610.41629",
+        "gold result cells": 28,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.625,
+        "F1 cell": 0.1111111111111111,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.02026",
+        "gold result cells": 4,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.25,
+        "F1 cell": 0.0,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.12426",
+        "gold result cells": 18,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.5178571428571429,
+        "F1 cell": 0.0,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.22161",
+        "gold result cells": 4,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.25,
+        "F1 cell": 0.0,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.22837",
+        "gold result cells": 84,
+        "result tables (gold)": 2,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.9107142857142857,
+        "F1 cell": 0.043478260869565216,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.23769",
+        "gold result cells": 6,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.30357142857142855,
+        "F1 cell": 0.4,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.24578",
+        "gold result cells": 80,
+        "result tables (gold)": 4,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.9285714285714286,
+        "F1 cell": 0.043478260869565216,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.25989",
+        "gold result cells": 14,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.4642857142857143,
+        "F1 cell": 0.0,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.26409",
+        "gold result cells": 7,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.3392857142857143,
+        "F1 cell": 0.0,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.27365",
+        "gold result cells": 10,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.39285714285714285,
+        "F1 cell": 0.0,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.30662",
+        "gold result cells": 22,
+        "result tables (gold)": 2,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.7678571428571428,
+        "F1 cell": 0.0,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.32463",
+        "gold result cells": 14,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.4642857142857143,
+        "F1 cell": 0.0,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.33648",
+        "gold result cells": 25,
+        "result tables (gold)": 6,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.8928571428571428,
+        "F1 cell": 0.06451612903225806,
+        "F1 all fields (combined)": 0.0
+      },
+      {
+        "paper_id": "arxiv:2611.34397",
+        "gold result cells": 10,
+        "result tables (gold)": 1,
+        "tables in the paper": null,
+        "paper length (source lines)": null,
+        "difficulty index": 0.39285714285714285,
+        "F1 cell": 0.0,
+        "F1 all fields (combined)": 0.0
+      }
+    ],
+    "splits": {
+      "difficulty index": {
+        "median": 0.4642857142857143,
+        "easier": [
+          "arxiv:2611.02026",
+          "arxiv:2611.22161",
+          "arxiv:2611.23769",
+          "arxiv:2611.25989",
+          "arxiv:2611.26409",
+          "arxiv:2611.27365",
+          "arxiv:2611.32463",
+          "arxiv:2611.34397"
+        ],
+        "harder": [
+          "arxiv:2610.41629",
+          "arxiv:2611.12426",
+          "arxiv:2611.22837",
+          "arxiv:2611.24578",
+          "arxiv:2611.30662",
+          "arxiv:2611.33648"
+        ],
+        "halves": {
+          "easier": {
+            "cell": {
+              "P": 0.04081632653061224,
+              "R": 0.028985507246376812,
+              "F1": 0.03389830508474576
+            },
+            "all fields (combined)": {
+              "P": 0.0,
+              "R": 0.0,
+              "F1": 0.0
+            }
+          },
+          "harder": {
+            "cell": {
+              "P": 0.1891891891891892,
+              "R": 0.027237354085603113,
+              "F1": 0.047619047619047616
+            },
+            "all fields (combined)": {
+              "P": 0.0,
+              "R": 0.0,
+              "F1": 0.0
+            }
+          }
+        },
+        "spearman": {
+          "cell": {
+            "rho": 0.3963494592632883,
+            "p": 0.16061838386613947,
+            "n": 14
+          },
+          "all fields (combined)": null
+        }
+      },
+      "gold result cells": {
+        "median": 14.0,
+        "easier": [
+          "arxiv:2611.02026",
+          "arxiv:2611.22161",
+          "arxiv:2611.23769",
+          "arxiv:2611.25989",
+          "arxiv:2611.26409",
+          "arxiv:2611.27365",
+          "arxiv:2611.32463",
+          "arxiv:2611.34397"
+        ],
+        "harder": [
+          "arxiv:2610.41629",
+          "arxiv:2611.12426",
+          "arxiv:2611.22837",
+          "arxiv:2611.24578",
+          "arxiv:2611.30662",
+          "arxiv:2611.33648"
+        ],
+        "halves": {
+          "easier": {
+            "cell": {
+              "P": 0.04081632653061224,
+              "R": 0.028985507246376812,
+              "F1": 0.03389830508474576
+            },
+            "all fields (combined)": {
+              "P": 0.0,
+              "R": 0.0,
+              "F1": 0.0
+            }
+          },
+          "harder": {
+            "cell": {
+              "P": 0.1891891891891892,
+              "R": 0.027237354085603113,
+              "F1": 0.047619047619047616
+            },
+            "all fields (combined)": {
+              "P": 0.0,
+              "R": 0.0,
+              "F1": 0.0
+            }
+          }
+        },
+        "spearman": {
+          "cell": {
+            "rho": 0.4426760194369195,
+            "p": 0.11294053272584342,
+            "n": 14
+          },
+          "all fields (combined)": null
+        }
+      },
+      "result tables (gold)": {
+        "median": 1.0,
+        "easier": [
+          "arxiv:2610.41629",
+          "arxiv:2611.02026",
+          "arxiv:2611.12426",
+          "arxiv:2611.22161",
+          "arxiv:2611.23769",
+          "arxiv:2611.25989",
+          "arxiv:2611.26409",
+          "arxiv:2611.27365",
+          "arxiv:2611.32463",
+          "arxiv:2611.34397"
+        ],
+        "harder": [
+          "arxiv:2611.22837",
+          "arxiv:2611.24578",
+          "arxiv:2611.30662",
+          "arxiv:2611.33648"
+        ],
+        "halves": {
+          "easier": {
+            "cell": {
+              "P": 0.07017543859649122,
+              "R": 0.034782608695652174,
+              "F1": 0.046511627906976744
+            },
+            "all fields (combined)": {
+              "P": 0.0,
+              "R": 0.0,
+              "F1": 0.0
+            }
+          },
+          "harder": {
+            "cell": {
+              "P": 0.1724137931034483,
+              "R": 0.023696682464454975,
+              "F1": 0.041666666666666664
+            },
+            "all fields (combined)": {
+              "P": 0.0,
+              "R": 0.0,
+              "F1": 0.0
+            }
+          }
+        },
+        "spearman": {
+          "cell": {
+            "rho": 0.4103817413734371,
+            "p": 0.1449854405247863,
+            "n": 14
+          },
+          "all fields (combined)": null
+        }
+      }
+    }
+  },
+  "stage_attribution": {
+    "all matched claims": {
+      "identify": {
+        "method (normalized)": {
+          "n": 9,
+          "changed": 0,
+          "acc_before": 0.0,
+          "acc_after": 0.0,
+          "fixed": 0,
+          "broken": 0,
+          "changed_still_wrong": 0,
+          "changed_still_right": 0,
+          "fixed_examples": [],
+          "broken_examples": []
+        },
+        "method (combined)": {
+          "n": 9,
+          "changed": 0,
+          "acc_before": 0.0,
+          "acc_after": 0.0,
+          "fixed": 0,
+          "broken": 0,
+          "changed_still_wrong": 0,
+          "changed_still_right": 0,
+          "fixed_examples": [],
+          "broken_examples": []
+        }
+      }
+    },
+    "matched accepted claims": {
+      "identify": {
+        "method (normalized)": {
+          "n": 9,
+          "changed": 0,
+          "acc_before": 0.0,
+          "acc_after": 0.0,
+          "fixed": 0,
+          "broken": 0,
+          "changed_still_wrong": 0,
+          "changed_still_right": 0,
+          "fixed_examples": [],
+          "broken_examples": []
+        },
+        "method (combined)": {
+          "n": 9,
+          "changed": 0,
+          "acc_before": 0.0,
+          "acc_after": 0.0,
+          "fixed": 0,
+          "broken": 0,
+          "changed_still_wrong": 0,
+          "changed_still_right": 0,
+          "fixed_examples": [],
+          "broken_examples": []
+        }
+      }
+    }
+  },
+  "verifier_audit": null,
+  "checks_audit": null,
+  "claim_strata_accepted": {},
+  "dim5_review": null,
+  "dim6_cost": null,
+  "effort": null
+}
