@@ -1,3 +1,11 @@
+"""Draw a completeness-stratified sample of registry records for manual review.
+
+Completeness is the number of splits, subsets, versions and baselines a
+record has. Draws up to PER_LEVEL records at random from each completeness
+level (0-4) and writes them to data/review_sample.csv with empty reviewer
+columns.
+"""
+
 import json
 
 import pandas as pd
@@ -11,11 +19,15 @@ PER_LEVEL = 10
 SEED = 0
 
 
+def is_present(value):
+    return isinstance(value, list) and len(value) > 0
+
+
 def main():
     registry = pd.read_json(REGISTRY_PATH, lines=True)
     registry["completeness"] = (
         registry[COMPLETENESS_FIELDS]
-        .apply(lambda col: col.map(lambda v: isinstance(v, list) and len(v) > 0))
+        .apply(lambda col: col.map(is_present))
         .sum(axis=1)
     )
 

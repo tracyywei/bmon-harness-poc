@@ -5,3 +5,6 @@ requests
 pydantic
 pandas
 litellm==1.99.4
+arxiv
+rapidfuzz
+pylatexenc

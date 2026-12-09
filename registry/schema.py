@@ -1,8 +1,11 @@
+"""Pydantic models for LLM judge outputs and benchmark registry records."""
+
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 Modality = Literal["text", "image-text"]
+EVIDENCE_FIELDS = ("official_metrics", "splits", "subsets", "versions")
 
 
 class Evidence(BaseModel):
@@ -15,6 +18,7 @@ class Baseline(BaseModel):
     metric: str
     score: float | str
     split: str | None = None
+    evidence: Evidence | None = None
 
 
 class ScreenDecision(BaseModel):
@@ -37,6 +41,7 @@ class ExtractedBenchmark(BaseModel):
                      mode="before")
     @classmethod
     def split_comma_string(cls, value):
+        """Turns a comma-separated string into a list of items."""
         if not isinstance(value, str):
             return value
         items = [item.strip() for item in value.split(",") if item.strip()]
@@ -55,3 +60,19 @@ class BenchmarkRecord(ExtractedBenchmark):
     track: str
     year: int
     url: str
+    text_source: Literal["arxiv", "pdf"]
+
+    @model_validator(mode="after")
+    def require_evidence(self):
+        """Requires a quote and page for every non-null evidence field and
+        every baseline."""
+        for name in EVIDENCE_FIELDS:
+            evidence = self.evidence.get(name)
+            if getattr(self, name) is not None and (
+                    evidence is None or evidence.page is None):
+                raise ValueError(f"{name} has no evidence with a page")
+        for baseline in self.baselines or []:
+            if baseline.evidence is None or baseline.evidence.page is None:
+                raise ValueError(f"baseline {baseline.model} has no evidence "
+                                 "with a page")
+        return self

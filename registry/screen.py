@@ -1,3 +1,9 @@
+"""Screen corpus titles and abstracts for benchmark papers with an LLM judge.
+
+Reads data/corpus.jsonl and data/corpus_web.jsonl and appends one decision
+per paper to data/screened.jsonl. Papers already in the output are skipped.
+"""
+
 import argparse
 import json
 import re
@@ -49,6 +55,8 @@ def read_corpus():
 
 
 def ask_json(model, prompt, schema):
+    """Sends a prompt and validates the JSON object in the reply against a
+    pydantic model."""
     response = litellm.completion(
         model=model,
         messages=[{"role": "user", "content": prompt}],
@@ -69,13 +77,10 @@ def parse_args(description):
 
 
 def main():
-    args = parse_args("""Screen corpus titles and abstracts for benchmark papers with an LLM judge.
-
-Reads data/corpus.jsonl and data/corpus_web.jsonl and appends one decision per paper to
-data/screened.jsonl. Papers already in the output are skipped.
-""")
+    args = parse_args(__doc__)
     done = {r["id"] for r in read_jsonl(SCREENED_PATH)}
-    pending = [r for r in read_corpus() if r["id"] not in done][:args.limit]
+    pending = [r for r in read_corpus() if r["id"] not in done]
+    pending = pending[:args.limit]
 
     with SCREENED_PATH.open("a") as out:
         for i, paper in enumerate(pending, start=1):
